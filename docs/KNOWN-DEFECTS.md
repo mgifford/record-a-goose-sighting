@@ -4,6 +4,8 @@
 
 Canonical machine-readable registry: [`data/known-defects.json`](../data/known-defects.json).
 
+Spreadsheet export for the same records: [`data/known-defects.csv`](../data/known-defects.csv).
+
 This is the answer key. It is not part of a blind evaluation, and an entry here is a declared
 defect with a stated expected outcome, not proof that a person has experienced the barrier.
 

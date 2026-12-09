@@ -25,6 +25,8 @@ become a prerequisite for building or using this project.
 
 - `/defects/manifest.json` — `known-defects-published/1`
 - `/defects/index.html` — the answer-key catalogue
+- `/defects/known-defects.json` — published copy of the canonical registry
+- `/defects/known-defects.csv` — spreadsheet export of the same records
 - `/lab/fixtures.json` — the existing ACT manifest, unchanged
 - `/lab/provenance.json`, `/lab/reviews/index.json`, `/lab/reviews/records/*.json`
 
@@ -88,9 +90,9 @@ A blind runner should be given only:
 - a general task description;
 - permitted browser environments and interaction constraints.
 
-It should **not** receive: `data/known-defects.json`, `docs/KNOWN-DEFECTS.md`, the
-`/defects/` catalogue, review records, or fixture page source comments. The comparison
-step reads the registry separately, after findings are captured.
+It should **not** receive: `data/known-defects.json`, `data/known-defects.csv`,
+`docs/KNOWN-DEFECTS.md`, the `/defects/` catalogue, review records, or fixture page source
+comments. The comparison step reads the registry separately, after findings are captured.
 
 Comparing results:
 

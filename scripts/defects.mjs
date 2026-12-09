@@ -18,6 +18,7 @@ import { buildCoverage } from './lib/defects/coverage.mjs'
 import {
   COVERAGE_MARKDOWN_PATH,
   COVERAGE_PATH,
+  CSV_PATH,
   MARKDOWN_PATH,
   REGISTRY_PATH,
   ROOT,
@@ -82,7 +83,8 @@ function generate ({ registry, coverage }, { siteUrl, base }) {
 
   writeFile('dist-lab/defects/index.html', renderCatalogue(registry, { base, siteUrl }))
   writeFile('dist-lab/defects/manifest.json', renderManifest(registry, { siteUrl }))
-  writeFile('dist-lab/defects/known-defects.json', renderAll(registry, coverage, { siteUrl }).get(REGISTRY_PATH))
+  writeFile('dist-lab/defects/known-defects.json', rendered.get(REGISTRY_PATH))
+  writeFile('dist-lab/defects/known-defects.csv', rendered.get(CSV_PATH))
 
   return rendered
 }

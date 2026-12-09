@@ -195,6 +195,44 @@ test.describe('published outputs', () => {
     }
   })
 
+  test('publishes a spreadsheet export with one row per defect', async ({ request }) => {
+    const response = await request.get('defects/known-defects.csv')
+    expect(response.status()).toBe(200)
+
+    const text = await response.text()
+    const rows = text.trim().split(/\r\n/)
+    expect(rows).toHaveLength(committed.defects.length + 1)
+    expect(rows[0]).toContain('"id"')
+    expect(rows[0]).toContain('"answer_key_number"')
+
+    for (const defect of committed.defects) {
+      expect(text, defect.id).toContain(`"${defect.id}"`)
+    }
+  })
+
+  test('links each learner answer to its stable identifier', async ({ page }) => {
+    await page.goto('steps/answers/')
+
+    const links = page.locator('a[data-defect-id]')
+    await expect(links).toHaveCount(19)
+
+    const ids = await links.evaluateAll((elements) =>
+      elements.map((element) => element.dataset.defectId)
+    )
+    const expected = committed.defects
+      .filter((defect) => defect.aliases.some((alias) => alias.startsWith('answer-key:')))
+      .map((defect) => defect.id)
+
+    expect([...ids].sort()).toEqual([...expected].sort())
+
+    const catalogue = await page.request.get('defects/')
+    expect(catalogue.status()).toBe(200)
+    const html = await catalogue.text()
+    for (const id of ids) {
+      expect(html, id).toContain(`id="defect-${id}"`)
+    }
+  })
+
   test('generates the coverage matrices referenced by the registry documentation', () => {
     const coverage = readJson(ROOT, COVERAGE_PATH)
     expect(coverage.totals.defects).toBe(committed.counts.defects)

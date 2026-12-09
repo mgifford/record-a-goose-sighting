@@ -38,6 +38,7 @@ records:
 Everything else is generated and never hand-edited:
 
 - `data/known-defects.json` — canonical registry (`known-defects/1`)
+- `data/known-defects.csv` — spreadsheet export generated from the same registry
 - `data/defect-coverage.json` — coverage matrices
 - `docs/KNOWN-DEFECTS.md` — human-readable answer key
 - `docs/DEFECT-COVERAGE.md` — WCAG, ACT, capability, detection and AT coverage

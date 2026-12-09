@@ -29,11 +29,13 @@ review status.
   filter every declared defect by service, category, WCAG criterion, ACT rule, capability
   and review status.
 - [`data/known-defects.json`](data/known-defects.json): the canonical machine-readable registry.
+- [`data/known-defects.csv`](data/known-defects.csv): the same registry as one spreadsheet row per defect.
 - [`docs/KNOWN-DEFECTS.md`](docs/KNOWN-DEFECTS.md) and
   [`docs/DEFECT-COVERAGE.md`](docs/DEFECT-COVERAGE.md): generated human-readable forms.
 
-The registry is generated from authoritative source records; Markdown, the catalogue and the
-manifest are never maintained by hand. `npm run defects:check-sync` fails when they drift, and
+The registry is generated from authoritative source records; Markdown, the CSV, the catalogue
+and the manifest are never maintained by hand. `npm run defects:check-sync` fails when they
+drift, and
 `npm run defects:verify` resolves every declared locator in Chromium and reports unresolved,
 ambiguous or hidden targets. See
 [CONTRIBUTING-DEFECTS.md](docs/CONTRIBUTING-DEFECTS.md) before adding a defect.
