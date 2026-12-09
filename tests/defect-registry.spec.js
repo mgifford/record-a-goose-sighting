@@ -190,24 +190,51 @@ test.describe('published outputs', () => {
       expect(html, defect.id).toContain(`id="defect-${defect.id}"`)
     }
 
+    expect((html.match(/data-answer-key="[^"]+"/g) || [])).toHaveLength(19)
+
     for (const label of ['Service', 'Category', 'WCAG criterion', 'ACT rule', 'Affected capability', 'Review status']) {
       expect(html).toContain(`>${label}</label>`)
     }
   })
 
-  test('publishes a spreadsheet export with one row per defect', async ({ request }) => {
+  test('publishes a spreadsheet export with a header row and one row per defect', async ({ request }) => {
     const response = await request.get('defects/known-defects.csv')
     expect(response.status()).toBe(200)
+    expect(response.headers()['content-type']).toContain('text/csv')
 
     const text = await response.text()
-    const rows = text.trim().split(/\r\n/)
+    const rows = text.trim().split(/\n/)
     expect(rows).toHaveLength(committed.defects.length + 1)
-    expect(rows[0]).toContain('"id"')
-    expect(rows[0]).toContain('"answer_key_number"')
+
+    for (const column of ['id', 'answer_key_number', 'aliases', 'description', 'locators', 'interaction_steps', 'review_dimensions']) {
+      expect(rows[0], column).toContain(`"${column}"`)
+    }
 
     for (const defect of committed.defects) {
       expect(text, defect.id).toContain(`"${defect.id}"`)
     }
+  })
+
+  test('serves the JSON Schema alongside the data', async ({ request }) => {
+    const response = await request.get('defects/known-defects.schema.json')
+    expect(response.status()).toBe(200)
+    expect(response.headers()['content-type']).toContain('application/json')
+
+    const schema = await response.json()
+    expect(schema.$schema).toBe('https://json-schema.org/draft/2020-12/schema')
+    expect(schema.title).toBe('Record a Goose Sighting known-defect registry')
+  })
+
+  test('links to direct data downloads rather than GitHub HTML views', async ({ request }) => {
+    const response = await request.get('defects/')
+    expect(response.status()).toBe(200)
+
+    const html = await response.text()
+    expect(html).toContain('href="/record-a-goose-sighting/defects/known-defects.csv" download')
+    expect(html).toContain('href="/record-a-goose-sighting/defects/known-defects.json" download')
+    expect(html).toContain('href="/record-a-goose-sighting/defects/known-defects.schema.json" download')
+    expect(html).toContain('Do not use “Save page as”')
+    expect(html).not.toContain('Canonical spreadsheet export')
   })
 
   test('links each learner answer to its stable identifier', async ({ page }) => {

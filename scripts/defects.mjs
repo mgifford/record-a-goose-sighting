@@ -21,6 +21,7 @@ import {
   CSV_PATH,
   MARKDOWN_PATH,
   REGISTRY_PATH,
+  SCHEMA_PATH,
   ROOT,
   buildRegistry,
   readJson
@@ -85,6 +86,7 @@ function generate ({ registry, coverage }, { siteUrl, base }) {
   writeFile('dist-lab/defects/manifest.json', renderManifest(registry, { siteUrl }))
   writeFile('dist-lab/defects/known-defects.json', rendered.get(REGISTRY_PATH))
   writeFile('dist-lab/defects/known-defects.csv', rendered.get(CSV_PATH))
+  writeFile('dist-lab/defects/known-defects.schema.json', fs.readFileSync(path.join(ROOT, SCHEMA_PATH), 'utf8'))
 
   return rendered
 }

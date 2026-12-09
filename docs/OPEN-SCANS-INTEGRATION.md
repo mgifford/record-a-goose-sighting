@@ -27,6 +27,7 @@ become a prerequisite for building or using this project.
 - `/defects/index.html` — the answer-key catalogue
 - `/defects/known-defects.json` — published copy of the canonical registry
 - `/defects/known-defects.csv` — spreadsheet export of the same records
+- `/defects/known-defects.schema.json` — JSON Schema for the registry
 - `/lab/fixtures.json` — the existing ACT manifest, unchanged
 - `/lab/provenance.json`, `/lab/reviews/index.json`, `/lab/reviews/records/*.json`
 
