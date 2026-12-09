@@ -7,7 +7,7 @@ Canonical machine-readable registry: [`data/known-defects.json`](../data/known-d
 This is the answer key. It is not part of a blind evaluation, and an entry here is a declared
 defect with a stated expected outcome, not proof that a person has experienced the barrier.
 
-The registry describes **65 defects** across 6 services.
+The registry describes **72 defects** across 6 services.
 
 An expected outcome is a hypothesis until the review dimensions show an independent review.
 
@@ -15,18 +15,18 @@ An expected outcome is a hypothesis until the review dimensions show an independ
 
 | Dimension | Count |
 | :--- | ---: |
-| Defects | 65 |
+| Defects | 72 |
 | Service: goose | 19 |
 | Service: hedgehog | 1 |
 | Service: kestrel | 8 |
-| Service: lab | 34 |
+| Service: lab | 41 |
 | Service: paca | 2 |
 | Service: wombat | 1 |
 | Classification: act-rule-failure | 20 |
-| Classification: best-practice | 10 |
-| Classification: candidate-wcag-failure | 20 |
+| Classification: best-practice | 11 |
+| Classification: candidate-wcag-failure | 25 |
 | Classification: exploratory | 1 |
-| Classification: usability-concern | 3 |
+| Classification: usability-concern | 4 |
 | Classification: wcag-failure | 11 |
 
 See [DEFECT-COVERAGE.md](DEFECT-COVERAGE.md) for WCAG, ACT, capability, detection and
@@ -43,6 +43,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defect-annotations.json` | annotation | `7e4606251a6a74cc1fe50cba90068e8ca84abf8959ca1a864c40e6099203fb72` |
 | `data/defects/busy-state-not-cleared.json` | defect-record | `ef87796caf4003d743cb591a779a8fa1675dae4d071e54452c90812102980752` |
 | `data/defects/combobox-active-descendant-stale.json` | defect-record | `c3dc231b7f0882558e6deb7d944cfc7609077d3120bd3117cd9c171846ab3159` |
+| `data/defects/dark-theme-hint-contrast-in-shadow-root.json` | defect-record | `6ea3ddc78e5a678f22ce9d33a4d486c3d60124e479b5d326e5fbdbc1d4de95eb` |
+| `data/defects/dark-theme-link-contrast-fails.json` | defect-record | `06aa98468bcc1e15daa3391f11e55c542873cf81364b6adbfcc20be2e7230064` |
 | `data/defects/disclosure-expanded-state-stale.json` | defect-record | `5b804d2d11289b2cdc3417db78bbb3b3133ee083d82ae625479e3eceadbf43fb` |
 | `data/defects/error-focus-not-moved-to-summary.json` | defect-record | `efb0acb6a802abcb99ba801cafdeec6592e8c90afcdacba320c6be5dbd7906a3` |
 | `data/defects/error-not-associated-with-field.json` | defect-record | `226ad1880fb4a7f9a64e5a3b69a44d5a7a0971583dddc2a6e40803df27b4068c` |
@@ -55,16 +57,21 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/journey-state-lost-on-back.json` | defect-record | `4024446b9f7f14061f5c8dad60d8ee11176f7d707dc7e8d45cc4acfb8f4797c2` |
 | `data/defects/name-contradicts-visible-label.json` | defect-record | `53d584b052da845e149dd00d9921df9827257cbb047b61371aac0d7e8f6a8422` |
 | `data/defects/passage-language-not-identified.json` | defect-record | `c41dbcf22113ab66fb11f5814fd8cf8561e03ab91406e684353ff25d7495e4cf` |
+| `data/defects/preference-control-name-contradicts-label.json` | defect-record | `65fdf342265bcca75e5d4dafd60db41497fff3ab704e02563bee51524e58b85d` |
+| `data/defects/reduced-motion-carousel-keeps-advancing.json` | defect-record | `b5e18b25d9af6dae8ee7f810a15e5d7a684e7b10f846bc8153985e2802afde4b` |
 | `data/defects/required-field-not-identified.json` | defect-record | `e4a81abc0a8558d32e243fc0ef97465464110638964a496057bf651c6f5aec6f` |
 | `data/defects/responsive-table-column-headers-hidden.json` | defect-record | `02b68bfbbc8113d4a81a307c9bd5d109f589d920906eed7b87ad9c7b9fc067ca` |
 | `data/defects/spa-route-change-not-announced.json` | defect-record | `39a6cd6cf3b5378d7a3cb709791ba188f327c64c553e518d837617b3a8380ab7` |
 | `data/defects/spa-route-title-not-updated.json` | defect-record | `48bbc99b3872fb4662cc4d409b8a41b43bdcf2a02aa2dd1ffcd6cdfbeb416aa3` |
 | `data/defects/status-message-not-announced.json` | defect-record | `9616b0506e54441902c834732290cd391aafab0ceb19c5752a80e4964053d496` |
 | `data/defects/switch-pointer-only.json` | defect-record | `c68e5b41528a7bd7fc8f5a1ed082c10160d7d172ea72050397579f1977929714` |
+| `data/defects/system-scheme-resolved-once-in-shadow-root.json` | defect-record | `d4adc3d677d5cb9456b385bd23e21f06464416608bb5de9a9799b60d2534f70d` |
 | `data/defects/table-column-headers-not-marked-up.json` | defect-record | `3f3fa7893911b51cf89c57ce449132238e023eaf628b81628af685ff8e6b479b` |
 | `data/defects/table-sort-state-stale.json` | defect-record | `b18269fff304ac74839a2fbae9469b086c5bfb7ccddf15223d84e02202cadda5` |
 | `data/defects/tabs-all-in-tab-order.json` | defect-record | `e42b7e874612b7d2c361cb400d2ed668105497efcccd2b5230105f97e50c7e9e` |
 | `data/defects/tabs-arrow-navigation-missing.json` | defect-record | `b505307d44aa779f148699e62f52c4732c1441bab944063cf0331141abdb5f7c` |
+| `data/defects/text-size-preset-truncates-theme-label.json` | defect-record | `dee90b944359e64cb66da05d98e75e96b234ab1b6e814999a28e848aadb89095` |
+| `data/defects/theme-ignores-system-colour-scheme.json` | defect-record | `5252f0bd43ea90b5926075bf1caf2419ad130489286e25fe1317c1c3f27771fe` |
 | `data/defects/visual-heading-not-semantic.json` | defect-record | `77e14b011e0e106af81687f3353679713f1ed86d218812a2d1cb822db2a1ebfb` |
 | `data/schemas/known-defects.schema.json` | schema | `05c8d26531e253a87172e26451f2bcd930599715fe186e7a84c438a825818f7e` |
 
@@ -790,7 +797,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Provenance:** curated from `data/defects/tabs-arrow-navigation-missing.json`
 - **Not applicable:** `fixtureId`, `actRules`
 
-## Service: lab (34)
+## Service: lab (41)
 
 ### `busy-state-not-cleared` Busy state is set and never cleared
 
@@ -1018,6 +1025,60 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Evidence:** lab/reviews/records/correlation-two-images-b.json
 - **Sources:** [Image has non-empty accessible name (ACT rule 23a2a8)](https://www.w3.org/WAI/standards-guidelines/act/rules/23a2a8/)
 - **Provenance:** derived from `services/lab/fixtures.json`, `data/defect-annotations.json`
+
+### `dark-theme-hint-contrast-in-shadow-root` Saved hint fails contrast in the shadow-root dark theme
+
+- **Page:** [lab/preferences/web-component/](https://mgifford.github.io/record-a-goose-sighting/lab/preferences/web-component/)
+- **Component:** Wetland recording display preferences (shadow-root saved hint)
+- **Category:** preferences
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.4.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#saved-hint` shadow: #site-preferences
+- **Preconditions:** The Dark theme is selected inside the display-preferences component.
+- **Interaction:** none
+- **Expected behaviour:** Every author theme applied inside the component keeps its text at 4.5:1 or better against the surface it is rendered on.
+- **Actual behaviour:** In the component's dark theme the hint keeps the light-theme grey and measures 2.48:1 against the dark panel.
+- **User impact:** People with low vision who select the dark theme lose the sentence explaining where their preference is stored. The theme control and the rest of the panel pass, so the failure is confined to one line and is easy to miss when reviewing the page.
+- **Affected capabilities:** low-vision; colour-scheme
+- **Detection:** computed-style-analysis; environment-emulation. Two conditions are needed at once: an engine that enters the shadow root and a theme state that the engine does not create by itself. Many engines satisfy only one.
+- **Manual test:** Select Dark inside the preferences component.; Measure the saved hint against the panel background. Expect at least 4.5:1.; Select Light and repeat to confirm that the same hint passes in the light theme.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-09; axe-core 4.14.1 detected (color-contrast) on 2026-12-09
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The computed ratio is asserted and axe-core reproduces it after the interaction. The WCAG status remains a candidate pending a person's measurement in a real browser.
+- **Comparison control:** none recorded
+- **Evidence:** After the component Dark theme is selected, #saved-hint measures 2.48:1 against the panel background, below 4.5:1.; tests/preference-defects.spec.js: loses hint contrast when the component dark theme is selected
+- **Sources:** [WCAG 2.2 Understanding 1.4.3: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html); [User Personalization and Accessibility Best Practices](https://mgifford.github.io/ACCESSIBILITY.md/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.html)
+- **Provenance:** curated from `data/defects/dark-theme-hint-contrast-in-shadow-root.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
+### `dark-theme-link-contrast-fails` Saved-settings link fails text contrast in the dark theme
+
+- **Page:** [lab/preferences/display-settings/](https://mgifford.github.io/record-a-goose-sighting/lab/preferences/display-settings/)
+- **Component:** Garden recording display settings (saved-settings hint)
+- **Category:** preferences
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.4.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#storage-help`; role link "About saved settings"
+- **Preconditions:** The dark theme is selected in the display settings.
+- **Interaction:** click `#theme-dark`
+- **Expected behaviour:** Link text in every author theme meets the 4.5:1 contrast minimum against the surface it is rendered on.
+- **Actual behaviour:** In the dark theme the saved-settings link keeps a light-theme blue and measures 2.84:1 against the settings panel.
+- **User impact:** People with low vision or light sensitivity who choose the dark theme lose the explanation of how their preference is stored; the surrounding hint text passes, so the link appears as a gap in an otherwise readable sentence.
+- **Affected capabilities:** low-vision; colour-scheme
+- **Detection:** computed-style-analysis; environment-emulation; assisted-visual-review. Automation can measure the pair once the state exists. It does not choose a theme, and the default light page is clean.
+- **Manual test:** Open the page and select the Dark theme.; Measure the colour of the 'About saved settings' link against the settings panel background. Expect at least 4.5:1 for body-sized text.; Select the Light theme and repeat the measurement to confirm that the same link passes there.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-09; axe-core 4.14.1 detected (color-contrast) on 2026-12-09
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The computed ratio is asserted automatically and axe-core reproduces the finding after the interaction. The WCAG status remains a candidate until a person reviews the rendered pair in a real browser and records the measurement.
+- **Comparison control:** none recorded
+- **Evidence:** With the dark theme selected, #storage-help measures 2.84:1 against the settings panel background, which is below 4.5:1.; tests/preference-defects.spec.js: renders the saved-settings link below the text contrast minimum in the dark theme
+- **Sources:** [WCAG 2.2 Understanding 1.4.3: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html); [User Personalization and Accessibility Best Practices](https://mgifford.github.io/ACCESSIBILITY.md/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.html)
+- **Provenance:** curated from `data/defects/dark-theme-link-contrast-fails.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
 
 ### `disclosure-expanded-state-stale` Disclosure reports a collapsed state while the panel is open
 
@@ -1486,6 +1547,60 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Provenance:** curated from `data/defects/passage-language-not-identified.json`
 - **Not applicable:** `fixtureId`, `actRules`
 
+### `preference-control-name-contradicts-label` Preference reset button's accessible name contradicts its visible label
+
+- **Page:** [lab/preferences/web-component/](https://mgifford.github.io/record-a-goose-sighting/lab/preferences/web-component/)
+- **Component:** Wetland recording display preferences (Web Component reset button)
+- **Category:** preferences
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.5.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#reset-display-preferences` shadow: #site-preferences; role button "Accessibility settings" shadow: #site-preferences
+- **Preconditions:** The page has loaded and the display-preferences custom element has attached its open shadow root.
+- **Interaction:** none
+- **Expected behaviour:** The accessible name of a control contains the visible label text, so 'Reset display preferences' remains usable in a speech command.
+- **Actual behaviour:** The aria-label 'Accessibility settings' replaces the visible label. The visible words are not part of the accessible name.
+- **User impact:** Speech-input users who say the words they can see cannot activate the preference reset. Screen-reader users hear a name that does not describe the action and may confuse it with a settings entry point.
+- **Affected capabilities:** voice-control; screen-reader
+- **Detection:** accessibility-tree-inspection; dom-inspection; voice-control-evaluation. This is the shadow-DOM case: the defect is detectable in principle, but only by an engine that enters the shadow root and compares the accessible name with the visible text.
+- **Manual test:** Use a speech-input tool and try to activate the button with the visible words 'Reset display preferences'. Confirm that the command does not match.; Try the command 'Click Accessibility settings'. Confirm that it matches the button, and record that this name does not describe the action.; Inspect the custom element with a DOM inspector. Confirm that the button sits inside the open shadow root and that aria-label differs from the visible text.
+- **Assistive technology:** macOS / Safari / Voice Control: not-run; Windows / Chrome / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 detected (label-content-name-mismatch) on 2026-12-09
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** Playwright asserts the visible text and the accessible name, and axe-core reproduces the mismatch through the open shadow root. No speech-input observation has been recorded.
+- **Comparison control:** none recorded
+- **Evidence:** The shadow button's visible text is 'Reset display preferences' while its aria-label is 'Accessibility settings'; the role query for 'Reset display preferences' matches no button and the role query for 'Accessibility settings' matches one.; tests/preference-defects.spec.js: exposes a preference control whose accessible name does not contain its visible text
+- **Sources:** [WCAG 2.2 Understanding 2.5.3: Label in Name](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html); [User Personalization and Accessibility Best Practices](https://mgifford.github.io/ACCESSIBILITY.md/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.html)
+- **Provenance:** curated from `data/defects/preference-control-name-contradicts-label.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
+### `reduced-motion-carousel-keeps-advancing` Reduce motion setting leaves the auto-advancing carousel running
+
+- **Page:** [lab/preferences/motion/](https://mgifford.github.io/record-a-goose-sighting/lab/preferences/motion/)
+- **Component:** Kingfisher watch motion settings (Latest sightings carousel)
+- **Category:** preferences
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.2.2 (candidate); 2.3.3 (best-practice)
+- **ACT rules:** none
+- **Locators:** css `#recent-carousel`; css `#motion` The setting that stops decoration but not the auto-updating content.
+- **Preconditions:** The page is open.; Either the system reduced-motion preference is active or Reduce motion is selected in the page setting.
+- **Interaction:** none
+- **Expected behaviour:** Auto-updating content that starts automatically and continues for more than five seconds can be paused, stopped or hidden independently of any decorative animation.
+- **Actual behaviour:** The carousel advances every three seconds under both the system preference and the site setting. Only the spinner and the slide transition are disabled, and no pause control exists.
+- **User impact:** People with vestibular disorders, attention differences or cognitive fatigue still receive continuously changing content. A screen-reader user reading the region has the text replaced under the reading position, and cannot stop it.
+- **Affected capabilities:** reduced-motion; cognitive
+- **Detection:** mutation-observation; environment-emulation; assisted-visual-review. The defect exists in time, not in the DOM at load. A scan sees one slide and a clean page; a manual observer or a timed assertion sees the rotation.
+- **Manual test:** Select Reduce motion and confirm that the spinner stops.; Stay on the Latest sightings section and watch it for at least ten seconds. Confirm that the sighting still changes every three seconds.; Repeat with the operating-system reduced-motion preference active and no site setting. Confirm the same rotation.; Look for a pause, stop or hide control for the carousel. Confirm that none exists.
+- **Assistive technology:** Windows / Chrome / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-09
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** A timed Playwright assertion preserves the rotation and the decorative stop. Whether the content meets every 2.2.2 condition is a review decision; the registry records it as a candidate, not a confirmed failure.
+- **Comparison control:** `#motion-badge` (The decorative spinner does stop when Reduce motion is selected; the carousel does not.)
+- **Evidence:** With reduced motion emulated, the spinner animation is none, yet the visible carousel heading changes within 3.4 seconds and no button named Pause or Stop exists. The same rotation continues after the site setting is set to reduce.; tests/preference-defects.spec.js: keeps auto-advancing when the system reduced-motion preference is active; tests/preference-defects.spec.js: keeps auto-advancing after the site reduce-motion setting is selected
+- **Sources:** [WCAG 2.2 Understanding 2.2.2: Pause, Stop, Hide](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html); [User Personalization and Accessibility Best Practices](https://mgifford.github.io/ACCESSIBILITY.md/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.html)
+- **Provenance:** curated from `data/defects/reduced-motion-carousel-keeps-advancing.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
 ### `required-field-not-identified` Required field is not identified programmatically
 
 - **Page:** [lab/subtle/errors/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/errors/)
@@ -1647,6 +1762,87 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Sources:** [WCAG 2.2 Understanding 2.1.1: Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard)
 - **Provenance:** curated from `data/defects/switch-pointer-only.json`
 - **Not applicable:** `fixtureId`, `actRules`
+
+### `system-scheme-resolved-once-in-shadow-root` Shadow-root component resolves the system scheme once and stops following it
+
+- **Page:** [lab/preferences/web-component/](https://mgifford.github.io/record-a-goose-sighting/lab/preferences/web-component/)
+- **Component:** Wetland recording display preferences (Web Component System theme)
+- **Category:** preferences
+- **Classification:** usability-concern
+- **WCAG:** none
+- **ACT rules:** none
+- **Locators:** css `#site-preferences`; css `.panel` shadow: #site-preferences
+- **Preconditions:** The component theme is System.; The page is opened while the operating-system colour scheme is light.
+- **Interaction:** none
+- **Expected behaviour:** A System setting continues to follow the operating-system scheme when the scheme changes while the page is open, and the component updates with the rest of the page.
+- **Actual behaviour:** The component captures the media-query result once at construction. After the system scheme changes, the page turns dark while the component panel stays light.
+- **User impact:** A person who changes the system appearance, or whose scheme changes on a schedule, gets a page with two themes at once. The component's light panel becomes a bright island in a dark page, which is exactly the discomfort the system setting was meant to avoid.
+- **Affected capabilities:** colour-scheme; low-vision
+- **Detection:** environment-emulation; computed-style-analysis. This is a state-consistency observation, not a contrast failure. The evidence is the disagreement between the page and the component, which no current rule evaluates.
+- **Manual test:** Open the page with the operating system in light mode and System selected in the component.; Change the operating-system appearance to dark while the page stays open.; Confirm that the page outside the component turns dark while the component panel stays white, and that the host still reports data-resolved-theme="light".
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-09
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The stale resolution is asserted after an emulated media change. Emulation is not a native appearance switch, and the classification is a usability concern rather than a WCAG failure.
+- **Comparison control:** none recorded
+- **Evidence:** After the emulated scheme changes from light to dark, matchMedia reports dark and the body background is rgb(11, 18, 32), while the host still reports data-resolved-theme=light and its panel background stays rgb(255, 255, 255).; tests/preference-defects.spec.js: resolves the system colour scheme once and does not follow a later change
+- **Sources:** [User Personalization and Accessibility Best Practices](https://mgifford.github.io/ACCESSIBILITY.md/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.html); [MDN: prefers-color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme)
+- **Provenance:** curated from `data/defects/system-scheme-resolved-once-in-shadow-root.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
+### `text-size-preset-truncates-theme-label` Extra large text preset truncates theme labels
+
+- **Page:** [lab/preferences/display-settings/](https://mgifford.github.io/record-a-goose-sighting/lab/preferences/display-settings/)
+- **Component:** Garden recording display settings (theme radio labels)
+- **Category:** preferences
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.4.4 (candidate)
+- **ACT rules:** none
+- **Locators:** css `label[for="theme-light"] .theme-option-label`; role radio "Light theme for bright rooms" The accessible name stays complete while the visible text is clipped.
+- **Preconditions:** The Extra large text size is selected, or the browser's text-only font size is increased to 200%.
+- **Interaction:** none
+- **Expected behaviour:** When text is enlarged to 200%, labels wrap or the container grows so that the complete label remains visible and usable.
+- **Actual behaviour:** The label is clipped to one line inside a fixed 288-pixel box; at the Extra large preset the scroll width is about 436 pixels against a 288-pixel visible width.
+- **User impact:** People who enlarge text to read it lose the words that distinguish 'Light theme for bright rooms' from 'Dark theme for low light'. They must guess, or use a screen reader to hear a label that sighted users can no longer read.
+- **Affected capabilities:** low-vision; screen-magnification
+- **Detection:** computed-style-analysis; browser-geometry-inspection. A geometric assertion reproduces the clipping. Automation does not decide whether the lost words are meaningful; a person must judge that.
+- **Manual test:** Select the Extra large text size, or set the browser's default font size to 200% without zooming.; Compare the visible theme labels with the full label text in the DOM. Confirm that each visible label ends in an ellipsis and that the distinguishing words are missing.; Return to Default and confirm that the complete labels are visible again.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-09
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The clipping is asserted geometrically. Whether the missing words count as loss of content under 1.4.4 needs a person's review, and the ratio between scroll and client width is not a conformance metric.
+- **Comparison control:** none recorded
+- **Evidence:** At the Extra large preset, the first theme label's scrollWidth exceeds its clientWidth by more than 40 pixels; at Default it does not.; tests/preference-defects.spec.js: truncates a theme label when the extra large text preset is applied
+- **Sources:** [WCAG 2.2 Understanding 1.4.4: Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html); [User Personalization and Accessibility Best Practices](https://mgifford.github.io/ACCESSIBILITY.md/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.html)
+- **Provenance:** curated from `data/defects/text-size-preset-truncates-theme-label.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
+### `theme-ignores-system-colour-scheme` Page ignores the system dark colour scheme
+
+- **Page:** [lab/preferences/display-settings/](https://mgifford.github.io/record-a-goose-sighting/lab/preferences/display-settings/)
+- **Component:** Garden recording display settings (colour theme)
+- **Category:** preferences
+- **Classification:** best-practice
+- **WCAG:** none
+- **ACT rules:** none
+- **Locators:** css `html`; role radio "Light theme for bright rooms" The only theme choices are Light and Dark; there is no System option.
+- **Preconditions:** The operating system or browser colour scheme is dark.; No saved display setting exists in this browser.
+- **Interaction:** none
+- **Expected behaviour:** With no saved site choice, the page follows the operating-system colour scheme and offers a System option that resumes following it when the system changes.
+- **Actual behaviour:** The page always starts in Light, exposes no System option, and contains no prefers-color-scheme rule.
+- **User impact:** People who rely on dark mode for light sensitivity, migraine or low vision receive a bright page on every first visit and must find and change a site setting that the operating system already answered for them.
+- **Affected capabilities:** colour-scheme; low-vision
+- **Detection:** computed-style-analysis; environment-emulation. A default-state scan judges the rendered light theme, which passes contrast. The mismatch is between the page and the user's environment, so a rendered-state rule has nothing to report.
+- **Manual test:** Set the operating system to dark mode, clear this site's storage, and open the page. Confirm that the page is light and that html[data-theme="light"].; Open the Colour theme group. Confirm that only Light and Dark are offered and that no System option exists.; Change the operating-system scheme while the page is open. Confirm that nothing changes.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-09
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** A Playwright test preserves the mismatch under an emulated dark colour scheme. Emulation is not native operating-system testing, and treating the page as a WCAG failure would overclaim: following the system scheme is best practice, not a WCAG 2.2 AA requirement by itself.
+- **Comparison control:** none recorded
+- **Evidence:** With a dark colour scheme emulated and no stored setting, html[data-theme] is light, the body background is rgb(255, 255, 255), and no radio named System exists.; tests/preference-defects.spec.js: ignores a dark system colour scheme when no choice has been saved
+- **Sources:** [User Personalization and Accessibility Best Practices](https://mgifford.github.io/ACCESSIBILITY.md/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.html); [MDN: prefers-color-scheme](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme); [WCAG 2.2 Understanding 1.4.3: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)
+- **Provenance:** curated from `data/defects/theme-ignores-system-colour-scheme.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
 
 ### `visual-heading-not-semantic` Visually styled heading is absent from the heading list
 

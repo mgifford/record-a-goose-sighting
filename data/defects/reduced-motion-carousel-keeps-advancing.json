@@ -1,0 +1,143 @@
+{
+  "id": "reduced-motion-carousel-keeps-advancing",
+  "title": "Reduce motion setting leaves the auto-advancing carousel running",
+  "description": "The Latest sightings carousel replaces its content every three seconds. Selecting Reduce motion stops the decorative spinner and removes the slide transition, and prefers-reduced-motion stops the same decoration, but neither mechanism stops the rotation. There is no pause, stop or hide control, and the setting gives the impression that motion has been reduced.",
+  "service": "lab",
+  "fixtureId": null,
+  "aliases": [],
+  "component": "Kingfisher watch motion settings (Latest sightings carousel)",
+  "category": "preferences",
+  "classification": "candidate-wcag-failure",
+  "url": "lab/preferences/motion/",
+  "fragment": null,
+  "locators": [
+    {
+      "type": "css",
+      "value": "#recent-carousel"
+    },
+    {
+      "type": "css",
+      "value": "#motion",
+      "note": "The setting that stops decoration but not the auto-updating content."
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "comparison-control",
+      "css": "#motion-badge",
+      "note": "The decorative spinner does stop when Reduce motion is selected; the carousel does not."
+    }
+  ],
+  "preconditions": [
+    "The page is open.",
+    "Either the system reduced-motion preference is active or Reduce motion is selected in the page setting."
+  ],
+  "interactionSteps": [],
+  "environment": {
+    "colorScheme": null,
+    "reducedMotion": "reduce",
+    "forcedColors": null,
+    "viewport": null,
+    "browser": null,
+    "assistiveTechnology": null
+  },
+  "expectedBehaviour": "Auto-updating content that starts automatically and continues for more than five seconds can be paused, stopped or hidden independently of any decorative animation.",
+  "actualBehaviour": "The carousel advances every three seconds under both the system preference and the site setting. Only the spinner and the slide transition are disabled, and no pause control exists.",
+  "userImpact": "People with vestibular disorders, attention differences or cognitive fatigue still receive continuously changing content. A screen-reader user reading the region has the text replaced under the reading position, and cannot stop it.",
+  "affectedCapabilities": [
+    "reduced-motion",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.2.2",
+      "status": "candidate",
+      "note": "The content updates automatically, starts without user action, continues for more than five seconds and is presented with other content. No pause, stop, hide or frequency control is provided. No independent review is recorded."
+    },
+    {
+      "criterion": "2.3.3",
+      "status": "best-practice",
+      "note": "Animation from Interactions is Level AAA and is not part of the AA target. The motion setting should also suppress non-essential movement, but that is a preferred outcome here rather than the basis of the failure."
+    }
+  ],
+  "actRules": [],
+  "detection": {
+    "expectedMethods": [
+      "mutation-observation",
+      "environment-emulation",
+      "assisted-visual-review"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-09",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium via Playwright 1.65.1",
+        "ruleId": null,
+        "interactionState": "reduced motion emulated and Reduce motion selected",
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice reported no violations. No rule observes a timer or compares the content before and after three seconds.",
+        "evidence": "tests/preference-defects.spec.js: keeps auto-advancing when the system reduced-motion preference is active"
+      }
+    ],
+    "note": "The defect exists in time, not in the DOM at load. A scan sees one slide and a clean page; a manual observer or a timed assertion sees the rotation."
+  },
+  "manualTests": [
+    "Select Reduce motion and confirm that the spinner stops.",
+    "Stay on the Latest sightings section and watch it for at least ten seconds. Confirm that the sighting still changes every three seconds.",
+    "Repeat with the operating-system reduced-motion preference active and no site setting. Confirm the same rotation.",
+    "Look for a pause, stop or hide control for the carousel. Confirm that none exists."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Chrome",
+      "assistiveTechnology": "NVDA",
+      "procedure": "Start reading the Latest sightings region in browse mode with reduced motion active. Record the announcement, wait for the content to change, and record whether the reading position or the announced text is affected and whether any pause control is reachable.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "With reduced motion emulated, the spinner animation is none, yet the visible carousel heading changes within 3.4 seconds and no button named Pause or Stop exists. The same rotation continues after the site setting is set to reduce."
+    ],
+    "tests": [
+      "tests/preference-defects.spec.js: keeps auto-advancing when the system reduced-motion preference is active",
+      "tests/preference-defects.spec.js: keeps auto-advancing after the site reduce-motion setting is selected"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/preference-defects.spec.js"
+    ]
+  },
+  "controlFixtureId": null,
+  "introducedIn": null,
+  "lastVerified": null,
+  "notApplicable": [
+    "fixtureId",
+    "actRules",
+    "controlFixtureId"
+  ],
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.2.2: Pause, Stop, Hide",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html",
+      "note": "The conditions under which moving, blinking, scrolling or auto-updating content needs a control."
+    },
+    {
+      "title": "User Personalization and Accessibility Best Practices",
+      "url": "https://mgifford.github.io/ACCESSIBILITY.md/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.html",
+      "note": "Do not hide Pause, Stop or Hide controls inside the moving component, and do not treat a motion toggle as a substitute for them."
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A timed Playwright assertion preserves the rotation and the decorative stop. Whether the content meets every 2.2.2 condition is a review decision; the registry records it as a candidate, not a confirmed failure."
+  }
+}

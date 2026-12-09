@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Garden recording: display settings</title>
+  <link rel="stylesheet" href="/lab/lab-styles.css">
+  <style>
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #111827;
+      --ink: #f3f4f6;
+      --muted: #d1d5db;
+      --line: #4b5563;
+      --wash: #1f2937;
+      --notice: #1f2937;
+      --link: #7dd3fc;
+    }
+
+    :root[data-theme="dark"] #storage-help {
+      color: #2563eb;
+    }
+
+    .settings-panel {
+      border: 2px solid var(--ink);
+      background: var(--wash);
+      padding: 1rem;
+      margin: 1rem 0 2rem;
+    }
+
+    .theme-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .theme-option-label {
+      display: inline-block;
+      width: 288px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      vertical-align: bottom;
+    }
+
+    .settings-row {
+      margin-bottom: 1.25rem;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    .sighting {
+      border-left: 6px solid var(--line);
+      padding-left: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .sighting p {
+      margin: 0.25rem 0;
+    }
+  </style>
+</head>
+<body>
+  <header><nav aria-label="Site"><a href="../../../">Record a goose sighting</a><a href="../../">Laboratory</a></nav></header>
+  <main>
+    <h1>Garden recording: display settings</h1>
+    <p class="notice">This is a fictional service for accessibility research. The display setting is stored only in this browser when storage is available.</p>
+
+    <section aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Display settings</h2>
+      <form id="display-settings" class="settings-panel">
+        <fieldset class="settings-row">
+          <legend>Colour theme</legend>
+          <div class="theme-option">
+            <input type="radio" id="theme-light" name="theme" value="light" checked>
+            <label for="theme-light"><span class="theme-option-label">Light theme for bright rooms</span></label>
+          </div>
+          <div class="theme-option">
+            <input type="radio" id="theme-dark" name="theme" value="dark">
+            <label for="theme-dark"><span class="theme-option-label">Dark theme for low light</span></label>
+          </div>
+        </fieldset>
+
+        <div class="settings-row">
+          <label for="text-size">Text size</label>
+          <select id="text-size" name="textSize">
+            <option value="default">Default</option>
+            <option value="large">Large</option>
+            <option value="x-large">Extra large</option>
+          </select>
+        </div>
+
+        <p class="hint" id="saved-note">Saved on this device. <a id="storage-help" href="#storage-note">About saved settings</a>.</p>
+        <p id="preference-status" role="status"></p>
+
+        <button type="button" id="reset-display-settings">Reset to defaults</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="sightings-heading">
+      <h2 id="sightings-heading">Recent sightings</h2>
+      <div class="sighting">
+        <h3>Canada goose beside the pond</h3>
+        <p>Recorded on 6 December 2026 at 08:15 by the east hide.</p>
+        <p>Two adults and four juveniles were grazing on the bank.</p>
+      </div>
+      <div class="sighting">
+        <h3>Grey heron on the island</h3>
+        <p>Recorded on 6 December 2026 at 07:40 from the west path.</p>
+        <p>The bird stayed on the same perch for about twenty minutes.</p>
+      </div>
+    </section>
+
+    <h2>About saved settings</h2>
+    <p id="storage-note">A display setting is saved in this browser so that it can be restored on your next visit. It is not sent to the service and it does not follow you to another device. Clearing site data removes it.</p>
+  </main>
+  <footer><p>Part of the animal-reporting laboratory. MIT licensed.</p></footer>
+
+  <script>
+    (function () {
+      const storageKey = 'garden.displaySettings.v1'
+      const root = document.documentElement
+      const form = document.getElementById('display-settings')
+      const status = document.getElementById('preference-status')
+
+      function readSettings () {
+        try {
+          const stored = localStorage.getItem(storageKey)
+          return stored ? JSON.parse(stored) : null
+        } catch (error) {
+          return null
+        }
+      }
+
+      function saveSettings (settings) {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(settings))
+        } catch (error) {
+          status.textContent = 'The setting applies to this page but could not be saved.'
+        }
+      }
+
+      function applyTheme (theme) {
+        root.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light')
+      }
+
+      function applyTextSize (textSize) {
+        if (textSize === 'default') {
+          root.removeAttribute('data-text-size')
+        } else {
+          root.setAttribute('data-text-size', textSize)
+        }
+      }
+
+      const stored = readSettings()
+      const initialTheme = stored && stored.theme === 'dark' ? 'dark' : 'light'
+      const initialTextSize = stored && ['large', 'x-large'].includes(stored.textSize)
+        ? stored.textSize
+        : 'default'
+
+      applyTheme(initialTheme)
+      applyTextSize(initialTextSize)
+
+      form.elements.theme.value = initialTheme
+      form.elements.textSize.value = initialTextSize
+
+      form.addEventListener('change', function () {
+        const theme = form.elements.theme.value
+        const textSize = form.elements.textSize.value
+
+        applyTheme(theme)
+        applyTextSize(textSize)
+        saveSettings({ theme: theme, textSize: textSize })
+        status.textContent = ''
+      })
+
+      document.getElementById('reset-display-settings').addEventListener('click', function () {
+        try {
+          localStorage.removeItem(storageKey)
+        } catch (error) {
+          // The setting still resets for this page.
+        }
+
+        applyTheme('light')
+        applyTextSize('default')
+        form.elements.theme.value = 'light'
+        form.elements.textSize.value = 'default'
+        status.textContent = 'Display settings reset to defaults.'
+      })
+    }())
+  </script>
+
+  <style>
+    :root[data-text-size="large"] { font-size: 150%; }
+    :root[data-text-size="x-large"] { font-size: 200%; }
+  </style>
+</body>
+</html>

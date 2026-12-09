@@ -1,0 +1,153 @@
+{
+  "id": "dark-theme-link-contrast-fails",
+  "title": "Saved-settings link fails text contrast in the dark theme",
+  "description": "The saved-settings link is hard-coded to the light-theme blue #2563eb. In the dark theme it sits on the darker settings panel and measures 2.84:1, well below the 4.5:1 required for body text, while every other link in the same theme uses the lighter token and passes.",
+  "service": "lab",
+  "fixtureId": null,
+  "aliases": [],
+  "component": "Garden recording display settings (saved-settings hint)",
+  "category": "preferences",
+  "classification": "candidate-wcag-failure",
+  "url": "lab/preferences/display-settings/",
+  "fragment": null,
+  "locators": [
+    {
+      "type": "css",
+      "value": "#storage-help"
+    },
+    {
+      "type": "role",
+      "role": "link",
+      "name": "About saved settings"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "state-control",
+      "css": "#theme-light",
+      "note": "Selecting the light theme returns the same link to a passing contrast ratio. The control is the theme state, not a second link."
+    }
+  ],
+  "preconditions": [
+    "The dark theme is selected in the display settings."
+  ],
+  "interactionSteps": [
+    {
+      "action": "click",
+      "selector": "#theme-dark",
+      "note": "Apply the dark theme before measuring the link."
+    }
+  ],
+  "environment": {
+    "colorScheme": "light",
+    "reducedMotion": null,
+    "forcedColors": null,
+    "viewport": null,
+    "browser": null,
+    "assistiveTechnology": null
+  },
+  "expectedBehaviour": "Link text in every author theme meets the 4.5:1 contrast minimum against the surface it is rendered on.",
+  "actualBehaviour": "In the dark theme the saved-settings link keeps a light-theme blue and measures 2.84:1 against the settings panel.",
+  "userImpact": "People with low vision or light sensitivity who choose the dark theme lose the explanation of how their preference is stored; the surrounding hint text passes, so the link appears as a gap in an otherwise readable sentence.",
+  "affectedCapabilities": [
+    "low-vision",
+    "colour-scheme"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.4.3",
+      "status": "candidate",
+      "note": "Measured 2.84:1 for the link against the settings panel in the dark theme. The default light theme and the other links are not affected. No independent review is recorded."
+    }
+  ],
+  "actRules": [],
+  "detection": {
+    "expectedMethods": [
+      "computed-style-analysis",
+      "environment-emulation",
+      "assisted-visual-review"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-09",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium via Playwright 1.65.1",
+        "ruleId": null,
+        "interactionState": "default light theme",
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice reported no violations. The failing pair exists only after the theme control is used.",
+        "evidence": "tests/preference-defects.spec.js: default state produces no automated findings"
+      },
+      {
+        "date": "2026-12-09",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium via Playwright 1.65.1",
+        "ruleId": "color-contrast",
+        "interactionState": "dark theme selected",
+        "result": "detected",
+        "note": "One node: #storage-help on the settings panel, reported at 2.84:1. The finding appears only after the interaction; a scanner that does not change preferences reports the page as clean.",
+        "evidence": "tests/preference-defects.spec.js: automation only reports the contrast failure after the dark theme is applied"
+      }
+    ],
+    "note": "Automation can measure the pair once the state exists. It does not choose a theme, and the default light page is clean."
+  },
+  "manualTests": [
+    "Open the page and select the Dark theme.",
+    "Measure the colour of the 'About saved settings' link against the settings panel background. Expect at least 4.5:1 for body-sized text.",
+    "Select the Light theme and repeat the measurement to confirm that the same link passes there."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Select the dark theme, then navigate to the 'About saved settings' link. VoiceOver announces the link text; record that the name is available while the visual contrast is not.",
+      "status": "not-run",
+      "note": "A screen reader does not report contrast. This procedure separates the announced name from the visual barrier."
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "With the dark theme selected, #storage-help measures 2.84:1 against the settings panel background, which is below 4.5:1."
+    ],
+    "tests": [
+      "tests/preference-defects.spec.js: renders the saved-settings link below the text contrast minimum in the dark theme"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/preference-defects.spec.js"
+    ]
+  },
+  "controlFixtureId": null,
+  "introducedIn": null,
+  "lastVerified": null,
+  "notApplicable": [
+    "fixtureId",
+    "actRules",
+    "controlFixtureId"
+  ],
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.4.3: Contrast (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "note": "The 4.5:1 requirement for normal-sized text."
+    },
+    {
+      "title": "User Personalization and Accessibility Best Practices",
+      "url": "https://mgifford.github.io/ACCESSIBILITY.md/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.html",
+      "note": "Every author-provided theme must independently meet contrast and state requirements."
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The computed ratio is asserted automatically and axe-core reproduces the finding after the interaction. The WCAG status remains a candidate until a person reviews the rendered pair in a real browser and records the measurement."
+  }
+}

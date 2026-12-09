@@ -1,8 +1,9 @@
 # Learnings and next steps
 
 A record of what this build taught us, written at the end of the first three tranches
-(2026-11-26). It complements [BACKLOG.md](BACKLOG.md), which lists the remaining defect
-families, and [BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting point.
+(2026-11-26) and extended after the preference tranche (2026-12-09). It complements
+[BACKLOG.md](BACKLOG.md), which lists the remaining defect families, and
+[BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting point.
 
 ## Where the benchmark stands
 
@@ -18,6 +19,20 @@ families, and [BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting
 | Locators verified in a browser | 64 resolved, 1 documented closed-shadow limitation |
 | Recorded axe-core observations | 25 (1 detected, 24 not detected) |
 | Assistive-technology procedures executed | 0 (24 recorded as `not-run`) |
+| Independently reviewed expectations | 0 |
+
+### After the preference tranche (2026-12-09)
+
+| Measure | Value |
+| :--- | ---: |
+| Declared defects | 72 |
+| New preference and theme defects | 7 |
+| Defects with a comparison control | 36 |
+| Interaction- or environment-dependent defects | 26 |
+| Playwright tests | 374 (chromium locally) |
+| Locators resolved in a browser | 71, with 1 documented closed-shadow limitation |
+| Recorded axe-core observations | 34 (4 detected, 30 not detected) |
+| Assistive-technology procedures executed | 0 (32 recorded as `not-run`) |
 | Independently reviewed expectations | 0 |
 
 ## What we learned
@@ -119,9 +134,68 @@ browser zoom or OS magnification; the record says so.
 - Long-lived preview servers can hold a pipeline's stdout open; background runs should log
   to a file rather than rely on a piped `tail`.
 
+### 11. A preference defect is a precondition, not a page state
+
+Six of the seven preference defects produce no finding in the default state, because the
+barrier does not exist until a theme, text preset or reduced-motion setting is applied. That
+is not a false negative: it is a statement about a state that was never created. The record
+now carries the trigger in `preconditions` and, where the operating system supplies it,
+`environment`; the test asserts both the clean default and the failing triggered state.
+`defects:verify` applies the declared colour scheme and reduced-motion setting before
+resolving locators, so the evidence matches the claim.
+
+The practical rule: a scanner result is only comparable to a preference defect when the
+scanner is in the same state. Record which state was tested.
+
+### 12. Shadow DOM is a detection boundary, and "not evaluated" is not "passed"
+
+The new component showed three different engine outcomes inside one open shadow root:
+
+- `preference-control-name-contradicts-label` is detected in the default state, because
+  axe-core 4.14.1 traverses open shadow roots;
+- `dark-theme-hint-contrast-in-shadow-root` is only detected after the component theme is
+  changed — traversal alone is not enough;
+- the closed shadow root in the paca journey remains exploratory, with no outcome claimed.
+
+Locators therefore declare `shadowPath`, and a clean result from an engine that does not
+enter shadow roots must be recorded as "not evaluated", not as a pass. The same rule applies
+to a scan that never applies the preference.
+
+### 13. Review the fixture as a product, not only as a defect
+
+Self-review caught two unintended problems in the new pages before commit:
+
+- the component's hint said preferences were saved, but the component did not persist
+  anything;
+- the first version of the component themed only its own panel, so choosing Dark produced a
+  dark island in a light page.
+
+Neither was a declared defect, and both would have undermined the fixture's credibility.
+Fixture construction needs the same judgement as product review: copy must match behaviour,
+and the page and its components must agree about which theme is active. This is lesson 6 in
+a preference key.
+
+### 14. Measurement, classification and engine output are three claims
+
+The dark-theme link measures 2.84:1, the shadow hint 2.48:1, and the enlarged label has a
+scroll width of 436 pixels against 288 visible pixels. Those are measurements. Calling them
+1.4.3 or 1.4.4 is a classification decision, and only four of the seven are candidate WCAG
+failures: ignoring the system scheme is best practice, a stale system resolution is a
+usability concern, and 2.3.3 is Level AAA. Recording all three separately keeps the registry
+credible and stops a preference mismatch from being inflated into a conformance failure.
+
+### 15. Emulation is evidence of a response, not of an experience
+
+Playwright can emulate a colour scheme and reduced motion, including a change after load,
+which is what made the stale system-preference defect testable. It cannot emulate
+`prefers-contrast: custom`, `prefers-reduced-transparency` or `inverted-colors`, so those
+remain manual tests. Emulation also says nothing about Windows high contrast, macOS
+appearance or a screen reader's behaviour. The guide records the procedure and leaves it
+`not-run`; that remains the honest state until someone performs it.
+
 ## Next steps, in priority order
 
-1. **Independent review.** Twenty-five new expectations have no review. A second person
+1. **Independent review.** Thirty-two new expectations have no review. A second person
    reproducing five of them is worth more than twenty more fixtures. Record reviewer,
    method, observation and limitation in the record; do not flip expectations to make a
    test pass.
@@ -144,6 +218,9 @@ browser zoom or OS magnification; the record says so.
 9. **Open Scans handshake.** Confirm a consumer can classify static, interaction,
    environmental, manual and assistive-technology targets from `defects/manifest.json`
    without reading the catalogue.
+10. **Preference matrix.** Add `prefers-contrast` (more, less and custom), reduced
+    transparency, inverted colours and both light and dark forced-colour palettes. Add a
+    correctly controlled carousel as the comparison for the motion defect.
 
 ## What not to do next
 
@@ -151,4 +228,7 @@ browser zoom or OS magnification; the record says so.
 - Do not describe a fixture as a WCAG failure because a scanner flags it.
 - Do not record screen-reader output that nobody heard.
 - Do not treat a clean axe run as a pass.
+- Do not treat a default-state scan as evidence about a preference state that was never
+  triggered.
+- Do not call a shadow-root result "passed" when the engine never entered the shadow root.
 - Do not inflate the count with near-duplicates; strengthen an existing case instead.

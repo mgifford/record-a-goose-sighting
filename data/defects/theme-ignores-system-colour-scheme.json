@@ -1,0 +1,129 @@
+{
+  "id": "theme-ignores-system-colour-scheme",
+  "title": "Page ignores the system dark colour scheme",
+  "description": "The display settings offer only Light and Dark. On load the script applies Light unless a saved choice exists, and the page has no prefers-color-scheme rule, so a person whose operating system is in dark mode gets a light page on every first visit until they find the site control.",
+  "service": "lab",
+  "fixtureId": null,
+  "aliases": [],
+  "component": "Garden recording display settings (colour theme)",
+  "category": "preferences",
+  "classification": "best-practice",
+  "url": "lab/preferences/display-settings/",
+  "fragment": null,
+  "locators": [
+    {
+      "type": "css",
+      "value": "html"
+    },
+    {
+      "type": "role",
+      "role": "radio",
+      "name": "Light theme for bright rooms",
+      "note": "The only theme choices are Light and Dark; there is no System option."
+    }
+  ],
+  "relatedElements": [],
+  "preconditions": [
+    "The operating system or browser colour scheme is dark.",
+    "No saved display setting exists in this browser."
+  ],
+  "interactionSteps": [],
+  "environment": {
+    "colorScheme": "dark",
+    "reducedMotion": null,
+    "forcedColors": null,
+    "viewport": null,
+    "browser": null,
+    "assistiveTechnology": null
+  },
+  "expectedBehaviour": "With no saved site choice, the page follows the operating-system colour scheme and offers a System option that resumes following it when the system changes.",
+  "actualBehaviour": "The page always starts in Light, exposes no System option, and contains no prefers-color-scheme rule.",
+  "userImpact": "People who rely on dark mode for light sensitivity, migraine or low vision receive a bright page on every first visit and must find and change a site setting that the operating system already answered for them.",
+  "affectedCapabilities": [
+    "colour-scheme",
+    "low-vision"
+  ],
+  "wcag": [],
+  "actRules": [],
+  "detection": {
+    "expectedMethods": [
+      "computed-style-analysis",
+      "environment-emulation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-09",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium via Playwright 1.65.1",
+        "ruleId": null,
+        "interactionState": "dark colour scheme emulated; no saved site choice",
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice reported no violations. Ignoring a colour-scheme preference is not one of its rules.",
+        "evidence": "tests/preference-defects.spec.js: ignores a dark system colour scheme when no choice has been saved"
+      }
+    ],
+    "note": "A default-state scan judges the rendered light theme, which passes contrast. The mismatch is between the page and the user's environment, so a rendered-state rule has nothing to report."
+  },
+  "manualTests": [
+    "Set the operating system to dark mode, clear this site's storage, and open the page. Confirm that the page is light and that html[data-theme=\"light\"].",
+    "Open the Colour theme group. Confirm that only Light and Dark are offered and that no System option exists.",
+    "Change the operating-system scheme while the page is open. Confirm that nothing changes."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Set macOS appearance to Dark, open the page and read the heading and the Colour theme group. Record that VoiceOver announces the page normally while the visual presentation stays light.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "With a dark colour scheme emulated and no stored setting, html[data-theme] is light, the body background is rgb(255, 255, 255), and no radio named System exists."
+    ],
+    "tests": [
+      "tests/preference-defects.spec.js: ignores a dark system colour scheme when no choice has been saved"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/preference-defects.spec.js"
+    ]
+  },
+  "controlFixtureId": null,
+  "introducedIn": null,
+  "lastVerified": null,
+  "notApplicable": [
+    "fixtureId",
+    "actRules",
+    "controlFixtureId"
+  ],
+  "sources": [
+    {
+      "title": "User Personalization and Accessibility Best Practices",
+      "url": "https://mgifford.github.io/ACCESSIBILITY.md/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.html",
+      "note": "Preference precedence and the requirement to follow a recognised system preference when the site setting is System or Default."
+    },
+    {
+      "title": "MDN: prefers-color-scheme",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme",
+      "note": "The media feature the page does not use."
+    },
+    {
+      "title": "WCAG 2.2 Understanding 1.4.3: Contrast (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "note": "Contrast is still met here; this criterion explains why the barrier is a preference mismatch rather than a contrast failure in the default state."
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright test preserves the mismatch under an emulated dark colour scheme. Emulation is not native operating-system testing, and treating the page as a WCAG failure would overclaim: following the system scheme is best practice, not a WCAG 2.2 AA requirement by itself."
+  }
+}
