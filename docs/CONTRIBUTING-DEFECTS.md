@@ -80,7 +80,7 @@ defect makes every later comparison wrong.
 
 ```bash
 npm run defects:validate        # schema, references, coherence
-npm run defects:generate        # rewrite registry, Markdown, coverage and catalogue
+npm run defects:generate        # rewrite registry, CSV, Markdown, coverage and catalogue
 npm run defects:check-sync      # fail if generated files are stale
 npm run defects:verify -- --id <id>   # resolve the locator in Chromium and write evidence
 npx playwright test tests/<spec>.spec.js

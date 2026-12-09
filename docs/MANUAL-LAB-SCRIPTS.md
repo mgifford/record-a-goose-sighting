@@ -141,6 +141,17 @@ An ACT pass is not a WCAG pass. A missing automated finding is not a pass.
 3. Text spacing: at 320 px, apply the increased spacing values and check for clipping or horizontal scrolling.
 4. Record the browser, OS, palette and zoom. Do not generalise one palette result to every engine.
 
+### 9b. Preference and theme defects
+
+**Pages:** `/lab/preferences/display-settings/`, `/lab/preferences/web-component/`, `/lab/preferences/motion/`.
+
+**Setup:** a browser you can switch between light and dark, operating-system reduced motion, and a speech-input tool if one is available. The full procedure, expected measurements and detection notes are in [PREFERENCE-DEFECTS.md](PREFERENCE-DEFECTS.md).
+
+1. Display settings: with the OS in dark mode and no saved setting, confirm the page is light and has no System option. Select Dark and measure the saved-settings link. Select Extra large and confirm the theme labels are truncated.
+2. Web Component: inspect the open shadow root. Compare the reset button's visible text with its accessible name, then try both as speech commands. Select Dark and measure the saved hint. Select System, change the OS appearance, and confirm the page and the component disagree.
+3. Motion: select Reduce motion. Confirm the spinner stops. Watch the carousel for at least ten seconds and confirm that it keeps advancing. Repeat with the OS reduced-motion preference and no site setting.
+4. For each case record the initial state, the triggering action or environment, the measured or observed result, and whether a screen reader announced anything relevant.
+
 ## 10. Interpretation page
 
 **Page:** `/lab/interpretation/`.

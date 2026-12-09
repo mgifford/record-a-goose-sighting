@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kingfisher watch: motion settings</title>
+  <link rel="stylesheet" href="/lab/lab-styles.css">
+  <style>
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .settings-panel {
+      border: 2px solid var(--ink);
+      background: var(--wash);
+      padding: 1rem;
+      margin: 1rem 0 2rem;
+      max-width: 30rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 2px solid var(--ink);
+      padding: 0.3rem 0.6rem;
+      font-size: 0.9375rem;
+    }
+
+    .badge .dot {
+      display: inline-block;
+      animation: spin 2s linear infinite;
+    }
+
+    .carousel {
+      border: 2px solid var(--ink);
+      padding: 1rem;
+      margin: 1rem 0;
+      min-height: 9rem;
+      overflow: hidden;
+    }
+
+    .slide {
+      transition: opacity 250ms ease-out;
+    }
+
+    .slide[hidden] {
+      display: none;
+    }
+
+    .slide p {
+      margin: 0.25rem 0;
+    }
+
+    .carousel-meta {
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .badge .dot { animation: none; }
+      .slide { transition: none; }
+    }
+
+    :root[data-motion="reduce"] .badge .dot { animation: none; }
+    :root[data-motion="reduce"] .slide { transition: none; }
+  </style>
+</head>
+<body>
+  <header><nav aria-label="Site"><a href="../../../">Record a goose sighting</a><a href="../../">Laboratory</a></nav></header>
+  <main>
+    <h1>Kingfisher watch: motion settings</h1>
+    <p class="notice">This is a fictional service for accessibility research. The display setting applies to this page only.</p>
+
+    <section aria-labelledby="settings-heading">
+      <h2 id="settings-heading">Display settings</h2>
+      <form class="settings-panel">
+        <div class="form-row">
+          <label for="motion">Motion</label>
+          <select id="motion" name="motion">
+            <option value="system">Follow system</option>
+            <option value="reduce">Reduce motion</option>
+          </select>
+        </div>
+        <p class="hint">Choose how much decorative motion this site uses.</p>
+      </form>
+    </section>
+
+    <section aria-labelledby="sightings-heading">
+      <h2 id="sightings-heading">Latest sightings</h2>
+      <p class="badge" id="motion-badge" aria-hidden="true"><span class="dot">&#8635;</span> Live update</p>
+      <div class="carousel" id="recent-carousel">
+        <div class="slide" data-slide="1">
+          <h3>Kingfisher at the north bend</h3>
+          <p>One bird seen diving from the overhanging branch at 09:05.</p>
+        </div>
+        <div class="slide" data-slide="2" hidden>
+          <h3>Moorhen with three chicks</h3>
+          <p>Three chicks followed an adult along the reed edge at 08:50.</p>
+        </div>
+        <div class="slide" data-slide="3" hidden>
+          <h3>Little grebe on the open water</h3>
+          <p>One bird was feeding near the middle buoy at 08:35.</p>
+        </div>
+      </div>
+      <p class="carousel-meta" id="carousel-position">Showing sighting 1 of 3. The list updates automatically.</p>
+    </section>
+  </main>
+  <footer><p>Part of the animal-reporting laboratory. MIT licensed.</p></footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement
+      const select = document.getElementById('motion')
+      const slides = Array.from(document.querySelectorAll('#recent-carousel .slide'))
+      const position = document.getElementById('carousel-position')
+      let current = 0
+
+      function showSlide (index) {
+        current = index % slides.length
+        slides.forEach((slide, slideIndex) => {
+          slide.hidden = slideIndex !== current
+        })
+        position.textContent = 'Showing sighting ' + (current + 1) + ' of ' + slides.length + '. The list updates automatically.'
+      }
+
+      // Auto-advance the latest sightings independently of the motion setting.
+      window.setInterval(function () {
+        showSlide(current + 1)
+      }, 3000)
+
+      select.addEventListener('change', function () {
+        if (select.value === 'reduce') {
+          root.setAttribute('data-motion', 'reduce')
+        } else {
+          root.removeAttribute('data-motion')
+        }
+      })
+    }())
+  </script>
+</body>
+</html>

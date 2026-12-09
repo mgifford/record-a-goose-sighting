@@ -1,0 +1,137 @@
+{
+  "id": "dark-theme-hint-contrast-in-shadow-root",
+  "title": "Saved hint fails contrast in the shadow-root dark theme",
+  "description": "The Web Component switches its panel to a dark surface when its Dark theme is chosen, but the saved-hint paragraph keeps the grey #4b5563 chosen for the white panel. On the dark panel it measures 2.48:1. The component's own light-theme hint passes, and the page-level dark theme does not reach into the shadow styles.",
+  "service": "lab",
+  "fixtureId": null,
+  "aliases": [],
+  "component": "Wetland recording display preferences (shadow-root saved hint)",
+  "category": "preferences",
+  "classification": "candidate-wcag-failure",
+  "url": "lab/preferences/web-component/",
+  "fragment": null,
+  "locators": [
+    {
+      "type": "css",
+      "value": "#saved-hint",
+      "shadowPath": [
+        "#site-preferences"
+      ]
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "state-control",
+      "role": "radio",
+      "name": "Light",
+      "note": "The same hint in the component's light theme passes contrast; the theme state is the control."
+    }
+  ],
+  "preconditions": [
+    "The Dark theme is selected inside the display-preferences component."
+  ],
+  "interactionSteps": [],
+  "environment": null,
+  "expectedBehaviour": "Every author theme applied inside the component keeps its text at 4.5:1 or better against the surface it is rendered on.",
+  "actualBehaviour": "In the component's dark theme the hint keeps the light-theme grey and measures 2.48:1 against the dark panel.",
+  "userImpact": "People with low vision who select the dark theme lose the sentence explaining where their preference is stored. The theme control and the rest of the panel pass, so the failure is confined to one line and is easy to miss when reviewing the page.",
+  "affectedCapabilities": [
+    "low-vision",
+    "colour-scheme"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.4.3",
+      "status": "candidate",
+      "note": "Measured 2.48:1 for the hint against the component panel after the Dark theme is selected. The light theme passes. The target is inside an open shadow root, so engine support affects detection. No independent review is recorded."
+    }
+  ],
+  "actRules": [],
+  "detection": {
+    "expectedMethods": [
+      "computed-style-analysis",
+      "environment-emulation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-09",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium via Playwright 1.65.1",
+        "ruleId": null,
+        "interactionState": "default light theme inside the component",
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice reported no contrast violation. The failing pair does not exist until the component theme changes.",
+        "evidence": "tests/preference-defects.spec.js: the shadow-root contrast failure appears only after the dark theme is applied"
+      },
+      {
+        "date": "2026-12-09",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium via Playwright 1.65.1",
+        "ruleId": "color-contrast",
+        "interactionState": "Dark selected inside the component",
+        "result": "detected",
+        "note": "The reported target includes the shadow host path #site-preferences then #saved-hint, at 2.48:1. Detection requires both shadow-DOM traversal and the theme interaction.",
+        "evidence": "tests/preference-defects.spec.js: the shadow-root contrast failure appears only after the dark theme is applied"
+      }
+    ],
+    "note": "Two conditions are needed at once: an engine that enters the shadow root and a theme state that the engine does not create by itself. Many engines satisfy only one."
+  },
+  "manualTests": [
+    "Select Dark inside the preferences component.",
+    "Measure the saved hint against the panel background. Expect at least 4.5:1.",
+    "Select Light and repeat to confirm that the same hint passes in the light theme."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Select Dark inside the component and navigate to the saved hint. Record that VoiceOver announces the complete sentence; the barrier is visual contrast, not the accessible text.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "After the component Dark theme is selected, #saved-hint measures 2.48:1 against the panel background, below 4.5:1."
+    ],
+    "tests": [
+      "tests/preference-defects.spec.js: loses hint contrast when the component dark theme is selected"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/preference-defects.spec.js"
+    ]
+  },
+  "controlFixtureId": null,
+  "introducedIn": null,
+  "lastVerified": null,
+  "notApplicable": [
+    "fixtureId",
+    "actRules",
+    "controlFixtureId"
+  ],
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.4.3: Contrast (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+      "note": "The 4.5:1 requirement for normal-sized text."
+    },
+    {
+      "title": "User Personalization and Accessibility Best Practices",
+      "url": "https://mgifford.github.io/ACCESSIBILITY.md/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.html",
+      "note": "Every theme must independently meet contrast, including a theme rendered by a component."
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The computed ratio is asserted and axe-core reproduces it after the interaction. The WCAG status remains a candidate pending a person's measurement in a real browser."
+  }
+}

@@ -29,6 +29,9 @@ const PAGES = [
   'lab/subtle/responsive-table/',
   'lab/subtle/spa/',
   'lab/subtle/language/',
+  'lab/preferences/display-settings/',
+  'lab/preferences/web-component/',
+  'lab/preferences/motion/',
   'kestrel/index.html',
   'kestrel/details.html',
   'kestrel/confirmation.html'

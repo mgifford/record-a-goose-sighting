@@ -1,0 +1,129 @@
+{
+  "id": "text-size-preset-truncates-theme-label",
+  "title": "Extra large text preset truncates theme labels",
+  "description": "The theme labels are forced onto one line inside a fixed 288-pixel box with overflow hidden. At the Extra large preset the text doubles but the box does not grow, so each label ends in an ellipsis and the distinguishing words are removed. The same fixed box also clips the labels under a text-only browser font-size increase.",
+  "service": "lab",
+  "fixtureId": null,
+  "aliases": [],
+  "component": "Garden recording display settings (theme radio labels)",
+  "category": "preferences",
+  "classification": "candidate-wcag-failure",
+  "url": "lab/preferences/display-settings/",
+  "fragment": null,
+  "locators": [
+    {
+      "type": "css",
+      "value": "label[for=\"theme-light\"] .theme-option-label"
+    },
+    {
+      "type": "role",
+      "role": "radio",
+      "name": "Light theme for bright rooms",
+      "note": "The accessible name stays complete while the visible text is clipped."
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "state-control",
+      "css": "#text-size",
+      "note": "Returning the text size to Default restores the full visible label."
+    }
+  ],
+  "preconditions": [
+    "The Extra large text size is selected, or the browser's text-only font size is increased to 200%."
+  ],
+  "interactionSteps": [],
+  "environment": null,
+  "expectedBehaviour": "When text is enlarged to 200%, labels wrap or the container grows so that the complete label remains visible and usable.",
+  "actualBehaviour": "The label is clipped to one line inside a fixed 288-pixel box; at the Extra large preset the scroll width is about 436 pixels against a 288-pixel visible width.",
+  "userImpact": "People who enlarge text to read it lose the words that distinguish 'Light theme for bright rooms' from 'Dark theme for low light'. They must guess, or use a screen reader to hear a label that sighted users can no longer read.",
+  "affectedCapabilities": [
+    "low-vision",
+    "screen-magnification"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.4.4",
+      "status": "candidate",
+      "note": "The site preset doubles the text while the label box stays fixed, and a text-only browser increase to 200% produces the same truncation. The ellipsis removes content rather than wrapping it. No independent review is recorded."
+    }
+  ],
+  "actRules": [],
+  "detection": {
+    "expectedMethods": [
+      "computed-style-analysis",
+      "browser-geometry-inspection"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-09",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium via Playwright 1.65.1",
+        "ruleId": null,
+        "interactionState": "Extra large text preset selected in the light theme",
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice reported no violations. No rule compares scrollWidth with clientWidth or judges truncated text.",
+        "evidence": "tests/preference-defects.spec.js: truncates a theme label when the extra large text preset is applied"
+      }
+    ],
+    "note": "A geometric assertion reproduces the clipping. Automation does not decide whether the lost words are meaningful; a person must judge that."
+  },
+  "manualTests": [
+    "Select the Extra large text size, or set the browser's default font size to 200% without zooming.",
+    "Compare the visible theme labels with the full label text in the DOM. Confirm that each visible label ends in an ellipsis and that the distinguishing words are missing.",
+    "Return to Default and confirm that the complete labels are visible again."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Select Extra large and move through the theme radios. Record that VoiceOver announces the complete label from the DOM even though the visible text is truncated.",
+      "status": "not-run",
+      "note": "The mismatch matters for sighted low-vision users. A screen reader can still read the full label."
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "At the Extra large preset, the first theme label's scrollWidth exceeds its clientWidth by more than 40 pixels; at Default it does not."
+    ],
+    "tests": [
+      "tests/preference-defects.spec.js: truncates a theme label when the extra large text preset is applied"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/preference-defects.spec.js"
+    ]
+  },
+  "controlFixtureId": null,
+  "introducedIn": null,
+  "lastVerified": null,
+  "notApplicable": [
+    "fixtureId",
+    "actRules",
+    "controlFixtureId"
+  ],
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.4.4: Resize Text",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html",
+      "note": "Text must be resizable to 200% without loss of content or functionality."
+    },
+    {
+      "title": "User Personalization and Accessibility Best Practices",
+      "url": "https://mgifford.github.io/ACCESSIBILITY.md/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.html",
+      "note": "A text-size preset must not be the only way to enlarge content, and enlarged layouts must not clip labels."
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The clipping is asserted geometrically. Whether the missing words count as loss of content under 1.4.4 needs a person's review, and the ratio between scroll and client width is not a conformance metric."
+  }
+}

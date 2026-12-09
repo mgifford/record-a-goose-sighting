@@ -11,15 +11,15 @@ Status values: **existing** (covered before this change), **added** (first tranc
 
 | Measure | Value |
 | :--- | ---: |
-| Declared defects | 65 |
+| Declared defects | 72 |
 | Preserved original defects | 19 |
 | ACT fixture defects | 21 |
-| New comparison and journey defects | 25 |
-| Defects with a comparison control | 35 |
-| Interaction-dependent defects | 19 |
+| New comparison and journey defects | 32 |
+| Defects with a comparison control | 36 |
+| Interaction-dependent defects | 26 |
 | Independently reviewed defects | 0 |
-| Recorded AT procedures (all unexecuted) | 24 |
-| Engine observations recorded on new defects | 25 (axe-core 4.14.1) |
+| Recorded AT procedures (all unexecuted) | 32 |
+| Engine observations recorded on new defects | 34 (axe-core 4.14.1) |
 
 ## Families
 
@@ -36,8 +36,8 @@ Status values: **existing** (covered before this change), **added** (first tranc
 | I. Tables and structured data | partial | Unmarked column headers; stale `aria-sort`; stale grid row count after expanding | No grouped headers, virtualised grid or layout-table case | Colspan/rowspan association; virtualised grid with recycled rows; layout table exposed as data |
 | J. Responsive accessibility and reflow | partial | Stacked table loses column headers at 320px; text-spacing page; manual scripts | No clipped dialog, sticky overlap or 200% zoom measurement | Clipped dialog at 320px; sticky footer overlap; content lost at 200% |
 | K. Text spacing and typography | existing | Fixed-height containers and text-spacing page; justified text | No clipping measured under 1.4.12 overrides | Clipped label at letter-spacing; truncated control; contrast under custom spacing |
-| L. Forced colours, themes and preferences | existing (manual) | Forced-colours focus comparison; reduced-motion page | No automated behavioural check; no dark-mode contrast pair | `forced-color-adjust: none` misuse; focus cue lost in dark mode |
-| M. Motion, animation and time | existing | Uncontrollable GIF; reduced-motion comparison | No auto-advancing carousel, timeout or disappearing notification | Carousel with pause; session timeout; toast removed too quickly |
+| L. Forced colours, themes and preferences | partial | Forced-colours focus comparison; reduced-motion page; seven preference defects with dark-theme contrast pairs, a text preset and shadow-root controls | No `prefers-contrast` or `prefers-reduced-transparency` case; no `forced-color-adjust: none` misuse | A theme that repairs contrast only after the control is used; `prefers-contrast: custom` mishandled |
+| M. Motion, animation and time | partial | Uncontrollable GIF; reduced-motion comparison; auto-advancing carousel that ignores both the system preference and the site setting | No pause control that works, timeout or disappearing notification | A working pause control; session timeout; toast removed too quickly |
 | N. Audio, video and multimedia | not started | - | No captions, audio description or media controls | Short local clip with mis-timed captions; audio-only with no transcript |
 | O. Language and internationalisation | partial | French passage without `lang` | No wrong page language, untranslated accessible name or bidi example | Wrong `lang`; untranslated accessible name; RTL reading order |
 | P. Cognitive accessibility and comprehension | partial | Original content defects; usability-concern classification | No jargon, inconsistent terminology, memory burden or confirmation ambiguity | Three-step process with inconsistent labels; help text in the wrong place |
@@ -62,8 +62,10 @@ Status values: **existing** (covered before this change), **added** (first tranc
    remain the largest gap for realistic evaluation.
 3. **Tables and widgets (I, G).** Header association, sort state, combobox and tabs are
    now covered; grids, menus, trees and date pickers are not.
-4. **Responsive and preference defects (J, L).** Add behavioural checks that record
-   measured results separately from confirmed failures.
+4. **Responsive and preference defects (J, L).** Theme, text-size and shadow-root checks
+   now record measured results separately from confirmed failures. Next: `prefers-contrast`,
+   `prefers-reduced-transparency`, and a correctly controlled carousel to pair with the
+   defect.
 5. **Media and language (N, O).** Small, original assets; keep resource use low.
 
 ## How to claim a backlog item

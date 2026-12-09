@@ -1,0 +1,125 @@
+{
+  "id": "system-scheme-resolved-once-in-shadow-root",
+  "title": "Shadow-root component resolves the system scheme once and stops following it",
+  "description": "The component reads prefers-color-scheme in its constructor and never listens for a change. The page outside the component follows the operating-system scheme live, but the component keeps its initial resolution, so changing the system appearance while the page is open leaves the panel in the old theme.",
+  "service": "lab",
+  "fixtureId": null,
+  "aliases": [],
+  "component": "Wetland recording display preferences (Web Component System theme)",
+  "category": "preferences",
+  "classification": "usability-concern",
+  "url": "lab/preferences/web-component/",
+  "fragment": null,
+  "locators": [
+    {
+      "type": "css",
+      "value": "#site-preferences"
+    },
+    {
+      "type": "css",
+      "value": ".panel",
+      "shadowPath": [
+        "#site-preferences"
+      ]
+    }
+  ],
+  "relatedElements": [],
+  "preconditions": [
+    "The component theme is System.",
+    "The page is opened while the operating-system colour scheme is light."
+  ],
+  "interactionSteps": [],
+  "environment": {
+    "colorScheme": "light",
+    "reducedMotion": null,
+    "forcedColors": null,
+    "viewport": null,
+    "browser": null,
+    "assistiveTechnology": null
+  },
+  "expectedBehaviour": "A System setting continues to follow the operating-system scheme when the scheme changes while the page is open, and the component updates with the rest of the page.",
+  "actualBehaviour": "The component captures the media-query result once at construction. After the system scheme changes, the page turns dark while the component panel stays light.",
+  "userImpact": "A person who changes the system appearance, or whose scheme changes on a schedule, gets a page with two themes at once. The component's light panel becomes a bright island in a dark page, which is exactly the discomfort the system setting was meant to avoid.",
+  "affectedCapabilities": [
+    "colour-scheme",
+    "low-vision"
+  ],
+  "wcag": [],
+  "actRules": [],
+  "detection": {
+    "expectedMethods": [
+      "environment-emulation",
+      "computed-style-analysis"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-09",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium via Playwright 1.65.1",
+        "ruleId": null,
+        "interactionState": "light scheme at load, then emulated dark scheme with System selected",
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice reported no violations after the scheme change. Both presentations remain readable; no rule compares them.",
+        "evidence": "tests/preference-defects.spec.js: resolves the system colour scheme once and does not follow a later change"
+      }
+    ],
+    "note": "This is a state-consistency observation, not a contrast failure. The evidence is the disagreement between the page and the component, which no current rule evaluates."
+  },
+  "manualTests": [
+    "Open the page with the operating system in light mode and System selected in the component.",
+    "Change the operating-system appearance to dark while the page stays open.",
+    "Confirm that the page outside the component turns dark while the component panel stays white, and that the host still reports data-resolved-theme=\"light\"."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "With System selected, change the macOS appearance while the page is open. Read the component heading and fields. Record that the announced content is unchanged and that the mixed theme is a visual observation, which VoiceOver does not report.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "After the emulated scheme changes from light to dark, matchMedia reports dark and the body background is rgb(11, 18, 32), while the host still reports data-resolved-theme=light and its panel background stays rgb(255, 255, 255)."
+    ],
+    "tests": [
+      "tests/preference-defects.spec.js: resolves the system colour scheme once and does not follow a later change"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/preference-defects.spec.js"
+    ]
+  },
+  "controlFixtureId": null,
+  "introducedIn": null,
+  "lastVerified": null,
+  "notApplicable": [
+    "fixtureId",
+    "actRules",
+    "controlFixtureId"
+  ],
+  "sources": [
+    {
+      "title": "User Personalization and Accessibility Best Practices",
+      "url": "https://mgifford.github.io/ACCESSIBILITY.md/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.html",
+      "note": "The System choice must continue responding when the operating-system setting changes."
+    },
+    {
+      "title": "MDN: prefers-color-scheme",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme",
+      "note": "Media-query change events are the mechanism the component does not subscribe to."
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The stale resolution is asserted after an emulated media change. Emulation is not a native appearance switch, and the classification is a usability concern rather than a WCAG failure."
+  }
+}

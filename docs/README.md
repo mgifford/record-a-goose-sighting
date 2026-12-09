@@ -8,9 +8,10 @@
 | [DEFECT-COVERAGE.md](DEFECT-COVERAGE.md) | Generated WCAG, ACT, capability, detection and AT coverage matrices |
 | [CONTRIBUTING-DEFECTS.md](CONTRIBUTING-DEFECTS.md) | How to add a defect or comparison fixture, and the review checklist |
 | [AT-TESTING.md](AT-TESTING.md) | Environment matrix, recording rules and unexecuted procedures |
+| [PREFERENCE-DEFECTS.md](PREFERENCE-DEFECTS.md) | Seven preference and theme defects, their triggers, detection results and AT procedures |
 | [RESEARCH.md](RESEARCH.md) | Verified sources and the norms-versus-guidance boundary |
 | [BACKLOG.md](BACKLOG.md) | Persistent backlog of the defect families not yet implemented |
-| [LEARNINGS.md](LEARNINGS.md) | What the first three tranches taught us, measured blind spots and ordered next steps |
+| [LEARNINGS.md](LEARNINGS.md) | What the tranches taught us, including the preference tranche, measured blind spots and ordered next steps |
 | [OPEN-SCANS-INTEGRATION.md](OPEN-SCANS-INTEGRATION.md) | Published manifest contract, versioning, blind evaluation and the Open Scans boundary |
 | [templates/defect-record.json](templates/defect-record.json) | Registry record template |
 | [templates/fixture-page.html](templates/fixture-page.html) | Comparison fixture page template |

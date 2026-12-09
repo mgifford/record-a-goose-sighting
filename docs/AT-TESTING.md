@@ -87,6 +87,28 @@ Every new subtle defect carries at least one procedure (see `docs/KNOWN-DEFECTS.
 | `switch-pointer-only` | Focus the switch and press Space. |
 | `name-contradicts-visible-label` | Compare the spoken name with the visible label. |
 | `error-not-associated-with-field` | Submit empty, move to the field and listen for the error. |
+| `theme-ignores-system-colour-scheme` | Open with a dark OS and no saved setting; the page is announced while staying light. |
+| `dark-theme-link-contrast-fails` | Select Dark and hear the saved-settings link; contrast is not announced. |
+| `text-size-preset-truncates-theme-label` | Select Extra large and hear the full label despite the clipped text. |
+| `preference-control-name-contradicts-label` | Try the visible words as a speech command, then the accessible name. |
+| `dark-theme-hint-contrast-in-shadow-root` | Select Dark inside the component and hear the hint. |
+| `system-scheme-resolved-once-in-shadow-root` | Change the OS scheme with System selected and record the mixed presentation. |
+| `reduced-motion-carousel-keeps-advancing` | Read the sightings region through a rotation and look for a pause control. |
+
+### Preference and theme procedures
+
+Seven defects depend on a preference state rather than the default page. Their procedures,
+expected announcements and detection notes are collected in
+[PREFERENCE-DEFECTS.md](PREFERENCE-DEFECTS.md). Keep these distinctions when recording:
+
+- a screen reader announces the text of a low-contrast link; it does not announce the
+  contrast, so a spoken name is not evidence that the link is perceivable;
+- a clipped visible label is still announced in full from the accessible name, so the
+  screen-reader result and the visual result disagree;
+- a speech command that uses the visible words tests 2.5.3, while a screen reader tests the
+  announced name — run both;
+- a shadow-root target is only observed if the assistive technology's browser exposes it.
+  Record the browser as well as the screen reader.
 
 ## Automation with Guidepup
 

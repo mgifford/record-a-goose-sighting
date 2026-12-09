@@ -1,0 +1,135 @@
+{
+  "id": "preference-control-name-contradicts-label",
+  "title": "Preference reset button's accessible name contradicts its visible label",
+  "description": "Inside the Web Component's shadow root, the reset button is visibly labelled 'Reset display preferences' but carries aria-label='Accessibility settings'. The accessible name replaces the visible words instead of containing them, so speech input cannot activate the button by the text a person can see.",
+  "service": "lab",
+  "fixtureId": null,
+  "aliases": [],
+  "component": "Wetland recording display preferences (Web Component reset button)",
+  "category": "preferences",
+  "classification": "candidate-wcag-failure",
+  "url": "lab/preferences/web-component/",
+  "fragment": null,
+  "locators": [
+    {
+      "type": "css",
+      "value": "#reset-display-preferences",
+      "shadowPath": [
+        "#site-preferences"
+      ]
+    },
+    {
+      "type": "role",
+      "role": "button",
+      "name": "Accessibility settings",
+      "shadowPath": [
+        "#site-preferences"
+      ]
+    }
+  ],
+  "relatedElements": [],
+  "preconditions": [
+    "The page has loaded and the display-preferences custom element has attached its open shadow root."
+  ],
+  "interactionSteps": [],
+  "environment": null,
+  "expectedBehaviour": "The accessible name of a control contains the visible label text, so 'Reset display preferences' remains usable in a speech command.",
+  "actualBehaviour": "The aria-label 'Accessibility settings' replaces the visible label. The visible words are not part of the accessible name.",
+  "userImpact": "Speech-input users who say the words they can see cannot activate the preference reset. Screen-reader users hear a name that does not describe the action and may confuse it with a settings entry point.",
+  "affectedCapabilities": [
+    "voice-control",
+    "screen-reader"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.5.3",
+      "status": "candidate",
+      "note": "The accessible name does not contain the visible label text. The control is inside an open shadow root, so engines that do not traverse shadow DOM may not evaluate it at all. No independent review is recorded."
+    }
+  ],
+  "actRules": [],
+  "detection": {
+    "expectedMethods": [
+      "accessibility-tree-inspection",
+      "dom-inspection",
+      "voice-control-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-09",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium via Playwright 1.65.1",
+        "ruleId": "label-content-name-mismatch",
+        "interactionState": "default page state",
+        "result": "detected",
+        "note": "axe-core traversed the open shadow root and reported the button inside the component. An engine without shadow-DOM traversal would report the page as clean even though the accessible name is wrong.",
+        "evidence": "tests/preference-defects.spec.js: default state is reported as a label mismatch inside the shadow root"
+      }
+    ],
+    "note": "This is the shadow-DOM case: the defect is detectable in principle, but only by an engine that enters the shadow root and compares the accessible name with the visible text."
+  },
+  "manualTests": [
+    "Use a speech-input tool and try to activate the button with the visible words 'Reset display preferences'. Confirm that the command does not match.",
+    "Try the command 'Click Accessibility settings'. Confirm that it matches the button, and record that this name does not describe the action.",
+    "Inspect the custom element with a DOM inspector. Confirm that the button sits inside the open shadow root and that aria-label differs from the visible text."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "Voice Control",
+      "procedure": "Enable Voice Control, open the page, and say 'Click Reset display preferences'. Then say 'Click Accessibility settings'. Record which command activates the button.",
+      "status": "not-run"
+    },
+    {
+      "platform": "Windows",
+      "browser": "Chrome",
+      "assistiveTechnology": "NVDA",
+      "procedure": "Navigate to the reset button inside the preferences panel. Record the announced name and compare it with the visible label.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The shadow button's visible text is 'Reset display preferences' while its aria-label is 'Accessibility settings'; the role query for 'Reset display preferences' matches no button and the role query for 'Accessibility settings' matches one."
+    ],
+    "tests": [
+      "tests/preference-defects.spec.js: exposes a preference control whose accessible name does not contain its visible text"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/preference-defects.spec.js"
+    ]
+  },
+  "controlFixtureId": null,
+  "introducedIn": null,
+  "lastVerified": null,
+  "notApplicable": [
+    "fixtureId",
+    "actRules",
+    "controlFixtureId"
+  ],
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.5.3: Label in Name",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html",
+      "note": "The accessible name must contain the visible label text."
+    },
+    {
+      "title": "User Personalization and Accessibility Best Practices",
+      "url": "https://mgifford.github.io/ACCESSIBILITY.md/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.html",
+      "note": "Label the entry point by its purpose and keep the visible text in the accessible name."
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "Playwright asserts the visible text and the accessible name, and axe-core reproduces the mismatch through the open shadow root. No speech-input observation has been recorded."
+  }
+}

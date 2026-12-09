@@ -23,6 +23,7 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 
 export const SCHEMA_PATH = 'data/schemas/known-defects.schema.json'
 export const REGISTRY_PATH = 'data/known-defects.json'
+export const CSV_PATH = 'data/known-defects.csv'
 export const COVERAGE_PATH = 'data/defect-coverage.json'
 export const MARKDOWN_PATH = 'docs/KNOWN-DEFECTS.md'
 export const COVERAGE_MARKDOWN_PATH = 'docs/DEFECT-COVERAGE.md'

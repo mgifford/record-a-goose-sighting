@@ -40,6 +40,19 @@ Generated counts are in `/lab/coverage.json`; the human-readable catalogue is
 | Review status | Unreviewed (37) |
 | Manual relevance | Automated ACT rule, manual-only interpretation, preference rendering |
 
+### Preference pages outside the manifest
+
+The counts above cover the ACT manifest only. Three manual preference pages are recorded in
+the defect registry instead, because they have no ACT rule outcome:
+
+- `/lab/preferences/display-settings/` — system colour scheme, dark-theme contrast and a
+  text-size preset;
+- `/lab/preferences/web-component/` — System, Light and Dark inside an open shadow root;
+- `/lab/preferences/motion/` — a site reduce-motion setting beside auto-updating content.
+
+They add seven declared defects and no ACT outcomes. See
+[PREFERENCE-DEFECTS.md](PREFERENCE-DEFECTS.md).
+
 ## ACT outcome categories
 
 The normative example outcomes are `passed`, `failed` and `inapplicable`.

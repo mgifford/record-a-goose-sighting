@@ -72,6 +72,7 @@ claim can this evidence support?".
 | Shadow DOM | nested open shadow roots | what the accessibility tree exposes across shadow boundaries |
 | Interaction | disclosure reveals an unnamed control | whether the target exists, is reachable and is named after the action |
 | Interpretation | link text, wrong alternative, CSS order, status message | whether the result is a WCAG failure, best practice, usability concern or context-dependent |
+| Preferences and themes | system colour scheme, dark-theme contrast, text preset, motion setting, shadow-root controls | whether the preference applied, whether it keeps following the system, and whether content inside a shadow root changed with it |
 
 ### Classification, not just pass/fail
 

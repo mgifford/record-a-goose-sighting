@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wetland recording: display preferences</title>
+  <link rel="stylesheet" href="/lab/lab-styles.css">
+  <style>
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: #0b1220;
+      --ink: #f3f4f6;
+      --muted: #cbd5e1;
+      --line: #475569;
+      --wash: #111827;
+      --notice: #111827;
+      --link: #7dd3fc;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme]) {
+        color-scheme: dark;
+        --paper: #0b1220;
+        --ink: #f3f4f6;
+        --muted: #cbd5e1;
+        --line: #475569;
+        --wash: #111827;
+        --notice: #111827;
+        --link: #7dd3fc;
+      }
+    }
+
+    .context {
+      border-left: 6px solid var(--line);
+      padding-left: 1rem;
+      margin: 1.5rem 0;
+    }
+  </style>
+</head>
+<body>
+  <header><nav aria-label="Site"><a href="../../../">Record a goose sighting</a><a href="../../">Laboratory</a></nav></header>
+  <main>
+    <h1>Wetland recording: display preferences</h1>
+    <p class="notice">This is a fictional service for accessibility research. The display preferences below are rendered by a Web Component with an open shadow root.</p>
+
+    <display-preferences id="site-preferences"></display-preferences>
+
+    <section aria-labelledby="notes-heading">
+      <h2 id="notes-heading">About this page</h2>
+      <p>The wetland count covers the north and south hides. Records are reviewed by a volunteer coordinator before they are included in the monthly summary.</p>
+      <div class="context">
+        <p>Display preferences apply to this browser only. They are not sent to the service and they do not change the records themselves.</p>
+      </div>
+      <p>If a record looks wrong, add a note to the sighting rather than editing the count.</p>
+    </section>
+  </main>
+  <footer><p>Part of the animal-reporting laboratory. MIT licensed.</p></footer>
+
+  <script type="module">
+    const componentStyles = `
+      :host {
+        display: block;
+        margin: 1rem 0 2rem;
+      }
+
+      .panel {
+        border: 2px solid #0b0c0c;
+        background: #ffffff;
+        color: #0b0c0c;
+        padding: 1rem;
+      }
+
+      :host([data-theme="dark"]) .panel {
+        background: #0b1220;
+        border-color: #f3f4f6;
+        color: #f3f4f6;
+      }
+
+      h2 {
+        font-size: 1.375rem;
+        margin: 0 0 0.75rem;
+      }
+
+      fieldset {
+        border: 2px solid currentColor;
+        margin: 0 0 1rem;
+        padding: 0.75rem;
+      }
+
+      legend {
+        font-weight: 600;
+        padding: 0 0.25rem;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 0.35rem;
+      }
+
+      .hint {
+        color: #4b5563;
+        font-size: 0.9375rem;
+        margin: 0 0 1rem;
+      }
+
+      button {
+        font: inherit;
+        padding: 0.55rem 1rem;
+        border: 2px solid currentColor;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+      }
+
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid currentColor;
+        outline-offset: 2px;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    `
+
+    const storageKey = 'wetland.displayPreferences.v1'
+    const allowedThemes = ['system', 'light', 'dark']
+
+    class DisplayPreferences extends HTMLElement {
+      #theme = 'system'
+      #systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
+
+      #readTheme () {
+        try {
+          const stored = JSON.parse(localStorage.getItem(storageKey))
+          return stored && allowedThemes.includes(stored.theme) ? stored.theme : 'system'
+        } catch (error) {
+          return 'system'
+        }
+      }
+
+      #saveTheme () {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify({ theme: this.#theme }))
+        } catch (error) {
+          // The theme still applies for this page.
+        }
+      }
+
+      connectedCallback () {
+        if (this.shadowRoot) return
+
+        const shadow = this.attachShadow({ mode: 'open' })
+        const style = document.createElement('style')
+        style.textContent = componentStyles
+        shadow.append(style)
+
+        const panel = document.createElement('div')
+        panel.className = 'panel'
+        panel.setAttribute('role', 'group')
+        panel.setAttribute('aria-labelledby', 'panel-heading')
+        panel.innerHTML = `
+          <h2 id="panel-heading">Display preferences</h2>
+          <fieldset>
+            <legend>Colour theme</legend>
+            <label><input type="radio" name="theme" value="system" checked> System</label>
+            <label><input type="radio" name="theme" value="light"> Light</label>
+            <label><input type="radio" name="theme" value="dark" id="theme-dark"> Dark</label>
+          </fieldset>
+          <p class="hint" id="saved-hint">Preferences are saved on this device when storage is available.</p>
+          <button type="button" id="reset-display-preferences" aria-label="Accessibility settings">Reset display preferences</button>
+        `
+        shadow.append(panel)
+
+        this.#theme = this.#readTheme()
+        for (const input of panel.querySelectorAll('input[name="theme"]')) {
+          input.checked = input.value === this.#theme
+        }
+
+        this.#applyTheme()
+
+        panel.addEventListener('change', (event) => {
+          if (!(event.target instanceof HTMLInputElement)) return
+          this.#theme = event.target.value
+          this.#applyTheme()
+          this.#saveTheme()
+        })
+
+        panel.querySelector('#reset-display-preferences').addEventListener('click', () => {
+          this.#theme = 'system'
+          for (const input of panel.querySelectorAll('input[name="theme"]')) {
+            input.checked = input.value === 'system'
+          }
+          this.#applyTheme()
+          try {
+            localStorage.removeItem(storageKey)
+          } catch (error) {
+            // The default still applies for this page.
+          }
+        })
+      }
+
+      #applyTheme () {
+        const resolved = this.#theme === 'system'
+          ? (this.#systemDark ? 'dark' : 'light')
+          : this.#theme
+
+        if (resolved === 'dark') {
+          this.setAttribute('data-theme', 'dark')
+        } else {
+          this.removeAttribute('data-theme')
+        }
+
+        if (this.#theme === 'system') {
+          document.documentElement.removeAttribute('data-theme')
+        } else {
+          document.documentElement.setAttribute('data-theme', this.#theme)
+        }
+
+        this.setAttribute('data-resolved-theme', resolved)
+      }
+    }
+
+    customElements.define('display-preferences', DisplayPreferences)
+  </script>
+</body>
+</html>

@@ -31,7 +31,9 @@ const REQUIRED_OUTPUT = [
   'paca/index.html',
   'kestrel/index.html',
   'defects/index.html',
-  'defects/manifest.json'
+  'defects/manifest.json',
+  'defects/known-defects.json',
+  'defects/known-defects.csv'
 ]
 
 function walk (directory, base = directory) {
