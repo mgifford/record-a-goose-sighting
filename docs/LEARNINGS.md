@@ -1,7 +1,8 @@
 # Learnings and next steps
 
 A record of what this build taught us, written at the end of the first three tranches
-(2026-11-26) and extended after the preference tranche (2026-12-09). It complements
+(2026-11-26), extended after the preference tranche (2026-12-09), and extended again after
+the defect-data and fingerprint tranche (2026-12-09). It complements
 [BACKLOG.md](BACKLOG.md), which lists the remaining defect families, and
 [BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting point.
 
@@ -33,6 +34,18 @@ A record of what this build taught us, written at the end of the first three tra
 | Locators resolved in a browser | 71, with 1 documented closed-shadow limitation |
 | Recorded axe-core observations | 34 (4 detected, 30 not detected) |
 | Assistive-technology procedures executed | 0 (32 recorded as `not-run`) |
+| Independently reviewed expectations | 0 |
+
+### After the defect-data and fingerprint tranche (2026-12-09)
+
+| Measure | Value |
+| :--- | ---: |
+| Declared defects | 72 |
+| Occurrence fingerprints | 72, all unique |
+| Pattern identities declared | 72 (68 distinct pattern fingerprints) |
+| CSV columns | 34 |
+| Answer-key entries showing a fingerprint | 19 |
+| Playwright tests | 386 (chromium locally) |
 | Independently reviewed expectations | 0 |
 
 ## What we learned
@@ -193,6 +206,66 @@ remain manual tests. Emulation also says nothing about Windows high contrast, ma
 appearance or a screen reader's behaviour. The guide records the procedure and leaves it
 `not-run`; that remains the honest state until someone performs it.
 
+### 16. A download link must serve the data, not the source viewer
+
+The catalogue linked “Canonical registry (JSON)” and “Canonical spreadsheet export (CSV)” to
+GitHub blob pages. Saving those pages produced GitHub's HTML interface, not the data, so the
+CSV appeared to have no header and the JSON looked like a web page. The fix was not to
+explain the interface better; it was to link to the files directly, add `download`, and keep
+GitHub source links separately labelled as HTML views.
+
+The broader rule: when a report says “the file is malformed”, check that the file is the
+artifact and not a viewer. `<!DOCTYPE html>` in a `.csv`, an unexpected MIME type or a GitHub
+page title is enough to stop the analysis.
+
+### 17. A CSV is an interface, not an export afterthought
+
+A useful CSV needs a header row, a stable column order, documented column meanings and a
+predictable row count. Adding the fields that actually support reproduction — description,
+preconditions, interaction steps, locators, review dimensions and fingerprints — made the
+file wider but far more useful. The tests now assert the header, the row count, the unique
+IDs and the fingerprint columns, so a renderer change cannot quietly break the format.
+
+### 18. Human slugs and computed fingerprints are different tools
+
+The original kebab-case `id` is readable, maintainable and useful in conversation, tests and
+anchors. It is not a fingerprint: it is chosen, not computed from the defect's identity. The
+`A11Y-OCC-…` value answers a different question — “is this the same occurrence under the
+published profile?” — and must not be presented as a replacement for the slug in every
+context. Keep both, label both, and use each for the job it does.
+
+### 19. The published profile still needs a curated pattern identity
+
+Manual findings have no scanner rule to hash. The `a11y/pattern/v1` contract therefore
+requires an explicit `rule.namespace` and `rule.id`; for this project that identity is
+declared once per defect in `data/defect-patterns.json`. The identity is a judgement, but the
+fingerprint is not: target, rule, normalized locator and state are canonicalized, then
+hashed. Hashing a title or slug and calling it a fingerprint would produce a stable-looking
+value with none of the profile's guarantees.
+
+### 20. Display IDs are aliases; the full digest is authoritative
+
+Twelve hexadecimal characters are 48 bits. They are convenient in a spreadsheet and on a
+catalogue card, but they can collide and they are not the identity. Every record keeps the
+full 64-character digest, and the published golden vectors (`PV-01`, `OV-01`) are checked in
+the test suite. The profile version and the pinned canonicalizer are part of the contract;
+upgrading either without re-running the vectors would silently change every ID.
+
+### 21. Generated identity needs recomputation tests
+
+It is not enough to assert that a stored fingerprint is 64 hex characters. The tests recompute
+every pattern and occurrence fingerprint from the input recorded in the registry, check that
+all 72 occurrence digests are unique, and compare the published baseline vectors. That is what
+turns “we added fingerprints” into evidence that the data and the implementation agree.
+
+### 22. Scope counts are part of the answer
+
+“There are more than 19 errors” and “only 9 IDs” were both reasonable readings of an
+ambiguous surface. The exercise answer key describes 19 original issues; the registry
+describes 72 defects across the exercise and laboratory. The catalogue now labels every card
+as an exercise answer-key item or a laboratory/service fixture, the answer page says 19, and
+the data guide starts with the registry-wide count. State the scope before stating the count.
+
 ## Next steps, in priority order
 
 1. **Independent review.** Thirty-two new expectations have no review. A second person
@@ -221,6 +294,9 @@ appearance or a screen reader's behaviour. The guide records the procedure and l
 10. **Preference matrix.** Add `prefers-contrast` (more, less and custom), reduced
     transparency, inverted colours and both light and dark forced-colour palettes. Add a
     correctly controlled carousel as the comparison for the motion defect.
+11. **Fingerprint consumers.** Add a small consumer fixture that looks up a record by a full
+    `A11Y-OCC-…` digest, and decide whether an ACCESSIBILITY.md finding projection is
+    needed. A projection may copy the full fingerprint; it must not rehash or rewrite it.
 
 ## What not to do next
 
@@ -232,3 +308,10 @@ appearance or a screen reader's behaviour. The guide records the procedure and l
   triggered.
 - Do not call a shadow-root result "passed" when the engine never entered the shadow root.
 - Do not inflate the count with near-duplicates; strengthen an existing case instead.
+- Do not point a data download at a GitHub blob page; link to the file or a direct download.
+- Do not hash a title, slug or ad-hoc string and call it a fingerprint. Use the published
+  profile and its full input, or do not claim a fingerprint at all.
+- Do not treat an `A11Y-OCC-…` or `A11Y-PAT-…` display alias as the authoritative identity;
+  confirm the full digest before merging two findings.
+- Do not state a defect count without its scope: 19 exercise answer-key issues is not the
+  same population as 72 declared defects.
