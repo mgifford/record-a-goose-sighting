@@ -28,8 +28,11 @@ review status.
 - **[Known defect catalogue](https://mgifford.github.io/record-a-goose-sighting/defects/)**:
   filter every declared defect by service, category, WCAG criterion, ACT rule, capability
   and review status.
-- [`data/known-defects.json`](data/known-defects.json): the canonical machine-readable registry.
-- [`data/known-defects.csv`](data/known-defects.csv): the same registry as one spreadsheet row per defect.
+- **[Download the JSON registry](https://mgifford.github.io/record-a-goose-sighting/defects/known-defects.json)**
+  ([source](data/known-defects.json)): the complete machine-readable registry.
+- **[Download the CSV spreadsheet](https://mgifford.github.io/record-a-goose-sighting/defects/known-defects.csv)**
+  ([source](data/known-defects.csv)): one header row and one row per defect.
+- [`docs/DEFECT-DATA.md`](docs/DEFECT-DATA.md): JSON structure, CSV columns and direct download URLs.
 - [`docs/KNOWN-DEFECTS.md`](docs/KNOWN-DEFECTS.md) and
   [`docs/DEFECT-COVERAGE.md`](docs/DEFECT-COVERAGE.md): generated human-readable forms.
 

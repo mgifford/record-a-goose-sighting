@@ -33,7 +33,8 @@ const REQUIRED_OUTPUT = [
   'defects/index.html',
   'defects/manifest.json',
   'defects/known-defects.json',
-  'defects/known-defects.csv'
+  'defects/known-defects.csv',
+  'defects/known-defects.schema.json'
 ]
 
 function walk (directory, base = directory) {
