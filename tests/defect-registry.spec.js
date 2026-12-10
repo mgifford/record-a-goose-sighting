@@ -191,6 +191,7 @@ test.describe('published outputs', () => {
     }
 
     expect((html.match(/data-answer-key="[^"]+"/g) || [])).toHaveLength(19)
+    expect((html.match(/data-fingerprint="A11Y-OCC-[0-9A-F]{12}"/g) || [])).toHaveLength(72)
 
     for (const label of ['Service', 'Category', 'WCAG criterion', 'ACT rule', 'Affected capability', 'Review status']) {
       expect(html).toContain(`>${label}</label>`)
@@ -206,7 +207,7 @@ test.describe('published outputs', () => {
     const rows = text.trim().split(/\n/)
     expect(rows).toHaveLength(committed.defects.length + 1)
 
-    for (const column of ['id', 'answer_key_number', 'aliases', 'description', 'locators', 'interaction_steps', 'review_dimensions']) {
+    for (const column of ['id', 'fingerprint', 'fingerprint_value', 'pattern_fingerprint', 'pattern_fingerprint_value', 'fingerprint_rule', 'fingerprint_locator', 'fingerprint_location', 'answer_key_number', 'aliases', 'description', 'locators', 'interaction_steps', 'review_dimensions']) {
       expect(rows[0], column).toContain(`"${column}"`)
     }
 
@@ -251,6 +252,9 @@ test.describe('published outputs', () => {
       .map((defect) => defect.id)
 
     expect([...ids].sort()).toEqual([...expected].sort())
+
+    const answerText = await page.locator('main').innerText()
+    expect((answerText.match(/A11Y-OCC-[0-9A-F]{12}/g) || [])).toHaveLength(19)
 
     const catalogue = await page.request.get('defects/')
     expect(catalogue.status()).toBe(200)

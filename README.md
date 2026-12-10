@@ -22,6 +22,7 @@ The original exercise takes approximately 20 minutes. The laboratory supports mo
 ## Defect registry and answer key
 
 Every intentional defect is declared in one generated registry, with a stable identifier,
+a computed `A11Y-OCC-…` fingerprint under the published `a11y/occurrence/v1` profile,
 element locators, expected and actual behaviour, affected capabilities, detection limits and
 review status.
 

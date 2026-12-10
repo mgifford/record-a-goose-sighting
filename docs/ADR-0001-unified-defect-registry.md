@@ -33,6 +33,7 @@ records:
 | `docs/original-goose-issues.json` | The 19 preserved original defects | imported |
 | `services/lab/fixtures.json` | Failed and unsupported ACT cases (21 records) | derived |
 | `data/defect-annotations.json` | Curated locators, expected behaviour and impact for imported records; comparison-control links | curated |
+| `data/defect-patterns.json` | Stable pattern identities used to compute `a11y/pattern/v1` and `a11y/occurrence/v1` fingerprints | curated |
 | `data/defects/*.json` | Defects that are not ACT cases (journey, table, widget and comparison fixtures) | curated |
 
 Everything else is generated and never hand-edited:
@@ -57,6 +58,22 @@ byte differs. CI runs it before the build.
   (`focus-lost-after-item-removal`). They are introduced once and never renamed; a rename
   would break external comparisons.
 - Every record has one `id`. Aliases exist only to map legacy numbering.
+
+### Fingerprints
+
+Each record also carries a computed occurrence fingerprint under the published, immutable
+[`a11y/occurrence/v1`](https://mgifford.github.io/ACCESSIBILITY.md/examples/fingerprints/README.html)
+profile. The occurrence input embeds a full `a11y/pattern/v1` fingerprint; both the pattern
+input (`target`, `rule`, `locator`, `state_key`) and the exact-resource location are retained
+in the registry so the values can be recomputed.
+
+- The pattern identity for each defect is curated in `data/defect-patterns.json`. ACT rule
+  failures use namespace `act` and the rule id; all other defects use namespace `project`
+  and a stable pattern key.
+- Display IDs use the published `A11Y-OCC-` and `A11Y-PAT-` prefixes. They are aliases, not
+  the authoritative identity; the full 64-character digest is authoritative.
+- Fingerprints are computed with RFC 8785 canonicalization and SHA-256, using the
+  `canonicalize` package pinned to 3.0.0. They are not hand-typed.
 
 ### Field semantics
 

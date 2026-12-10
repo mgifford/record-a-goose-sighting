@@ -31,12 +31,13 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
-    "axe-core": "4.14.1",
-    "sass": "1.108.2",
     "@vitejs/plugin-react": "^4.0.0",
     "@vitejs/plugin-vue": "^5.0.0",
+    "axe-core": "4.14.1",
+    "canonicalize": "3.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
+    "sass": "1.108.2",
     "vite": "^6.0.0",
     "vue": "^3.5.0"
   }

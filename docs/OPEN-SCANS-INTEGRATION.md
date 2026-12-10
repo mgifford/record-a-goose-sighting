@@ -32,7 +32,10 @@ become a prerequisite for building or using this project.
 - `/lab/provenance.json`, `/lab/reviews/index.json`, `/lab/reviews/records/*.json`
 
 The defect manifest is generated from `data/known-defects.json` and carries the registry
-version, the site URL, source digests, counts and the full defect list.
+version, the site URL, source digests, counts and the full defect list. Each defect includes
+an `a11y/occurrence/v1` fingerprint with its full digest, display ID and embedded
+`a11y/pattern/v1` fingerprint. The display ID is an alias; use the full digest when
+comparing fingerprints.
 
 ```json
 {

@@ -19,6 +19,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { buildDefectFingerprint } from './fingerprint.mjs'
+
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..')
 
 export const SCHEMA_PATH = 'data/schemas/known-defects.schema.json'
@@ -33,6 +35,7 @@ export const REGISTRY_VERSION = 'known-defects/1'
 const GOOSE_INVENTORY = 'docs/original-goose-issues.json'
 export const FIXTURE_MANIFEST = 'services/lab/fixtures.json'
 const ANNOTATIONS = 'data/defect-annotations.json'
+const PATTERNS = 'data/defect-patterns.json'
 const DEFECT_DIRECTORY = 'data/defects'
 
 export const DETECTION_METHODS = [
@@ -414,6 +417,14 @@ export function buildRegistry (root = ROOT) {
   const inventory = readJson(root, GOOSE_INVENTORY)
   const manifest = readJson(root, FIXTURE_MANIFEST)
   const annotations = readJson(root, ANNOTATIONS)
+  const patterns = readJson(root, PATTERNS)
+
+  if (patterns.schemaVersion !== 'defect-patterns/1') {
+    errors.push(`${PATTERNS}: unsupported schemaVersion ${JSON.stringify(patterns.schemaVersion)}`)
+  }
+  if (patterns.patterns === null || typeof patterns.patterns !== 'object' || Array.isArray(patterns.patterns)) {
+    errors.push(`${PATTERNS}: patterns must be an object`)
+  }
 
   const defects = []
   const ids = new Set()
@@ -451,6 +462,23 @@ export function buildRegistry (root = ROOT) {
     ids.add(defect.id)
   }
 
+  const patternMap = patterns.patterns ?? {}
+  for (const id of Object.keys(patternMap)) {
+    if (!ids.has(id)) errors.push(`pattern identity refers to an unknown defect: ${id}`)
+  }
+  for (const defect of defects) {
+    const pattern = patternMap[defect.id]
+    if (!pattern) {
+      errors.push(`missing pattern identity for ${defect.id}`)
+      continue
+    }
+    try {
+      defect.fingerprint = buildDefectFingerprint(defect, pattern)
+    } catch (error) {
+      errors.push(`${defect.id}: ${error.message}`)
+    }
+  }
+
   defects.sort((first, second) => {
     if (first.service !== second.service) return first.service.localeCompare(second.service)
     if (first.id !== second.id) return first.id.localeCompare(second.id)
@@ -461,6 +489,7 @@ export function buildRegistry (root = ROOT) {
     { path: GOOSE_INVENTORY, kind: 'goose-inventory', description: 'Authoritative inventory of the preserved original exercise defects.' },
     { path: FIXTURE_MANIFEST, kind: 'act-fixture-manifest', description: 'Authoritative ACT fixture manifest; failed and unsupported cases become defect records.' },
     { path: ANNOTATIONS, kind: 'annotation', description: 'Curated locators, expected behaviour and impact for imported records.' },
+    { path: PATTERNS, kind: 'pattern', description: 'Stable pattern identities used to compute a11y/pattern/v1 and a11y/occurrence/v1 fingerprints.' },
     ...curatedFiles.map((file) => ({
       path: `${DEFECT_DIRECTORY}/${file}`,
       kind: 'defect-record',

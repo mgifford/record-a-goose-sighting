@@ -45,6 +45,7 @@
             "act-fixture-manifest",
             "defect-record",
             "annotation",
+            "pattern",
             "schema"
           ]
         },
@@ -362,6 +363,85 @@
         "note": { "type": ["string", "null"] }
       }
     },
+    "fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "algorithm", "value", "displayId", "pattern", "location", "test_profile"],
+      "properties": {
+        "profile": { "const": "a11y/occurrence/v1" },
+        "algorithm": { "const": "sha-256" },
+        "value": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "displayId": { "type": "string", "pattern": "^A11Y-OCC-[0-9A-F]{12}$" },
+        "pattern": { "$ref": "#/$defs/fingerprintPattern" },
+        "location": { "$ref": "#/$defs/fingerprintLocation" },
+        "test_profile": { "type": "null" }
+      }
+    },
+    "fingerprintPattern": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "algorithm", "value", "displayId", "input"],
+      "properties": {
+        "profile": { "const": "a11y/pattern/v1" },
+        "algorithm": { "const": "sha-256" },
+        "value": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "displayId": { "type": "string", "pattern": "^A11Y-PAT-[0-9A-F]{12}$" },
+        "input": { "$ref": "#/$defs/fingerprintPatternInput" }
+      }
+    },
+    "fingerprintPatternInput": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "rule", "locator", "state_key"],
+      "properties": {
+        "target": { "$ref": "#/$defs/fingerprintTarget" },
+        "rule": { "$ref": "#/$defs/fingerprintRule" },
+        "locator": { "$ref": "#/$defs/fingerprintLocator" },
+        "state_key": { "type": ["string", "null"] }
+      }
+    },
+    "fingerprintTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope_type", "scope_id"],
+      "properties": {
+        "scope_type": {
+          "enum": ["repository", "product", "site-origin", "package", "component-library", "project-namespace"]
+        },
+        "scope_id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "fingerprintRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["namespace", "id"],
+      "properties": {
+        "namespace": { "type": "string", "minLength": 1 },
+        "id": { "type": "string", "minLength": 1 }
+      }
+    },
+    "fingerprintLocator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "normalization_profile", "value"],
+      "properties": {
+        "type": {
+          "enum": ["css", "xpath", "test-id", "accessibility-tree", "component", "html-fragment", "human-description", "unknown"]
+        },
+        "normalization_profile": { "type": "string", "minLength": 1 },
+        "value": { "type": "string", "minLength": 1 }
+      }
+    },
+    "fingerprintLocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scope", "normalization_profile", "key"],
+      "properties": {
+        "scope": { "enum": ["exact-resource", "route-pattern", "component-state", "unknown"] },
+        "normalization_profile": { "type": "string", "minLength": 1 },
+        "key": { "type": "string", "minLength": 1 }
+      }
+    },
     "defect": {
       "type": "object",
       "additionalProperties": false,
@@ -386,6 +466,7 @@
         "evidence",
         "reviewStatus",
         "provenance",
+        "fingerprint",
         "notApplicable"
       ],
       "properties": {
@@ -497,6 +578,7 @@
           "format": "date"
         },
         "provenance": { "$ref": "#/$defs/provenance" },
+        "fingerprint": { "$ref": "#/$defs/fingerprint" },
         "notApplicable": {
           "type": "array",
           "items": { "type": "string", "minLength": 1 },

@@ -1,0 +1,294 @@
+{
+  "schemaVersion": "defect-patterns/1",
+  "description": "Stable pattern identities used to compute a11y/pattern/v1 and a11y/occurrence/v1 fingerprints for each declared defect. ACT rule failures use the ACT rule namespace; all other defects use the project namespace.",
+  "patterns": {
+    "check-heading-order": {
+      "namespace": "project",
+      "id": "heading-level-skip"
+    },
+    "check-hidden-change-text": {
+      "namespace": "project",
+      "id": "link-text-hidden-mismatch"
+    },
+    "end-animation-control": {
+      "namespace": "project",
+      "id": "animation-no-pause-control"
+    },
+    "end-gif-alt": {
+      "namespace": "project",
+      "id": "image-alt-missing"
+    },
+    "end-justified-text": {
+      "namespace": "project",
+      "id": "text-justified"
+    },
+    "end-uppercase-heading": {
+      "namespace": "project",
+      "id": "text-all-caps"
+    },
+    "geese-empty-title": {
+      "namespace": "project",
+      "id": "page-title-missing"
+    },
+    "geese-low-contrast": {
+      "namespace": "project",
+      "id": "contrast-text-low"
+    },
+    "geese-missing-legend": {
+      "namespace": "project",
+      "id": "form-group-legend-missing"
+    },
+    "geese-tabindex": {
+      "namespace": "project",
+      "id": "focusable-removed"
+    },
+    "goose-type-boop-title": {
+      "namespace": "project",
+      "id": "page-title-uninformative"
+    },
+    "goose-type-ghost-goose": {
+      "namespace": "project",
+      "id": "focusable-visually-hidden"
+    },
+    "goose-type-placeholder": {
+      "namespace": "project",
+      "id": "form-hint-placeholder-only"
+    },
+    "start-ambiguous-link": {
+      "namespace": "project",
+      "id": "link-text-ambiguous"
+    },
+    "start-dom-visual-order": {
+      "namespace": "project",
+      "id": "focus-order-visual-dom-mismatch"
+    },
+    "start-focus-style": {
+      "namespace": "project",
+      "id": "focus-indicator-missing"
+    },
+    "start-image-filename-alt": {
+      "namespace": "project",
+      "id": "image-alt-filename"
+    },
+    "start-new-tab": {
+      "namespace": "project",
+      "id": "link-new-tab-unannounced"
+    },
+    "start-two-h1": {
+      "namespace": "project",
+      "id": "heading-multiple-h1"
+    },
+    "react-button-initial": {
+      "namespace": "act",
+      "id": "97a4e1"
+    },
+    "combobox-active-descendant-stale": {
+      "namespace": "project",
+      "id": "aria-active-descendant-stale"
+    },
+    "journey-conditional-question-unannounced": {
+      "namespace": "project",
+      "id": "dynamic-content-unannounced"
+    },
+    "journey-progress-hidden-from-assistive-technology": {
+      "namespace": "project",
+      "id": "status-content-hidden"
+    },
+    "journey-state-lost-on-back": {
+      "namespace": "project",
+      "id": "state-lost-on-back"
+    },
+    "table-column-headers-not-marked-up": {
+      "namespace": "project",
+      "id": "table-header-association-missing"
+    },
+    "table-sort-state-stale": {
+      "namespace": "project",
+      "id": "aria-sort-stale"
+    },
+    "tabs-all-in-tab-order": {
+      "namespace": "project",
+      "id": "tabs-tab-order-all"
+    },
+    "tabs-arrow-navigation-missing": {
+      "namespace": "project",
+      "id": "tabs-arrow-keys-missing"
+    },
+    "busy-state-not-cleared": {
+      "namespace": "project",
+      "id": "aria-busy-stale"
+    },
+    "correlation-multi-rule-button-name": {
+      "namespace": "act",
+      "id": "97a4e1"
+    },
+    "correlation-multi-rule-role-value": {
+      "namespace": "act",
+      "id": "674b10"
+    },
+    "correlation-repeated-unnamed-a": {
+      "namespace": "act",
+      "id": "97a4e1"
+    },
+    "correlation-repeated-unnamed-b": {
+      "namespace": "act",
+      "id": "97a4e1"
+    },
+    "correlation-repeated-unnamed-c": {
+      "namespace": "act",
+      "id": "97a4e1"
+    },
+    "correlation-single-image": {
+      "namespace": "act",
+      "id": "23a2a8"
+    },
+    "correlation-two-images-a": {
+      "namespace": "act",
+      "id": "23a2a8"
+    },
+    "correlation-two-images-b": {
+      "namespace": "act",
+      "id": "23a2a8"
+    },
+    "dark-theme-hint-contrast-in-shadow-root": {
+      "namespace": "project",
+      "id": "contrast-text-low-dark-theme"
+    },
+    "dark-theme-link-contrast-fails": {
+      "namespace": "project",
+      "id": "contrast-text-low-dark-theme"
+    },
+    "disclosure-expanded-state-stale": {
+      "namespace": "project",
+      "id": "aria-expanded-stale"
+    },
+    "error-focus-not-moved-to-summary": {
+      "namespace": "project",
+      "id": "form-error-focus-not-moved"
+    },
+    "error-not-associated-with-field": {
+      "namespace": "project",
+      "id": "form-error-not-associated"
+    },
+    "error-summary-link-broken": {
+      "namespace": "project",
+      "id": "form-error-summary-link-broken"
+    },
+    "field-unnamed": {
+      "namespace": "act",
+      "id": "e086e5"
+    },
+    "focus-lost-after-item-removal": {
+      "namespace": "project",
+      "id": "focus-lost-on-remove"
+    },
+    "frame-nested-target": {
+      "namespace": "act",
+      "id": "97a4e1"
+    },
+    "frame-single-target": {
+      "namespace": "act",
+      "id": "97a4e1"
+    },
+    "frame-two-first": {
+      "namespace": "act",
+      "id": "97a4e1"
+    },
+    "frame-two-second": {
+      "namespace": "act",
+      "id": "97a4e1"
+    },
+    "grid-row-count-stale": {
+      "namespace": "project",
+      "id": "status-count-stale"
+    },
+    "hint-hidden-from-accessibility-tree": {
+      "namespace": "project",
+      "id": "description-hidden"
+    },
+    "html-button-unnamed": {
+      "namespace": "act",
+      "id": "97a4e1"
+    },
+    "html-invalid-role": {
+      "namespace": "act",
+      "id": "674b10"
+    },
+    "interaction-reveal-target": {
+      "namespace": "act",
+      "id": "97a4e1"
+    },
+    "link-unnamed": {
+      "namespace": "act",
+      "id": "c487ae"
+    },
+    "name-contradicts-visible-label": {
+      "namespace": "project",
+      "id": "label-in-name-mismatch"
+    },
+    "passage-language-not-identified": {
+      "namespace": "project",
+      "id": "language-of-parts-missing"
+    },
+    "preference-control-name-contradicts-label": {
+      "namespace": "project",
+      "id": "label-in-name-mismatch"
+    },
+    "reduced-motion-carousel-keeps-advancing": {
+      "namespace": "project",
+      "id": "motion-auto-advance"
+    },
+    "required-field-not-identified": {
+      "namespace": "project",
+      "id": "form-required-not-identified"
+    },
+    "responsive-table-column-headers-hidden": {
+      "namespace": "project",
+      "id": "table-header-association-missing"
+    },
+    "spa-route-change-not-announced": {
+      "namespace": "project",
+      "id": "spa-route-unannounced"
+    },
+    "spa-route-title-not-updated": {
+      "namespace": "project",
+      "id": "spa-route-title-stale"
+    },
+    "status-message-not-announced": {
+      "namespace": "project",
+      "id": "status-message-not-announced"
+    },
+    "switch-pointer-only": {
+      "namespace": "project",
+      "id": "keyboard-activation-missing"
+    },
+    "system-scheme-resolved-once-in-shadow-root": {
+      "namespace": "project",
+      "id": "theme-system-stale"
+    },
+    "text-size-preset-truncates-theme-label": {
+      "namespace": "project",
+      "id": "text-resize-clipping"
+    },
+    "theme-ignores-system-colour-scheme": {
+      "namespace": "project",
+      "id": "theme-system-ignored"
+    },
+    "visual-heading-not-semantic": {
+      "namespace": "project",
+      "id": "heading-visual-only"
+    },
+    "paca-invalid-closed": {
+      "namespace": "project",
+      "id": "aria-role-invalid-shadow-closed"
+    },
+    "paca-invalid-open": {
+      "namespace": "act",
+      "id": "674b10"
+    },
+    "vue-button-initial": {
+      "namespace": "act",
+      "id": "97a4e1"
+    }
+  }
+}

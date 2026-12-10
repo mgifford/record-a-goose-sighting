@@ -171,10 +171,15 @@ function createEnvironment () {
 
 function buildPages (env) {
   const inventory = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/original-goose-issues.json'), 'utf8'))
+  const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/known-defects.json'), 'utf8'))
+  const fingerprints = Object.fromEntries(
+    registry.defects.map((defect) => [defect.id, defect.fingerprint])
+  )
 
   const context = {
     serviceName: 'Record a goose sighting',
     issues: inventory.issues,
+    fingerprints,
     documentedTotal: inventory.counts.documentedTotal,
     automatedIssueCount: inventory.issues.filter((issue) => issue.detection?.automated?.detected).length,
     baseUrl,

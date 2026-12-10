@@ -23,6 +23,12 @@ Start by reading [FIXTURE-CONTRACT.md](FIXTURE-CONTRACT.md) and
    implemented variant and record it in `relatedElements` (same page) or
    `controlFixtureId` (separate fixture). A defect without a control is still allowed; say
    so rather than pretending one exists.
+5. **Declare its pattern identity.** Add the defect id to
+   `data/defect-patterns.json` with a `namespace` and `id`. An ACT rule failure uses
+   `namespace: "act"` and the ACT rule id; every other defect uses
+   `namespace: "project"` and a stable pattern key such as `heading-level-skip`. Pattern
+   keys are permanent and must describe the failure pattern, not the page or occurrence.
+   The occurrence fingerprint is computed from this identity and the primary locator.
 
 ## Writing the fixture page
 
@@ -96,6 +102,8 @@ excerpt in your pull request description; do not commit large evidence files.
 - [ ] The page does not expose the answer key.
 - [ ] The control differs only in the accessibility-relevant implementation.
 - [ ] Exactly one identifier is introduced, and it matches the file name.
+- [ ] `data/defect-patterns.json` has exactly one pattern identity for the defect, and its
+      fingerprint recomputes from the recorded input.
 - [ ] Every locator resolves uniquely (or the limitation is recorded).
 - [ ] Frame, shadow-root and interaction context are declared.
 - [ ] WCAG and ACT mappings are evidence-based; best practice is not labelled a failure.
