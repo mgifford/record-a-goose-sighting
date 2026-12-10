@@ -43,6 +43,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `docs/original-goose-issues.json` | goose-inventory | `d161c9d46e2f74fa9cc469638eeee46a785cf5b73a83b5c696128d81af54f001` |
 | `services/lab/fixtures.json` | act-fixture-manifest | `0066f64fedf2b6bf4f57af7689436256d7388099d8c7fc85ac6835c667b386a0` |
 | `data/defect-annotations.json` | annotation | `7e4606251a6a74cc1fe50cba90068e8ca84abf8959ca1a864c40e6099203fb72` |
+| `data/defect-patterns.json` | pattern | `97b51ae783c07687b284cdd308628ee7917db1fb49a44a424477c10996622e87` |
 | `data/defects/busy-state-not-cleared.json` | defect-record | `ef87796caf4003d743cb591a779a8fa1675dae4d071e54452c90812102980752` |
 | `data/defects/combobox-active-descendant-stale.json` | defect-record | `c3dc231b7f0882558e6deb7d944cfc7609077d3120bd3117cd9c171846ab3159` |
 | `data/defects/dark-theme-hint-contrast-in-shadow-root.json` | defect-record | `6ea3ddc78e5a678f22ce9d33a4d486c3d60124e479b5d326e5fbdbc1d4de95eb` |
@@ -75,13 +76,15 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/text-size-preset-truncates-theme-label.json` | defect-record | `dee90b944359e64cb66da05d98e75e96b234ab1b6e814999a28e848aadb89095` |
 | `data/defects/theme-ignores-system-colour-scheme.json` | defect-record | `5252f0bd43ea90b5926075bf1caf2419ad130489286e25fe1317c1c3f27771fe` |
 | `data/defects/visual-heading-not-semantic.json` | defect-record | `77e14b011e0e106af81687f3353679713f1ed86d218812a2d1cb822db2a1ebfb` |
-| `data/schemas/known-defects.schema.json` | schema | `05c8d26531e253a87172e26451f2bcd930599715fe186e7a84c438a825818f7e` |
+| `data/schemas/known-defects.schema.json` | schema | `e662cd64b3db27b0d19fb61622b213732a7128aeb120b418372b188f65d15daf` |
 
 ## Service: goose (19)
 
 ### `start-two-h1` Two first-level headings
 
 - **Page:** [steps/start/](https://mgifford.github.io/record-a-goose-sighting/steps/start/)
+- **Fingerprint:** `A11Y-OCC-0BBFCBB8C716` (`0bbfcbb8c716f05102958d80d1ca15c1b97eb286f0a8702cef72a24c521beff7`)
+- **Pattern fingerprint:** `A11Y-PAT-F4FF1EFC5B55` (`f4ff1efc5b554241333b20b78d1c783f09b31a8f2b166da1e07dc2cd5555e43c`)
 - **Component:** Start page headings and related-links section
 - **Category:** structure
 - **Classification:** best-practice
@@ -107,6 +110,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `start-dom-visual-order` Related links appear in a different order to the DOM
 
 - **Page:** [steps/start/](https://mgifford.github.io/record-a-goose-sighting/steps/start/)
+- **Fingerprint:** `A11Y-OCC-B3466F5C9414` (`b3466f5c9414ebc8c37b30b7e927d5b9756802b5effd67b2c8b7fe151f14f280`)
+- **Pattern fingerprint:** `A11Y-PAT-76D2E6201A2D` (`76d2e6201a2de8b7c2595794e6620e3f57f5d78df67e7e7d10f7a997e9e0d2e6`)
 - **Component:** Related links list
 - **Category:** focus-order
 - **Classification:** usability-concern
@@ -132,6 +137,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `start-new-tab` External link opens a new tab without warning
 
 - **Page:** [steps/start/](https://mgifford.github.io/record-a-goose-sighting/steps/start/)
+- **Fingerprint:** `A11Y-OCC-9090B5476BE4` (`9090b5476be465ab7c4dd85ac5a9785aef9475bd65b5dab3b7381cb276c227f7`)
+- **Pattern fingerprint:** `A11Y-PAT-36413E169252` (`36413e169252061c9a871f36275a510b604875da50c3ebf810ec81e5eb504533`)
 - **Component:** Related links: external RSPB link
 - **Category:** navigation
 - **Classification:** best-practice
@@ -157,6 +164,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `start-ambiguous-link` Ambiguous 'More' link text
 
 - **Page:** [steps/start/](https://mgifford.github.io/record-a-goose-sighting/steps/start/)
+- **Fingerprint:** `A11Y-OCC-3B4C3ECEB326` (`3b4c3eceb3266f026938247a1fe384f656786eb6e05cfb25164e411efe762099`)
+- **Pattern fingerprint:** `A11Y-PAT-EB94D459A536` (`eb94d459a536d4161729194610acd8d54198ffbf97770b26b334f8d7174b59a3`)
 - **Component:** Related links: 'More' link
 - **Category:** content
 - **Classification:** best-practice
@@ -182,6 +191,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `start-focus-style` Related links lose their focus indicator
 
 - **Page:** [steps/start/](https://mgifford.github.io/record-a-goose-sighting/steps/start/)
+- **Fingerprint:** `A11Y-OCC-1F14B4268EED` (`1f14b4268eed5761f2b35e1187e68bcf8833d66801d144e55b0a8e7b5b32eb17`)
+- **Pattern fingerprint:** `A11Y-PAT-41819409E678` (`41819409e678eb1eb8a8e226d1558703d39ea886c192aa6eff3a8f3d7a36ebfa`)
 - **Component:** Related links: focus indicator
 - **Category:** focus-visible
 - **Classification:** wcag-failure
@@ -207,6 +218,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `geese-empty-title` Missing page title
 
 - **Page:** [steps/geese-liked/](https://mgifford.github.io/record-a-goose-sighting/steps/geese-liked/)
+- **Fingerprint:** `A11Y-OCC-7EFE00E8F928` (`7efe00e8f92882802a472fc2bf1b6a4673cabdad6786354a7c8c5ebe7f207851`)
+- **Pattern fingerprint:** `A11Y-PAT-B720C0397555` (`b720c0397555fdbac8c2dae296d7b119e5b3a82e2726f4b6c4df57a5fb852d16`)
 - **Component:** Do you like geese page title
 - **Category:** page-title
 - **Classification:** wcag-failure
@@ -232,6 +245,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `geese-missing-legend` Radio group has no legend
 
 - **Page:** [steps/geese-liked/](https://mgifford.github.io/record-a-goose-sighting/steps/geese-liked/)
+- **Fingerprint:** `A11Y-OCC-7D6A03F099AA` (`7d6a03f099aabb9ab33b7772cf48b1256264fa66ffb4ff2f50bf1ef4cabcd0fc`)
+- **Pattern fingerprint:** `A11Y-PAT-20BECA92489B` (`20beca92489b037dd6b1737fcb4efea80f20f63dcec8857a368abddea6321288`)
 - **Component:** Do you like geese radio group
 - **Category:** forms
 - **Classification:** wcag-failure
@@ -257,6 +272,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `geese-tabindex` Continue button removed from sequential focus
 
 - **Page:** [steps/geese-liked/](https://mgifford.github.io/record-a-goose-sighting/steps/geese-liked/)
+- **Fingerprint:** `A11Y-OCC-8479C6A5D7FB` (`8479c6a5d7fb8a2c808d842c6bda43b723055bb83cb293ac92b14f95693443ba`)
+- **Pattern fingerprint:** `A11Y-PAT-602A5620A9FB` (`602a5620a9fbeef9c5db4c8e6355cb62aee577cb17554ea02d74c68538b44bee`)
 - **Component:** Do you like geese continue button
 - **Category:** keyboard
 - **Classification:** wcag-failure
@@ -282,6 +299,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `geese-low-contrast` Low-contrast hint text
 
 - **Page:** [steps/geese-liked/](https://mgifford.github.io/record-a-goose-sighting/steps/geese-liked/)
+- **Fingerprint:** `A11Y-OCC-0A36C44C3D02` (`0a36c44c3d02d61b4330a2650db2155efe14bce4682aa84b4ec36d94c8560d1d`)
+- **Pattern fingerprint:** `A11Y-PAT-D2A2AF8C91BE` (`d2a2af8c91beb5ca892b8782919007425282f53b119b46f4f38e7e85613a21f2`)
 - **Component:** Do you like geese hint text
 - **Category:** colour
 - **Classification:** wcag-failure
@@ -307,6 +326,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `goose-type-boop-title` Page title is 'Boop - Record a goose sighting'
 
 - **Page:** [steps/goose-type/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-type/)
+- **Fingerprint:** `A11Y-OCC-32F915226617` (`32f91522661754c653ab6d0a232e884b1820ddbed6c4bd6e9a09a66a49646107`)
+- **Pattern fingerprint:** `A11Y-PAT-8084E92C980A` (`8084e92c980adb418c63fad6d8dacb703c081dd3660fc4f4a22cd38fb69ea855`)
 - **Component:** Goose type page title
 - **Category:** page-title
 - **Classification:** wcag-failure
@@ -332,6 +353,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `goose-type-ghost-goose` Visually hidden, keyboard-focusable 'Ghost goose'
 
 - **Page:** [steps/goose-type/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-type/)
+- **Fingerprint:** `A11Y-OCC-28ADAEE9AE70` (`28adaee9ae70800edf03daa83bf35304bed8c1670effd7ce866a30b4ad007f53`)
+- **Pattern fingerprint:** `A11Y-PAT-1AC707DE6267` (`1ac707de62674235a6dd530e068b7a0e8e39bd320ac4bf4f224a2bc0b20158b2`)
 - **Component:** Goose type hidden paragraph
 - **Category:** focus-visible
 - **Classification:** wcag-failure
@@ -357,6 +380,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `goose-type-placeholder` Formatting hint only available as placeholder text
 
 - **Page:** [steps/goose-type/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-type/)
+- **Fingerprint:** `A11Y-OCC-04924335A48F` (`04924335a48f8c4c3006ba7fc693639a816cf09695545c7120b7b2dbabe0072d`)
+- **Pattern fingerprint:** `A11Y-PAT-3AE0F9E0D0F8` (`3ae0f9e0d0f8353567f64c818b2bbc5afa4d8c4b647152df9b7a147f3707e902`)
 - **Component:** Goose type input
 - **Category:** forms
 - **Classification:** best-practice
@@ -382,6 +407,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `check-hidden-change-text` Change links use incorrect visually hidden text
 
 - **Page:** [steps/check-your-answers/](https://mgifford.github.io/record-a-goose-sighting/steps/check-your-answers/)
+- **Fingerprint:** `A11Y-OCC-23ED8C772877` (`23ed8c772877fff4ca872c6e6b204437dbccd08b6ecf964b157779d9555bc077`)
+- **Pattern fingerprint:** `A11Y-PAT-A66D73F88586` (`a66d73f8858619c6a2c2db4ca00b8fc351abdc49ec218aa17ac9dfce825c6de2`)
 - **Component:** Check your answers change links
 - **Category:** content
 - **Classification:** best-practice
@@ -407,6 +434,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `check-heading-order` Heading level jumps from h1 to h3
 
 - **Page:** [steps/check-your-answers/](https://mgifford.github.io/record-a-goose-sighting/steps/check-your-answers/)
+- **Fingerprint:** `A11Y-OCC-A18D7F468FCD` (`a18d7f468fcdd49a97cd41a75cfa04d39d788dec6e2c2319c826abf0ad924ce8`)
+- **Pattern fingerprint:** `A11Y-PAT-32EF955322E9` (`32ef955322e9b9da8fa9ab4103dd10037b0ce1a307d52dd3bf7a5685bddef3c3`)
 - **Component:** Check your answers heading structure
 - **Category:** structure
 - **Classification:** wcag-failure
@@ -432,6 +461,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `end-uppercase-heading` All-caps confirmation heading
 
 - **Page:** [steps/end/](https://mgifford.github.io/record-a-goose-sighting/steps/end/)
+- **Fingerprint:** `A11Y-OCC-84C828B55E4C` (`84c828b55e4c6162628aed073febc17389d97fb0dbf00c9452db358bc8a28466`)
+- **Pattern fingerprint:** `A11Y-PAT-00EB0C3F4B50` (`00eb0c3f4b50135890ccde537a4a299ea2b6da54d7a820147022fffde7f3b49b`)
 - **Component:** Confirmation panel title
 - **Category:** content
 - **Classification:** best-practice
@@ -457,6 +488,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `end-justified-text` Justified paragraph
 
 - **Page:** [steps/end/](https://mgifford.github.io/record-a-goose-sighting/steps/end/)
+- **Fingerprint:** `A11Y-OCC-E1E062424535` (`e1e062424535785e13e1b7932539def9282a80c554e97d78165ad249744b6d7c`)
+- **Pattern fingerprint:** `A11Y-PAT-174B4903CB72` (`174b4903cb720d433c63efc84f1164f763f4524b0bd7907948470ddde9e06c97`)
 - **Component:** Confirmation page paragraph
 - **Category:** typography
 - **Classification:** best-practice
@@ -482,6 +515,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `end-gif-alt` Animated GIF has no alternative text
 
 - **Page:** [steps/end/](https://mgifford.github.io/record-a-goose-sighting/steps/end/)
+- **Fingerprint:** `A11Y-OCC-3F1C34BD2164` (`3f1c34bd2164d3c978dafc6059c7bc4e93d22c25045c2f1d73cfe9c9a5bde234`)
+- **Pattern fingerprint:** `A11Y-PAT-06907A56D85F` (`06907a56d85f2c4693e2c6096a838e2f6febedee787738d4e2a3b8c7cc9b1346`)
 - **Component:** Confirmation celebration image
 - **Category:** images
 - **Classification:** wcag-failure
@@ -507,6 +542,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `end-animation-control` Animation cannot be paused or stopped
 
 - **Page:** [steps/end/](https://mgifford.github.io/record-a-goose-sighting/steps/end/)
+- **Fingerprint:** `A11Y-OCC-D3DD658F2702` (`d3dd658f2702082c2747f8242bc842abbef5684a96a299d90a71da57a85601e8`)
+- **Pattern fingerprint:** `A11Y-PAT-38A0531C93F9` (`38a0531c93f90ebf934eb93702713510768481a737a3574efeb0156e55a3d392`)
 - **Component:** Confirmation celebration animation
 - **Category:** motion
 - **Classification:** wcag-failure
@@ -532,6 +569,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `start-image-filename-alt` Image alternative is a file name
 
 - **Page:** [steps/start/](https://mgifford.github.io/record-a-goose-sighting/steps/start/)
+- **Fingerprint:** `A11Y-OCC-5AC6B14EC38E` (`5ac6b14ec38e102851538298ebd1ab1ef861299a8a419b5afe9bb90807dcb390`)
+- **Pattern fingerprint:** `A11Y-PAT-62FE6438BC39` (`62fe6438bc39718e3b7dafdd69942abcd4025df62af0072f3bfeb3fb473b90dd`)
 - **Component:** Start page illustration
 - **Category:** images
 - **Classification:** wcag-failure
@@ -559,6 +598,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `react-button-initial` React: name absent initially
 
 - **Page:** [hedgehog/?state=initial](https://mgifford.github.io/record-a-goose-sighting/hedgehog/?state=initial)
+- **Fingerprint:** `A11Y-OCC-AD0F6D7CC299` (`ad0f6d7cc29913d2b0f035a86c3bf01889f753cabb7d0eb8f9634fe4684c0dd4`)
+- **Pattern fingerprint:** `A11Y-PAT-E479D39D95AE` (`e479d39d95aeef7848c38b08d7b15135e4f5b6a3683b8da43b64fe541c722939`)
 - **Fixture:** `react-button-initial`
 - **Component:** button
 - **Category:** accessible-name
@@ -586,6 +627,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `combobox-active-descendant-stale` Combobox active descendant points at a filtered-out option
 
 - **Page:** [lab/subtle/combobox/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/combobox/)
+- **Fingerprint:** `A11Y-OCC-A439C7EDF4EE` (`a439c7edf4ee20f7e48ccf72f28a2c627221d6007444e7c41ca631d9df239d6e`)
+- **Pattern fingerprint:** `A11Y-PAT-E2A5E54C56AF` (`e2a5e54c56af4eb9ee0feeef5c6da505bdefe47444738240f002682275b06f83`)
 - **Component:** Species combobox (variant A)
 - **Category:** aria-state
 - **Classification:** candidate-wcag-failure
@@ -613,6 +656,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `journey-conditional-question-unannounced` Conditional question appears without an announcement
 
 - **Page:** [kestrel/details.html?path=alpha](https://mgifford.github.io/record-a-goose-sighting/kestrel/details.html?path=alpha)
+- **Fingerprint:** `A11Y-OCC-BB62751B38CD` (`bb62751b38cd17740d7703d4b332236cee4249119bd95b6b3b493d45cc7abb3f`)
+- **Pattern fingerprint:** `A11Y-PAT-8918A6B7D434` (`8918a6b7d434ae5bc5662dabfda1fbefa96cdba23a765ed33b07bc24ea71f13e`)
 - **Component:** Access requirements conditional question
 - **Category:** journey
 - **Classification:** candidate-wcag-failure
@@ -640,6 +685,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `journey-progress-hidden-from-assistive-technology` Step indicator is hidden from assistive technology
 
 - **Page:** [kestrel/index.html?path=alpha](https://mgifford.github.io/record-a-goose-sighting/kestrel/index.html?path=alpha)
+- **Fingerprint:** `A11Y-OCC-BE948C036B89` (`be948c036b896e2dd4d788713a3672e4178792aba13c5d595298736f35b1563a`)
+- **Pattern fingerprint:** `A11Y-PAT-54701E0CFB61` (`54701e0cfb61cfcdbce811e25a9c17794fe61556ab6f9f79aec87238ec6776de`)
 - **Component:** Journey step indicator
 - **Category:** journey
 - **Classification:** candidate-wcag-failure
@@ -667,6 +714,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `journey-state-lost-on-back` Selected session is lost when the journey is revisited
 
 - **Page:** [kestrel/index.html?path=alpha](https://mgifford.github.io/record-a-goose-sighting/kestrel/index.html?path=alpha)
+- **Fingerprint:** `A11Y-OCC-47363EF71381` (`47363ef71381acc75fdb517f9b78f0c85495dfd55f46b9f968c783b814ef7869`)
+- **Pattern fingerprint:** `A11Y-PAT-CD81327E56C3` (`cd81327e56c3a1e4b1869c8dca7e31b1356c6190794b4017b7159fc448f88657`)
 - **Component:** Session selection and journey state
 - **Category:** journey
 - **Classification:** usability-concern
@@ -694,6 +743,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `table-column-headers-not-marked-up` Column headings are styled cells rather than header cells
 
 - **Page:** [lab/subtle/tables/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/tables/)
+- **Fingerprint:** `A11Y-OCC-642C4A7E9B8D` (`642c4a7e9b8d4b0794da6700c7b84248ceff49cf1843aa5f554fdae2a990ec53`)
+- **Pattern fingerprint:** `A11Y-PAT-605F035F676D` (`605f035f676d57afad61269c1002e85539bcba36d6d226bf310907073ce95e87`)
 - **Component:** Attendance table (variant A)
 - **Category:** tables
 - **Classification:** candidate-wcag-failure
@@ -721,6 +772,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `table-sort-state-stale` Sort control changes row order but never updates aria-sort
 
 - **Page:** [lab/subtle/tables/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/tables/)
+- **Fingerprint:** `A11Y-OCC-EBFF04DB11D8` (`ebff04db11d86d18b096732b7f3e9867a458f3e57c697d07445dee83b8924182`)
+- **Pattern fingerprint:** `A11Y-PAT-58B1AD94097B` (`58b1ad94097bf7b7f42887d4ec4e8103ac00aec35eb41dd0e81d42f198b88806`)
 - **Component:** Recent sightings sort header (variant A)
 - **Category:** tables
 - **Classification:** candidate-wcag-failure
@@ -748,6 +801,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `tabs-all-in-tab-order` Every tab is in the tab order
 
 - **Page:** [lab/subtle/tabs/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/tabs/)
+- **Fingerprint:** `A11Y-OCC-7C525419D267` (`7c525419d267709c21d83f085d1cf082c9ef0c6a1056edda75563cea4b18bf77`)
+- **Pattern fingerprint:** `A11Y-PAT-AA4DD1D01212` (`aa4dd1d012123d1a4c0fa30f602befab5d906d35f03af0bec8f603ef8c8a5e91`)
 - **Component:** Observation record tabs (variant A)
 - **Category:** keyboard
 - **Classification:** best-practice
@@ -775,6 +830,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `tabs-arrow-navigation-missing` Tab set ignores the arrow keys
 
 - **Page:** [lab/subtle/tabs/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/tabs/)
+- **Fingerprint:** `A11Y-OCC-399749797758` (`39974979775827c2777b212852f613fe011003f986f889603f74c86cdde5da1e`)
+- **Pattern fingerprint:** `A11Y-PAT-98C4959DF2BD` (`98c4959df2bdc1cc4a7d95424ffe57e05a3cf76eefff096b66ed9863024aa944`)
 - **Component:** Observation record tabs (variant A)
 - **Category:** keyboard
 - **Classification:** best-practice
@@ -804,6 +861,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `busy-state-not-cleared` Busy state is set and never cleared
 
 - **Page:** [lab/subtle/status/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/status/)
+- **Fingerprint:** `A11Y-OCC-8C9894D9093C` (`8c9894d9093ca5a1fea64f07737379b917d8a3a02353bf55ea8fbe62ecd45b00`)
+- **Pattern fingerprint:** `A11Y-PAT-AC80B14082D1` (`ac80b14082d1af32a2aaf386ab4b4e074c4e7fed8ab31501e9581949430d1cbc`)
 - **Component:** Availability result region (variant A)
 - **Category:** dynamic-content
 - **Classification:** candidate-wcag-failure
@@ -831,6 +890,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `correlation-multi-rule-button-name` One target: missing button name
 
 - **Page:** [lab/correlation/multiple-rules-one-target/](https://mgifford.github.io/record-a-goose-sighting/lab/correlation/multiple-rules-one-target/)
+- **Fingerprint:** `A11Y-OCC-62AD77655C9D` (`62ad77655c9d0c47525b196a042577e1ecac5e7cbf4aecb2dae5b5d3c803ee2d`)
+- **Pattern fingerprint:** `A11Y-PAT-A28A227C54C0` (`a28a227c54c0d801673637b550252fbe25893287a5a0553129c39524f5ec4f66`)
 - **Fixture:** `correlation-multi-rule-button-name`
 - **Component:** button
 - **Category:** accessible-name
@@ -856,6 +917,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `correlation-multi-rule-role-value` One target: invalid role value
 
 - **Page:** [lab/correlation/multiple-rules-one-target/](https://mgifford.github.io/record-a-goose-sighting/lab/correlation/multiple-rules-one-target/)
+- **Fingerprint:** `A11Y-OCC-80C09B948F5B` (`80c09b948f5b3b9aa142be3f46ef14e6556f8f1d8578f7e1340680fee0b7b507`)
+- **Pattern fingerprint:** `A11Y-PAT-954F677D59DC` (`954f677d59dcf3980133bcb66f48064758a5ec463076661be90b59b1354bf503`)
 - **Fixture:** `correlation-multi-rule-role-value`
 - **Component:** element with a role attribute
 - **Category:** aria-validity
@@ -881,6 +944,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `correlation-repeated-unnamed-a` Repeated controls: first unnamed button
 
 - **Page:** [lab/correlation/repeated-controls/](https://mgifford.github.io/record-a-goose-sighting/lab/correlation/repeated-controls/)
+- **Fingerprint:** `A11Y-OCC-96F9A85607AE` (`96f9a85607ae86afb816c1ffed0ea3bc2edf1fe7c2792174722709917c741bba`)
+- **Pattern fingerprint:** `A11Y-PAT-48837E6DBC23` (`48837e6dbc2359f679ddd65a5faa1ad7086d7005ea39836118588736727fdff5`)
 - **Fixture:** `correlation-repeated-unnamed-a`
 - **Component:** button
 - **Category:** accessible-name
@@ -906,6 +971,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `correlation-repeated-unnamed-b` Repeated controls: second unnamed button
 
 - **Page:** [lab/correlation/repeated-controls/](https://mgifford.github.io/record-a-goose-sighting/lab/correlation/repeated-controls/)
+- **Fingerprint:** `A11Y-OCC-B8CA6CDE7DBD` (`b8ca6cde7dbd3c2f9b70cedf966ddd24429597b787c66ca9ad3842339594912c`)
+- **Pattern fingerprint:** `A11Y-PAT-A3E5286D31DB` (`a3e5286d31dbb46d77c2b4837a3361f8e0110944d62667f1c0c312ea0dc478d1`)
 - **Fixture:** `correlation-repeated-unnamed-b`
 - **Component:** button
 - **Category:** accessible-name
@@ -931,6 +998,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `correlation-repeated-unnamed-c` Repeated controls: third unnamed button
 
 - **Page:** [lab/correlation/repeated-controls/](https://mgifford.github.io/record-a-goose-sighting/lab/correlation/repeated-controls/)
+- **Fingerprint:** `A11Y-OCC-767FD8A8B36D` (`767fd8a8b36d7eacf1f171f172c44a5206bf3abbbdeb7954bef5685ed7380c4a`)
+- **Pattern fingerprint:** `A11Y-PAT-666AF6F76EC6` (`666af6f76ec670662575e5700915240c554f66ee5b31abae8bd1ff345a87ca61`)
 - **Fixture:** `correlation-repeated-unnamed-c`
 - **Component:** button
 - **Category:** accessible-name
@@ -956,6 +1025,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `correlation-single-image` Single image with no alternative
 
 - **Page:** [lab/correlation/single-image/](https://mgifford.github.io/record-a-goose-sighting/lab/correlation/single-image/)
+- **Fingerprint:** `A11Y-OCC-0C481BB3C4A6` (`0c481bb3c4a64a8020ecf475bc417c10733a7ccdd6d730ce0573b32b73269dce`)
+- **Pattern fingerprint:** `A11Y-PAT-7DE3ECCD868F` (`7de3eccd868f5dd5a74ee860eeab3acbe577c1704aeb171587d2fda10d35822f`)
 - **Fixture:** `correlation-single-image`
 - **Component:** image
 - **Category:** image-alternative
@@ -981,6 +1052,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `correlation-two-images-a` Two images: first missing alternative
 
 - **Page:** [lab/correlation/two-images/](https://mgifford.github.io/record-a-goose-sighting/lab/correlation/two-images/)
+- **Fingerprint:** `A11Y-OCC-79A9A2EECF34` (`79a9a2eecf34da7fd70928deed02340e126e8e52f849eae058929de923718f76`)
+- **Pattern fingerprint:** `A11Y-PAT-9BD1E1A45317` (`9bd1e1a453175e1f7553bd8749a47a01c558b28de4289094875d1c01f3f09b64`)
 - **Fixture:** `correlation-two-images-a`
 - **Component:** image
 - **Category:** image-alternative
@@ -1006,6 +1079,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `correlation-two-images-b` Two images: second missing alternative
 
 - **Page:** [lab/correlation/two-images/](https://mgifford.github.io/record-a-goose-sighting/lab/correlation/two-images/)
+- **Fingerprint:** `A11Y-OCC-9B9B3A4EE4F5` (`9b9b3a4ee4f507ced0e0028553df4a6e65032b03c5bf9e74df7875193b4f3dfb`)
+- **Pattern fingerprint:** `A11Y-PAT-C43A1C912825` (`c43a1c912825d78186fe910ac70ffb83a07357d7130ad97c3083f073b3491af2`)
 - **Fixture:** `correlation-two-images-b`
 - **Component:** image
 - **Category:** image-alternative
@@ -1031,6 +1106,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `dark-theme-hint-contrast-in-shadow-root` Saved hint fails contrast in the shadow-root dark theme
 
 - **Page:** [lab/preferences/web-component/](https://mgifford.github.io/record-a-goose-sighting/lab/preferences/web-component/)
+- **Fingerprint:** `A11Y-OCC-6A1D16674396` (`6a1d16674396f67d9d9e3e60e637bc6fbaa24c3c49d5e184de39a367123d114d`)
+- **Pattern fingerprint:** `A11Y-PAT-5F1AD4845C84` (`5f1ad4845c842a26c15befa66f69d677359f61fe40e4ef1e34f3a2ccbd27c5dd`)
 - **Component:** Wetland recording display preferences (shadow-root saved hint)
 - **Category:** preferences
 - **Classification:** candidate-wcag-failure
@@ -1058,6 +1135,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `dark-theme-link-contrast-fails` Saved-settings link fails text contrast in the dark theme
 
 - **Page:** [lab/preferences/display-settings/](https://mgifford.github.io/record-a-goose-sighting/lab/preferences/display-settings/)
+- **Fingerprint:** `A11Y-OCC-E678EEA9CD7A` (`e678eea9cd7a6b2b5247f8d96f404ca66789b54a8c00efda3d9df0ae62204390`)
+- **Pattern fingerprint:** `A11Y-PAT-D72DB081C2AE` (`d72db081c2aecba96f58e52d8f8f58e3f2c54e7b383a3c4703ed85efcfa0ff7c`)
 - **Component:** Garden recording display settings (saved-settings hint)
 - **Category:** preferences
 - **Classification:** candidate-wcag-failure
@@ -1085,6 +1164,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `disclosure-expanded-state-stale` Disclosure reports a collapsed state while the panel is open
 
 - **Page:** [lab/subtle/aria-state/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/aria-state/)
+- **Fingerprint:** `A11Y-OCC-26197AF15A72` (`26197af15a72f53d83d1ceb4acdefe82c1edf1ef97742a624bf56f645604d0da`)
+- **Pattern fingerprint:** `A11Y-PAT-91577CC6D886` (`91577cc6d886dc5495973272756ec481b066fd678041406d33f7032bc8aae0a4`)
 - **Component:** Filter disclosure button (variant A)
 - **Category:** aria-state
 - **Classification:** candidate-wcag-failure
@@ -1112,6 +1193,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `error-focus-not-moved-to-summary` Focus stays on the submit button after validation fails
 
 - **Page:** [lab/subtle/errors/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/errors/)
+- **Fingerprint:** `A11Y-OCC-1A3D3FFB2FB8` (`1a3d3ffb2fb8c295ef4fbd6886bbeb04ff48e1124375da2693e2381c2d7864c6`)
+- **Pattern fingerprint:** `A11Y-PAT-3C6D05AF2EB2` (`3c6d05af2eb2d045e053fbb6644885694ebd70ae81cd90d1e4404160a731e959`)
 - **Component:** Error summary focus (variant A)
 - **Category:** focus-management
 - **Classification:** best-practice
@@ -1139,6 +1222,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `error-not-associated-with-field` Visible error is not associated with the field
 
 - **Page:** [lab/subtle/errors/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/errors/)
+- **Fingerprint:** `A11Y-OCC-1D82537BCC6B` (`1d82537bcc6ba612bdc0cf3a0f3cb8ca8c7b7cc13d5bb08a59f9d431ace6c922`)
+- **Pattern fingerprint:** `A11Y-PAT-451D65811D15` (`451d65811d159e1a1355bbcf7c07f69fd93accad2782c63d76da4d8ea195ece3`)
 - **Component:** Observation date field (variant A)
 - **Category:** forms
 - **Classification:** candidate-wcag-failure
@@ -1166,6 +1251,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `error-summary-link-broken` Error summary links to an element that does not exist
 
 - **Page:** [lab/subtle/errors/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/errors/)
+- **Fingerprint:** `A11Y-OCC-6C85514638AC` (`6c85514638ac2eecf82c115ab3966fbfd6c2cd25138a8c41ab2bf586e829c15f`)
+- **Pattern fingerprint:** `A11Y-PAT-246916B60A8F` (`246916b60a8ff6cfb34875f2daeda9afebf07ac17834d423e75ca78511f1d555`)
 - **Component:** Error summary link (variant A)
 - **Category:** forms
 - **Classification:** usability-concern
@@ -1192,6 +1279,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `field-unnamed` Form field without an accessible name
 
 - **Page:** [lab/names/field-unnamed/](https://mgifford.github.io/record-a-goose-sighting/lab/names/field-unnamed/)
+- **Fingerprint:** `A11Y-OCC-B9AE581EFAA9` (`b9ae581efaa9a27ad032feecd515b335fd7706920adb38e62b34e3db58969225`)
+- **Pattern fingerprint:** `A11Y-PAT-6639742ECC96` (`6639742ecc96fe17c7716e5d8f62b482368ced9ce176f6883a1e670c1c7ba976`)
 - **Fixture:** `field-unnamed`
 - **Component:** form field
 - **Category:** accessible-name
@@ -1217,6 +1306,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `focus-lost-after-item-removal` Focus returns to the document after removing the focused item
 
 - **Page:** [lab/subtle/focus-removal/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/focus-removal/)
+- **Fingerprint:** `A11Y-OCC-836449E6414E` (`836449e6414e3baf730c18491653cf67675da247bb7f6fac0e714a8306fea5bb`)
+- **Pattern fingerprint:** `A11Y-PAT-9CB3698A9B84` (`9cb3698a9b848d8f2b40c1aed5e2b833f280a02c9dc8821aae2968d4767d8cf3`)
 - **Component:** Selected attendees list (variant A)
 - **Category:** focus-management
 - **Classification:** candidate-wcag-failure
@@ -1244,6 +1335,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `frame-nested-target` Nested frame: unnamed button
 
 - **Page:** [lab/frames/nested-frame/](https://mgifford.github.io/record-a-goose-sighting/lab/frames/nested-frame/)
+- **Fingerprint:** `A11Y-OCC-2284AE8F38A6` (`2284ae8f38a682f0f6dd631861b5dbf298753adbd1cb72093c5f19d7a18922a9`)
+- **Pattern fingerprint:** `A11Y-PAT-CFE331AE4753` (`cfe331ae4753c589c0918bb6331652c6951ddfd28da1fe2767123731cfba0f68`)
 - **Fixture:** `frame-nested-target`
 - **Component:** button
 - **Category:** accessible-name
@@ -1269,6 +1362,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `frame-single-target` Single frame: unnamed button
 
 - **Page:** [lab/frames/single-frame/](https://mgifford.github.io/record-a-goose-sighting/lab/frames/single-frame/)
+- **Fingerprint:** `A11Y-OCC-F9884D8EE2DF` (`f9884d8ee2df394322a0ff7d0f2059d88a763bf38c9b4c1046b5280e3a3020be`)
+- **Pattern fingerprint:** `A11Y-PAT-189AE4D948E7` (`189ae4d948e787bfb461d8691f08d8638bc8c73ac03f726d7a2ea6b3e17a0853`)
 - **Fixture:** `frame-single-target`
 - **Component:** button
 - **Category:** accessible-name
@@ -1294,6 +1389,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `frame-two-first` Two frames: first unnamed button
 
 - **Page:** [lab/frames/two-frames/](https://mgifford.github.io/record-a-goose-sighting/lab/frames/two-frames/)
+- **Fingerprint:** `A11Y-OCC-8D32808471E4` (`8d32808471e473ecc295321aa78a0f8596934f9d817e26b1b6d3bca205c62cf5`)
+- **Pattern fingerprint:** `A11Y-PAT-5A3F82DF23DF` (`5a3f82df23dfe9a82d631fb8dee00bd76ad1f65d3ef5a2b91e5773530ef96ad4`)
 - **Fixture:** `frame-two-first`
 - **Component:** button
 - **Category:** accessible-name
@@ -1319,6 +1416,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `frame-two-second` Two frames: second unnamed button
 
 - **Page:** [lab/frames/two-frames/](https://mgifford.github.io/record-a-goose-sighting/lab/frames/two-frames/)
+- **Fingerprint:** `A11Y-OCC-E5586155CD61` (`e5586155cd612148c6a345735acc54059b8e0926a89dd90cc2a0633737272144`)
+- **Pattern fingerprint:** `A11Y-PAT-775FBA75291E` (`775fba75291ee11bbb391007060248859718a62cb131431cfea201076a738b7c`)
 - **Fixture:** `frame-two-second`
 - **Component:** button
 - **Category:** accessible-name
@@ -1344,6 +1443,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `grid-row-count-stale` Grid row count is not updated when the full list opens
 
 - **Page:** [lab/subtle/grid/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/grid/)
+- **Fingerprint:** `A11Y-OCC-F56739B6FCA8` (`f56739b6fca87fa73ae3ee03a26cb28424eda4351446d0239fe0e38ccdcf69b4`)
+- **Pattern fingerprint:** `A11Y-PAT-E0C6ADAA8C00` (`e0c6adaa8c00152030abf0992f3617d30d7b89839898b1d19bcd63224ced3872`)
 - **Component:** Verified observations grid (variant A)
 - **Category:** tables
 - **Classification:** candidate-wcag-failure
@@ -1371,6 +1472,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `hint-hidden-from-accessibility-tree` Field hint is hidden from the accessibility tree
 
 - **Page:** [lab/subtle/reading/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/reading/)
+- **Fingerprint:** `A11Y-OCC-F5C86511FB3D` (`f5c86511fb3d21d1fe46377677aa1e01669235ecfc5a6421843370349b32cf85`)
+- **Pattern fingerprint:** `A11Y-PAT-3EFF600ECE43` (`3eff600ece4399ac91195a369cfa1804167c2843cff9c6ee148385bcf285ef19`)
 - **Component:** Reference code field (variant A)
 - **Category:** forms
 - **Classification:** candidate-wcag-failure
@@ -1398,6 +1501,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `html-button-unnamed` Button without an accessible name
 
 - **Page:** [lab/names/button-unnamed/](https://mgifford.github.io/record-a-goose-sighting/lab/names/button-unnamed/)
+- **Fingerprint:** `A11Y-OCC-139466E42CE0` (`139466e42ce071b02a532685c25435831120a446674af362df7e1f3916f0fce9`)
+- **Pattern fingerprint:** `A11Y-PAT-E479D39D95AE` (`e479d39d95aeef7848c38b08d7b15135e4f5b6a3683b8da43b64fe541c722939`)
 - **Fixture:** `html-button-unnamed`
 - **Component:** button
 - **Category:** accessible-name
@@ -1423,6 +1528,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `html-invalid-role` Invalid ARIA role
 
 - **Page:** [lab/aria/role-invalid/](https://mgifford.github.io/record-a-goose-sighting/lab/aria/role-invalid/)
+- **Fingerprint:** `A11Y-OCC-E655B2829FD5` (`e655b2829fd52fc5eafc4bc80975222cc66809d415c89381951b2493180a2f9a`)
+- **Pattern fingerprint:** `A11Y-PAT-D52AEF72CC33` (`d52aef72cc33bb1ff1be0816a90bd478365a731e597ef7b0feb17166d3bb2d13`)
 - **Fixture:** `html-invalid-role`
 - **Component:** element with a role attribute
 - **Category:** aria-validity
@@ -1448,6 +1555,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `interaction-reveal-target` Disclosure reveals an unnamed button
 
 - **Page:** [lab/interaction/reveal-target/](https://mgifford.github.io/record-a-goose-sighting/lab/interaction/reveal-target/)
+- **Fingerprint:** `A11Y-OCC-44C16F7C59CA` (`44c16f7c59cac04a5bb7b8f249827c7d20f2b78b53ce2d2badff7502dcec5cd5`)
+- **Pattern fingerprint:** `A11Y-PAT-A28A227C54C0` (`a28a227c54c0d801673637b550252fbe25893287a5a0553129c39524f5ec4f66`)
 - **Fixture:** `interaction-reveal-target`
 - **Component:** button
 - **Category:** accessible-name
@@ -1473,6 +1582,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `link-unnamed` Link without an accessible name
 
 - **Page:** [lab/names/link-unnamed/](https://mgifford.github.io/record-a-goose-sighting/lab/names/link-unnamed/)
+- **Fingerprint:** `A11Y-OCC-FEF3630B97A2` (`fef3630b97a2ff9e13c166033180807daea6cbf5d9a70361384fc66e0db5c10b`)
+- **Pattern fingerprint:** `A11Y-PAT-4846BF8E360D` (`4846bf8e360da138271dc016fff77e5a628532eb88bde2781c276654614ae95e`)
 - **Fixture:** `link-unnamed`
 - **Component:** link
 - **Category:** accessible-name
@@ -1498,6 +1609,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `name-contradicts-visible-label` Accessible name contradicts the visible button label
 
 - **Page:** [lab/subtle/names/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/names/)
+- **Fingerprint:** `A11Y-OCC-666C29F0CF99` (`666c29f0cf99afbf7405a5397211f8185cd7b39323b6251c190e12704c362e15`)
+- **Pattern fingerprint:** `A11Y-PAT-D641D58A1415` (`d641d58a1415e190eccaed2de0951e49b876e355ad9a7ddd4cf3f6015fd2613a`)
 - **Component:** Observation delete button (variant A)
 - **Category:** accessible-name
 - **Classification:** candidate-wcag-failure
@@ -1525,6 +1638,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `passage-language-not-identified` French passage has no language identification
 
 - **Page:** [lab/subtle/language/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/language/)
+- **Fingerprint:** `A11Y-OCC-9FBF6DEB7B36` (`9fbf6deb7b36274b8973a909281440ae20598fa357c08e44c533d1ede93427b6`)
+- **Pattern fingerprint:** `A11Y-PAT-65EC2AEAFCF2` (`65ec2aeafcf2fafbb5db07dc55ee592938ad67be0fb7984436c87a2aac3fe91e`)
 - **Component:** Bilingual field notice (variant A)
 - **Category:** language
 - **Classification:** candidate-wcag-failure
@@ -1552,6 +1667,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `preference-control-name-contradicts-label` Preference reset button's accessible name contradicts its visible label
 
 - **Page:** [lab/preferences/web-component/](https://mgifford.github.io/record-a-goose-sighting/lab/preferences/web-component/)
+- **Fingerprint:** `A11Y-OCC-FA86988BE19B` (`fa86988be19bebc862ee41e36fa241717003623c8ee53ecb182612eb6a9a523d`)
+- **Pattern fingerprint:** `A11Y-PAT-0068A0B0B5CE` (`0068a0b0b5ceed5e6c8e81eec730a4a56c989a5ae54c92d56ae32de37922afb6`)
 - **Component:** Wetland recording display preferences (Web Component reset button)
 - **Category:** preferences
 - **Classification:** candidate-wcag-failure
@@ -1579,6 +1696,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `reduced-motion-carousel-keeps-advancing` Reduce motion setting leaves the auto-advancing carousel running
 
 - **Page:** [lab/preferences/motion/](https://mgifford.github.io/record-a-goose-sighting/lab/preferences/motion/)
+- **Fingerprint:** `A11Y-OCC-46E8C7660E7F` (`46e8c7660e7fea9275ca89c46c3025dbc64efcab0ccdef69afbeeda8a1a40d11`)
+- **Pattern fingerprint:** `A11Y-PAT-9527A2F3E44E` (`9527a2f3e44e353919096c56eada72517e912798cfc6f8344216e3ebdedb71ab`)
 - **Component:** Kingfisher watch motion settings (Latest sightings carousel)
 - **Category:** preferences
 - **Classification:** candidate-wcag-failure
@@ -1606,6 +1725,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `required-field-not-identified` Required field is not identified programmatically
 
 - **Page:** [lab/subtle/errors/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/errors/)
+- **Fingerprint:** `A11Y-OCC-6C05FD32C98F` (`6c05fd32c98f0d4c62bacf86d399ca1aa8e8acf5e8309d5c2f1accb2fabcbc7b`)
+- **Pattern fingerprint:** `A11Y-PAT-0C8F5C8B278B` (`0c8f5c8b278bb17c077576f681d31bd057ec85d3b5796d9d3718f60fe70b9707`)
 - **Component:** Observation date field (variant A)
 - **Category:** forms
 - **Classification:** candidate-wcag-failure
@@ -1633,6 +1754,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `responsive-table-column-headers-hidden` Stacked table loses its column headers at narrow widths
 
 - **Page:** [lab/subtle/responsive-table/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/responsive-table/)
+- **Fingerprint:** `A11Y-OCC-C99FF2DBB91B` (`c99ff2dbb91b413bcc124805b17cac642d402cf0f77038224321889627818c6d`)
+- **Pattern fingerprint:** `A11Y-PAT-605F035F676D` (`605f035f676d57afad61269c1002e85539bcba36d6d226bf310907073ce95e87`)
 - **Component:** Attendance table (variant A)
 - **Category:** responsive
 - **Classification:** candidate-wcag-failure
@@ -1660,6 +1783,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `spa-route-change-not-announced` Client-side route change is not announced
 
 - **Page:** [lab/subtle/spa/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/spa/)
+- **Fingerprint:** `A11Y-OCC-17C908C70BAE` (`17c908c70baea0399d6c9ed83e82a794e4354a6bc5a70904660704346b4c19b7`)
+- **Pattern fingerprint:** `A11Y-PAT-F83EDA1DD1D1` (`f83eda1dd1d1872402eca53ac3d2d7e9104992b3fcad74ef0af24c6035508d07`)
 - **Component:** Records view navigation (variant A)
 - **Category:** dynamic-content
 - **Classification:** candidate-wcag-failure
@@ -1687,6 +1812,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `spa-route-title-not-updated` Client-side route change leaves the page title unchanged
 
 - **Page:** [lab/subtle/spa/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/spa/)
+- **Fingerprint:** `A11Y-OCC-3A673D86AE11` (`3a673d86ae11ed9a8765a339f13a9dd5172669b6bfe59f2dd78770a99fea6954`)
+- **Pattern fingerprint:** `A11Y-PAT-0CF38D24D878` (`0cf38d24d878cb5099d58148ddb1ce9261bb816fdbb15eae68a8d9504725a463`)
 - **Component:** Records view navigation (variant A)
 - **Category:** page-title
 - **Classification:** candidate-wcag-failure
@@ -1714,6 +1841,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `status-message-not-announced` Saved confirmation appears without a status role
 
 - **Page:** [lab/subtle/status/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/status/)
+- **Fingerprint:** `A11Y-OCC-B4D51D46CC64` (`b4d51d46cc64952580cdebcf8a9d68526f8e8088fec0ae81abac866b07de0dd4`)
+- **Pattern fingerprint:** `A11Y-PAT-8A2C742AB025` (`8a2c742ab025a652af2df7cc1dbcd2e7e5cd50eaf364e4168a622c9d85b3ef89`)
 - **Component:** Draft save confirmation (variant A)
 - **Category:** dynamic-content
 - **Classification:** candidate-wcag-failure
@@ -1741,6 +1870,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `switch-pointer-only` Custom switch responds only to pointer input
 
 - **Page:** [lab/subtle/keyboard-toggle/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/keyboard-toggle/)
+- **Fingerprint:** `A11Y-OCC-2C4C9DA406D4` (`2c4c9da406d4152d3d4b9afe035f6ae7b7a0e917dda9e1b5972bd5a32419063b`)
+- **Pattern fingerprint:** `A11Y-PAT-39B58527B32E` (`39b58527b32e9d3649075641be06965ff15bce3fc16fc11135866cb3ef2bfab6`)
 - **Component:** Morning alert switch (variant A)
 - **Category:** keyboard
 - **Classification:** candidate-wcag-failure
@@ -1768,6 +1899,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `system-scheme-resolved-once-in-shadow-root` Shadow-root component resolves the system scheme once and stops following it
 
 - **Page:** [lab/preferences/web-component/](https://mgifford.github.io/record-a-goose-sighting/lab/preferences/web-component/)
+- **Fingerprint:** `A11Y-OCC-B85D3FD47196` (`b85d3fd471960867242241ca1a1af9913a76bfffeeaab35a4401c8f531d1f1aa`)
+- **Pattern fingerprint:** `A11Y-PAT-B6C2066E2148` (`b6c2066e21489ca7399807024558b35633f72aeb1c7ec89a21e1593ec282d2ec`)
 - **Component:** Wetland recording display preferences (Web Component System theme)
 - **Category:** preferences
 - **Classification:** usability-concern
@@ -1795,6 +1928,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `text-size-preset-truncates-theme-label` Extra large text preset truncates theme labels
 
 - **Page:** [lab/preferences/display-settings/](https://mgifford.github.io/record-a-goose-sighting/lab/preferences/display-settings/)
+- **Fingerprint:** `A11Y-OCC-43070BB5F4E2` (`43070bb5f4e29e7312a8ff864b54c906cc79f8a92f69fc380598d0838298a0dc`)
+- **Pattern fingerprint:** `A11Y-PAT-31211C710B90` (`31211c710b900e0891f96c315504ee402bd84f80b60d210d0328b405d66b1a3d`)
 - **Component:** Garden recording display settings (theme radio labels)
 - **Category:** preferences
 - **Classification:** candidate-wcag-failure
@@ -1822,6 +1957,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `theme-ignores-system-colour-scheme` Page ignores the system dark colour scheme
 
 - **Page:** [lab/preferences/display-settings/](https://mgifford.github.io/record-a-goose-sighting/lab/preferences/display-settings/)
+- **Fingerprint:** `A11Y-OCC-8A6C9BAE8C24` (`8a6c9bae8c24553546ffb6a79f2608f36a8de430e012d7769827000a2d0ff774`)
+- **Pattern fingerprint:** `A11Y-PAT-D097C6B60552` (`d097c6b60552359cbeebb5c778ce320082d0dff0905e31c17e7fff838a56e907`)
 - **Component:** Garden recording display settings (colour theme)
 - **Category:** preferences
 - **Classification:** best-practice
@@ -1849,6 +1986,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `visual-heading-not-semantic` Visually styled heading is absent from the heading list
 
 - **Page:** [lab/subtle/reading/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/reading/)
+- **Fingerprint:** `A11Y-OCC-101065FC9832` (`101065fc9832ff296a9553e3541fe86d521c2cc859b5e307dd700ed8c4dc9027`)
+- **Pattern fingerprint:** `A11Y-PAT-804A0FC120D9` (`804a0fc120d91d1607ed269ab268541acec865b6cee0b09156312cb6be27729a`)
 - **Component:** What happens next section title (variant A)
 - **Category:** structure
 - **Classification:** candidate-wcag-failure
@@ -1878,6 +2017,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `paca-invalid-closed` Paca: closed shadow root (exploratory)
 
 - **Page:** [paca/?role=invalid&shadow=closed](https://mgifford.github.io/record-a-goose-sighting/paca/?role=invalid&shadow=closed)
+- **Fingerprint:** `A11Y-OCC-6DC44E180F16` (`6dc44e180f16799cb268b62fe32d06b316bfe72687010cbe7f2b73a4458251b3`)
+- **Pattern fingerprint:** `A11Y-PAT-7753A3F2B93C` (`7753a3f2b93c8be9fb4cac9acf3d12a2fef7bc25def7cccfe323bdd8a9c0416b`)
 - **Fixture:** `paca-invalid-closed`
 - **Component:** element with a role attribute
 - **Category:** aria-validity
@@ -1904,6 +2045,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `paca-invalid-open` Paca: invalid role in an open shadow root
 
 - **Page:** [paca/?role=invalid&shadow=open](https://mgifford.github.io/record-a-goose-sighting/paca/?role=invalid&shadow=open)
+- **Fingerprint:** `A11Y-OCC-589445AD5D49` (`589445ad5d495b6f8b9613e26b405d38c62f92a51a7321d816050783d7b08453`)
+- **Pattern fingerprint:** `A11Y-PAT-F1FE6252FC70` (`f1fe6252fc7005503ff2a411d1b46c77e59f1536cff1a265051ca01be6aad892`)
 - **Fixture:** `paca-invalid-open`
 - **Component:** element with a role attribute
 - **Category:** aria-validity
@@ -1931,6 +2074,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 ### `vue-button-initial` Vue: name absent initially
 
 - **Page:** [wombat/?state=initial](https://mgifford.github.io/record-a-goose-sighting/wombat/?state=initial)
+- **Fingerprint:** `A11Y-OCC-5F739ADE5DC4` (`5f739ade5dc41fa709fa0eb9218a22e45286caf66d2eb8525deab14e52e59b0d`)
+- **Pattern fingerprint:** `A11Y-PAT-E479D39D95AE` (`e479d39d95aeef7848c38b08d7b15135e4f5b6a3683b8da43b64fe541c722939`)
 - **Fixture:** `vue-button-initial`
 - **Component:** button
 - **Category:** accessible-name

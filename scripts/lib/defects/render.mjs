@@ -142,6 +142,13 @@ function csvStep (step) {
 export function renderCsv (registry, { siteUrl = normalizeSiteUrl() } = {}) {
   const header = [
     'id',
+    'fingerprint',
+    'fingerprint_value',
+    'pattern_fingerprint',
+    'pattern_fingerprint_value',
+    'fingerprint_rule',
+    'fingerprint_locator',
+    'fingerprint_location',
     'answer_key_number',
     'aliases',
     'title',
@@ -182,6 +189,13 @@ export function renderCsv (registry, { siteUrl = normalizeSiteUrl() } = {}) {
 
     return [
       defect.id,
+      defect.fingerprint?.displayId ?? '',
+      defect.fingerprint?.value ?? '',
+      defect.fingerprint?.pattern.displayId ?? '',
+      defect.fingerprint?.pattern.value ?? '',
+      defect.fingerprint ? `${defect.fingerprint.pattern.input.rule.namespace}:${defect.fingerprint.pattern.input.rule.id}` : '',
+      defect.fingerprint ? `${defect.fingerprint.pattern.input.locator.type}:${defect.fingerprint.pattern.input.locator.value}` : '',
+      defect.fingerprint ? `${defect.fingerprint.location.scope}:${defect.fingerprint.location.key}` : '',
       answerKeyNumber(defect) ?? '',
       defect.aliases.join('; '),
       defect.title,
@@ -267,6 +281,10 @@ export function renderMarkdown (registry, { siteUrl = normalizeSiteUrl() } = {})
       lines.push(`### ${code(defect.id)} ${escapeMarkdown(defect.title)}`)
       lines.push('')
       lines.push(`- **Page:** [${escapeMarkdown(defect.url)}](${defectUrl(defect, siteUrl)})`)
+      if (defect.fingerprint) {
+        lines.push(`- **Fingerprint:** ${code(defect.fingerprint.displayId)} (${code(defect.fingerprint.value)})`)
+        lines.push(`- **Pattern fingerprint:** ${code(defect.fingerprint.pattern.displayId)} (${code(defect.fingerprint.pattern.value)})`)
+      }
       if (defect.fixtureId) lines.push(`- **Fixture:** ${code(defect.fixtureId)}`)
       if (defect.component) lines.push(`- **Component:** ${escapeMarkdown(defect.component)}`)
       lines.push(`- **Category:** ${escapeMarkdown(defect.category)}`)
@@ -425,6 +443,7 @@ function optionList (values, label) {
 function card (defect, base) {
   const url = `${base}${defect.url}`
   const answerKey = answerKeyNumber(defect)
+  const fingerprint = defect.fingerprint
   const controls = defect.controlFixtureId
     ? `<a href="#defect-${escapeHtml(defect.controlFixtureId)}">${escapeHtml(defect.controlFixtureId)}</a>`
     : (defect.relatedElements.filter((element) => element.purpose === 'comparison-control')
@@ -434,12 +453,14 @@ function card (defect, base) {
     ? defect.interactionSteps.map((step) => `${step.action}${step.selector ? ` ${step.selector}` : ''}`).join('; ')
     : 'None'
 
-  return `<article class="catalogue-card" id="defect-${escapeHtml(defect.id)}" data-service="${escapeHtml(defect.service)}" data-category="${escapeHtml(defect.category)}" data-classification="${escapeHtml(defect.classification)}" data-lifecycle="${escapeHtml(defect.reviewStatus.lifecycle)}" data-capability="${escapeHtml(defect.affectedCapabilities.join(' '))}" data-detection="${escapeHtml(defect.detection.expectedMethods.join(' '))}" data-wcag="${escapeHtml(defect.wcag.map((mapping) => mapping.criterion).join(' '))}" data-act="${escapeHtml(defect.actRules.map((mapping) => mapping.ruleId).join(' '))}" data-answer-key="${answerKey ?? ''}" data-interaction="${defect.interactionSteps.length > 0 ? 'required' : 'none'}">
+  return `<article class="catalogue-card" id="defect-${escapeHtml(defect.id)}" data-service="${escapeHtml(defect.service)}" data-category="${escapeHtml(defect.category)}" data-classification="${escapeHtml(defect.classification)}" data-lifecycle="${escapeHtml(defect.reviewStatus.lifecycle)}" data-capability="${escapeHtml(defect.affectedCapabilities.join(' '))}" data-detection="${escapeHtml(defect.detection.expectedMethods.join(' '))}" data-wcag="${escapeHtml(defect.wcag.map((mapping) => mapping.criterion).join(' '))}" data-act="${escapeHtml(defect.actRules.map((mapping) => mapping.ruleId).join(' '))}" data-answer-key="${answerKey ?? ''}" data-fingerprint="${escapeHtml(fingerprint?.displayId || '')}" data-interaction="${defect.interactionSteps.length > 0 ? 'required' : 'none'}">
   <h3 id="${escapeHtml(defect.id)}">${escapeHtml(defect.title)} <span class="defect-id">${escapeHtml(defect.id)}</span></h3>
   <p class="catalogue-description">${escapeHtml(defect.description)}</p>
   <dl class="catalogue-meta">
     <dt>Page</dt><dd><a href="${escapeHtml(url)}">${escapeHtml(defect.url)}</a></dd>
     <dt>Component</dt><dd>${escapeHtml(defect.component || 'Not recorded')}</dd>
+    <dt>Fingerprint</dt><dd>${fingerprint ? `<code>${escapeHtml(fingerprint.displayId)}</code><br><span class="defect-id">${escapeHtml(fingerprint.value)}</span>` : 'Not recorded'}</dd>
+    <dt>Pattern fingerprint</dt><dd>${fingerprint ? `<code>${escapeHtml(fingerprint.pattern.displayId)}</code><br><span class="defect-id">${escapeHtml(fingerprint.pattern.value)}</span>` : 'Not recorded'}</dd>
     <dt>Answer key</dt><dd>${answerKey === null ? 'Laboratory or service fixture' : `Exercise answer-key item ${answerKey}`}</dd>
     <dt>Category</dt><dd>${escapeHtml(defect.category)}</dd>
     <dt>Classification</dt><dd>${escapeHtml(defect.classification)}</dd>

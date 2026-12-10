@@ -22,6 +22,12 @@
       "sha256": "7e4606251a6a74cc1fe50cba90068e8ca84abf8959ca1a864c40e6099203fb72"
     },
     {
+      "path": "data/defect-patterns.json",
+      "kind": "pattern",
+      "description": "Stable pattern identities used to compute a11y/pattern/v1 and a11y/occurrence/v1 fingerprints.",
+      "sha256": "97b51ae783c07687b284cdd308628ee7917db1fb49a44a424477c10996622e87"
+    },
+    {
       "path": "data/defects/busy-state-not-cleared.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
@@ -217,7 +223,7 @@
       "path": "data/schemas/known-defects.schema.json",
       "kind": "schema",
       "description": "JSON Schema for this registry.",
-      "sha256": "05c8d26531e253a87172e26451f2bcd930599715fe186e7a84c438a825818f7e"
+      "sha256": "e662cd64b3db27b0d19fb61622b213732a7128aeb120b418372b188f65d15daf"
     }
   ],
   "counts": {
@@ -389,7 +395,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "a18d7f468fcdd49a97cd41a75cfa04d39d788dec6e2c2319c826abf0ad924ce8",
+        "displayId": "A11Y-OCC-A18D7F468FCD",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "32ef955322e9b9da8fa9ab4103dd10037b0ce1a307d52dd3bf7a5685bddef3c3",
+          "displayId": "A11Y-PAT-32EF955322E9",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "heading-level-skip"
+            },
+            "locator": {
+              "type": "xpath",
+              "normalization_profile": "a11y/exact-resource/v1",
+              "value": "(//h3)[1]"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/check-your-answers/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "check-hidden-change-text",
@@ -479,7 +519,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "23ed8c772877fff4ca872c6e6b204437dbccd08b6ecf964b157779d9555bc077",
+        "displayId": "A11Y-OCC-23ED8C772877",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "a66d73f8858619c6a2c2db4ca00b8fc351abdc49ec218aa17ac9dfce825c6de2",
+          "displayId": "A11Y-PAT-A66D73F88586",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "link-text-hidden-mismatch"
+            },
+            "locator": {
+              "type": "xpath",
+              "normalization_profile": "a11y/exact-resource/v1",
+              "value": "//*[contains(@class,'govuk-visually-hidden') and contains(., 'biscuits')]"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/check-your-answers/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "end-animation-control",
@@ -574,7 +648,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "d3dd658f2702082c2747f8242bc842abbef5684a96a299d90a71da57a85601e8",
+        "displayId": "A11Y-OCC-D3DD658F2702",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "38a0531c93f90ebf934eb93702713510768481a737a3574efeb0156e55a3d392",
+          "displayId": "A11Y-PAT-38A0531C93F9",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "animation-no-pause-control"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "img[src*=\"goose-celebration.gif\"]"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/end/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "end-gif-alt",
@@ -662,7 +770,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "3f1c34bd2164d3c978dafc6059c7bc4e93d22c25045c2f1d73cfe9c9a5bde234",
+        "displayId": "A11Y-OCC-3F1C34BD2164",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "06907a56d85f2c4693e2c6096a838e2f6febedee787738d4e2a3b8c7cc9b1346",
+          "displayId": "A11Y-PAT-06907A56D85F",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "image-alt-missing"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "img[src*=\"goose-celebration.gif\"]"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/end/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "end-justified-text",
@@ -751,7 +893,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "e1e062424535785e13e1b7932539def9282a80c554e97d78165ad249744b6d7c",
+        "displayId": "A11Y-OCC-E1E062424535",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "174b4903cb720d433c63efc84f1164f763f4524b0bd7907948470ddde9e06c97",
+          "displayId": "A11Y-PAT-174B4903CB72",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "text-justified"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": ".justified-text"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/end/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "end-uppercase-heading",
@@ -834,7 +1010,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "84c828b55e4c6162628aed073febc17389d97fb0dbf00c9452db358bc8a28466",
+        "displayId": "A11Y-OCC-84C828B55E4C",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "00eb0c3f4b50135890ccde537a4a299ea2b6da54d7a820147022fffde7f3b49b",
+          "displayId": "A11Y-PAT-00EB0C3F4B50",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "text-all-caps"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": ".govuk-panel__title"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/end/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "geese-empty-title",
@@ -924,7 +1134,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "7efe00e8f92882802a472fc2bf1b6a4673cabdad6786354a7c8c5ebe7f207851",
+        "displayId": "A11Y-OCC-7EFE00E8F928",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "b720c0397555fdbac8c2dae296d7b119e5b3a82e2726f4b6c4df57a5fb852d16",
+          "displayId": "A11Y-PAT-B720C0397555",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "page-title-missing"
+            },
+            "locator": {
+              "type": "human-description",
+              "normalization_profile": "a11y/exact-resource/v1",
+              "value": "document title"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/geese-liked/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "geese-low-contrast",
@@ -1012,7 +1256,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "0a36c44c3d02d61b4330a2650db2155efe14bce4682aa84b4ec36d94c8560d1d",
+        "displayId": "A11Y-OCC-0A36C44C3D02",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "d2a2af8c91beb5ca892b8782919007425282f53b119b46f4f38e7e85613a21f2",
+          "displayId": "A11Y-PAT-D2A2AF8C91BE",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "contrast-text-low"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": ".goose-liked-hint"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/geese-liked/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "geese-missing-legend",
@@ -1122,7 +1400,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "7d6a03f099aabb9ab33b7772cf48b1256264fa66ffb4ff2f50bf1ef4cabcd0fc",
+        "displayId": "A11Y-OCC-7D6A03F099AA",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "20beca92489b037dd6b1737fcb4efea80f20f63dcec8857a368abddea6321288",
+          "displayId": "A11Y-PAT-20BECA92489B",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "form-group-legend-missing"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "fieldset"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/geese-liked/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "geese-tabindex",
@@ -1212,7 +1524,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "8479c6a5d7fb8a2c808d842c6bda43b723055bb83cb293ac92b14f95693443ba",
+        "displayId": "A11Y-OCC-8479C6A5D7FB",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "602a5620a9fbeef9c5db4c8e6355cb62aee577cb17554ea02d74c68538b44bee",
+          "displayId": "A11Y-PAT-602A5620A9FB",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "focusable-removed"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "button.govuk-button"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/geese-liked/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "goose-type-boop-title",
@@ -1303,7 +1649,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "32f91522661754c653ab6d0a232e884b1820ddbed6c4bd6e9a09a66a49646107",
+        "displayId": "A11Y-OCC-32F915226617",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "8084e92c980adb418c63fad6d8dacb703c081dd3660fc4f4a22cd38fb69ea855",
+          "displayId": "A11Y-PAT-8084E92C980A",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "page-title-uninformative"
+            },
+            "locator": {
+              "type": "human-description",
+              "normalization_profile": "a11y/exact-resource/v1",
+              "value": "document title"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/goose-type/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "goose-type-ghost-goose",
@@ -1393,7 +1773,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "28adaee9ae70800edf03daa83bf35304bed8c1670effd7ce866a30b4ad007f53",
+        "displayId": "A11Y-OCC-28ADAEE9AE70",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "1ac707de62674235a6dd530e068b7a0e8e39bd320ac4bf4f224a2bc0b20158b2",
+          "displayId": "A11Y-PAT-1AC707DE6267",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "focusable-visually-hidden"
+            },
+            "locator": {
+              "type": "human-description",
+              "normalization_profile": "a11y/exact-resource/v1",
+              "value": "Ghost goose"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/goose-type/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "goose-type-placeholder",
@@ -1482,7 +1896,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "04924335a48f8c4c3006ba7fc693639a816cf09695545c7120b7b2dbabe0072d",
+        "displayId": "A11Y-OCC-04924335A48F",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "3ae0f9e0d0f8353567f64c818b2bbc5afa4d8c4b647152df9b7a147f3707e902",
+          "displayId": "A11Y-PAT-3AE0F9E0D0F8",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "form-hint-placeholder-only"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "input[name=\"goose-type\"]"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/goose-type/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "start-ambiguous-link",
@@ -1576,7 +2024,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "3b4c3eceb3266f026938247a1fe384f656786eb6e05cfb25164e411efe762099",
+        "displayId": "A11Y-OCC-3B4C3ECEB326",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "eb94d459a536d4161729194610acd8d54198ffbf97770b26b334f8d7174b59a3",
+          "displayId": "A11Y-PAT-EB94D459A536",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "link-text-ambiguous"
+            },
+            "locator": {
+              "type": "accessibility-tree",
+              "normalization_profile": "a11y/exact-resource/v1",
+              "value": "role=link;name=More"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/start/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "start-dom-visual-order",
@@ -1668,7 +2150,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "b3466f5c9414ebc8c37b30b7e927d5b9756802b5effd67b2c8b7fe151f14f280",
+        "displayId": "A11Y-OCC-B3466F5C9414",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "76d2e6201a2de8b7c2595794e6620e3f57f5d78df67e7e7d10f7a997e9e0d2e6",
+          "displayId": "A11Y-PAT-76D2E6201A2D",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "focus-order-visual-dom-mismatch"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": ".custom-list"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/start/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "start-focus-style",
@@ -1761,7 +2277,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "1f14b4268eed5761f2b35e1187e68bcf8833d66801d144e55b0a8e7b5b32eb17",
+        "displayId": "A11Y-OCC-1F14B4268EED",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "41819409e678eb1eb8a8e226d1558703d39ea886c192aa6eff3a8f3d7a36ebfa",
+          "displayId": "A11Y-PAT-41819409E678",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "focus-indicator-missing"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": ".custom-list > li:first-child a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/start/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "start-image-filename-alt",
@@ -1849,7 +2399,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "5ac6b14ec38e102851538298ebd1ab1ef861299a8a419b5afe9bb90807dcb390",
+        "displayId": "A11Y-OCC-5AC6B14EC38E",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "62fe6438bc39718e3b7dafdd69942abcd4025df62af0072f3bfeb3fb473b90dd",
+          "displayId": "A11Y-PAT-62FE6438BC39",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "image-alt-filename"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "img[src*=\"goose-illustration.svg\"]"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/start/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "start-new-tab",
@@ -1945,7 +2529,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "9090b5476be465ab7c4dd85ac5a9785aef9475bd65b5dab3b7381cb276c227f7",
+        "displayId": "A11Y-OCC-9090B5476BE4",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "36413e169252061c9a871f36275a510b604875da50c3ebf810ec81e5eb504533",
+          "displayId": "A11Y-PAT-36413E169252",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "link-new-tab-unannounced"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "a[target=\"_blank\"]"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/start/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "start-two-h1",
@@ -2046,7 +2664,41 @@
         "fixtureId",
         "actRules",
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "0bbfcbb8c716f05102958d80d1ca15c1b97eb286f0a8702cef72a24c521beff7",
+        "displayId": "A11Y-OCC-0BBFCBB8C716",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "f4ff1efc5b554241333b20b78d1c783f09b31a8f2b166da1e07dc2cd5555e43c",
+          "displayId": "A11Y-PAT-F4FF1EFC5B55",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "heading-multiple-h1"
+            },
+            "locator": {
+              "type": "xpath",
+              "normalization_profile": "a11y/exact-resource/v1",
+              "value": "(//h1)[2]"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/start/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "react-button-initial",
@@ -2135,7 +2787,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "ad0f6d7cc29913d2b0f035a86c3bf01889f753cabb7d0eb8f9634fe4684c0dd4",
+        "displayId": "A11Y-OCC-AD0F6D7CC299",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "e479d39d95aeef7848c38b08d7b15135e4f5b6a3683b8da43b64fe541c722939",
+          "displayId": "A11Y-PAT-E479D39D95AE",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "97a4e1"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#test-target"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/hedgehog/?state=initial"
+        },
+        "test_profile": null
+      }
     },
     {
       "service": "kestrel",
@@ -2258,6 +2944,40 @@
           "data/defects/combobox-active-descendant-stale.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "a439c7edf4ee20f7e48ccf72f28a2c627221d6007444e7c41ca631d9df239d6e",
+        "displayId": "A11Y-OCC-A439C7EDF4EE",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "e2a5e54c56af4eb9ee0feeef5c6da505bdefe47444738240f002682275b06f83",
+          "displayId": "A11Y-PAT-E2A5E54C56AF",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "aria-active-descendant-stale"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#species-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/combobox/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -2388,6 +3108,40 @@
           "data/defects/journey-conditional-question-unannounced.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "bb62751b38cd17740d7703d4b332236cee4249119bd95b6b3b493d45cc7abb3f",
+        "displayId": "A11Y-OCC-BB62751B38CD",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "8918a6b7d434ae5bc5662dabfda1fbefa96cdba23a765ed33b07bc24ea71f13e",
+          "displayId": "A11Y-PAT-8918A6B7D434",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "dynamic-content-unannounced"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#access-details-wrapper"
+            },
+            "state_key": "after"
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/kestrel/details.html?path=alpha"
+        },
+        "test_profile": null
       }
     },
     {
@@ -2502,6 +3256,40 @@
           "data/defects/journey-progress-hidden-from-assistive-technology.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "be948c036b896e2dd4d788713a3672e4178792aba13c5d595298736f35b1563a",
+        "displayId": "A11Y-OCC-BE948C036B89",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "54701e0cfb61cfcdbce811e25a9c17794fe61556ab6f9f79aec87238ec6776de",
+          "displayId": "A11Y-PAT-54701E0CFB61",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "status-content-hidden"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#step"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/kestrel/index.html?path=alpha"
+        },
+        "test_profile": null
       }
     },
     {
@@ -2630,6 +3418,40 @@
           "data/defects/journey-state-lost-on-back.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "47363ef71381acc75fdb517f9b78f0c85495dfd55f46b9f968c783b814ef7869",
+        "displayId": "A11Y-OCC-47363EF71381",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "cd81327e56c3a1e4b1869c8dca7e31b1356c6190794b4017b7159fc448f88657",
+          "displayId": "A11Y-PAT-CD81327E56C3",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "state-lost-on-back"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#session-morning"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/kestrel/index.html?path=alpha"
+        },
+        "test_profile": null
       }
     },
     {
@@ -2746,6 +3568,40 @@
           "data/defects/table-column-headers-not-marked-up.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "642c4a7e9b8d4b0794da6700c7b84248ceff49cf1843aa5f554fdae2a990ec53",
+        "displayId": "A11Y-OCC-642C4A7E9B8D",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "605f035f676d57afad61269c1002e85539bcba36d6d226bf310907073ce95e87",
+          "displayId": "A11Y-PAT-605F035F676D",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "table-header-association-missing"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#attendance-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/tables/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -2873,6 +3729,40 @@
           "data/defects/table-sort-state-stale.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "ebff04db11d86d18b096732b7f3e9867a458f3e57c697d07445dee83b8924182",
+        "displayId": "A11Y-OCC-EBFF04DB11D8",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "58b1ad94097bf7b7f42887d4ec4e8103ac00aec35eb41dd0e81d42f198b88806",
+          "displayId": "A11Y-PAT-58B1AD94097B",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "aria-sort-stale"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#sort-a-header"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/tables/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -2986,6 +3876,40 @@
           "data/defects/tabs-all-in-tab-order.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "7c525419d267709c21d83f085d1cf082c9ef0c6a1056edda75563cea4b18bf77",
+        "displayId": "A11Y-OCC-7C525419D267",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "aa4dd1d012123d1a4c0fa30f602befab5d906d35f03af0bec8f603ef8c8a5e91",
+          "displayId": "A11Y-PAT-AA4DD1D01212",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "tabs-tab-order-all"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#tab-a-pending"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/tabs/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -3116,6 +4040,40 @@
           "data/defects/tabs-arrow-navigation-missing.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "39974979775827c2777b212852f613fe011003f986f889603f74c86cdde5da1e",
+        "displayId": "A11Y-OCC-399749797758",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "98c4959df2bdc1cc4a7d95424ffe57e05a3cf76eefff096b66ed9863024aa944",
+          "displayId": "A11Y-PAT-98C4959DF2BD",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "tabs-arrow-keys-missing"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#tab-a-latest"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/tabs/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -3248,6 +4206,40 @@
           "data/defects/busy-state-not-cleared.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "8c9894d9093ca5a1fea64f07737379b917d8a3a02353bf55ea8fbe62ecd45b00",
+        "displayId": "A11Y-OCC-8C9894D9093C",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "ac80b14082d1af32a2aaf386ab4b4e074c4e7fed8ab31501e9581949430d1cbc",
+          "displayId": "A11Y-PAT-AC80B14082D1",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "aria-busy-stale"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#results-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/status/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -3337,7 +4329,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "62ad77655c9d0c47525b196a042577e1ecac5e7cbf4aecb2dae5b5d3c803ee2d",
+        "displayId": "A11Y-OCC-62AD77655C9D",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "a28a227c54c0d801673637b550252fbe25893287a5a0553129c39524f5ec4f66",
+          "displayId": "A11Y-PAT-A28A227C54C0",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "97a4e1"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#target"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/correlation/multiple-rules-one-target/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "correlation-multi-rule-role-value",
@@ -3424,7 +4450,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "80c09b948f5b3b9aa142be3f46ef14e6556f8f1d8578f7e1340680fee0b7b507",
+        "displayId": "A11Y-OCC-80C09B948F5B",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "954f677d59dcf3980133bcb66f48064758a5ec463076661be90b59b1354bf503",
+          "displayId": "A11Y-PAT-954F677D59DC",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "674b10"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#target"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/correlation/multiple-rules-one-target/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "correlation-repeated-unnamed-a",
@@ -3513,7 +4573,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "96f9a85607ae86afb816c1ffed0ea3bc2edf1fe7c2792174722709917c741bba",
+        "displayId": "A11Y-OCC-96F9A85607AE",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "48837e6dbc2359f679ddd65a5faa1ad7086d7005ea39836118588736727fdff5",
+          "displayId": "A11Y-PAT-48837E6DBC23",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "97a4e1"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#unnamed-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/correlation/repeated-controls/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "correlation-repeated-unnamed-b",
@@ -3602,7 +4696,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "b8ca6cde7dbd3c2f9b70cedf966ddd24429597b787c66ca9ad3842339594912c",
+        "displayId": "A11Y-OCC-B8CA6CDE7DBD",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "a3e5286d31dbb46d77c2b4837a3361f8e0110944d62667f1c0c312ea0dc478d1",
+          "displayId": "A11Y-PAT-A3E5286D31DB",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "97a4e1"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#unnamed-b"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/correlation/repeated-controls/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "correlation-repeated-unnamed-c",
@@ -3691,7 +4819,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "767fd8a8b36d7eacf1f171f172c44a5206bf3abbbdeb7954bef5685ed7380c4a",
+        "displayId": "A11Y-OCC-767FD8A8B36D",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "666af6f76ec670662575e5700915240c554f66ee5b31abae8bd1ff345a87ca61",
+          "displayId": "A11Y-PAT-666AF6F76EC6",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "97a4e1"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#unnamed-c"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/correlation/repeated-controls/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "correlation-single-image",
@@ -3778,7 +4940,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "0c481bb3c4a64a8020ecf475bc417c10733a7ccdd6d730ce0573b32b73269dce",
+        "displayId": "A11Y-OCC-0C481BB3C4A6",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "7de3eccd868f5dd5a74ee860eeab3acbe577c1704aeb171587d2fda10d35822f",
+          "displayId": "A11Y-PAT-7DE3ECCD868F",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "23a2a8"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#missing-alt"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/correlation/single-image/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "correlation-two-images-a",
@@ -3865,7 +5061,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "79a9a2eecf34da7fd70928deed02340e126e8e52f849eae058929de923718f76",
+        "displayId": "A11Y-OCC-79A9A2EECF34",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "9bd1e1a453175e1f7553bd8749a47a01c558b28de4289094875d1c01f3f09b64",
+          "displayId": "A11Y-PAT-9BD1E1A45317",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "23a2a8"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#missing-alt-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/correlation/two-images/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "correlation-two-images-b",
@@ -3952,7 +5182,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "9b9b3a4ee4f507ced0e0028553df4a6e65032b03c5bf9e74df7875193b4f3dfb",
+        "displayId": "A11Y-OCC-9B9B3A4EE4F5",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "c43a1c912825d78186fe910ac70ffb83a07357d7130ad97c3083f073b3491af2",
+          "displayId": "A11Y-PAT-C43A1C912825",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "23a2a8"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#missing-alt-b"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/correlation/two-images/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "dark-theme-hint-contrast-in-shadow-root",
@@ -4096,6 +5360,40 @@
           "data/defects/dark-theme-hint-contrast-in-shadow-root.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "6a1d16674396f67d9d9e3e60e637bc6fbaa24c3c49d5e184de39a367123d114d",
+        "displayId": "A11Y-OCC-6A1D16674396",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "5f1ad4845c842a26c15befa66f69d677359f61fe40e4ef1e34f3a2ccbd27c5dd",
+          "displayId": "A11Y-PAT-5F1AD4845C84",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "contrast-text-low-dark-theme"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#saved-hint;shadow=#site-preferences"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/preferences/web-component/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -4256,6 +5554,40 @@
           "data/defects/dark-theme-link-contrast-fails.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "e678eea9cd7a6b2b5247f8d96f404ca66789b54a8c00efda3d9df0ae62204390",
+        "displayId": "A11Y-OCC-E678EEA9CD7A",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "d72db081c2aecba96f58e52d8f8f58e3f2c54e7b383a3c4703ed85efcfa0ff7c",
+          "displayId": "A11Y-PAT-D72DB081C2AE",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "contrast-text-low-dark-theme"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#storage-help"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/preferences/display-settings/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -4394,6 +5726,40 @@
           "data/defects/disclosure-expanded-state-stale.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "26197af15a72f53d83d1ceb4acdefe82c1edf1ef97742a624bf56f645604d0da",
+        "displayId": "A11Y-OCC-26197AF15A72",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "91577cc6d886dc5495973272756ec481b066fd678041406d33f7032bc8aae0a4",
+          "displayId": "A11Y-PAT-91577CC6D886",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "aria-expanded-stale"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#toggle-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/aria-state/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -4526,6 +5892,40 @@
           "data/defects/error-focus-not-moved-to-summary.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "1a3d3ffb2fb8c295ef4fbd6886bbeb04ff48e1124375da2693e2381c2d7864c6",
+        "displayId": "A11Y-OCC-1A3D3FFB2FB8",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "3c6d05af2eb2d045e053fbb6644885694ebd70ae81cd90d1e4404160a731e959",
+          "displayId": "A11Y-PAT-3C6D05AF2EB2",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "form-error-focus-not-moved"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#submit-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/errors/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -4660,6 +6060,40 @@
           "data/defects/error-not-associated-with-field.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "1d82537bcc6ba612bdc0cf3a0f3cb8ca8c7b7cc13d5bb08a59f9d431ace6c922",
+        "displayId": "A11Y-OCC-1D82537BCC6B",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "451d65811d159e1a1355bbcf7c07f69fd93accad2782c63d76da4d8ea195ece3",
+          "displayId": "A11Y-PAT-451D65811D15",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "form-error-not-associated"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#date-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/errors/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -4789,6 +6223,40 @@
           "data/defects/error-summary-link-broken.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "6c85514638ac2eecf82c115ab3966fbfd6c2cd25138a8c41ab2bf586e829c15f",
+        "displayId": "A11Y-OCC-6C85514638AC",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "246916b60a8ff6cfb34875f2daeda9afebf07ac17834d423e75ca78511f1d555",
+          "displayId": "A11Y-PAT-246916B60A8F",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "form-error-summary-link-broken"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#summary-a a"
+            },
+            "state_key": "after"
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/errors/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -4878,7 +6346,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "b9ae581efaa9a27ad032feecd515b335fd7706920adb38e62b34e3db58969225",
+        "displayId": "A11Y-OCC-B9AE581EFAA9",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "6639742ecc96fe17c7716e5d8f62b482368ced9ce176f6883a1e670c1c7ba976",
+          "displayId": "A11Y-PAT-6639742ECC96",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "e086e5"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#target"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/names/field-unnamed/"
+        },
+        "test_profile": null
+      }
     },
     {
       "service": "lab",
@@ -5018,6 +6520,40 @@
           "data/defects/focus-lost-after-item-removal.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "836449e6414e3baf730c18491653cf67675da247bb7f6fac0e714a8306fea5bb",
+        "displayId": "A11Y-OCC-836449E6414E",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "9cb3698a9b848d8f2b40c1aed5e2b833f280a02c9dc8821aae2968d4767d8cf3",
+          "displayId": "A11Y-PAT-9CB3698A9B84",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "focus-lost-on-remove"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#remove-a-2"
+            },
+            "state_key": "before"
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/focus-removal/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -5111,7 +6647,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "2284ae8f38a682f0f6dd631861b5dbf298753adbd1cb72093c5f19d7a18922a9",
+        "displayId": "A11Y-OCC-2284AE8F38A6",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "cfe331ae4753c589c0918bb6331652c6951ddfd28da1fe2767123731cfba0f68",
+          "displayId": "A11Y-PAT-CFE331AE4753",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "97a4e1"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#target;frame=outer.html > inner.html"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/frames/nested-frame/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "frame-single-target",
@@ -5203,7 +6773,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "f9884d8ee2df394322a0ff7d0f2059d88a763bf38c9b4c1046b5280e3a3020be",
+        "displayId": "A11Y-OCC-F9884D8EE2DF",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "189ae4d948e787bfb461d8691f08d8638bc8c73ac03f726d7a2ea6b3e17a0853",
+          "displayId": "A11Y-PAT-189AE4D948E7",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "97a4e1"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#target;frame=frame.html"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/frames/single-frame/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "frame-two-first",
@@ -5295,7 +6899,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "8d32808471e473ecc295321aa78a0f8596934f9d817e26b1b6d3bca205c62cf5",
+        "displayId": "A11Y-OCC-8D32808471E4",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "5a3f82df23dfe9a82d631fb8dee00bd76ad1f65d3ef5a2b91e5773530ef96ad4",
+          "displayId": "A11Y-PAT-5A3F82DF23DF",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "97a4e1"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#target;frame=first.html"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/frames/two-frames/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "frame-two-second",
@@ -5387,7 +7025,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "e5586155cd612148c6a345735acc54059b8e0926a89dd90cc2a0633737272144",
+        "displayId": "A11Y-OCC-E5586155CD61",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "775fba75291ee11bbb391007060248859718a62cb131431cfea201076a738b7c",
+          "displayId": "A11Y-PAT-775FBA75291E",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "97a4e1"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#target;frame=second.html"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/frames/two-frames/"
+        },
+        "test_profile": null
+      }
     },
     {
       "service": "lab",
@@ -5515,6 +7187,40 @@
           "data/defects/grid-row-count-stale.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "f56739b6fca87fa73ae3ee03a26cb28424eda4351446d0239fe0e38ccdcf69b4",
+        "displayId": "A11Y-OCC-F56739B6FCA8",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "e0c6adaa8c00152030abf0992f3617d30d7b89839898b1d19bcd63224ced3872",
+          "displayId": "A11Y-PAT-E0C6ADAA8C00",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "status-count-stale"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#grid-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/grid/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -5636,6 +7342,40 @@
           "data/defects/hint-hidden-from-accessibility-tree.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "f5c86511fb3d21d1fe46377677aa1e01669235ecfc5a6421843370349b32cf85",
+        "displayId": "A11Y-OCC-F5C86511FB3D",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "3eff600ece4399ac91195a369cfa1804167c2843cff9c6ee148385bcf285ef19",
+          "displayId": "A11Y-PAT-3EFF600ECE43",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "description-hidden"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#reference-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/reading/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -5725,7 +7465,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "139466e42ce071b02a532685c25435831120a446674af362df7e1f3916f0fce9",
+        "displayId": "A11Y-OCC-139466E42CE0",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "e479d39d95aeef7848c38b08d7b15135e4f5b6a3683b8da43b64fe541c722939",
+          "displayId": "A11Y-PAT-E479D39D95AE",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "97a4e1"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#test-target"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/names/button-unnamed/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "html-invalid-role",
@@ -5812,7 +7586,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "e655b2829fd52fc5eafc4bc80975222cc66809d415c89381951b2493180a2f9a",
+        "displayId": "A11Y-OCC-E655B2829FD5",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "d52aef72cc33bb1ff1be0816a90bd478365a731e597ef7b0feb17166d3bb2d13",
+          "displayId": "A11Y-PAT-D52AEF72CC33",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "674b10"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#test-target"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/aria/role-invalid/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "interaction-reveal-target",
@@ -5909,7 +7717,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "44c16f7c59cac04a5bb7b8f249827c7d20f2b78b53ce2d2badff7502dcec5cd5",
+        "displayId": "A11Y-OCC-44C16F7C59CA",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "a28a227c54c0d801673637b550252fbe25893287a5a0553129c39524f5ec4f66",
+          "displayId": "A11Y-PAT-A28A227C54C0",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "97a4e1"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#target"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/interaction/reveal-target/"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "link-unnamed",
@@ -5997,7 +7839,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "fef3630b97a2ff9e13c166033180807daea6cbf5d9a70361384fc66e0db5c10b",
+        "displayId": "A11Y-OCC-FEF3630B97A2",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "4846bf8e360da138271dc016fff77e5a628532eb88bde2781c276654614ae95e",
+          "displayId": "A11Y-PAT-4846BF8E360D",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "c487ae"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#target"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/names/link-unnamed/"
+        },
+        "test_profile": null
+      }
     },
     {
       "service": "lab",
@@ -6132,6 +8008,40 @@
           "data/defects/name-contradicts-visible-label.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "666c29f0cf99afbf7405a5397211f8185cd7b39323b6251c190e12704c362e15",
+        "displayId": "A11Y-OCC-666C29F0CF99",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "d641d58a1415e190eccaed2de0951e49b876e355ad9a7ddd4cf3f6015fd2613a",
+          "displayId": "A11Y-PAT-D641D58A1415",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "label-in-name-mismatch"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#delete-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/names/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -6244,6 +8154,40 @@
           "data/defects/passage-language-not-identified.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "9fbf6deb7b36274b8973a909281440ae20598fa357c08e44c533d1ede93427b6",
+        "displayId": "A11Y-OCC-9FBF6DEB7B36",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "65ec2aeafcf2fafbb5db07dc55ee592938ad67be0fb7984436c87a2aac3fe91e",
+          "displayId": "A11Y-PAT-65EC2AEAFCF2",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "language-of-parts-missing"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#notice-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/language/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -6386,6 +8330,40 @@
           "data/defects/preference-control-name-contradicts-label.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "fa86988be19bebc862ee41e36fa241717003623c8ee53ecb182612eb6a9a523d",
+        "displayId": "A11Y-OCC-FA86988BE19B",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "0068a0b0b5ceed5e6c8e81eec730a4a56c989a5ae54c92d56ae32de37922afb6",
+          "displayId": "A11Y-PAT-0068A0B0B5CE",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "label-in-name-mismatch"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#reset-display-preferences;shadow=#site-preferences"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/preferences/web-component/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -6536,6 +8514,40 @@
           "data/defects/reduced-motion-carousel-keeps-advancing.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "46e8c7660e7fea9275ca89c46c3025dbc64efcab0ccdef69afbeeda8a1a40d11",
+        "displayId": "A11Y-OCC-46E8C7660E7F",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "9527a2f3e44e353919096c56eada72517e912798cfc6f8344216e3ebdedb71ab",
+          "displayId": "A11Y-PAT-9527A2F3E44E",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "motion-auto-advance"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#recent-carousel"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/preferences/motion/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -6657,6 +8669,40 @@
           "data/defects/required-field-not-identified.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "6c05fd32c98f0d4c62bacf86d399ca1aa8e8acf5e8309d5c2f1accb2fabcbc7b",
+        "displayId": "A11Y-OCC-6C05FD32C98F",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "0c8f5c8b278bb17c077576f681d31bd057ec85d3b5796d9d3718f60fe70b9707",
+          "displayId": "A11Y-PAT-0C8F5C8B278B",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "form-required-not-identified"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#date-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/errors/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -6784,6 +8830,40 @@
           "data/defects/responsive-table-column-headers-hidden.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "c99ff2dbb91b413bcc124805b17cac642d402cf0f77038224321889627818c6d",
+        "displayId": "A11Y-OCC-C99FF2DBB91B",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "605f035f676d57afad61269c1002e85539bcba36d6d226bf310907073ce95e87",
+          "displayId": "A11Y-PAT-605F035F676D",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "table-header-association-missing"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#attendance-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/responsive-table/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -6916,6 +8996,40 @@
           "data/defects/spa-route-change-not-announced.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "17c908c70baea0399d6c9ed83e82a794e4354a6bc5a70904660704346b4c19b7",
+        "displayId": "A11Y-OCC-17C908C70BAE",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "f83eda1dd1d1872402eca53ac3d2d7e9104992b3fcad74ef0af24c6035508d07",
+          "displayId": "A11Y-PAT-F83EDA1DD1D1",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "spa-route-unannounced"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#a-title"
+            },
+            "state_key": "after"
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/spa/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -7044,6 +9158,40 @@
           "data/defects/spa-route-title-not-updated.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "3a673d86ae11ed9a8765a339f13a9dd5172669b6bfe59f2dd78770a99fea6954",
+        "displayId": "A11Y-OCC-3A673D86AE11",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "0cf38d24d878cb5099d58148ddb1ce9261bb816fdbb15eae68a8d9504725a463",
+          "displayId": "A11Y-PAT-0CF38D24D878",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "spa-route-title-stale"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#a-title"
+            },
+            "state_key": "after"
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/spa/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -7177,6 +9325,40 @@
           "data/defects/status-message-not-announced.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "b4d51d46cc64952580cdebcf8a9d68526f8e8088fec0ae81abac866b07de0dd4",
+        "displayId": "A11Y-OCC-B4D51D46CC64",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "8a2c742ab025a652af2df7cc1dbcd2e7e5cd50eaf364e4168a622c9d85b3ef89",
+          "displayId": "A11Y-PAT-8A2C742AB025",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "status-message-not-announced"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#saved-a"
+            },
+            "state_key": "after"
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/status/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -7305,6 +9487,40 @@
           "data/defects/switch-pointer-only.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "2c4c9da406d4152d3d4b9afe035f6ae7b7a0e917dda9e1b5972bd5a32419063b",
+        "displayId": "A11Y-OCC-2C4C9DA406D4",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "39b58527b32e9d3649075641be06965ff15bce3fc16fc11135866cb3ef2bfab6",
+          "displayId": "A11Y-PAT-39B58527B32E",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "keyboard-activation-missing"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#switch-a"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/keyboard-toggle/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -7437,6 +9653,40 @@
           "data/defects/system-scheme-resolved-once-in-shadow-root.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "b85d3fd471960867242241ca1a1af9913a76bfffeeaab35a4401c8f531d1f1aa",
+        "displayId": "A11Y-OCC-B85D3FD47196",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "b6c2066e21489ca7399807024558b35633f72aeb1c7ec89a21e1593ec282d2ec",
+          "displayId": "A11Y-PAT-B6C2066E2148",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "theme-system-stale"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#site-preferences"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/preferences/web-component/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -7573,6 +9823,40 @@
           "data/defects/text-size-preset-truncates-theme-label.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "43070bb5f4e29e7312a8ff864b54c906cc79f8a92f69fc380598d0838298a0dc",
+        "displayId": "A11Y-OCC-43070BB5F4E2",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "31211c710b900e0891f96c315504ee402bd84f80b60d210d0328b405d66b1a3d",
+          "displayId": "A11Y-PAT-31211C710B90",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "text-resize-clipping"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "label[for=\"theme-light\"] .theme-option-label"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/preferences/display-settings/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -7709,6 +9993,40 @@
           "data/defects/theme-ignores-system-colour-scheme.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "8a6c9bae8c24553546ffb6a79f2608f36a8de430e012d7769827000a2d0ff774",
+        "displayId": "A11Y-OCC-8A6C9BAE8C24",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "d097c6b60552359cbeebb5c778ce320082d0dff0905e31c17e7fff838a56e907",
+          "displayId": "A11Y-PAT-D097C6B60552",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "theme-system-ignored"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "html"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/preferences/display-settings/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -7826,6 +10144,40 @@
           "data/defects/visual-heading-not-semantic.json"
         ],
         "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "101065fc9832ff296a9553e3541fe86d521c2cc859b5e307dd700ed8c4dc9027",
+        "displayId": "A11Y-OCC-101065FC9832",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "804a0fc120d91d1607ed269ab268541acec865b6cee0b09156312cb6be27729a",
+          "displayId": "A11Y-PAT-804A0FC120D9",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "heading-visual-only"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": ".heading-3"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/lab/subtle/reading/"
+        },
+        "test_profile": null
       }
     },
     {
@@ -7916,7 +10268,41 @@
       },
       "notApplicable": [
         "controlFixtureId"
-      ]
+      ],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "6dc44e180f16799cb268b62fe32d06b316bfe72687010cbe7f2b73a4458251b3",
+        "displayId": "A11Y-OCC-6DC44E180F16",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "7753a3f2b93c8be9fb4cac9acf3d12a2fef7bc25def7cccfe323bdd8a9c0416b",
+          "displayId": "A11Y-PAT-7753A3F2B93C",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "aria-role-invalid-shadow-closed"
+            },
+            "locator": {
+              "type": "unknown",
+              "normalization_profile": "a11y/exact-resource/v1",
+              "value": "document"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/paca/?role=invalid&shadow=closed"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "paca-invalid-open",
@@ -8006,7 +10392,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "589445ad5d495b6f8b9613e26b405d38c62f92a51a7321d816050783d7b08453",
+        "displayId": "A11Y-OCC-589445AD5D49",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "f1fe6252fc7005503ff2a411d1b46c77e59f1536cff1a265051ca01be6aad892",
+          "displayId": "A11Y-PAT-F1FE6252FC70",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "674b10"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#test-target;shadow=#test-host"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/paca/?role=invalid&shadow=open"
+        },
+        "test_profile": null
+      }
     },
     {
       "id": "vue-button-initial",
@@ -8095,7 +10515,41 @@
           "data/defect-annotations.json"
         ]
       },
-      "notApplicable": []
+      "notApplicable": [],
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "5f739ade5dc41fa709fa0eb9218a22e45286caf66d2eb8525deab14e52e59b0d",
+        "displayId": "A11Y-OCC-5F739ADE5DC4",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "e479d39d95aeef7848c38b08d7b15135e4f5b6a3683b8da43b64fe541c722939",
+          "displayId": "A11Y-PAT-E479D39D95AE",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "act",
+              "id": "97a4e1"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#test-target"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/wombat/?state=initial"
+        },
+        "test_profile": null
+      }
     }
   ]
 }

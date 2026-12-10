@@ -39,10 +39,34 @@ Each entry in `defects` carries the stable `id`, the optional `aliases` (the ori
 number is `answer-key:<n>`), `title`, `description`, page and component, `locators`,
 `preconditions`, `interactionSteps`, expected and actual behaviour, user impact, affected
 capabilities, WCAG and ACT mappings, detection methods, manual tests, assistive-technology
-procedures, evidence, comparison control, review status and provenance.
+procedures, evidence, comparison control, review status, provenance and a computed
+`fingerprint`.
 
 `null` means **not recorded**. It is not a judgement. `notApplicable` lists fields that do not
 apply to that record.
+
+## Fingerprints
+
+Every record carries a computed occurrence fingerprint using the published and immutable
+[`a11y/occurrence/v1`](https://mgifford.github.io/ACCESSIBILITY.md/examples/fingerprints/README.html)
+profile. The occurrence fingerprint embeds a full `a11y/pattern/v1` fingerprint, so the
+record keeps both the pattern (rule + normalized locator + target + state) and the exact
+resource where it occurs.
+
+| Field | Meaning |
+| :--- | :--- |
+| `fingerprint.displayId` | Display alias, for example `A11Y-OCC-BB20023FD962` |
+| `fingerprint.value` | Full 64-character occurrence digest; authoritative |
+| `fingerprint.pattern.displayId` | Display alias, for example `A11Y-PAT-E7C842E0E569` |
+| `fingerprint.pattern.value` | Full 64-character pattern digest; authoritative |
+| `fingerprint.pattern.input` | Exact `target`, `rule`, `locator` and `state_key` used to compute the pattern |
+| `fingerprint.location` | Exact resource key used to compute the occurrence |
+| `fingerprint.test_profile` | `null` unless a project test profile is deliberately applied |
+
+The display ID is a shortened alias, not the authoritative identity. Confirm the full digest
+before treating two display IDs as the same fingerprint. The pattern identity for each defect
+is declared in [`data/defect-patterns.json`](../data/defect-patterns.json); the fingerprint
+itself is computed from that identity and the defect's primary locator.
 
 ## CSV columns
 
@@ -52,6 +76,13 @@ quotes are doubled. Fields that hold several values use `; ` as the separator.
 | Column | Meaning |
 | :--- | :--- |
 | `id` | Permanent kebab-case identifier |
+| `fingerprint` | Occurrence display ID, for example `A11Y-OCC-BB20023FD962` |
+| `fingerprint_value` | Full 64-character occurrence digest |
+| `pattern_fingerprint` | Pattern display ID, for example `A11Y-PAT-E7C842E0E569` |
+| `pattern_fingerprint_value` | Full 64-character pattern digest |
+| `fingerprint_rule` | Pattern rule identity, for example `project:heading-level-skip` or `act:97a4e1` |
+| `fingerprint_locator` | Normalized locator used in the pattern, for example `xpath:(//h3)[1]` |
+| `fingerprint_location` | Exact resource key, for example `exact-resource:/steps/check-your-answers/` |
 | `answer_key_number` | Original exercise number 1–19, or empty |
 | `aliases` | Legacy aliases, such as `answer-key:14` |
 | `title` | Short defect name |
