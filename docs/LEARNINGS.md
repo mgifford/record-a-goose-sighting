@@ -68,12 +68,24 @@ The local browser suite is a proxy for CI, not a CI measurement. The quality job
 and browser job run on separate runners, so they also pay separate dependency
 install costs. No CI run was triggered while preparing this tranche.
 
-A local cross-browser attempt was not usable as a pass: Chromium and WebKit ran
-the new boundary spec successfully (13 tests each), while Firefox crashed at
-browser-context creation on eight of the thirteen tests. The same crash affected
-unrelated existing specs in the bulk run, so it is an environment limitation,
-not a conclusion about the fixtures. CI, with its pinned browser installation
-and two workers, remains the cross-browser gate.
+The first local cross-browser attempt was not usable as a pass: Firefox content
+processes crashed at browser-context creation, and two WebKit assertions failed
+in existing journey and error-recovery specs. Both were investigated rather than
+absorbed:
+
+- The Firefox crash was macOS sandbox initialization
+  (`sandbox_init() failed: Operation not permitted`), not a fixture failure.
+  `MOZ_DISABLE_CONTENT_SANDBOX=1` allows a local run; CI's Linux runner is not
+  affected.
+- The two WebKit failures reproduced unchanged on `master`. They asserted that
+  clicking a radio or submit button leaves focus on that control, which WebKit
+  does not guarantee. The tests now assert the declared defect: focus did not
+  move to the revealed question or the error-summary heading.
+
+After those fixes, the full local suites pass in all three projects: Chromium
+(399), WebKit (399), and Firefox (399, with the local sandbox workaround). CI
+remains the authoritative cross-browser run because it uses its own pinned
+browser installation.
 
 The link-check warnings across runs were a `503` from an external manual and a
 `403` from an npm package page. Both were classified as warnings rather than
@@ -377,6 +389,20 @@ The spelling, Markdown, link, and change-detection checks are code. They can be
 wrong in both directions: accepting a broken document or rejecting a valid one.
 Each check therefore has fixtures that prove a pass and a failure. The quality
 tests run in about four seconds and do not need a browser.
+
+### 30. Assert the declared barrier, not an incidental focus position
+
+Two WebKit tests failed because they asserted that the control a tester had just
+clicked still had focus. Safari and WebKit do not treat a clicked radio or
+submit button as focused in the same way as Chromium. The failures reproduced on
+`master`, so they were test assumptions, not fixture regressions.
+
+The tests now assert what the defect actually declares: the alpha journey does
+not move focus to the revealed question, and variant A does not move focus to
+the error-summary heading. That assertion holds in every browser and still fails
+if the defect is repaired. Cross-browser testing is most useful when it
+distinguishes a browser difference from a behaviour change; an incidental focus
+position is usually the former.
 
 ## Next steps, in priority order
 
