@@ -1,0 +1,61 @@
+{
+  "id": "resources-decorative-goose",
+  "title": "Decorative goose illustration on the resources page",
+  "kind": "conforming-control",
+  "service": "goose",
+  "url": "resources/",
+  "component": "Resources page introduction",
+  "description": "A small goose illustration repeats the page heading and adds no information. It is marked with an empty alt attribute so assistive technology can ignore it.",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#resources-hero-illustration",
+      "note": "The image is adjacent to the page heading and is genuinely decorative."
+    }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "1.1.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "The image is pure decoration and is implemented so that assistive technology can ignore it. An empty alt attribute is the correct implementation, not an automated-check shortcut."
+    }
+  ],
+  "actRules": [],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright test checks that the image has an empty alt attribute and is not the only source of nearby information."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "The decorative illustration has alt=\"\".",
+      "The adjacent heading carries the information a visitor needs."
+    ],
+    "tests": [
+      "tests/resources.spec.js: keeps the decorative illustration out of the accessibility tree"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/resources.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+    }
+  ],
+  "introducedIn": "resources-page@2026-12-11",
+  "lastVerified": "2026-12-11",
+  "notApplicable": [],
+  "interactionSteps": [],
+  "environment": null
+}

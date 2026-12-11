@@ -1,0 +1,165 @@
+{% extends "layout_unbranded.html" %}
+
+{% block pageTitle %}
+Accessibility learning resources and test sites - Record a goose sighting
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl" id="resources-top">Accessibility learning resources and test sites</h1>
+
+    <p class="govuk-body-l">Record a Goose Sighting is one of many educational projects helping people understand digital accessibility, investigate testing methods and improve development practices.</p>
+
+    <p class="govuk-body">A particularly useful starting point is <a class="govuk-link" href="{{ featured.url }}">Selfthinker's collection of intentionally inaccessible websites</a>, which brings together educational examples from across the accessibility community.</p>
+
+    <p class="govuk-body">The resources below demonstrate different accessibility barriers, remediation techniques, testing limitations and approaches to accessibility education.</p>
+
+    <p class="govuk-body">Some projects provide accessible and inaccessible versions of the same website. Others explore specific technologies, accessibility requirements or assistive technology behaviour.</p>
+
+    <p class="govuk-body">These resources complement one another. No individual collection represents every accessibility barrier encountered on production websites. For the formal rules behind many of these examples, see the <a class="govuk-link resource-inline-link" href="https://www.w3.org/WAI/standards-guidelines/act/rules/">W3C ACT Rules</a>.</p>
+
+    <p class="govuk-body">We welcome corrections, additional resources and opportunities for collaboration.</p>
+
+    <img
+      class="app-resources-hero"
+      id="resources-hero-illustration"
+      src="{{ asset_path }}images/goose-illustration.svg"
+      alt=""
+      width="240"
+      height="120">
+
+    <section class="app-resource-featured" aria-labelledby="resources-featured">
+      <h2 class="govuk-heading-m" id="resources-featured">Start with Selfthinker's collection</h2>
+      <p class="govuk-body"><a class="govuk-link" href="{{ featured.url }}">{{ featured.title }}</a></p>
+      <p class="govuk-body">{{ featured.description }}</p>
+      <p class="govuk-body-s app-resource-meta">Compiled by {{ featured.attribution }}. No reuse licence is stated in the Gist.</p>
+      <p class="govuk-body-s app-resource-meta">The Deque University demo sites are another collection of teaching examples.</p>
+      <p class="govuk-body"><a class="govuk-link" id="community-more" href="https://dequeuniversity.com/demo">More</a></p>
+    </section>
+
+    <img
+      class="app-resources-network"
+      id="resources-community-network"
+      src="{{ asset_path }}images/resources-network.svg"
+      alt="A photograph of a goose standing beside a pond"
+      width="320"
+      height="120">
+
+    <section aria-labelledby="resource-filter-heading">
+      <h2 class="govuk-heading-m" id="resource-filter-heading">Find a resource</h2>
+      <div class="app-resource-filter" role="search" aria-labelledby="resource-filter-heading">
+        <span class="govuk-label" id="resource-filter-label">Filter resources by title, description or attribution</span>
+        <input
+          class="govuk-input"
+          id="resource-filter"
+          type="search"
+          aria-labelledby="resource-filter-label"
+          autocomplete="off">
+        <button class="govuk-button govuk-button--secondary app-resource-filter__clear" type="button" id="resource-filter-clear">Clear filter</button>
+      </div>
+      <p class="govuk-body-s" id="resource-filter-status" role="status" aria-live="polite">Showing all {{ resources.length }} resources.</p>
+      <p class="govuk-body-s app-resource-status-key">
+        <span class="app-resource-status app-resource-status--verified" aria-hidden="true"></span> Verified
+        <span class="app-resource-status app-resource-status--unverified" aria-hidden="true"></span> Unverified
+        <span class="app-resource-status app-resource-status--unavailable" aria-hidden="true"></span> Unavailable
+      </p>
+    </section>
+
+    {% for group in resourcesByCategory %}
+    <section class="app-resource-group" aria-labelledby="resources-{{ group.id }}">
+      <h2 class="govuk-heading-m" id="resources-{{ group.id }}">{{ group.title }}</h2>
+      <p class="govuk-body">{{ group.description }}</p>
+      <ul class="govuk-list app-resource-list">
+        {% for resource in group.resources %}
+        <li class="app-resource-card" data-resource-id="{{ resource.id }}" data-resource-text="{{ resource.title }} {{ resource.description }} {{ resource.attribution }}">
+          <h3 class="govuk-heading-s">
+            <a class="govuk-link app-resource-link" href="{{ resource.url }}">{{ resource.title }}</a>
+            <span class="app-resource-status app-resource-status--{{ resource.availability }}" aria-hidden="true"></span>
+          </h3>
+          <p class="govuk-body">{{ resource.description }}</p>
+          <p class="govuk-body-s app-resource-meta">
+            {{ resource.attribution }}.
+            {% if resource.license %}
+              Licence: {% if resource.licenseUrl %}<a class="govuk-link" href="{{ resource.licenseUrl }}">{{ resource.license }}</a>{% else %}{{ resource.license }}{% endif %}.
+            {% else %}
+              No licence stated.
+            {% endif %}
+            {% if resource.sourceCode %} <a class="govuk-link" href="{{ resource.sourceCode }}">Source code</a>.{% endif %}
+            {% if resource.beforeAfter %} Before-and-after examples.{% endif %}
+            {% if resource.machineReadableExpectations %} Machine-readable expectations.{% endif %}
+            Verified {{ resource.verifiedOn }}.
+          </p>
+          {% if resource.notes %}
+          <p class="govuk-body-s app-resource-note">{{ resource.notes }}</p>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+
+    <section aria-labelledby="resources-related">
+      <h2 class="govuk-heading-m" id="resources-related">Related project infrastructure</h2>
+      <p class="govuk-body">These projects have different responsibilities from this repository. They are listed for orientation, not as part of the exercise.</p>
+      <ul class="govuk-list app-resource-list">
+        {% for project in relatedProjects %}
+        <li class="app-resource-card">
+          <h3 class="govuk-heading-s"><a class="govuk-link" href="{{ project.url }}">{{ project.title }}</a></h3>
+          <p class="govuk-body">{{ project.description }}</p>
+          <p class="govuk-body-s app-resource-meta">{{ project.attribution }}. Verified {{ project.verifiedOn }}.</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <details class="govuk-details" id="resources-about">
+      <summary class="govuk-details__summary">
+        <span class="govuk-details__summary-text">How this list is maintained</span>
+      </summary>
+      <div class="govuk-details__text">
+        <p class="govuk-body">Entries are checked against their public pages on the date shown. A verification records availability and the description on that page; it is not an endorsement or a claim that the resource is complete or current.</p>
+        <p class="govuk-body">If a resource cannot be retrieved, the entry says so. We do not invent capabilities, licences or partnerships.</p>
+      </div>
+    </details>
+
+    <p class="govuk-body">The <a class="govuk-link" href="{{ siteUrl('defects/') }}">answer key</a> explains the patterns on this page after you have investigated it, and <a class="govuk-link" href="{{ siteUrl('blind-spots/') }}">what automation misses</a> explains why a clean scan is not enough.</p>
+
+    <p class="govuk-body"><a class="govuk-link" href="{{ siteUrl('steps/answers/') }}">Return to the exercise answers</a>.</p>
+
+    <p class="govuk-body-s"><a class="govuk-link" href="{{ siteUrl('resources/') }}#resources-top">Back to top</a></p>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var input = document.getElementById('resource-filter')
+    var status = document.getElementById('resource-filter-status')
+    var clear = document.getElementById('resource-filter-clear')
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.app-resource-card[data-resource-text]'))
+    var total = cards.length
+
+    function applyFilter () {
+      var term = input.value.trim().toLowerCase()
+      var visible = 0
+
+      cards.forEach(function (card) {
+        var show = term === '' || card.textContent.toLowerCase().indexOf(term) !== -1
+        card.hidden = !show
+        if (show) visible += 1
+      })
+
+      status.textContent = visible === total
+        ? 'Showing all ' + total + ' resources.'
+        : 'Showing ' + visible + ' of ' + total + ' resources.'
+    }
+
+    input.addEventListener('input', applyFilter)
+    clear.addEventListener('click', function () {
+      input.value = ''
+      applyFilter()
+      input.focus()
+    })
+  })()
+</script>
+{% endblock %}

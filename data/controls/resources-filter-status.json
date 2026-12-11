@@ -1,0 +1,63 @@
+{
+  "id": "resources-filter-status",
+  "title": "Filter result count announced as a status message",
+  "kind": "conforming-control",
+  "service": "goose",
+  "url": "resources/",
+  "component": "Find a resource",
+  "description": "The visible result count uses role=status and aria-live=polite, so filtering updates are announced without moving focus.",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#resource-filter-status",
+      "note": "The status region is always present and its text changes after filtering."
+    }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "4.1.3",
+      "level": "AA",
+      "outcome": "passed",
+      "rationale": "The result count is a polite status message that is present before the update and does not require focus to be announced."
+    }
+  ],
+  "actRules": [],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright test checks the live-region attributes and the updated text. This is not a screen-reader observation."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "The status region is present before filtering.",
+      "Filtering updates the text without moving focus."
+    ],
+    "tests": [
+      "tests/resources.spec.js: announces the filter count without moving focus"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/resources.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 4.1.3: Status Messages",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+    }
+  ],
+  "introducedIn": "resources-page@2026-12-11",
+  "lastVerified": "2026-12-11",
+  "notApplicable": [],
+  "interactionSteps": [
+    "Type a term into #resource-filter and observe the status message."
+  ],
+  "environment": null
+}

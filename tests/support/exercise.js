@@ -11,6 +11,7 @@ export const BASE_PATH = '/record-a-goose-sighting/'
 
 export const ROUTES = [
   { path: '', name: 'instructions' },
+  { path: 'resources/', name: 'resources' },
   { path: 'steps/start/', name: 'start' },
   { path: 'steps/geese-liked/', name: 'geese-liked' },
   { path: 'steps/goose-type/', name: 'goose-type' },
