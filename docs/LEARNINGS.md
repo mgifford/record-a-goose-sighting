@@ -62,11 +62,22 @@ families, and [BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting
 | Quality tooling tests | none | 35 tests, 3.7 s |
 | Quality check, full local audit | none | about 7 s warm, 3.2 s for the link portion cold |
 | GitHub Actions jobs | 2 (build, deploy) | 3 (quality, build, deploy) |
+| CI quality job | none | 24 s, then 21 s |
+| CI Playwright browser install | none | 6m36s cold, 37 s on the next run |
+| CI three-browser test run | none | 1197 passed in 7.1m, then 5.7m |
+| CI build job total | none | 13m58s, then 6m34s |
+| CI workflow total | none | 14m28s, then about 7m |
 | Intentional defect preservation | 72 declared defects | 72 declared defects, unchanged |
 
 The local browser suite is a proxy for CI, not a CI measurement. The quality job
 and browser job run on separate runners, so they also pay separate dependency
-install costs. No CI run was triggered while preparing this tranche.
+install costs. PR #25 provided the real CI measurement: the quality job took
+24 s on the first run and 21 s on the second; the full three-browser job took
+13m58s and then 6m34s. The difference was dominated by Playwright browser
+installation, which fell from 6m36s to 37 s between runs. Test execution was
+7.1m and then 5.7m for 1197 tests. No browser cache was added because the
+second run was already fast; the variance is runner and network behaviour, not
+a workflow change.
 
 The first local cross-browser attempt was not usable as a pass: Firefox content
 processes crashed at browser-context creation, and two WebKit assertions failed
@@ -438,9 +449,9 @@ position is usually the former.
 12. **Adopt a reviewed AI Home release.** Replace the local CSpell, markdownlint, Lychee,
     and change-detection configuration only when AI Home publishes a reviewed, versioned
     interface. Keep the local approval gates and intentional-defect boundary.
-13. **Measure CI on a real run.** The local timings are a proxy. Record the quality-job and
-    browser-job durations from a pull request run, and compare them with the pre-change
-    workflow before claiming a saving.
+13. **Watch CI cost.** PR #25 measured the quality job at 21–24 s and the full
+    three-browser job at 6m34s–13m58s, with browser installation varying from 37 s to
+    6m36s. Revisit browser caching only if install time regresses consistently.
 
 ## What not to do next
 

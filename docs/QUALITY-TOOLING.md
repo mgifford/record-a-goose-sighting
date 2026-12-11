@@ -307,11 +307,16 @@ The local measurements were:
 | Full quality check (warm) | none | about 7 s |
 | Link check (cold) | none | 3.2 s |
 
-The browser suite remains the dominant local cost. A documentation-only pull
-request skips the browser installation and browser job entirely; the quality
-job still installs npm dependencies and the pinned Lychee binary. No CI run was
-triggered while preparing this change, so the GitHub Actions runner minutes are
-not measured. The local numbers are a proxy, not a claim of CI savings.
+The browser suite remains the dominant cost. A documentation-only pull request
+skips the browser installation and browser job entirely; the quality job still
+installs npm dependencies and the pinned Lychee binary.
+
+PR #25 measured the full path in CI. The quality job took 24 s and then 21 s.
+The build job took 13m58s and then 6m34s; Playwright browser installation was
+6m36s on the first run and 37 s on the second, while 1197 tests took 7.1m and
+then 5.7m. The difference is runner and network variance, not a workflow change.
+The documentation-only fast path was covered by the classifier tests but was not
+exercised by this PR because the branch also changes scripts and tests.
 
 Details and the after-measurement are in
 [LEARNINGS.md](LEARNINGS.md#after-the-documentation-practice-tranche-2026-12-11).
