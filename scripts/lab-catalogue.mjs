@@ -267,7 +267,7 @@ function render (items, coverageData, scenarioData) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fixture catalogue</title>
-  <meta name="description" content="Browse the accessibility fixtures by ACT rule, expected outcome, framework, context, interaction and review status.">
+  <meta name="description" content="Browse the isolated accessibility fixtures by ACT rule, expected outcome, framework, context, interaction and review status, and see how they relate to the Report a Goose Sighting exercise.">
   <link rel="stylesheet" href="${url('lab/lab-styles.css')}">
   <style>
     .catalogue-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; border: 2px solid #0b0c0c; padding: 1rem; margin: 1.5rem 0; }
@@ -300,6 +300,17 @@ function render (items, coverageData, scenarioData) {
     <h1>Fixture catalogue</h1>
     <p class="notice">Browse the ${items.length} declared fixtures by ACT rule, expected outcome, framework, context, interaction and review status. Every entry is generated from <a href="${url('lab/fixtures.json')}">the manifest</a>; the catalogue does not predict scanner results.</p>
     <p><strong>${items.length}</strong> fixtures across <strong>${Object.keys(coverageData.byRule).length}</strong> ACT rules. Reviewed: <strong>${coverageData.totals.reviewed}</strong>; unreviewed: <strong>${coverageData.totals.unreviewed}</strong>; disputed: <strong>${coverageData.totals.disputed}</strong>.</p>
+
+    <h2>How this catalogue relates to Report a Goose</h2>
+    <p><a href="${url('')}">Report a Goose Sighting</a> is one fictional service with a six-page journey. The laboratory is a separate collection of controlled fixtures. Each catalogue entry isolates one rule question for one target, so the result can be inspected without the rest of the journey.</p>
+    <ul>
+      <li>The <strong>goose exercise</strong> tests a whole journey. The <strong>catalogue</strong> isolates a target and an ACT rule question.</li>
+      <li><strong>Failed</strong> fixtures are declared accessibility defects. <strong>Passed</strong> and <strong>inapplicable</strong> fixtures are conforming examples, not failures.</li>
+      <li>The sibling services (hedgehog, wombat, paca and kestrel) are separate fictional journeys. They are not additional pages of the goose exercise.</li>
+      <li>The <a href="${url('defects/')}">known defect catalogue</a> is the answer key for the goose exercise, the laboratory and the fictional services. The <a href="${url('steps/answers/')}">exercise answer page</a> covers the original 19 issues.</li>
+      <li>The <a href="${url('resources/')}">accessibility learning resources</a> page lists other projects that publish intentional errors, tool audits and formal rules.</li>
+      <li>Every fixture expectation is an unreviewed hypothesis until a review records evidence. The catalogue does not predict scanner results, rank tools or establish WCAG conformance.</li>
+    </ul>
 
     <form class="catalogue-filters" id="catalogue-filters">
       <div>

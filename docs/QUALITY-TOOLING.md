@@ -341,11 +341,11 @@ The local measurements were:
 
 | Measure | Before | After |
 | :--- | ---: | ---: |
-| Playwright tests (Chromium) | 386 | 440 |
+| Playwright tests (Chromium) | 386 | 442 |
 | Chromium suite | 30.3 s | about 35 s |
 | Warm static build | 2.9 s | 2.9 s |
 | Hand-authored Markdown | 33 | 37 |
-| Link check (full) | 93 unique | 107 unique |
+| Link check (full) | 93 unique | 113 unique |
 | Quality tooling tests | none | 36 tests, about 4 s |
 | Full quality check (warm) | none | about 7 s |
 | Link check (cold) | none | 3.2 s |

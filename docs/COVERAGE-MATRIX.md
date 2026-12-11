@@ -3,6 +3,15 @@
 This matrix describes what the laboratory currently covers. It is not a claim
 of WCAG or ACT completeness.
 
+The laboratory catalogue is not the goose answer key. Report a Goose Sighting
+tests a whole six-page journey; each catalogue entry isolates one ACT rule
+question for one target. Failed fixtures are declared defects, while passed and
+inapplicable fixtures are conforming examples. The
+[known defect catalogue](https://mgifford.github.io/record-a-goose-sighting/defects/)
+is the answer key for all declared defects, and the
+[resources page](https://mgifford.github.io/record-a-goose-sighting/resources/)
+lists external projects with intentional errors.
+
 Generated counts are in `/lab/coverage.json`; the human-readable catalogue is
 `/lab/catalogue/`. The source of truth remains `services/lab/fixtures.json`.
 

@@ -72,6 +72,18 @@ The playground is designed for both human testers and automated testing engines.
 
 Test cases include documented expected outcomes and review status. Unreviewed expectations are hypotheses, not verified conclusions.
 
+## Other accessibility exercises and test collections
+
+These independently maintained projects also publish intentional accessibility errors for people, scripts and bots to investigate. They are not part of this exercise, and inclusion is not an endorsement, partnership or ranking.
+
+- [Selfthinker's collection of intentionally inaccessible websites](https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71)
+- [W3C Before and After Demonstration](https://www.w3.org/WAI/demos/bad/Overview.html)
+- [Accessible University](https://projects.accesscomputing.uw.edu/au/)
+- [Atomic Accessibility basic inaccessible webpage](https://www.atomica11y.com/demos/basic-inaccessible-webpage/)
+- [Record a Ghost Sighting](https://ghost-sighting.lorithomson.co.uk/)
+
+The [accessibility learning resources catalogue](https://mgifford.github.io/record-a-goose-sighting/resources/) includes more exercises, tool audits, formal rules and related project infrastructure. Its source and verification notes are in [docs/RESOURCES.md](docs/RESOURCES.md).
+
 ## Human and automated testing
 
 The project supports complementary approaches.
