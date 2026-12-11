@@ -97,4 +97,13 @@ test.describe(`axe-core ${AXE_VERSION} observations (recorded 2026-11-26)`, () =
   test('does not detect the unidentified language', async ({ page }) => {
     expect(await scan(page, 'lab/subtle/language/')).toEqual([])
   })
+
+  test('does not detect the misleading image alternative, colour-only status or ambiguous link', async ({ page }) => {
+    expect(await scan(page, 'resources/')).toEqual([])
+    expect(await scan(page, 'kestrel/index.html?path=beta')).toEqual([])
+  })
+
+  test('the conforming control catalogue has no automated violations', async ({ page }) => {
+    expect(await scan(page, 'controls/')).toEqual([])
+  })
 })

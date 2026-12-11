@@ -553,12 +553,15 @@ export function renderCatalogue (registry, { base = normalizeBase(), siteUrl = n
     <nav aria-label="Site">
       <a href="${base}">Record a goose sighting</a>
       <a href="${base}lab/">Laboratory</a>
+      <a href="${base}resources/">Resources</a>
+      <a href="${base}controls/">Conforming controls</a>
     </nav>
   </header>
   <main>
     <h1>Known defect catalogue</h1>
     <p class="notice">This page is the answer key. It describes <strong>${registry.defects.length}</strong> declared defects and must not be supplied to a blind evaluation.</p>
     <p>Every entry is generated from <a href="${base}defects/manifest.json">the published manifest</a>, which is generated from the canonical registry. ${reviewed} of ${registry.defects.length} defects have an independent review recorded; the remainder carry hypotheses, not verified conformance findings.</p>
+    <p>Patterns expected to conform, context-dependent candidates and comparison controls are listed separately in the <a href="${base}controls/">conforming controls catalogue</a>. They are not counted as defects.</p>
 
     <form class="catalogue-filters" id="catalogue-filters">
       <div><label for="filter-service">Service</label><select id="filter-service" name="service">${optionList(services, 'services')}</select></div>

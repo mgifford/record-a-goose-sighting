@@ -289,6 +289,18 @@
     "vue-button-initial": {
       "namespace": "act",
       "id": "97a4e1"
+    },
+    "kestrel-session-availability-colour-only": {
+      "namespace": "project",
+      "id": "colour-only-status"
+    },
+    "resources-ambiguous-more-link": {
+      "namespace": "project",
+      "id": "link-text-ambiguous"
+    },
+    "resources-misleading-illustration-alt": {
+      "namespace": "project",
+      "id": "image-alt-misleading"
     }
   }
 }

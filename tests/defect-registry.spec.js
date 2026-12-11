@@ -191,7 +191,7 @@ test.describe('published outputs', () => {
     }
 
     expect((html.match(/data-answer-key="[^"]+"/g) || [])).toHaveLength(19)
-    expect((html.match(/data-fingerprint="A11Y-OCC-[0-9A-F]{12}"/g) || [])).toHaveLength(72)
+    expect((html.match(/data-fingerprint="A11Y-OCC-[0-9A-F]{12}"/g) || [])).toHaveLength(committed.defects.length)
 
     for (const label of ['Service', 'Category', 'WCAG criterion', 'ACT rule', 'Affected capability', 'Review status']) {
       expect(html).toContain(`>${label}</label>`)
