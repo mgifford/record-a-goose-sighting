@@ -11,6 +11,15 @@ async function json (request, url) {
 }
 
 test.describe('laboratory catalogue', () => {
+  test('explains how the catalogue relates to the goose exercise', async ({ page }) => {
+    await page.goto('lab/catalogue/')
+
+    await expect(page.getByRole('heading', { name: 'How this catalogue relates to Report a Goose' })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'known defect catalogue' })).toHaveAttribute('href', '/record-a-goose-sighting/defects/')
+    await expect(page.getByRole('link', { name: 'exercise answer page' })).toHaveAttribute('href', '/record-a-goose-sighting/steps/answers/')
+    await expect(page.getByRole('link', { name: 'accessibility learning resources' })).toHaveAttribute('href', '/record-a-goose-sighting/resources/')
+  })
+
   test('renders every manifest case as a static card', async ({ page, request }) => {
     const manifest = await json(request, 'lab/fixtures.json')
     await page.goto('lab/catalogue/')

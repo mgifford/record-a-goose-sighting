@@ -25,6 +25,23 @@ test.describe('home page laboratory navigation', () => {
     }
   })
 
+  test('links to other intentional-error projects and the resources catalogue', async ({ page }) => {
+    await page.goto('./')
+
+    const links = [
+      ["Selfthinker's collection of intentionally inaccessible websites", 'https://gist.github.com/selfthinker/4cd7ed16ac2f0fedfc31b8032a1a1d71'],
+      ['W3C Before and After Demonstration', 'https://www.w3.org/WAI/demos/bad/Overview.html'],
+      ['Accessible University', 'https://projects.accesscomputing.uw.edu/au/'],
+      ['Atomic Accessibility basic inaccessible webpage', 'https://www.atomica11y.com/demos/basic-inaccessible-webpage/'],
+      ['Record a Ghost Sighting', 'https://ghost-sighting.lorithomson.co.uk/'],
+      ['Browse the full accessibility learning resources catalogue', '/record-a-goose-sighting/resources/']
+    ]
+
+    for (const [name, href] of links) {
+      await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', href)
+    }
+  })
+
   test('keeps the exercise entry point and does not overflow at 320px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 })
     await page.goto('./')

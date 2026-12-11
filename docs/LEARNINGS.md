@@ -61,7 +61,7 @@ families, and [BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting
 | External resources catalogued | 22, including the featured collection, plus 3 related projects |
 | Unverified external resources | 1 (Norwich Cat Zoo, TLS failure) |
 | Corrected external URL | 1 (Matuzo article; supplied URL returned 404) |
-| Playwright tests (Chromium) | 440 |
+| Playwright tests (Chromium) | 442 |
 | Locator verification | 74 resolved, 1 documented closed-shadow limitation |
 | Hand-authored Markdown checked | 37 |
 | Quality tooling tests | 36 |
@@ -123,7 +123,7 @@ failures, and neither reference was removed. The local quality audit was about
 seven seconds; the browser suite remained the dominant cost at about 32–37
 seconds across runs.
 
-Local verification for this tranche used 440 Chromium tests and a targeted Firefox/WebKit
+Local verification for this tranche used 442 Chromium tests and a targeted Firefox/WebKit
 run of 162 tests covering the resources page, controls registry, detection observations,
 accessibility boundaries, static build and journey changes. Firefox used the local
 `MOZ_DISABLE_CONTENT_SANDBOX=1` workaround. A full three-browser run was not completed in
