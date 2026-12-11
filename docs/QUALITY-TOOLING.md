@@ -151,11 +151,10 @@ turns them into failures for a maintenance sweep. This prevents a temporary
 `503` or a rate limit from deleting a valid reference while still surfacing it
 for review.
 
-A newly added page that has not been deployed yet is a special case. The
-published `/resources/` URL is excluded until its first deployment; the local
-route and its links are checked by `tests/resources.spec.js`. Remove that
-exclusion after the deployment and confirm the published URL in a maintenance
-sweep.
+A newly added page that has not been deployed yet is a special case. It may be
+excluded temporarily, with a dated note and an explicit removal condition; the
+local route must still be covered by a test. The `/resources/` exclusion was
+removed after that page deployed, and the published URL is now checked normally.
 
 ### Caching and load
 
