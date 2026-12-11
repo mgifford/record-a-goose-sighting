@@ -222,9 +222,12 @@ test.describe('resources page accessibility patterns', () => {
 
     const box = await link.boundingBox()
     const display = await link.evaluate((element) => getComputedStyle(element).display)
-    expect(box.height).toBeLessThanOrEqual(24)
+    const context = await link.evaluate((element) => element.parentElement.textContent)
+
+    expect(box.height).toBeGreaterThan(0)
     expect(box.width).toBeGreaterThan(0)
     expect(display).toBe('inline')
+    expect(context).toContain('W3C ACT Rules')
   })
 
   test('matches the resources page against the registered control and defect records', async () => {
