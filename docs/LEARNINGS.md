@@ -53,7 +53,7 @@ families, and [BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting
 | Measure | Before | After |
 | :--- | ---: | ---: |
 | Playwright tests (Chromium) | 386 | 399 |
-| Local Chromium suite | 30.3 s | about 31–32 s |
+| Local Chromium suite | 30.3 s | about 32–37 s |
 | Warm static build | 2.9 s | 2.9 s |
 | Hand-authored Markdown files checked | 0 (manual review) | 33 (32 Canadian, 1 historical British) |
 | Spelling check | none | 33 files, 0 issues |
@@ -90,8 +90,8 @@ browser installation.
 The link-check warnings across runs were a `503` from an external manual and a
 `403` from an npm package page. Both were classified as warnings rather than
 failures, and neither reference was removed. The local quality audit was about
-seven seconds; the browser suite remained the dominant cost at about 32
-seconds on its final run.
+seven seconds; the browser suite remained the dominant cost at about 32–37
+seconds across runs.
 
 ## What we learned
 
