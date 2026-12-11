@@ -66,6 +66,8 @@ families, and [BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting
 | Hand-authored Markdown checked | 37 |
 | Quality tooling tests | 36 |
 | Local cross-browser coverage | 162 targeted tests passed across Firefox and WebKit (81 each) |
+| Final CI run (#28) | 1,326 passed (442 each) in 7.1m; quality job 18 s; build/test 8m52s |
+| Final deployment verified | Homepage, `/resources/` and `/lab/catalogue/` confirmed live on 2026-12-11 |
 
 ### After the documentation-practice tranche (2026-12-11)
 
@@ -126,8 +128,10 @@ seconds across runs.
 Local verification for this tranche used 442 Chromium tests and a targeted Firefox/WebKit
 run of 162 tests covering the resources page, controls registry, detection observations,
 accessibility boundaries, static build and journey changes. Firefox used the local
-`MOZ_DISABLE_CONTENT_SANDBOX=1` workaround. A full three-browser run was not completed in
-this environment; CI remains the full cross-browser gate.
+`MOZ_DISABLE_CONTENT_SANDBOX=1` workaround. CI then completed the full three-browser run:
+1,326 passed (442 each) in 7.1m, with the quality job at 18 s and the build/test job at
+8m52s. The published homepage, `/resources/` and `/lab/catalogue/` were verified live after
+deployment.
 
 ## What we learned
 
@@ -490,6 +494,57 @@ improving on unfamiliar sites. Hiding examples does not fix training-data contam
 project therefore states that it is not a representative sample, a certification mechanism or a
 competitive benchmark, and it does not rank engines or publish a composite score.
 
+### 37. A draft PR is a workflow state, not a review result
+
+PR #26 was left as a draft after its documentation-only fast path had passed. That was useful
+while the fast path was being demonstrated, but it stopped being useful once the evidence was
+recorded. A draft PR should be promoted or closed when its demonstration is complete; leaving it
+open creates the impression that something is blocked when nothing is.
+
+### 38. A merged PR leaves its branch behind
+
+PR #27 was merged while a follow-up commit was still being prepared. That commit landed on the
+already-merged branch and was not part of `master`. The fix was to create a new branch from
+updated `master`, cherry-pick the commit and open a small follow-up PR. Always check whether the
+PR is still open before pushing a follow-up, and never assume a green branch is still a PR head.
+
+### 39. CI catches platform-specific layout assumptions
+
+The inline target-size test asserted a rendered height below 24 CSS pixels. It passed on macOS
+but failed on Linux Chromium, where the inline link wrapped to 46 pixels. The requirement's
+inline exception depends on the link being inline in a sentence, not on a fixed line height.
+Assert the semantic condition, not the local rendering. This is the same lesson as the WebKit
+focus position, applied to geometry.
+
+### 40. Discovery is part of the resource product
+
+The resources page was live and correct, but the homepage only had a small navigation link. A
+resource catalogue that visitors cannot find is not yet doing its educational job. The homepage
+now has a visible “Other accessibility exercises and test collections” section with direct links,
+and the README carries the same list. A catalogue needs a front door.
+
+### 41. The laboratory catalogue needs a relationship statement
+
+The `/lab/catalogue/` page listed isolated ACT fixtures without explaining why they exist next to
+the goose exercise. A list of cases is not self-explanatory. The page now states that the goose
+exercise tests a journey, each fixture isolates one rule question, failed fixtures are defects,
+passed and inapplicable fixtures are conforming examples, and the defect catalogue is the answer
+key. The explanation is part of the educational content, not decoration.
+
+### 42. Temporary link exclusions need a removal condition
+
+The unpublished `/resources/` URL was temporarily excluded from Lychee so the PR could pass
+before deployment. That was correct only with an explicit removal condition. The exclusion has
+now been removed and the live URL is checked normally. Any future temporary exclusion should name
+its owner, reason and removal trigger.
+
+### 43. Squash merges preserve content, not ancestry
+
+A squash merge puts the PR's changes on `master` without making the branch commits ancestors. A
+local branch can therefore be fully merged by content and still fail a simple `git branch -d`.
+Delete branches only after confirming the corresponding PR is merged, and verify the content is on
+`master` rather than relying on ancestry alone.
+
 ## Next steps, in priority order
 
 1. **Independent review.** All 75 declared defects remain unreviewed. A second person
@@ -524,9 +579,9 @@ competitive benchmark, and it does not rank engines or publish a composite score
 12. **Adopt a reviewed AI Home release.** Replace the local CSpell, markdownlint, Lychee,
     and change-detection configuration only when AI Home publishes a reviewed, versioned
     interface. Keep the local approval gates and intentional-defect boundary.
-13. **Watch CI cost.** PR #25 measured the quality job at 21–24 s and the full
-    three-browser job at 6m34s–13m58s, with browser installation varying from 37 s to
-    6m36s. Revisit browser caching only if install time regresses consistently.
+13. **Watch CI cost.** The final full run measured the quality job at 18 s and the
+    three-browser build/test job at 8m52s for 1,326 tests. Revisit browser caching only
+    if install time regresses consistently.
 14. **Run the controls through Open Scans.** Match observations to control ids and record
     confirmed false positives only when the evaluator's claim is demonstrably incorrect.
     Review the six curated controls and the derived ACT examples first.
@@ -547,7 +602,7 @@ competitive benchmark, and it does not rank engines or publish a composite score
 - Do not treat an `A11Y-OCC-…` or `A11Y-PAT-…` display alias as the authoritative identity;
   confirm the full digest before merging two findings.
 - Do not state a defect count without its scope: 19 exercise answer-key issues is not the
-  same population as 72 declared defects.
+  same population as 75 declared defects.
 - Do not suppress every axe violation on a route because one declared target is defective.
 - Do not hand-edit generated Markdown to satisfy a linter; fix the generator or template.
 - Do not convert historical or imported UK wording to Canadian spelling for consistency.
