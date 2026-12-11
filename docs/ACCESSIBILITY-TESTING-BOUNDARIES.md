@@ -21,6 +21,13 @@ Category A targets are declared in the registry. Category B is everything else
 that is intended to work. Category C is not a third kind of element; it is a
 statement about the quality of the evidence for a finding.
 
+Conforming controls and false-positive candidates are recorded separately from
+defects in the `known-controls/1` registry. They are described in
+[CONTROLS.md](CONTROLS.md) and [FALSE-POSITIVES.md](FALSE-POSITIVES.md). A
+conforming control does not become a defect merely because an engine reports it,
+and it does not become a false positive until an evaluator makes an incorrect
+failure claim.
+
 ## Applying the boundaries
 
 ### Target scope, not route scope

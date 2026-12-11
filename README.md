@@ -15,6 +15,7 @@ Everything can be explored directly in your browser, without installing anything
 - **[Record a Goose Sighting](https://mgifford.github.io/record-a-goose-sighting/)**: Find accessibility barriers in a fictional government service.
 - **[Accessibility testing laboratory](https://mgifford.github.io/record-a-goose-sighting/lab/)**: Explore controlled test cases involving HTML, React, Vue, Web Components, ARIA, dynamic content, and different DOM contexts.
 - **[Automated testing blind spots](https://mgifford.github.io/record-a-goose-sighting/blind-spots/)**: Investigate problems automated tools miss and those requiring human judgment.
+- **[Accessibility learning resources](https://mgifford.github.io/record-a-goose-sighting/resources/)**: Explore other educational projects, tool audits and formal accessibility rules.
 - **[Testing worksheet](https://mgifford.github.io/record-a-goose-sighting/steps/worksheet/)**: Record your observations before consulting the [answer key](https://mgifford.github.io/record-a-goose-sighting/steps/answers/).
 
 The original exercise takes approximately 20 minutes. The laboratory supports more detailed experimentation and research.
@@ -43,6 +44,11 @@ drift, and
 `npm run defects:verify` resolves every declared locator in Chromium and reports unresolved,
 ambiguous or hidden targets. See
 [CONTRIBUTING-DEFECTS.md](docs/CONTRIBUTING-DEFECTS.md) before adding a defect.
+
+The project also publishes a separate **conforming controls** collection: patterns that are
+expected to conform, context-dependent candidates and comparison controls. They are not counted
+as defects. See the [control data guide](docs/CONTROLS.md) and the
+[false-positive guidance](docs/FALSE-POSITIVES.md).
 
 The catalogue is the answer key. Do not give it to an evaluator during a blind comparison;
 see [OPEN-SCANS-INTEGRATION.md](docs/OPEN-SCANS-INTEGRATION.md).
@@ -96,6 +102,8 @@ You can help by:
 - Improving the clarity and accessibility of the playground itself.
 - Testing different tools and reporting unexpected results.
 - Improving documentation, exercises, and workshop materials.
+- Suggesting external accessibility resources or new conforming controls.
+- Reporting suspected false positives with the evaluator's actual claim and evidence.
 
 [Report a problem or suggest an improvement](https://github.com/mgifford/record-a-goose-sighting/issues)
 
@@ -148,7 +156,11 @@ See the [documentation](docs/README.md) for detailed development and testing gui
 
 This is an experimental educational and research project, not a production government service.
 
-The original Ministry of Justice exercise remains the foundation. This fork adds a static GitHub Pages implementation, additional fictional services, and an expanding laboratory of accessibility testing scenarios.
+The original Ministry of Justice exercise remains the foundation. This fork adds a static GitHub Pages implementation, additional fictional services, an external resource catalogue, and an expanding laboratory of accessibility testing scenarios.
+
+Record a Goose Sighting provides educational accessibility examples and reproducible opportunities to investigate testing behaviour. It is **not** a representative sample of production websites, a certification mechanism or a competitive benchmark.
+
+Public test collections can be susceptible to overfitting. A testing tool may perform well against familiar examples without demonstrating equivalent improvements across unfamiliar websites. Reporting more findings does not necessarily indicate better accessibility testing. False positives, false negatives, incomplete coverage and misleading remediation can all undermine accessibility outcomes. The objective is to improve collective understanding of accessibility, support investigation of W3C ACT rules and encourage collaboration between accessibility practitioners, developers, researchers and tool maintainers.
 
 Test fixtures and automated checks can establish reproducible technical conditions, but they cannot independently establish every accessibility outcome. Human review and supporting evidence remain essential.
 
@@ -174,6 +186,9 @@ The [documentation index](docs/README.md) provides more detailed information, in
 - [Accessibility testing boundaries](docs/ACCESSIBILITY-TESTING-BOUNDARIES.md)
 - [Development practice](docs/DEVELOPMENT-PRACTICE.md)
 - [Documentation quality tooling](docs/QUALITY-TOOLING.md)
+- [External accessibility resources](docs/RESOURCES.md)
+- [Conforming controls](docs/CONTROLS.md)
+- [False positives and false assurance](docs/FALSE-POSITIVES.md)
 - [Original exercise and preservation history](docs/original-goose-baseline.md)
 
 ## License and attribution

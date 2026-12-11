@@ -122,6 +122,18 @@ Open Scans reads the published manifest, runs the declared rule on the declared
 target, and decides what its engines observed. The fixture site supplies the
 truth; Open Scans supplies the observations.
 
+## ACT alignment for new patterns
+
+The resources page and the session-availability pattern add defects that have no approved ACT
+rule for their central question: descriptive image equivalence, colour-only information and
+link purpose in context. They are recorded as non-ACT defects with manual or contextual
+expectations. Do not invent an ACT outcome for them.
+
+Some new conforming controls do have a justified ACT relationship. The resource filter uses
+`e086e5` (form field has non-empty accessible name) and records the mapping in the control
+registry. Passing and inapplicable ACT cases are also derived into `/controls/manifest.json`
+automatically. See [ACT-ALIGNMENT.md](ACT-ALIGNMENT.md).
+
 ## Checklist
 
 - [ ] Approved ACT rule and correct revision.

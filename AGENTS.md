@@ -52,6 +52,9 @@ Keep these categories separate:
   instructions, exercise controls, and comparison controls. These target WCAG
   2.2 AA, with AAA improvements where practical. New defects here are
   regressions.
+- **Conforming controls and false-positive candidates** are patterns expected to
+  conform, context-dependent cases and comparison controls. They are recorded
+  separately in `data/controls/` and are never counted as defects.
 - **Unverified or exploratory findings** are hypotheses, incomplete tests, or
   disputed classifications. Keep them labelled uncertain.
 
@@ -66,17 +69,21 @@ observations.
 - Never hand-edit `data/known-defects.json`, `data/known-defects.csv`,
   `data/defect-coverage.json`, `docs/KNOWN-DEFECTS.md`, or
   `docs/DEFECT-COVERAGE.md`.
-- Preserve stable identifiers, aliases, the `known-defects/1` schema, and the
-  `a11y/pattern/v1` and `a11y/occurrence/v1` fingerprint contracts.
-- Run `npm run defects:check-sync` after any change that can affect generated
-  data.
+- Preserve stable identifiers, aliases, the `known-defects/1` schema, the
+  separate `known-controls/1` schema, and the `a11y/pattern/v1` and
+  `a11y/occurrence/v1` fingerprint contracts.
+- Run `npm run defects:check-sync` and `npm run controls:check-sync` after any
+  change that can affect generated data.
+- Do not classify a conforming control as a defect to fit the defect schema. If
+  a new control is needed, add it to `data/controls/` and regenerate.
 
 ## Quality
 
 Use the existing project tooling. Prefer `npm run quality:check` for
 documentation changes and the relevant Playwright specs for behavioural
 changes. For a full local regression run, use `npm test` or
-`npm run test:all`.
+`npm run test:all`. Use `npm run controls:validate` and
+`npm run controls:check-sync` when changing the control registry.
 
 Use shared AI Home components only where a stable, reviewed interface exists.
 AI Home currently has no tagged quality release or reusable workflow. See
