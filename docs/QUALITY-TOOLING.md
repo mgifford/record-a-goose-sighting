@@ -280,6 +280,37 @@ Deferred integration:
 
 This repository must continue to build and test independently of AI Home.
 
+## Local prerequisites and troubleshooting
+
+- Node.js 22 is required by the pinned CSpell and markdownlint versions.
+- Lychee 0.24.2 is required for `quality:links` and `quality:check`. Install it
+  from the [Lychee releases](https://github.com/lycheeverse/lychee/releases) or
+  your package manager. CI pins the version and verifies its SHA-256.
+- `quality:spell` and `quality:markdown` work without Lychee. `quality:check`
+  stops with an instruction if Lychee is missing.
+- A `403`, `429`, `5xx`, timeout, or network failure is a warning, not a
+  failure. Use `quality:links --fail-on-warn` during a maintenance sweep when
+  you want to review every warning as a blocking result.
+- If `defects:check-sync` reports a generated file, run
+  `npm run defects:generate`, review the diff, and commit the regenerated file.
+  Do not hand-edit it.
+- On macOS under a restrictive sandbox, Playwright Firefox may exit with
+  `sandbox_init() failed: Operation not permitted`. Prefix the local command
+  with `MOZ_DISABLE_CONTENT_SANDBOX=1`; this is a local workaround, not a CI
+  setting.
+
+### Verifying the documentation-only path
+
+A documentation-only pull request should show:
+
+- a successful **Documentation quality** job;
+- a skipped **Build and test** job;
+- no Playwright browser installation.
+
+If the build job runs, the classifier found a non-documentation file. Run
+`npm run quality:changed` and inspect the reported categories before assuming
+the fast path is broken.
+
 ## AI-assisted contribution disclosure
 
 For an AI-assisted change, include this in the pull request or commit summary:
