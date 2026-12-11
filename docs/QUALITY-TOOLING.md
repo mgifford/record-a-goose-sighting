@@ -303,7 +303,7 @@ The local measurements were:
 | Playwright tests (Chromium) | 386 | 399 |
 | Chromium suite | 30.3 s | about 32 s |
 | Warm static build | 2.9 s | 2.9 s |
-| Quality tooling tests | none | 34 tests, 3.7 s |
+| Quality tooling tests | none | 35 tests, 3.7 s |
 | Full quality check (warm) | none | about 7 s |
 | Link check (cold) | none | 3.2 s |
 

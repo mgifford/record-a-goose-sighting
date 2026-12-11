@@ -55,6 +55,15 @@ test('application and shared template changes require build and browser tests', 
   assert.ok(result.app.includes('vite.config.mjs'))
 })
 
+test('styling changes require build and browser tests', () => {
+  const result = classifyChangedFiles(['app/assets/sass/unbranded.scss'])
+
+  assert.equal(result.styles.length, 1)
+  assert.equal(result.docsOnly, false)
+  assert.equal(result.needsBuild, true)
+  assert.equal(result.needsBrowser, true)
+})
+
 test('defect source changes require synchronization and preservation checks', () => {
   const result = classifyChangedFiles([
     'data/defects/status-message-not-announced.json',

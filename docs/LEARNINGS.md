@@ -59,7 +59,7 @@ families, and [BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting
 | Spelling check | none | 33 files, 0 issues |
 | Markdown check | none | 33 files, 0 issues, 2 pre-existing issues fixed |
 | Link check | ad hoc | 93 unique URLs (about 224 occurrences), 0 failures; transient 403/503 warnings surfaced |
-| Quality tooling tests | none | 34 tests, 3.7 s |
+| Quality tooling tests | none | 35 tests, 3.7 s |
 | Quality check, full local audit | none | about 7 s warm, 3.2 s for the link portion cold |
 | GitHub Actions jobs | 2 (build, deploy) | 3 (quality, build, deploy) |
 | Intentional defect preservation | 72 declared defects | 72 declared defects, unchanged |
