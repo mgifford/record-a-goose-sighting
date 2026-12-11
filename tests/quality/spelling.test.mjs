@@ -50,7 +50,8 @@ test('project spelling configuration is explicit and Canadian', () => {
     'dist/**',
     'package-lock.json',
     'docs/KNOWN-DEFECTS.md',
-    'docs/DEFECT-COVERAGE.md'
+    'docs/DEFECT-COVERAGE.md',
+    'docs/KNOWN-CONTROLS.md'
   ]) {
     assert.ok(config.ignorePaths.includes(required), `${required} must be excluded`)
   }

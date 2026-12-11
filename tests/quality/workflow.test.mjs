@@ -18,6 +18,7 @@ test('the workflow keeps least-privilege defaults and a separate deploy job', ()
 
 test('the browser job still runs the full cross-browser suite', () => {
   assert.match(WORKFLOW, /BROWSERS: all/)
+  assert.match(WORKFLOW, /npm run controls:check-sync/)
   assert.match(WORKFLOW, /chromium firefox webkit/)
   assert.match(WORKFLOW, /npm test/)
 })
@@ -43,5 +44,6 @@ test('the quality commands are available without duplicating existing scripts', 
   }
 
   assert.equal(PACKAGE.scripts['defects:check-sync'], 'node scripts/defects.mjs check-sync')
+  assert.equal(PACKAGE.scripts['controls:check-sync'], 'node scripts/controls.mjs check-sync')
   assert.equal(PACKAGE.scripts.test, 'npm run build && playwright test')
 })

@@ -61,6 +61,7 @@
     "data/schemas/**",
     "docs/KNOWN-DEFECTS.md",
     "docs/DEFECT-COVERAGE.md",
+    "docs/KNOWN-CONTROLS.md",
     "services/lab/upstream/**"
   ]
 }

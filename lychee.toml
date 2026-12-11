@@ -15,5 +15,9 @@ max_redirects = 10
 # Local preview servers are not documentation targets.
 exclude = [
   '^https?://127\.0\.0\.1',
-  '^https?://localhost'
+  '^https?://localhost',
+  # The resources page is new in this branch. Its published URL will 404
+  # until the first deployment; the local route is covered by
+  # tests/resources.spec.js. Remove this exclusion after that deployment.
+  '^https://mgifford\.github\.io/record-a-goose-sighting/resources/$'
 ]

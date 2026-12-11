@@ -22,6 +22,7 @@ const SURROUNDING_PAGES = [
   '',
   'lab/',
   'lab/interpretation/',
+  'controls/',
   'blind-spots/',
   'steps/answers/',
   'steps/worksheet/'

@@ -10,7 +10,8 @@ import path from 'node:path'
 
 export const GENERATED_DOCS = new Set([
   'docs/KNOWN-DEFECTS.md',
-  'docs/DEFECT-COVERAGE.md'
+  'docs/DEFECT-COVERAGE.md',
+  'docs/KNOWN-CONTROLS.md'
 ])
 
 export const HISTORICAL_DOCS = new Set([

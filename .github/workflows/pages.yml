@@ -94,9 +94,11 @@ jobs:
             node scripts/quality/cli.mjs links --changed --base "$QUALITY_BASE_REF"
           fi
 
-      - name: Verify generated defect registry is in sync
+      - name: Verify generated registries are in sync
         if: steps.changes.outputs.needs_defect_sync == 'true' || steps.changes.outputs.conservative == 'true'
-        run: npm run defects:check-sync
+        run: |
+          npm run defects:check-sync
+          npm run controls:check-sync
 
       - name: Summarise quality result
         if: always()
@@ -108,7 +110,7 @@ jobs:
             echo "| :--- | :--- |"
             echo "| Documentation-only | ${{ steps.changes.outputs.docs_only }} |"
             echo "| Build required | ${{ steps.changes.outputs.needs_build }} |"
-            echo "| Defect synchronization required | ${{ steps.changes.outputs.needs_defect_sync }} |"
+            echo "| Registry synchronization required | ${{ steps.changes.outputs.needs_defect_sync }} |"
             echo "| Conservative fallback | ${{ steps.changes.outputs.conservative }} |"
             echo ""
             echo "The full browser suite is skipped only when the change is documentation-only."
@@ -137,8 +139,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Verify generated defect registry is in sync
-        run: npm run defects:check-sync
+      - name: Verify generated registries are in sync
+        run: |
+          npm run defects:check-sync
+          npm run controls:check-sync
 
       - name: Build static website
         run: npm run build
