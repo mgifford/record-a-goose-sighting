@@ -54,7 +54,6 @@ correlation scenarios and the compatibility rules. Every new case needs a
 distinct `id`, a declared target, an independently verified DOM condition and a
 Playwright assertion.
 
-
 The animal laboratory is separate from the Goose exercise. Fixtures and their
 contract are described in the Open Scans
 [ACT laboratory documentation](https://github.com/mgifford/open-scans/blob/main/act-lab/README.md).

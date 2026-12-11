@@ -5,6 +5,7 @@ dist-lab/
 .pw-browsers/
 .npm-cache/
 .npm-logs/
+.lycheecache
 .playwright/
 test-results/
 playwright-report/

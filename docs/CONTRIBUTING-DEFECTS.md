@@ -4,7 +4,8 @@ This repository is an accessibility benchmark. A defect is useful only if anothe
 can reproduce it, find the element, and see which requirement is claimed. This guide is the
 contract for adding one.
 
-Start by reading [FIXTURE-CONTRACT.md](FIXTURE-CONTRACT.md) and
+Start by reading [FIXTURE-CONTRACT.md](FIXTURE-CONTRACT.md),
+[ACCESSIBILITY-TESTING-BOUNDARIES.md](ACCESSIBILITY-TESTING-BOUNDARIES.md), and
 [ADR-0001](ADR-0001-unified-defect-registry.md). Do not add a parallel list of defects.
 
 ## Before you write code

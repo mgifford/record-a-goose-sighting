@@ -72,7 +72,11 @@ test.describe('wildlife observation service journey', () => {
 
     await expect(page.locator('#access-details-wrapper')).toBeVisible()
     await expect(page.locator('#journey-status')).toHaveCount(0)
-    await expect(page.locator('#access-yes')).toBeFocused()
+
+    // The defect is that focus is not moved to the new question. Clicking a
+    // radio does not necessarily focus it in WebKit, so assert the declared
+    // defect rather than an incidental focus position.
+    await expect(page.locator('#access-details')).not.toBeFocused()
   })
 
   test('announces the conditional question and moves focus on the beta path', async ({ page }) => {

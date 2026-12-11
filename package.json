@@ -23,18 +23,30 @@
     "defects:validate": "node scripts/defects.mjs validate",
     "defects:check-sync": "node scripts/defects.mjs check-sync",
     "defects:coverage": "node scripts/defects.mjs coverage",
-    "defects:verify": "node scripts/defects.mjs verify"
+    "defects:verify": "node scripts/defects.mjs verify",
+    "quality:changed": "node scripts/quality/cli.mjs changes",
+    "quality:spell": "node scripts/quality/cli.mjs spell",
+    "quality:markdown": "node scripts/quality/cli.mjs markdown",
+    "quality:links": "node scripts/quality/cli.mjs links",
+    "quality:docs": "node scripts/quality/cli.mjs docs",
+    "quality:test": "node --test tests/quality/*.test.mjs",
+    "quality:check": "node scripts/quality/cli.mjs check",
+    "quality:check:changed": "node scripts/quality/cli.mjs check --changed"
   },
   "dependencies": {
     "govuk-frontend": "3.15.0",
     "nunjucks": "3.2.4"
   },
   "devDependencies": {
+    "@cspell/dict-en-ca": "1.0.69",
+    "@cspell/dict-en-gb-mit": "3.1.32",
     "@playwright/test": "1.65.1",
     "@vitejs/plugin-react": "^4.0.0",
     "@vitejs/plugin-vue": "^5.0.0",
     "axe-core": "4.14.1",
     "canonicalize": "3.0.0",
+    "cspell": "10.7.0",
+    "markdownlint-cli2": "0.24.2",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "sass": "1.108.2",

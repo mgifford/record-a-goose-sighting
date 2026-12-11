@@ -1,0 +1,46 @@
+# Project vocabulary for CSpell.
+# Add legitimate project terms only. Do not add misspellings.
+# One word per line. Lines beginning with # are comments.
+
+Addressability
+baselining
+breakpoint
+canonicalizer
+checksummed
+CSpell
+cspell
+Diátaxis
+dialogs
+focusability
+generalise
+Guidepup
+guidepup
+hotlinked
+internationalisation
+LEARNINGS
+Learnings
+localised
+Lychee
+lychee
+markdownlint
+Metatesting
+multipoint
+organised
+overclaim
+Paca
+paca
+preprint
+Prioritise
+prioritise
+programmatically
+realise
+realising
+reflows
+RSPB
+summarise
+unexecuted
+Unreviewed
+unreviewed
+virtualised
+WCAG
+wcag

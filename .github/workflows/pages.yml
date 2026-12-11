@@ -16,10 +16,113 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  # The base commit for change detection. On a pull request this is the exact
+  # base SHA; on a push it is the previous commit. An empty value makes the
+  # classifier take the conservative path.
+  QUALITY_BASE_REF: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+
 jobs:
+  quality:
+    name: Documentation quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      docs_only: ${{ steps.changes.outputs.docs_only }}
+      needs_build: ${{ steps.changes.outputs.needs_build }}
+      needs_defect_sync: ${{ steps.changes.outputs.needs_defect_sync }}
+      conservative: ${{ steps.changes.outputs.conservative }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Cache Lychee results
+        uses: actions/cache@v6
+        with:
+          path: .lycheecache
+          key: lychee-${{ runner.os }}-${{ hashFiles('lychee.toml') }}
+          restore-keys: |
+            lychee-${{ runner.os }}-
+
+      - name: Install Lychee
+        env:
+          LYCHEE_VERSION: 0.24.2
+          LYCHEE_SHA256: 1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          curl -sSfL -o /tmp/lychee.tar.gz \
+            "https://github.com/lycheeverse/lychee/releases/download/lychee-v${LYCHEE_VERSION}/lychee-x86_64-unknown-linux-gnu.tar.gz"
+          echo "${LYCHEE_SHA256}  /tmp/lychee.tar.gz" | sha256sum -c -
+          tar xzf /tmp/lychee.tar.gz -C "$HOME/.local/bin" --strip-components=1 \
+            lychee-x86_64-unknown-linux-gnu/lychee
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/lychee" --version
+
+      - name: Classify changed files
+        id: changes
+        run: node scripts/quality/cli.mjs changes --base "$QUALITY_BASE_REF" --github-output
+
+      - name: Quality tooling tests
+        run: npm run quality:test
+
+      - name: Spelling and Markdown for changed documentation
+        run: |
+          if [ "${{ steps.changes.outputs.conservative }}" = "true" ]; then
+            node scripts/quality/cli.mjs docs --all
+          else
+            node scripts/quality/cli.mjs docs --changed --base "$QUALITY_BASE_REF"
+          fi
+
+      - name: Links for changed documentation
+        run: |
+          if [ "${{ steps.changes.outputs.conservative }}" = "true" ]; then
+            node scripts/quality/cli.mjs links --all
+          else
+            node scripts/quality/cli.mjs links --changed --base "$QUALITY_BASE_REF"
+          fi
+
+      - name: Verify generated defect registry is in sync
+        if: steps.changes.outputs.needs_defect_sync == 'true' || steps.changes.outputs.conservative == 'true'
+        run: npm run defects:check-sync
+
+      - name: Summarise quality result
+        if: always()
+        run: |
+          {
+            echo "### Documentation quality"
+            echo ""
+            echo "| Check | Result |"
+            echo "| :--- | :--- |"
+            echo "| Documentation-only | ${{ steps.changes.outputs.docs_only }} |"
+            echo "| Build required | ${{ steps.changes.outputs.needs_build }} |"
+            echo "| Defect synchronization required | ${{ steps.changes.outputs.needs_defect_sync }} |"
+            echo "| Conservative fallback | ${{ steps.changes.outputs.conservative }} |"
+            echo ""
+            echo "The full browser suite is skipped only when the change is documentation-only."
+          } >> "$GITHUB_STEP_SUMMARY"
+
   build:
     name: Build and test
+    needs: quality
+    # A documentation-only pull request does not need the browser suite. Every
+    # push to master still builds and deploys, and every non-documentation
+    # change still builds and runs the full cross-browser suite.
+    if: needs.quality.outputs.docs_only != 'true' || github.event_name != 'pull_request'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -67,6 +170,7 @@ jobs:
     if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     permissions:
       contents: read

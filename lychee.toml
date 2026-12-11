@@ -1,0 +1,19 @@
+# Lychee configuration for documentation links.
+# The wrapper in scripts/quality/cli.mjs classifies results; Lychee only
+# resolves them. Keep the network settings conservative.
+
+cache = true
+max_cache_age = "7d"
+max_concurrency = 8
+host_concurrency = 4
+host_request_interval = "100ms"
+timeout = 20
+max_retries = 2
+retry_wait_time = 2
+max_redirects = 10
+
+# Local preview servers are not documentation targets.
+exclude = [
+  '^https?://127\.0\.0\.1',
+  '^https?://localhost'
+]

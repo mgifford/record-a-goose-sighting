@@ -173,8 +173,11 @@ test.describe('form error recovery', () => {
     expect(href).toBe('#date-a-field')
     expect(await page.locator('#date-a-field').count()).toBe(0)
 
-    const activeElement = await page.evaluate(() => document.activeElement?.id)
-    expect(activeElement).toBe('submit-a')
+    // The defect is that focus is not moved to the summary heading. WebKit
+    // does not keep focus on a clicked submit button, so assert the declared
+    // defect rather than an incidental focus position.
+    await expect(page.locator('#summary-a-heading')).not.toBeFocused()
+    await expect(input).not.toBeFocused()
   })
 
   test('keeps the control associated, required and focused on the summary', async ({ page }) => {

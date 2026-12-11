@@ -1,10 +1,10 @@
 # Learnings and next steps
 
 A record of what this build taught us, written at the end of the first three tranches
-(2026-11-26), extended after the preference tranche (2026-12-09), and extended again after
-the defect-data and fingerprint tranche (2026-12-09). It complements
-[BACKLOG.md](BACKLOG.md), which lists the remaining defect families, and
-[BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting point.
+(2026-11-26), extended after the preference tranche (2026-12-09), after the defect-data
+and fingerprint tranche (2026-12-09), and after the documentation-practice tranche
+(2026-12-11). It complements [BACKLOG.md](BACKLOG.md), which lists the remaining defect
+families, and [BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting point.
 
 ## Where the benchmark stands
 
@@ -47,6 +47,62 @@ the defect-data and fingerprint tranche (2026-12-09). It complements
 | Answer-key entries showing a fingerprint | 19 |
 | Playwright tests | 386 (chromium locally) |
 | Independently reviewed expectations | 0 |
+
+### After the documentation-practice tranche (2026-12-11)
+
+| Measure | Before | After |
+| :--- | ---: | ---: |
+| Playwright tests (Chromium) | 386 | 399 |
+| Local Chromium suite | 30.3 s | about 32–37 s |
+| Warm static build | 2.9 s | 2.9 s |
+| Hand-authored Markdown files checked | 0 (manual review) | 33 (32 Canadian, 1 historical British) |
+| Spelling check | none | 33 files, 0 issues |
+| Markdown check | none | 33 files, 0 issues, 2 pre-existing issues fixed |
+| Link check | ad hoc | 93 unique URLs (about 224 occurrences), 0 failures; transient 403/503 warnings surfaced |
+| Quality tooling tests | none | 35 tests, 3.7 s |
+| Quality check, full local audit | none | about 7 s warm, 3.2 s for the link portion cold |
+| GitHub Actions jobs | 2 (build, deploy) | 3 (quality, build, deploy) |
+| CI quality job | none | 24 s, then 21 s |
+| CI Playwright browser install | none | 6m36s cold, 37 s on the next run |
+| CI three-browser test run | none | 1197 passed in 7.1m, then 5.7m |
+| CI build job total | none | 13m58s, then 6m34s |
+| CI workflow total | none | 14m28s, then about 7m |
+| Intentional defect preservation | 72 declared defects | 72 declared defects, unchanged |
+
+The local browser suite is a proxy for CI, not a CI measurement. The quality job
+and browser job run on separate runners, so they also pay separate dependency
+install costs. PR #25 provided the real CI measurement: the quality job took
+24 s on the first run and 21 s on the second; the full three-browser job took
+13m58s and then 6m34s. The difference was dominated by Playwright browser
+installation, which fell from 6m36s to 37 s between runs. Test execution was
+7.1m and then 5.7m for 1197 tests. No browser cache was added because the
+second run was already fast; the variance is runner and network behaviour, not
+a workflow change.
+
+The first local cross-browser attempt was not usable as a pass: Firefox content
+processes crashed at browser-context creation, and two WebKit assertions failed
+in existing journey and error-recovery specs. Both were investigated rather than
+absorbed:
+
+- The Firefox crash was macOS sandbox initialization
+  (`sandbox_init() failed: Operation not permitted`), not a fixture failure.
+  `MOZ_DISABLE_CONTENT_SANDBOX=1` allows a local run; CI's Linux runner is not
+  affected.
+- The two WebKit failures reproduced unchanged on `master`. They asserted that
+  clicking a radio or submit button leaves focus on that control, which WebKit
+  does not guarantee. The tests now assert the declared defect: focus did not
+  move to the revealed question or the error-summary heading.
+
+After those fixes, the full local suites pass in all three projects: Chromium
+(399), WebKit (399), and Firefox (399, with the local sandbox workaround). CI
+remains the authoritative cross-browser run because it uses its own pinned
+browser installation.
+
+The link-check warnings across runs were a `503` from an external manual and a
+`403` from an npm package page. Both were classified as warnings rather than
+failures, and neither reference was removed. The local quality audit was about
+seven seconds; the browser suite remained the dominant cost at about 32–37
+seconds across runs.
 
 ## What we learned
 
@@ -266,6 +322,99 @@ describes 72 defects across the exercise and laboratory. The catalogue now label
 as an exercise answer-key item or a laboratory/service fixture, the answer page says 19, and
 the data guide starts with the registry-wide count. State the scope before stating the count.
 
+### 23. A documentation check must be change-aware
+
+Running every check on every change is simple but wasteful; running none is
+worse. The useful middle ground is a small impact classifier with a conservative
+fallback. Documentation-only changes skip the browser installation and browser
+suite; application, defect, schema, dependency, and CI changes keep the full
+path. When git cannot determine a base, the classifier runs everything rather
+than skipping.
+
+The classifier is not a safety proof. It is a routing decision. A reviewer still
+has to notice when a seemingly documentation-only change affects rendered
+behaviour.
+
+### 24. A dictionary validates spelling, not dialect
+
+The `en-CA` dictionary accepts *colour*, *centre*, *behaviour*, *defence*, and
+*catalogue*, and it rejects the British `organisation` form. It also accepts
+several American variants. Configuring `language: "en-CA"` alone would not
+enforce Canadian spelling.
+
+The project therefore keeps a short `flagWords` list for common American
+spellings in project prose and a separate `en-GB` configuration for historical
+material. The tests check both. This is deliberately partial: a long
+American-versus-Canadian word list would create more churn and false positives
+than assurance.
+
+### 25. Link failures need a severity model
+
+A single external `503` is not the same as a deleted page. The first full link
+run returned one `503` from an external manual while every internal link
+resolved. Treating that as a permanent failure would encourage deleting a valid
+reference. Treating every failure as a warning would hide a real dead link.
+
+The classifier now fails on broken internal links, confirmed `404`/`410`,
+broken anchors, and download links that point at a GitHub HTML view. It warns on
+`403`, `429`, `5xx`, timeouts, network errors, and redirects. Warnings stay
+visible and can be promoted to failures during maintenance.
+
+Lychee alone is not enough for the download contract: a GitHub `blob` URL
+returns `200`. The existing Playwright tests that check MIME type, header row,
+and row count remain essential.
+
+### 26. Accessibility boundaries must be target-scoped
+
+The existing axe baseline catches a new or disappeared violation on each
+exercise page. That is useful, but a page-level baseline is not a licence to
+suppress everything on a page with an intentional defect.
+
+The boundary test excludes only the declared target, confirms the rest of the
+page is clean, injects a new unlabelled image elsewhere in the same region, and
+confirms the same exclusion still reports it. That is the difference between a
+scoped exception and a blanket suppression.
+
+### 27. Historical and generated content need different treatment
+
+Generated Markdown is not hand-authored. Linting it as prose produces churn and
+encourages edits to files that will be overwritten. It is excluded from
+spelling, Markdown, and link checks and verified through its generator and
+synchronization tests.
+
+Imported British material is different again: it is hand-authored but its
+wording is part of the record. It gets its own spelling configuration rather
+than a repository-wide conversion.
+
+### 28. A shared baseline is not a shared release
+
+AI Home provides useful contributor guidance, but it had no tagged release and
+no reusable workflow when this tranche was prepared. Adopting an invented
+package name or workflow reference would have been unverifiable. The repository
+adopted the baseline's concepts locally, pinned the reviewed commit, and
+recorded the migration as deferred.
+
+### 29. Quality tooling needs its own regression fixtures
+
+The spelling, Markdown, link, and change-detection checks are code. They can be
+wrong in both directions: accepting a broken document or rejecting a valid one.
+Each check therefore has fixtures that prove a pass and a failure. The quality
+tests run in about four seconds and do not need a browser.
+
+### 30. Assert the declared barrier, not an incidental focus position
+
+Two WebKit tests failed because they asserted that the control a tester had just
+clicked still had focus. Safari and WebKit do not treat a clicked radio or
+submit button as focused in the same way as Chromium. The failures reproduced on
+`master`, so they were test assumptions, not fixture regressions.
+
+The tests now assert what the defect actually declares: the alpha journey does
+not move focus to the revealed question, and variant A does not move focus to
+the error-summary heading. That assertion holds in every browser and still fails
+if the defect is repaired. Cross-browser testing is most useful when it
+distinguishes a browser difference from a behaviour change; an incidental focus
+position is usually the former.
+
 ## Next steps, in priority order
 
 1. **Independent review.** Thirty-two new expectations have no review. A second person
@@ -297,6 +446,12 @@ the data guide starts with the registry-wide count. State the scope before stati
 11. **Fingerprint consumers.** Add a small consumer fixture that looks up a record by a full
     `A11Y-OCC-…` digest, and decide whether an ACCESSIBILITY.md finding projection is
     needed. A projection may copy the full fingerprint; it must not rehash or rewrite it.
+12. **Adopt a reviewed AI Home release.** Replace the local CSpell, markdownlint, Lychee,
+    and change-detection configuration only when AI Home publishes a reviewed, versioned
+    interface. Keep the local approval gates and intentional-defect boundary.
+13. **Watch CI cost.** PR #25 measured the quality job at 21–24 s and the full
+    three-browser job at 6m34s–13m58s, with browser installation varying from 37 s to
+    6m36s. Revisit browser caching only if install time regresses consistently.
 
 ## What not to do next
 
@@ -315,3 +470,11 @@ the data guide starts with the registry-wide count. State the scope before stati
   confirm the full digest before merging two findings.
 - Do not state a defect count without its scope: 19 exercise answer-key issues is not the
   same population as 72 declared defects.
+- Do not suppress every axe violation on a route because one declared target is defective.
+- Do not hand-edit generated Markdown to satisfy a linter; fix the generator or template.
+- Do not convert historical or imported UK wording to Canadian spelling for consistency.
+- Do not treat a warning about a transient external link as permission to delete the
+  reference.
+- Do not add a second link checker, Markdown linter, or accessibility framework to fix a
+  gap in the existing one.
+- Do not claim WCAG conformance from a clean automated scan.
