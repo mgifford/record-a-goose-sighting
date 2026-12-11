@@ -71,7 +71,8 @@ itself is computed from that identity and the defect's primary locator.
 ## CSV columns
 
 The CSV has one header row and one row per declared defect. Every field is quoted; embedded
-quotes are doubled. Fields that hold several values use `; ` as the separator.
+quotes are doubled. Fields that hold several values use a semicolon followed by a space as the
+separator.
 
 | Column | Meaning |
 | :--- | :--- |

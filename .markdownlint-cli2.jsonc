@@ -1,0 +1,48 @@
+{
+  "config": {
+    "default": true,
+    "MD013": false,
+    "MD024": {
+      "siblings_only": true
+    },
+    "MD029": {
+      "style": "ordered"
+    },
+    "MD033": {
+      "allowed_elements": [
+        "abbr",
+        "br",
+        "details",
+        "div",
+        "kbd",
+        "p",
+        "span",
+        "sub",
+        "summary",
+        "sup"
+      ]
+    },
+    "MD036": false,
+    "MD040": true,
+    "MD041": false,
+    "MD046": {
+      "style": "fenced"
+    },
+    "MD048": {
+      "style": "backtick"
+    },
+    "MD049": false,
+    "MD050": false,
+    "MD060": false
+  },
+  "ignores": [
+    "node_modules/**",
+    "dist/**",
+    "dist-lab/**",
+    "test-results/**",
+    "playwright-report/**",
+    "docs/KNOWN-DEFECTS.md",
+    "docs/DEFECT-COVERAGE.md",
+    "services/lab/upstream/**"
+  ]
+}

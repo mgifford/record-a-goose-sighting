@@ -1,0 +1,66 @@
+{
+  "version": "0.2",
+  "language": "en-CA",
+  "import": [
+    "@cspell/dict-en-ca/cspell-ext.json"
+  ],
+  "dictionaryDefinitions": [
+    {
+      "name": "project-words",
+      "path": "./cspell-project-words.txt",
+      "description": "Project vocabulary for Record a Goose Sighting"
+    }
+  ],
+  "dictionaries": [
+    "en-ca",
+    "project-words",
+    "companies",
+    "softwareTerms",
+    "html",
+    "css",
+    "node",
+    "npm",
+    "filetypes",
+    "fonts"
+  ],
+  "flagWords": [
+    "color",
+    "behavior",
+    "favor",
+    "honor",
+    "labor",
+    "neighbor",
+    "rumor",
+    "humor",
+    "flavor",
+    "defense",
+    "traveled",
+    "catalog",
+    "center"
+  ],
+  "ignoreRegExpList": [
+    "/`[^`]*`/g",
+    "/^```[\\s\\S]*?^```/gm",
+    "/https?:\\/\\/[^\\s)>\"]+/g",
+    "/<[^>]+>/g"
+  ],
+  "ignorePaths": [
+    "node_modules/**",
+    "dist/**",
+    "dist-lab/**",
+    ".cache/**",
+    ".npm-cache/**",
+    ".npm-logs/**",
+    ".lycheecache",
+    "test-results/**",
+    "playwright-report/**",
+    "package-lock.json",
+    "data/known-defects.json",
+    "data/known-defects.csv",
+    "data/defect-coverage.json",
+    "data/schemas/**",
+    "docs/KNOWN-DEFECTS.md",
+    "docs/DEFECT-COVERAGE.md",
+    "services/lab/upstream/**"
+  ]
+}
