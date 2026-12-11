@@ -1,0 +1,61 @@
+{
+  "id": "resources-inline-resource-link",
+  "title": "Inline resource links satisfy the target-size inline exception",
+  "kind": "conforming-control",
+  "service": "goose",
+  "url": "resources/",
+  "component": "Resource descriptions",
+  "description": "Resource links inside sentences are inline text targets. They can measure less than 24 by 24 CSS pixels, and the WCAG 2.2 target-size inline exception applies. A small inline link is not automatically a failure, and the exact rendered height varies with line-height.",
+  "locators": [
+    {
+      "type": "css",
+      "value": ".resource-inline-link",
+      "note": "The link sits inside a sentence and has no adjacent target that would make it hard to activate."
+    }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "2.5.8",
+      "level": "AA",
+      "outcome": "passed",
+      "rationale": "The target is inline in a sentence, so the inline exception applies. This is an exception, not a reason to prefer small targets."
+    }
+  ],
+  "actRules": [],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright test checks the inline context and the rendered target size. The exception is recorded deliberately."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "The inline link is part of a sentence.",
+      "The link has no adjacent interactive target that would defeat the exception."
+    ],
+    "tests": [
+      "tests/resources.spec.js: records the inline target-size exception"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/resources.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.5.8: Target Size (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum"
+    }
+  ],
+  "introducedIn": "resources-page@2026-12-11",
+  "lastVerified": "2026-12-11",
+  "notApplicable": [],
+  "interactionSteps": [],
+  "environment": null
+}

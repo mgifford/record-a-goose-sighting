@@ -18,6 +18,8 @@ import { fileURLToPath } from 'node:url'
 import nunjucks from 'nunjucks'
 import * as sass from 'sass'
 
+import { loadResources } from './lib/resources.mjs'
+
 const require = createRequire(import.meta.url)
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -53,6 +55,7 @@ function siteUrl (route = '') {
 
 const PAGES = [
   'index',
+  'resources',
   'blind-spots',
   'steps/start',
   'steps/geese-liked',
@@ -170,6 +173,11 @@ function createEnvironment () {
 }
 
 function buildPages (env) {
+  const resourceCatalogue = loadResources(ROOT)
+  if (resourceCatalogue.errors.length > 0) {
+    throw new Error(`Invalid resource catalogue:\n- ${resourceCatalogue.errors.join('\n- ')}`)
+  }
+
   const inventory = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/original-goose-issues.json'), 'utf8'))
   const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/known-defects.json'), 'utf8'))
   const fingerprints = Object.fromEntries(
@@ -184,6 +192,10 @@ function buildPages (env) {
     automatedIssueCount: inventory.issues.filter((issue) => issue.detection?.automated?.detected).length,
     baseUrl,
     asset_path: siteUrl('public/'),
+    featured: resourceCatalogue.featured,
+    resources: resourceCatalogue.resources,
+    resourcesByCategory: resourceCatalogue.resourcesByCategory,
+    relatedProjects: resourceCatalogue.relatedProjects,
     releaseVersion: `v${pkg.version}`,
     useAutoStoreData: false,
     extensionConfig: {

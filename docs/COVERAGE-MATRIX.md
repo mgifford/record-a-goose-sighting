@@ -53,6 +53,20 @@ the defect registry instead, because they have no ACT rule outcome:
 They add seven declared defects and no ACT outcomes. See
 [PREFERENCE-DEFECTS.md](PREFERENCE-DEFECTS.md).
 
+## Resources, controls and non-ACT defects
+
+The `/resources/` page and the session-selection pattern add three non-ACT defects:
+
+- a misleading image alternative;
+- a context-dependent “More” link;
+- colour-only session availability.
+
+They are recorded in the defect registry and do not change the ACT fixture counts above.
+
+The page also adds six curated conforming controls, plus a separate catalogue of derived ACT
+passed/inapplicable examples and comparison controls. These are not defects and are not counted
+here. See [CONTROLS.md](CONTROLS.md).
+
 ## ACT outcome categories
 
 The normative example outcomes are `passed`, `failed` and `inapplicable`.

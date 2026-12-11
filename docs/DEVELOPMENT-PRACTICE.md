@@ -50,6 +50,7 @@ published contract also needs an ADR.
 | **Ordinary application** | Catalogue filtering, unintended navigation problem, non-defective interface improvement, supporting UI. | Intended behaviour and constraints before code. | Normal review. | Build, affected functional tests, target-scoped axe checks, and the relevant keyboard or interaction tests. |
 | **Intentional defect** | New defective fixture, changed expected failure, changed ACT mapping, new reproduction procedure, removal of a declared defect. | Authoritative source record, evidence, and affected documentation. | **Explicit maintainer approval.** | Verify the intended condition is still reproducible, the comparison control still behaves correctly, and the surrounding UI has no unintended defect. Do not update expected results merely to make a test pass. |
 | **Schema and interoperability** | Registry schema, CSV columns, fingerprint semantics, Open Scans manifest, published identifiers. | ADR plus compatibility analysis and migration notes. | **Explicit maintainer approval.** | Golden vectors, recomputation, schema validation, download-contract tests, and consumer compatibility review. |
+| **Resource or control** | External resource entry, conforming control, context-dependent candidate, suspected false positive. | Source record and verification evidence. | Normal review; **maintainer approval for a confirmed false positive**. | Resource and control validation, target tests, link checks, and the relevant specification. Do not add it to the defect count. |
 
 When a change spans categories, use the strictest applicable approval and
 verification. If the scope cannot be determined, fall back to the conservative
@@ -98,13 +99,15 @@ project scripts in `package.json`.
 | Documentation-only | `npm run quality:check` (or `quality:check:changed`). Do not run the browser suite unless the change affects rendered behaviour. |
 | Ordinary application | `npm run build`, the affected Playwright specs, and a target-scoped axe check of the changed page. |
 | Intentional defect | `defects:validate`, `defects:generate`, `defects:check-sync`, the preservation and control specs, and `defects:verify -- --id <id>` when a locator changes. |
+| Resource or control | `controls:validate`, `controls:check-sync`, the resource/control specs, and targeted Playwright checks. Do not edit the generated control registry by hand. |
 | Schema, fingerprint, or published data | `defects:validate`, `defects:check-sync`, the fingerprint and download-contract tests, and the full `npm test` suite. Use `defects:verify` without `--id` for a full locator recomputation. |
 | Maintenance or full regression | `npm test` (Chromium) or `npm run test:all` (Chromium, Firefox, WebKit), `defects:verify`, and `quality:links --fail-on-warn` when reviewing link warnings. |
 
 A practical routine is:
 
 ```bash
-npm run defects:check-sync          # generated data still agrees with sources
+npm run defects:check-sync          # defect data still agrees with its sources
+npm run controls:check-sync         # control data still agrees with its sources
 npm run quality:check               # spelling, Markdown, links, and quality tests
 npx playwright test tests/<spec>.spec.js
 ```

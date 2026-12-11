@@ -105,6 +105,28 @@ test('fingerprint implementation changes require the full verification path', ()
   assert.equal(result.fingerprints.length, 3)
 })
 
+test('control and resource changes require the full path and control synchronization', () => {
+  const control = classifyChangedFiles([
+    'data/controls/resources-decorative-goose.json',
+    'data/known-controls.json',
+    'docs/KNOWN-CONTROLS.md'
+  ])
+
+  assert.equal(control.controls.length, 2)
+  assert.equal(control.generatedDocs.includes('docs/KNOWN-CONTROLS.md'), true)
+  assert.equal(control.needsBuild, true)
+  assert.equal(control.needsBrowser, true)
+  assert.equal(control.needsDefectSync, true)
+  assert.equal(control.docsOnly, false)
+
+  const resource = classifyChangedFiles(['data/resources.json'])
+  assert.equal(resource.resources.length, 1)
+  assert.equal(resource.needsBuild, true)
+  assert.equal(resource.needsBrowser, true)
+  assert.equal(resource.needsDefectSync, false)
+  assert.equal(resource.docsOnly, false)
+})
+
 test('CI and dependency changes are conservative', () => {
   const ci = classifyChangedFiles(['.github/workflows/pages.yml'])
   assert.equal(ci.ci.length, 1)

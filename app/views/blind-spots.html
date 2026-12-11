@@ -65,6 +65,23 @@ What automation misses - Record a goose sighting
     <p class="govuk-body">A clean automated report is not evidence that a page is usable. For each “Not detected” row, the manual checks column names the technique that exposes the problem. The <a class="govuk-link" href="{{ siteUrl('steps/worksheet/') }}">worksheet</a> is a starting point; the <a class="govuk-link" href="{{ siteUrl('steps/answers/') }}">answers</a> describe the defects themselves.</p>
 
     <p class="govuk-body">This page is about detection, not conformance. Some of these issues are best practice rather than WCAG 2.1 AA failures, and WCAG compliance does not by itself make a service accessible.</p>
+
+    <h2 class="govuk-heading-m">Why incorrect findings matter</h2>
+
+    <p class="govuk-body">A tool that reports more findings is not necessarily a better tool. A finding can be a genuine barrier, a recommendation, an advisory, a context-dependent concern or an incorrect failure. Each one needs a person to check the claim.</p>
+
+    <p class="govuk-body">Incorrect findings cost developer time, can lead to unnecessary remediation and can introduce new accessibility regressions. They also create alert fatigue and distort the metrics used to judge progress. A clean report can cause the opposite problem: false assurance that genuine barriers do not exist.</p>
+
+    <p class="govuk-body">The number of findings alone cannot distinguish a precise tool, a narrow tool and a tool that is missing real barriers. A <a class="govuk-link" href="{{ siteUrl('controls/') }}">conforming control</a> is not a false positive, and a failure to report a barrier is not a pass.</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li><a class="govuk-link" href="https://accessibility.education.gov.uk/tools-testing/false-positives">Government Digital Service: false positives in tools testing</a></li>
+      <li><a class="govuk-link" href="https://www.deque.com/blog/why-false-claims-and-false-positives-ruin-digital-accessibility-programs/">Deque: false claims and false positives</a></li>
+      <li><a class="govuk-link" href="https://www.pivotalaccessibility.com/2025/01/the-hidden-cost-of-false-positives-in-accessibility-testing/">Pivotal Accessibility: the hidden cost of false positives</a></li>
+      <li><a class="govuk-link" href="https://216digital.com/a-guide-to-web-accessibility-evaluation-tools/">216digital: a guide to web accessibility evaluation tools</a></li>
+    </ul>
+
+    <p class="govuk-body">For more context, see the <a class="govuk-link" href="{{ siteUrl('resources/') }}">external accessibility resources</a>, the <a class="govuk-link" href="{{ siteUrl('defects/') }}">defect catalogue</a> and the <a class="govuk-link" href="https://github.com/mgifford/record-a-goose-sighting/blob/master/docs/FALSE-POSITIVES.md">false-positive guidance</a>.</p>
   </div>
 </div>
 

@@ -14,7 +14,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = path.join(ROOT, 'dist')
 const LAB = path.join(ROOT, 'dist-lab')
 
-const MERGED_DIRECTORIES = ['lab', 'hedgehog', 'wombat', 'paca', 'kestrel', 'lab-assets', 'defects']
+const MERGED_DIRECTORIES = ['lab', 'hedgehog', 'wombat', 'paca', 'kestrel', 'lab-assets', 'defects', 'controls']
 
 const REQUIRED_OUTPUT = [
   'index.html',
@@ -34,7 +34,11 @@ const REQUIRED_OUTPUT = [
   'defects/manifest.json',
   'defects/known-defects.json',
   'defects/known-defects.csv',
-  'defects/known-defects.schema.json'
+  'defects/known-defects.schema.json',
+  'controls/index.html',
+  'controls/manifest.json',
+  'controls/known-controls.json',
+  'controls/known-controls.schema.json'
 ]
 
 function walk (directory, base = directory) {

@@ -27,8 +27,8 @@ accept `--changed`, `--base <ref>`, `--all`, and `--files <path...>`.
 `--fail-on-warn` for link maintenance. CI uses `--changed` so a pull request
 does not re-audit unrelated historical prose.
 
-The generated files `docs/KNOWN-DEFECTS.md` and `docs/DEFECT-COVERAGE.md` are
-excluded from spelling, Markdown, and link checks. They are verified by
+The generated files `docs/KNOWN-DEFECTS.md`, `docs/DEFECT-COVERAGE.md` and
+`docs/KNOWN-CONTROLS.md` are excluded from spelling, Markdown, and link checks. They are verified by
 `npm run defects:check-sync` and by the generator's tests. Do not hand-edit
 them.
 
@@ -84,7 +84,7 @@ interface text wholesale.
 - lockfile: `package-lock.json`;
 - generated data and documentation: `data/known-defects.json`,
   `data/known-defects.csv`, `data/defect-coverage.json`,
-  `docs/KNOWN-DEFECTS.md`, `docs/DEFECT-COVERAGE.md`;
+  `docs/KNOWN-DEFECTS.md`, `docs/DEFECT-COVERAGE.md`, `docs/KNOWN-CONTROLS.md`;
 - upstream snapshots that intentionally contain non-dictionary content.
 
 The quality fixtures under `tests/quality/fixtures/` are excluded by the
@@ -151,6 +151,12 @@ turns them into failures for a maintenance sweep. This prevents a temporary
 `503` or a rate limit from deleting a valid reference while still surfacing it
 for review.
 
+A newly added page that has not been deployed yet is a special case. The
+published `/resources/` URL is excluded until its first deployment; the local
+route and its links are checked by `tests/resources.spec.js`. Remove that
+exclusion after the deployment and confirm the published URL in a maintenance
+sweep.
+
 ### Caching and load
 
 `lychee.toml` enables the cache for seven days, bounds concurrency to eight,
@@ -213,10 +219,12 @@ classification is deliberately conservative:
 | Changed files | Category | CI effect |
 | :--- | :--- | :--- |
 | Hand-authored Markdown, `AGENTS.md`, quality configuration | documentation-only | Quality checks; no browser installation or browser tests. |
-| Generated Markdown or generated data | generated | Defect synchronization and generation checks. |
+| Generated Markdown or generated data | generated | Defect and control synchronization and generation checks. |
 | `data/defects/**`, annotations, patterns, fixtures, original inventory | defect source | Defect validation, synchronization, fingerprint tests, and browser preservation tests. |
 | Fingerprint implementation or golden vectors | fingerprint | Golden-vector and full recomputation tests. |
 | Registry renderer, CSV, schema, or manifest generation | published data | Schema, generation, download-contract, and catalogue tests. |
+| `data/controls/**`, control schema, or control generator | control | Control schema, generation, synchronization, catalogue, and target tests. |
+| `data/resources.json` or the resources page | resource | Build, resource metadata, attribution, navigation, and targeted accessibility tests. |
 | Application JavaScript, templates, styles | application | Build, affected interaction tests, axe checks, and browser tests. |
 | CI configuration | CI | Workflow validation; conservative build and test by default. |
 | Dependencies | dependency | Build, relevant tests, and security review. |
@@ -231,10 +239,12 @@ It never turns an undetectable change into a skip.
 The GitHub Pages workflow keeps its existing structure:
 
 1. **Quality** — installs dependencies, runs the quality tests and the
-   changed-document checks, and records the impact classification. It does not
-   install Playwright browsers.
+   changed-document checks, and records the impact classification. It runs both
+   the defect and control synchronization checks. It does not install Playwright
+   browsers.
 2. **Build and test** — runs for every non-documentation pull request and for
-   every push to `master`. It preserves the existing defect-sync check, build,
+   every push to `master`. It preserves the existing defect and control sync
+   checks, build,
    Chromium/Firefox/WebKit installation, and `npm test` with `BROWSERS=all`.
 3. **Deploy** — unchanged; it runs only outside pull requests and needs the
    build job.
@@ -331,10 +341,12 @@ The local measurements were:
 
 | Measure | Before | After |
 | :--- | ---: | ---: |
-| Playwright tests (Chromium) | 386 | 399 |
-| Chromium suite | 30.3 s | about 32–37 s |
+| Playwright tests (Chromium) | 386 | 440 |
+| Chromium suite | 30.3 s | about 35 s |
 | Warm static build | 2.9 s | 2.9 s |
-| Quality tooling tests | none | 35 tests, 3.7 s |
+| Hand-authored Markdown | 33 | 37 |
+| Link check (full) | 93 unique | 107 unique |
+| Quality tooling tests | none | 36 tests, about 4 s |
 | Full quality check (warm) | none | about 7 s |
 | Link check (cold) | none | 3.2 s |
 

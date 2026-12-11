@@ -9,7 +9,7 @@
 This is the answer key. It is not part of a blind evaluation, and an entry here is a declared
 defect with a stated expected outcome, not proof that a person has experienced the barrier.
 
-The registry describes **72 defects** across 6 services.
+The registry describes **75 defects** across 6 services.
 
 An expected outcome is a hypothesis until the review dimensions show an independent review.
 
@@ -17,18 +17,18 @@ An expected outcome is a hypothesis until the review dimensions show an independ
 
 | Dimension | Count |
 | :--- | ---: |
-| Defects | 72 |
-| Service: goose | 19 |
+| Defects | 75 |
+| Service: goose | 21 |
 | Service: hedgehog | 1 |
-| Service: kestrel | 8 |
+| Service: kestrel | 9 |
 | Service: lab | 41 |
 | Service: paca | 2 |
 | Service: wombat | 1 |
 | Classification: act-rule-failure | 20 |
 | Classification: best-practice | 11 |
-| Classification: candidate-wcag-failure | 25 |
+| Classification: candidate-wcag-failure | 27 |
 | Classification: exploratory | 1 |
-| Classification: usability-concern | 4 |
+| Classification: usability-concern | 5 |
 | Classification: wcag-failure | 11 |
 
 See [DEFECT-COVERAGE.md](DEFECT-COVERAGE.md) for WCAG, ACT, capability, detection and
@@ -43,7 +43,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `docs/original-goose-issues.json` | goose-inventory | `d161c9d46e2f74fa9cc469638eeee46a785cf5b73a83b5c696128d81af54f001` |
 | `services/lab/fixtures.json` | act-fixture-manifest | `0066f64fedf2b6bf4f57af7689436256d7388099d8c7fc85ac6835c667b386a0` |
 | `data/defect-annotations.json` | annotation | `7e4606251a6a74cc1fe50cba90068e8ca84abf8959ca1a864c40e6099203fb72` |
-| `data/defect-patterns.json` | pattern | `97b51ae783c07687b284cdd308628ee7917db1fb49a44a424477c10996622e87` |
+| `data/defect-patterns.json` | pattern | `e99d622000723d0157ab367b70aa8484299635f8a33b50ce5873938edf648f54` |
 | `data/defects/busy-state-not-cleared.json` | defect-record | `ef87796caf4003d743cb591a779a8fa1675dae4d071e54452c90812102980752` |
 | `data/defects/combobox-active-descendant-stale.json` | defect-record | `c3dc231b7f0882558e6deb7d944cfc7609077d3120bd3117cd9c171846ab3159` |
 | `data/defects/dark-theme-hint-contrast-in-shadow-root.json` | defect-record | `6ea3ddc78e5a678f22ce9d33a4d486c3d60124e479b5d326e5fbdbc1d4de95eb` |
@@ -58,11 +58,14 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/journey-conditional-question-unannounced.json` | defect-record | `8f8f7aed2195e76729e94d5497f7fe44c6141c8ba916dc6b96ec35d7067ef65b` |
 | `data/defects/journey-progress-hidden-from-assistive-technology.json` | defect-record | `94b425792838f33bbecc109a894b3539c700d7b1352a70d4eb3b1c28853281df` |
 | `data/defects/journey-state-lost-on-back.json` | defect-record | `4024446b9f7f14061f5c8dad60d8ee11176f7d707dc7e8d45cc4acfb8f4797c2` |
+| `data/defects/kestrel-session-availability-colour-only.json` | defect-record | `a504e1b2956573eb6aded4412aee665db91f6704e396c093a7eb59202489c01b` |
 | `data/defects/name-contradicts-visible-label.json` | defect-record | `53d584b052da845e149dd00d9921df9827257cbb047b61371aac0d7e8f6a8422` |
 | `data/defects/passage-language-not-identified.json` | defect-record | `c41dbcf22113ab66fb11f5814fd8cf8561e03ab91406e684353ff25d7495e4cf` |
 | `data/defects/preference-control-name-contradicts-label.json` | defect-record | `65fdf342265bcca75e5d4dafd60db41497fff3ab704e02563bee51524e58b85d` |
 | `data/defects/reduced-motion-carousel-keeps-advancing.json` | defect-record | `b5e18b25d9af6dae8ee7f810a15e5d7a684e7b10f846bc8153985e2802afde4b` |
 | `data/defects/required-field-not-identified.json` | defect-record | `e4a81abc0a8558d32e243fc0ef97465464110638964a496057bf651c6f5aec6f` |
+| `data/defects/resources-ambiguous-more-link.json` | defect-record | `8aefaa05a4e0d9f04c5a33467ef4e1a35d4c2fb4f132d7b0817b6b0f84b32de7` |
+| `data/defects/resources-misleading-illustration-alt.json` | defect-record | `8f2492f428de18b97675ce9bc1832dc9a1c76a5e9253f5ce1486503fd9d58bd7` |
 | `data/defects/responsive-table-column-headers-hidden.json` | defect-record | `02b68bfbbc8113d4a81a307c9bd5d109f589d920906eed7b87ad9c7b9fc067ca` |
 | `data/defects/spa-route-change-not-announced.json` | defect-record | `39a6cd6cf3b5378d7a3cb709791ba188f327c64c553e518d837617b3a8380ab7` |
 | `data/defects/spa-route-title-not-updated.json` | defect-record | `48bbc99b3872fb4662cc4d409b8a41b43bdcf2a02aa2dd1ffcd6cdfbeb416aa3` |
@@ -78,7 +81,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/visual-heading-not-semantic.json` | defect-record | `77e14b011e0e106af81687f3353679713f1ed86d218812a2d1cb822db2a1ebfb` |
 | `data/schemas/known-defects.schema.json` | schema | `e662cd64b3db27b0d19fb61622b213732a7128aeb120b418372b188f65d15daf` |
 
-## Service: goose (19)
+## Service: goose (21)
 
 ### `start-two-h1` Two first-level headings
 
@@ -593,6 +596,64 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Provenance:** imported from `docs/original-goose-issues.json`, `data/defect-annotations.json`
 - **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
 
+### `resources-ambiguous-more-link` Community link text is only meaningful in context
+
+- **Page:** [resources/](https://mgifford.github.io/record-a-goose-sighting/resources/)
+- **Fingerprint:** `A11Y-OCC-2BB4AC02302E` (`2bb4ac02302e48134e08be0e99d2c334ae0b976cbd7007a2988a6e85d2643a5c`)
+- **Pattern fingerprint:** `A11Y-PAT-45889E4C52F8` (`45889e4c52f864dc401607fc9d13721f04a7ee6a19211e8e0d106b35420ec8d9`)
+- **Component:** Featured community collection
+- **Category:** content
+- **Classification:** usability-concern
+- **WCAG:** 2.4.4 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#community-more`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Link text should make sense in context and, where practical, out of context.
+- **Actual behaviour:** The link text is 'More'. Its destination is only inferable from the preceding sentence.
+- **User impact:** People who review links out of context, including screen-reader links lists and voice-control users, may not know what the link opens.
+- **Affected capabilities:** screen-reader; voice-control; cognitive
+- **Detection:** dom-inspection; accessibility-tree-inspection; manual-keyboard-evaluation; screen-reader-evaluation. Automated link-text checks may report a generic label without considering the preceding sentence. A reviewer must decide whether the in-context purpose is available.
+- **Manual test:** Open the page, list the links out of context, and decide whether 'More' identifies its destination. Then read it in its surrounding sentence and compare the two conclusions.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-11
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the ambiguous text and its context. It does not decide the WCAG outcome.
+- **Comparison control:** none recorded
+- **Evidence:** The link text is exactly 'More'.; The destination is only named in the preceding sentence.; tests/resources.spec.js: records the context-dependent link text
+- **Sources:** [WCAG 2.2 Understanding 2.4.4: Link Purpose (In Context)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context)
+- **Provenance:** curated from `data/defects/resources-ambiguous-more-link.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
+### `resources-misleading-illustration-alt` Community illustration has a misleading alternative
+
+- **Page:** [resources/](https://mgifford.github.io/record-a-goose-sighting/resources/)
+- **Fingerprint:** `A11Y-OCC-69CB8FCD1852` (`69cb8fcd1852e71d0aafe2f7eed83669c1cf963b276b7de2201a45a021d84af8`)
+- **Pattern fingerprint:** `A11Y-PAT-43A4ABA6EBBF` (`43a4aba6ebbf7bf923944548842d22a1e6a10ea7e80175f0b7a150c44cef2b68`)
+- **Component:** Community resource section illustration
+- **Category:** image-alternative
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.1.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#resources-community-network`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** A non-text element should have a text alternative that serves the equivalent purpose, or be marked as decorative when it adds no information.
+- **Actual behaviour:** The image is a network diagram, but its alt text describes a photograph of a goose standing beside a pond.
+- **User impact:** A screen-reader user receives a false description of the image and may look for content that is not present.
+- **Affected capabilities:** screen-reader; cognitive
+- **Detection:** dom-inspection; accessibility-tree-inspection; assisted-visual-review; ai-image-evaluation. A presence check sees a non-empty alt attribute. Deciding whether the alternative is equivalent needs a person to compare the image and the text.
+- **Manual test:** Compare the illustration with its alternative text and with the adjacent section description. Ask whether the alternative describes the image and whether the image adds information.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-11
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The Playwright test preserves the misleading alternative. It does not prove how a screen reader announces it or independently confirm the WCAG claim.
+- **Comparison control:** none recorded
+- **Evidence:** The community illustration has a non-empty alt attribute that describes a different scene.; The section heading and description do not rely on the illustration for their meaning.; tests/resources.spec.js: preserves the misleading alternative on the community illustration
+- **Sources:** [WCAG 2.2 Understanding 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content)
+- **Provenance:** curated from `data/defects/resources-misleading-illustration-alt.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
 ## Service: hedgehog (1)
 
 ### `react-button-initial` React: name absent initially
@@ -622,7 +683,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Sources:** [Button has non-empty accessible name (ACT rule 97a4e1)](https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/)
 - **Provenance:** derived from `services/lab/fixtures.json`, `data/defect-annotations.json`
 
-## Service: kestrel (8)
+## Service: kestrel (9)
 
 ### `combobox-active-descendant-stale` Combobox active descendant points at a filtered-out option
 
@@ -739,6 +800,35 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Sources:** none
 - **Provenance:** curated from `data/defects/journey-state-lost-on-back.json`
 - **Not applicable:** `fixtureId`, `actRules`
+
+### `kestrel-session-availability-colour-only` Session availability is conveyed only by colour
+
+- **Page:** [kestrel/index.html](https://mgifford.github.io/record-a-goose-sighting/kestrel/index.html)
+- **Fingerprint:** `A11Y-OCC-EFA292F156F4` (`efa292f156f4d3f5c5b5e044f0ff1d80d7f0fed2c66b42bea90f2d27ed9747c0`)
+- **Pattern fingerprint:** `A11Y-PAT-D0AEE37B4E17` (`d0aee37b4e17f754b678e8e30cf63cd50a54a1a55b553fa958faac0277447aef`)
+- **Component:** Session selection
+- **Category:** colour
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.4.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#session-group`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Availability should be available in text or another non-colour means for each session.
+- **Actual behaviour:** Each session has a coloured dot; the only mapping is a colour key and there is no text status per session.
+- **User impact:** People who cannot distinguish the colours cannot tell which sessions are available, limited or full.
+- **Affected capabilities:** low-vision; colour-scheme; cognitive
+- **Detection:** computed-style-analysis; assisted-visual-review; heuristic-analysis. A scanner can see the dots and their colours but cannot determine whether the same information is available without colour.
+- **Manual test:** View the session list in grayscale or with a colour-vision simulation and try to determine each session's availability. Compare with the text available to a screen reader.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-11
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the colour-only implementation. It does not prove how a colour-blind person experiences it or independently confirm the WCAG claim.
+- **Comparison control:** none recorded
+- **Evidence:** The per-session status is a coloured dot with no text.; The key labels colours but does not add a per-session text status.; tests/kestrel-controls.spec.js: preserves the colour-only availability indicator
+- **Sources:** [WCAG 2.2 Understanding 1.4.1: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color)
+- **Provenance:** curated from `data/defects/kestrel-session-availability-colour-only.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
 
 ### `table-column-headers-not-marked-up` Column headings are styled cells rather than header cells
 

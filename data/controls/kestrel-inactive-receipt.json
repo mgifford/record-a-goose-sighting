@@ -1,0 +1,68 @@
+{
+  "id": "kestrel-inactive-receipt",
+  "title": "Inactive receipt download on the booking confirmation",
+  "kind": "conforming-control",
+  "service": "kestrel",
+  "url": "kestrel/confirmation.html",
+  "component": "Booking confirmation actions",
+  "description": "The receipt download is genuinely unavailable until the visit has taken place. It is implemented as a native disabled button with muted styling.",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#download-receipt",
+      "note": "The native disabled attribute makes the control inactive and removes it from the tab order."
+    }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "1.4.3",
+      "level": "AA",
+      "outcome": "inapplicable",
+      "rationale": "The text is part of an inactive user interface component, so the contrast requirement does not apply. The control is genuinely unavailable rather than merely styled to look disabled."
+    },
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "4.1.2",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "The native button exposes its disabled state and accessible name."
+    }
+  ],
+  "actRules": [],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright test checks the disabled state, the accessible name and that the control is not in the tab order. The contrast exception is documented here, not beside the control."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "The receipt button is a native disabled button.",
+      "The button is not keyboard focusable and has a non-empty name."
+    ],
+    "tests": [
+      "tests/kestrel-controls.spec.js: keeps the receipt genuinely inactive"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/kestrel-controls.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.4.3: Contrast (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum"
+    }
+  ],
+  "introducedIn": "resources-page@2026-12-11",
+  "lastVerified": "2026-12-11",
+  "notApplicable": [],
+  "interactionSteps": [],
+  "environment": null
+}

@@ -17,6 +17,8 @@ const CATEGORY_KEYS = [
   'generatedData',
   'fingerprints',
   'renderer',
+  'controls',
+  'resources',
   'app',
   'templates',
   'styles',
@@ -84,6 +86,22 @@ function classifyFile (result, file) {
   ) {
     add(result, 'defectSources', normalized)
     if (normalized.endsWith('defect-patterns.json')) add(result, 'fingerprints', normalized)
+    return
+  }
+
+  if (
+    normalized.startsWith('data/controls/') ||
+    normalized === 'data/known-controls.json' ||
+    normalized === 'data/schemas/known-controls.schema.json' ||
+    normalized === 'scripts/controls.mjs' ||
+    normalized.startsWith('scripts/lib/controls/')
+  ) {
+    add(result, 'controls', normalized)
+    return
+  }
+
+  if (normalized === 'data/resources.json') {
+    add(result, 'resources', normalized)
     return
   }
 
@@ -176,6 +194,8 @@ export function classifyChangedFiles (files) {
     'generatedData',
     'fingerprints',
     'renderer',
+    'controls',
+    'resources',
     'app',
     'templates',
     'styles',
@@ -200,6 +220,7 @@ export function classifyChangedFiles (files) {
     'generatedData',
     'fingerprints',
     'renderer',
+    'controls',
     'generatedDocs'
   ].some((key) => result[key].length > 0)
   result.conservative = result.unknown.length > 0

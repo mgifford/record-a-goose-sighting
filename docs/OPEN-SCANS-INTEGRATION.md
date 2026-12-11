@@ -15,6 +15,8 @@ comparison between engines meaningful.
 | Element locators and contexts | Historical scan results |
 | Reviewed evidence | Benchmark comparisons |
 | Comparison controls | Trend reporting |
+| Conforming controls and expected outcomes | Observed false positives and false negatives |
+| Control review status | Longitudinal evidence and retest history |
 
 This repository must not grow a second multi-engine scanning stack. Open Scans must not
 become a prerequisite for building or using this project.
@@ -30,6 +32,9 @@ become a prerequisite for building or using this project.
 - `/defects/known-defects.schema.json` — JSON Schema for the registry
 - `/lab/fixtures.json` — the existing ACT manifest, unchanged
 - `/lab/provenance.json`, `/lab/reviews/index.json`, `/lab/reviews/records/*.json`
+- `/controls/manifest.json` — `known-controls-published/1`, the conforming-control and false-positive handover
+- `/controls/index.html` — generated control catalogue
+- `/controls/known-controls.json` and `/controls/known-controls.schema.json` — direct downloads
 
 The defect manifest is generated from `data/known-defects.json` and carries the registry
 version, the site URL, source digests, counts and the full defect list. Each defect includes
@@ -108,8 +113,50 @@ Comparing results:
 5. Do not calculate specificity or false-positive rates without a negative comparison
    population, and do not infer WCAG coverage from fixture counts.
 
+## Controls handover
+
+The control manifest is separate from `known-defects/1`. Adding a conforming control never
+changes the defect count or implies that the control is a failure.
+
+### What Open Scans can consume
+
+- `controls[]` — curated conforming controls, context-dependent cases and false-positive
+  candidates. Each has a stable id, page, locator, expectations, review status, optional
+  interaction steps, optional environment and empty or real observations.
+- `actExamples[]` — `passed` and `inapplicable` cases derived from `services/lab/fixtures.json`.
+- `comparisonControls[]` — comparison-control relationships derived from the defect registry.
+
+### How to match an observation to a control
+
+1. Resolve the target page and locator from the control record.
+2. Apply any interaction or environment state recorded in the control or its evidence.
+3. Run the engine rule and capture the actual message, not only the rule id.
+4. Match by page, locator and state, not by title.
+5. Record the observation in Open Scans. Do not add an observation to this repository unless it
+   was made while developing or reviewing the control.
+6. A conforming control plus an incorrect failure claim can become a confirmed false positive.
+   A conforming control without an observation is not a false positive.
+
+### What requires human review
+
+- A reported failure against a conforming control.
+- A finding presented as an advisory where the claim is ambiguous.
+- A context-dependent pattern, such as the “More” link.
+- A colour-only or contrast-exception case.
+- An engine that reports a proposed ACT rule as if it were approved.
+- Any upstream issue or external maintainer contact.
+
+### Remaining limitations
+
+- No confirmed false positive is recorded yet; the observation array is empty by design.
+- The controls are not independently reviewed.
+- Open Scans must not treat an empty observation list as a pass.
+- The control manifest does not include engine mappings or historical scan data.
+- The repository does not run multi-engine scans and does not rank engines.
+
 ## Version history
 
 | Version | Change |
 | :--- | :--- |
 | `known-defects/1` | Initial generated registry: imported Goose defects, derived ACT failures, curated subtle defects. |
+| `known-controls/1` | Initial generated control registry: curated conforming controls, derived ACT passed/inapplicable examples, derived comparison controls and false-positive observation support. |

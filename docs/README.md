@@ -16,6 +16,7 @@ document to contribute.
 | Investigate a fixture as an accessibility specialist | [FIXTURE-CONTRACT.md](FIXTURE-CONTRACT.md) → [DETECTION-MATRIX.md](DETECTION-MATRIX.md) → [MANUAL-LAB-SCRIPTS.md](MANUAL-LAB-SCRIPTS.md) |
 | Add or change a defect or comparison fixture | [CONTRIBUTING-DEFECTS.md](CONTRIBUTING-DEFECTS.md) → [FIXTURE-CONTRACT.md](FIXTURE-CONTRACT.md) → [DEVELOPMENT-PRACTICE.md](DEVELOPMENT-PRACTICE.md) |
 | Compare testing engines or use the benchmark as a researcher | [RESEARCH.md](RESEARCH.md) → [OPEN-SCANS-INTEGRATION.md](OPEN-SCANS-INTEGRATION.md) → [LEARNINGS.md](LEARNINGS.md) |
+| Find the external resources page or add a resource | [RESOURCES.md](RESOURCES.md) → [data/resources.json](../data/resources.json) → [CONTRIBUTING-DEFECTS.md](CONTRIBUTING-DEFECTS.md) |
 | Maintain the registry, schemas, or published data | [ADR-0001](ADR-0001-unified-defect-registry.md) → [DEFECT-DATA.md](DEFECT-DATA.md) → [ACCESSIBILITY-TESTING-BOUNDARIES.md](ACCESSIBILITY-TESTING-BOUNDARIES.md) |
 | Work as an AI agent in this repository | [AGENTS.md](../AGENTS.md) → [DEVELOPMENT-PRACTICE.md](DEVELOPMENT-PRACTICE.md) → [QUALITY-TOOLING.md](QUALITY-TOOLING.md) |
 
@@ -41,6 +42,9 @@ document to contribute.
 | [AT-TESTING.md](AT-TESTING.md) | Environment matrix, recording rules, and unexecuted procedures |
 | [DEVELOPMENT-PRACTICE.md](DEVELOPMENT-PRACTICE.md) | Documentation-driven workflow, change categories, and approval gates |
 | [QUALITY-TOOLING.md](QUALITY-TOOLING.md) | Spelling, Markdown, link, and change-aware quality commands |
+| [CONTROLS.md](CONTROLS.md) | Conforming controls, false-positive candidates and the control registry |
+| [FALSE-POSITIVES.md](FALSE-POSITIVES.md) | False positives, false negatives and false assurance |
+| [RESOURCES.md](RESOURCES.md) | External resource catalogue, verification and reuse rules |
 | [services/lab/reviews/README.md](../services/lab/reviews/README.md) | Review status, evidence requirements, and governance |
 
 ## Reference
@@ -49,6 +53,8 @@ document to contribute.
 | :--- | :--- |
 | [ADR-0001-unified-defect-registry.md](ADR-0001-unified-defect-registry.md) | Why the registry is generated, which files are authoritative, and how identifiers work |
 | [ADR-0002-documentation-quality-tooling.md](ADR-0002-documentation-quality-tooling.md) | Decisions behind the documentation checks and change-aware CI |
+| [ACT-ALIGNMENT.md](ACT-ALIGNMENT.md) | How the new patterns relate to approved and proposed ACT rules |
+| [KNOWN-CONTROLS.md](KNOWN-CONTROLS.md) | Generated answer key for conforming controls and comparison controls |
 | [ACCESSIBILITY-TESTING-BOUNDARIES.md](ACCESSIBILITY-TESTING-BOUNDARIES.md) | Intentional defects, surrounding UI, unverified findings, and evidence requirements |
 | [KNOWN-DEFECTS.md](KNOWN-DEFECTS.md) | Generated answer key for every declared defect |
 | [DEFECT-DATA.md](DEFECT-DATA.md) | JSON structure, CSV columns, and direct download URLs |
@@ -76,6 +82,7 @@ document to contribute.
 ## Published entry points
 
 The published detection matrix is at `/blind-spots/`; the learner-facing answer
-key is at `/steps/answers/`; the filterable defect catalogue is at `/defects/`.
-The laboratory index is at `/lab/` and its generated fixture catalogue is at
-`/lab/catalogue/`.
+key is at `/steps/answers/`; the external resource catalogue is at `/resources/`;
+the filterable defect catalogue is at `/defects/`; the conforming-control
+catalogue is at `/controls/`. The laboratory index is at `/lab/` and its
+generated fixture catalogue is at `/lab/catalogue/`.

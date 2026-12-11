@@ -1,0 +1,119 @@
+{
+  "service": "kestrel",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "resources-page@2026-12-11",
+  "lastVerified": "2026-12-11",
+  "notApplicable": [
+    "fixtureId",
+    "actRules",
+    "controlFixtureId"
+  ],
+  "id": "kestrel-session-availability-colour-only",
+  "title": "Session availability is conveyed only by colour",
+  "description": "The three session choices show availability with green, amber and red dots. The key labels the colours, but each session's status has no text or other visual indicator.",
+  "component": "Session selection",
+  "category": "colour",
+  "classification": "candidate-wcag-failure",
+  "url": "kestrel/index.html",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#session-group"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "legend",
+      "css": ".availability-key",
+      "note": "The key maps colour names to dots, but the per-session status remains a colour-only association."
+    },
+    {
+      "purpose": "target",
+      "css": "#session-morning",
+      "note": "The morning session has a green dot."
+    }
+  ],
+  "expectedBehaviour": "Availability should be available in text or another non-colour means for each session.",
+  "actualBehaviour": "Each session has a coloured dot; the only mapping is a colour key and there is no text status per session.",
+  "userImpact": "People who cannot distinguish the colours cannot tell which sessions are available, limited or full.",
+  "affectedCapabilities": [
+    "low-vision",
+    "colour-scheme",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.4.1",
+      "status": "candidate",
+      "note": "Colour is the only visual means of associating availability with a session. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "computed-style-analysis",
+      "assisted-visual-review",
+      "heuristic-analysis"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-11",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice. No violation was reported for this page in its default state. This does not make the pattern conforming.",
+        "evidence": "tests/detection-observations.spec.js"
+      }
+    ],
+    "note": "A scanner can see the dots and their colours but cannot determine whether the same information is available without colour."
+  },
+  "manualTests": [
+    "View the session list in grayscale or with a colour-vision simulation and try to determine each session's availability. Compare with the text available to a screen reader."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Move through the session choices and listen for availability information.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The per-session status is a coloured dot with no text.",
+      "The key labels colours but does not add a per-session text status."
+    ],
+    "tests": [
+      "tests/kestrel-controls.spec.js: preserves the colour-only availability indicator"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/kestrel-controls.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.4.1: Use of Color",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the colour-only implementation. It does not prove how a colour-blind person experiences it or independently confirm the WCAG claim."
+  }
+}

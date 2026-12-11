@@ -48,6 +48,25 @@ families, and [BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting
 | Playwright tests | 386 (chromium locally) |
 | Independently reviewed expectations | 0 |
 
+### After the resources and controls tranche (2026-12-11)
+
+| Measure | Value |
+| :--- | ---: |
+| Declared defects | 75 |
+| New non-ACT defects | 3 |
+| Curated conforming controls | 6 |
+| Derived ACT conforming examples | 16 |
+| Comparison controls derived from defect records | 36 |
+| Confirmed false positives | 0 |
+| External resources catalogued | 22, including the featured collection, plus 3 related projects |
+| Unverified external resources | 1 (Norwich Cat Zoo, TLS failure) |
+| Corrected external URL | 1 (Matuzo article; supplied URL returned 404) |
+| Playwright tests (Chromium) | 440 |
+| Locator verification | 74 resolved, 1 documented closed-shadow limitation |
+| Hand-authored Markdown checked | 37 |
+| Quality tooling tests | 36 |
+| Local cross-browser coverage | 162 targeted tests passed across Firefox and WebKit (81 each) |
+
 ### After the documentation-practice tranche (2026-12-11)
 
 | Measure | Before | After |
@@ -59,7 +78,7 @@ families, and [BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting
 | Spelling check | none | 33 files, 0 issues |
 | Markdown check | none | 33 files, 0 issues, 2 pre-existing issues fixed |
 | Link check | ad hoc | 93 unique URLs (about 224 occurrences), 0 failures; transient 403/503 warnings surfaced |
-| Quality tooling tests | none | 35 tests, 3.7 s |
+| Quality tooling tests | none | 36 tests, about 4 s |
 | Quality check, full local audit | none | about 7 s warm, 3.2 s for the link portion cold |
 | GitHub Actions jobs | 2 (build, deploy) | 3 (quality, build, deploy) |
 | CI quality job | none | 24 s, then 21 s |
@@ -103,6 +122,12 @@ The link-check warnings across runs were a `503` from an external manual and a
 failures, and neither reference was removed. The local quality audit was about
 seven seconds; the browser suite remained the dominant cost at about 32–37
 seconds across runs.
+
+Local verification for this tranche used 440 Chromium tests and a targeted Firefox/WebKit
+run of 162 tests covering the resources page, controls registry, detection observations,
+accessibility boundaries, static build and journey changes. Firefox used the local
+`MOZ_DISABLE_CONTENT_SANDBOX=1` workaround. A full three-browser run was not completed in
+this environment; CI remains the full cross-browser gate.
 
 ## What we learned
 
@@ -415,9 +440,59 @@ if the defect is repaired. Cross-browser testing is most useful when it
 distinguishes a browser difference from a behaviour change; an incidental focus
 position is usually the former.
 
+### 31. Conforming controls need their own registry
+
+The defect schema is strict for good reasons: every defect has a locator, a user impact and a
+fingerprint. A conforming control is a different kind of claim. Coercing one into the defect
+schema would change the defect count and blur the project's central distinction.
+
+The control registry is therefore separate (`known-controls/1`). It derives ACT passing and
+inapplicable cases and comparison controls from existing sources, so the new collection is not a
+second hand-maintained inventory. The defect manifest and its counts are unchanged.
+
+### 32. A conforming pattern is not a false positive
+
+A false positive requires an evaluator to make an incorrect failure claim. A pattern that looks
+unusual, an exception that applies, or a best-practice improvement is not a false positive until
+someone reports it incorrectly. Conflating the two would let the project claim evidence it does
+not have.
+
+The control registry keeps `observations` empty until a real engine or reviewer produces one. An
+empty array is not a pass. The documentation says so in every relevant place.
+
+### 33. Resource catalogues need verification and licence honesty
+
+External resource lists decay. A URL may move, a site may disappear, and a licence may never have
+been stated. The catalogue records a verification date and an availability status, and leaves the
+licence null when it was not verified. It also records two corrections: the supplied Matuzo URL
+returned 404, and both Norwich Cat Zoo URLs failed TLS verification. Neither was silently
+“fixed” by inventing a description or a licence.
+
+### 34. Do not put the answer in the exercise target
+
+The first draft of the resources page said that its status dots used colour alone and linked to
+the conforming-control answer key. That was useful for the maintainer and wrong for the exercise:
+it told visitors what to find. The page now says only that an answer key exists after
+investigation. The control catalogue is linked from the answer key, not from the target.
+
+### 35. Native patterns reduce the control surface
+
+The resource filter uses a native search input with `aria-labelledby`, the disclosure uses native
+`details`/`summary`, and the inactive receipt uses a native `disabled` button. These are not
+automatically accessible because they are native, but they avoid author-managed state, keyboard
+handlers and focus traps. The tests still check the accessible name, state, keyboard behaviour and
+visual exception.
+
+### 36. Public collections invite overfitting
+
+A public test collection can become a target. A tool may look better on familiar examples without
+improving on unfamiliar sites. Hiding examples does not fix training-data contamination. The
+project therefore states that it is not a representative sample, a certification mechanism or a
+competitive benchmark, and it does not rank engines or publish a composite score.
+
 ## Next steps, in priority order
 
-1. **Independent review.** Thirty-two new expectations have no review. A second person
+1. **Independent review.** All 75 declared defects remain unreviewed. A second person
    reproducing five of them is worth more than twenty more fixtures. Record reviewer,
    method, observation and limitation in the record; do not flip expectations to make a
    test pass.
@@ -452,6 +527,9 @@ position is usually the former.
 13. **Watch CI cost.** PR #25 measured the quality job at 21–24 s and the full
     three-browser job at 6m34s–13m58s, with browser installation varying from 37 s to
     6m36s. Revisit browser caching only if install time regresses consistently.
+14. **Run the controls through Open Scans.** Match observations to control ids and record
+    confirmed false positives only when the evaluator's claim is demonstrably incorrect.
+    Review the six curated controls and the derived ACT examples first.
 
 ## What not to do next
 
@@ -478,3 +556,8 @@ position is usually the former.
 - Do not add a second link checker, Markdown linter, or accessibility framework to fix a
   gap in the existing one.
 - Do not claim WCAG conformance from a clean automated scan.
+- Do not put a conforming control in `data/defects/` to fit the defect schema.
+- Do not copy third-party resource text, code, illustrations or assets without a licence review.
+- Do not label an intentional defect, a control or a false-positive candidate in the target page.
+- Do not call a pattern a false positive without an evaluator's actual incorrect failure claim.
+- Do not treat an empty observation list as a pass or as confirmed evidence.

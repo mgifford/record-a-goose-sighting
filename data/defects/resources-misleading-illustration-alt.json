@@ -1,0 +1,114 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "resources-page@2026-12-11",
+  "lastVerified": "2026-12-11",
+  "notApplicable": [
+    "fixtureId",
+    "actRules",
+    "controlFixtureId"
+  ],
+  "id": "resources-misleading-illustration-alt",
+  "title": "Community illustration has a misleading alternative",
+  "description": "The community-network illustration has a non-empty alternative that describes a photograph of a goose beside a pond. The alternative passes a presence check but does not describe the image or add useful information.",
+  "component": "Community resource section illustration",
+  "category": "image-alternative",
+  "classification": "candidate-wcag-failure",
+  "url": "resources/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#resources-community-network"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "css": "#resources-community-collections",
+      "note": "The section heading and description carry the information; the image adds no useful content and its alternative invents a different scene."
+    }
+  ],
+  "expectedBehaviour": "A non-text element should have a text alternative that serves the equivalent purpose, or be marked as decorative when it adds no information.",
+  "actualBehaviour": "The image is a network diagram, but its alt text describes a photograph of a goose standing beside a pond.",
+  "userImpact": "A screen-reader user receives a false description of the image and may look for content that is not present.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.1.1",
+      "status": "candidate",
+      "note": "The alternative is present but not equivalent. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "dom-inspection",
+      "accessibility-tree-inspection",
+      "assisted-visual-review",
+      "ai-image-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-11",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice. No violation was reported for this page in its default state. This does not make the pattern conforming.",
+        "evidence": "tests/detection-observations.spec.js"
+      }
+    ],
+    "note": "A presence check sees a non-empty alt attribute. Deciding whether the alternative is equivalent needs a person to compare the image and the text."
+  },
+  "manualTests": [
+    "Compare the illustration with its alternative text and with the adjacent section description. Ask whether the alternative describes the image and whether the image adds information."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Navigate to the community section and listen to the image alternative in the reading order.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The community illustration has a non-empty alt attribute that describes a different scene.",
+      "The section heading and description do not rely on the illustration for their meaning."
+    ],
+    "tests": [
+      "tests/resources.spec.js: preserves the misleading alternative on the community illustration"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/resources.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The Playwright test preserves the misleading alternative. It does not prove how a screen reader announces it or independently confirm the WCAG claim."
+  }
+}

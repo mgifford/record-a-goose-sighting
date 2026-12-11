@@ -8,6 +8,11 @@ Start by reading [FIXTURE-CONTRACT.md](FIXTURE-CONTRACT.md),
 [ACCESSIBILITY-TESTING-BOUNDARIES.md](ACCESSIBILITY-TESTING-BOUNDARIES.md), and
 [ADR-0001](ADR-0001-unified-defect-registry.md). Do not add a parallel list of defects.
 
+If you are proposing an external resource, a conforming control or a suspected false positive,
+read [RESOURCES.md](RESOURCES.md), [CONTROLS.md](CONTROLS.md) and
+[FALSE-POSITIVES.md](FALSE-POSITIVES.md) first. Those are not defects and must not be entered in
+`data/defects/`.
+
 ## Before you write code
 
 1. **Search the registry.** `npm run defects:coverage` and
@@ -127,3 +132,35 @@ Do not quietly change the expected outcome.
 
 Set `reviewStatus.lifecycle` to `deprecated` and keep the record. Do not delete it: external
 comparisons and scan history reference its identifier.
+
+## Proposing a resource, control or false positive
+
+### A resource
+
+1. Verify the URL and read enough of the page to write a factual description.
+2. Record the public attribution, category, availability and verification date in
+   `data/resources.json`.
+3. Leave the licence and source code empty when they cannot be verified.
+4. Link to the resource; do not copy its text, code or assets.
+5. Run `npm run build` and `npx playwright test tests/resources.spec.js`.
+
+### A conforming control
+
+1. Check whether an existing ACT passed/inapplicable case or defect comparison control already
+   covers the pattern. Reuse the existing source rather than duplicating it.
+2. Add a record to `data/controls/` with a stable id, page, locator, expectations and evidence.
+3. Add a Playwright assertion for the property that makes it conform, not merely for the absence
+   of an engine finding.
+4. Do not describe the control as a confirmed false positive unless an evaluator actually reported
+   an incorrect failure and the review recorded evidence.
+5. Run `npm run controls:generate`, `npm run controls:validate` and the relevant spec.
+
+### A suspected false positive
+
+1. Record the engine, version, rule id, message, browser, environment, target and state.
+2. Reproduce the finding and capture evidence.
+3. Check applicability, exceptions and the evaluator's actual claim.
+4. If the claim is incorrect, record a `confirmed-false-positive` observation with reviewer, date,
+   rationale and retest evidence.
+5. If the claim depends on context or interpretation, leave it `unresolved`.
+6. Do not contact an external maintainer or open an upstream issue without maintainer approval.

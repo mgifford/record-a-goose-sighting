@@ -24,11 +24,18 @@
       <fieldset class="radios" id="session-group">
         <legend>Which session would you like to book?</legend>
 
+        <p class="availability-key">
+          <span class="availability-dot availability-dot--available" aria-hidden="true"></span> Available
+          <span class="availability-dot availability-dot--limited" aria-hidden="true"></span> Limited
+          <span class="availability-dot availability-dot--full" aria-hidden="true"></span> Full
+        </p>
+
         <label class="radio-item" for="session-morning">
           <input type="radio" id="session-morning" name="session" value="morning">
           <span>
             <strong>Morning hide walk</strong>
             <span class="hint">7am to 9am, north hide. Led by a site warden.</span>
+            <span class="availability-dot availability-dot--available" aria-hidden="true"></span>
           </span>
         </label>
 
@@ -37,6 +44,7 @@
           <span>
             <strong>Afternoon wetland walk</strong>
             <span class="hint">2pm to 4pm, wetland boardwalk. Step-free route.</span>
+            <span class="availability-dot availability-dot--limited" aria-hidden="true"></span>
           </span>
         </label>
 
@@ -45,6 +53,7 @@
           <span>
             <strong>Evening bat watch</strong>
             <span class="hint">8pm to 9.30pm, meadow gate. Bring a torch.</span>
+            <span class="availability-dot availability-dot--full" aria-hidden="true"></span>
           </span>
         </label>
       </fieldset>

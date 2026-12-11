@@ -128,3 +128,16 @@ npm run defects:check-sync
 
 `defects:generate` rewrites the registry, CSV, Markdown, coverage matrices and catalogue.
 `defects:check-sync` fails when any generated file differs from a fresh generation.
+
+## Conforming controls are separate
+
+Patterns that are expected to conform are not defects and are not included in these counts or
+files. They have their own registry, schema and catalogue:
+
+- `/controls/manifest.json`
+- `/controls/known-controls.json`
+- `/controls/known-controls.schema.json`
+- `/controls/`
+- [CONTROLS.md](CONTROLS.md)
+
+Do not add a conforming control to `data/defects/` merely to fit the defect schema.

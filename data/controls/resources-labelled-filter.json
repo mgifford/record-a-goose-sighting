@@ -1,0 +1,77 @@
+{
+  "id": "resources-labelled-filter",
+  "title": "Resource filter named with aria-labelledby",
+  "kind": "conforming-control",
+  "service": "goose",
+  "url": "resources/",
+  "component": "Find a resource",
+  "description": "The filter input takes its accessible name from a visible span through aria-labelledby. A native label would also be valid and may offer additional pointer behaviour, but its absence is not a WCAG failure.",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#resource-filter",
+      "note": "The input is a native search input with a valid aria-labelledby reference."
+    }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "1.3.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "The visible label text and the input are programmatically associated through aria-labelledby."
+    },
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "4.1.2",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "The input exposes a native searchbox role and a non-empty accessible name."
+    }
+  ],
+  "actRules": [
+    {
+      "ruleId": "e086e5",
+      "status": "passed",
+      "ruleName": "Form field has non-empty accessible name",
+      "ruleUrl": "https://www.w3.org/WAI/standards-guidelines/act/rules/e086e5/"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright test reads the computed accessible name and checks that the labelled span is visible. The control is not a claim that aria-labelledby is always preferable to a native label."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "The input's accessible name is the visible filter label.",
+      "The input is a native search input with no redundant ARIA role."
+    ],
+    "tests": [
+      "tests/resources.spec.js: names the filter through its visible label"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/resources.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.3.1: Info and Relationships",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+    }
+  ],
+  "introducedIn": "resources-page@2026-12-11",
+  "lastVerified": "2026-12-11",
+  "notApplicable": [],
+  "interactionSteps": [
+    "Type a term into #resource-filter."
+  ],
+  "environment": null
+}

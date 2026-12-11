@@ -11,15 +11,15 @@ Status values: **existing** (covered before this change), **added** (first tranc
 
 | Measure | Value |
 | :--- | ---: |
-| Declared defects | 72 |
+| Declared defects | 75 |
 | Preserved original defects | 19 |
 | ACT fixture defects | 21 |
-| New comparison and journey defects | 32 |
+| New comparison and journey defects | 35 |
 | Defects with a comparison control | 36 |
 | Interaction-dependent defects | 26 |
 | Independently reviewed defects | 0 |
-| Recorded AT procedures (all unexecuted) | 32 |
-| Engine observations recorded on new defects | 34 (axe-core 4.14.1) |
+| Recorded AT procedures (all unexecuted) | 35 |
+| Engine observations recorded on new defects | 37 (axe-core 4.14.1) |
 
 ## Families
 
@@ -44,7 +44,8 @@ Status values: **existing** (covered before this change), **added** (first tranc
 | Q. Voice control and alternative input | partial | Pointer-only switch; label-in-name mismatch | No overlay numbers, drag-only, small targets, gesture-only | Drag-and-drop without an alternative; 24×24 target; multipoint gesture |
 | R. JavaScript lifecycle and dynamic state | partial | React/Vue async name; node replacement; client-side route change with a stale title and no announcement | No hydration mismatch, duplicate ids or lost listeners | Hydration that drops a name; duplicate ids from a repeated component; Back-state mismatch |
 | S. Web Components, shadow DOM and iframes | existing | Open, closed, nested shadow roots; single, nested and multiple frames | No cross-root `aria-labelledby`, focus delegation or slotted semantics | Named slot that loses its label; focus restore across frame boundaries |
-| T. Multi-page journeys | partial | Three-step Wildlife observation service: hidden step indicator, unannounced conditional question, lost state on Back | No journey that becomes inaccessible only after a specific choice; no correction loop; no progress indicator semantics beyond the step text | A conditional keyboard trap, a correction workflow that cannot be completed, and data loss across a multi-step form |
+| T. Multi-page journeys | partial | Three-step Wildlife observation service: hidden step indicator, unannounced conditional question, lost state on Back, colour-only session availability | No journey that becomes inaccessible only after a specific choice; no correction loop; no progress indicator semantics beyond the step text | A conditional keyboard trap, a correction workflow that cannot be completed, and data loss across a multi-step form |
+| U. Community resources, controls and false positives | added | `/resources/` catalogue; three non-ACT defects; six curated controls; derived ACT passed/inapplicable examples; comparison controls; no confirmed false positives | No independently reviewed false positive; no observation history | Review the controls, run them in Open Scans, and record confirmed false positives with evidence |
 
 ## Deliberate non-goals for now
 

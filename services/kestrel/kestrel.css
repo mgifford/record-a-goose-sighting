@@ -119,6 +119,30 @@ select:focus-visible,
 .radio-item input { margin-top: 0.3rem; }
 .radio-item .hint { display: block; color: var(--muted); font-size: 0.9375rem; }
 
+.availability-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.availability-dot {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  margin-left: 0.5rem;
+  vertical-align: middle;
+}
+
+.radio-item .availability-dot { margin-left: 0; }
+.availability-dot--available { background: #00703c; }
+.availability-dot--limited { background: #f47738; }
+.availability-dot--full { background: #d4351c; }
+
 .field { margin: 0 0 1.5rem; }
 .field label { display: block; font-weight: 700; margin-bottom: 0.25rem; }
 .field .hint { display: block; color: var(--muted); font-size: 0.9375rem; margin: 0 0 0.5rem; }
@@ -134,6 +158,13 @@ select:focus-visible,
 }
 
 .button:hover { background: #005a30; }
+
+.muted-button:disabled {
+  color: #999999;
+  background: #eeeeee;
+  border-color: #999999;
+  cursor: not-allowed;
+}
 .button.secondary { background: var(--paper); color: var(--ink); }
 
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }

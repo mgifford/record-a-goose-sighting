@@ -73,6 +73,7 @@ claim can this evidence support?".
 | Interaction | disclosure reveals an unnamed control | whether the target exists, is reachable and is named after the action |
 | Interpretation | link text, wrong alternative, CSS order, status message | whether the result is a WCAG failure, best practice, usability concern or context-dependent |
 | Preferences and themes | system colour scheme, dark-theme contrast, text preset, motion setting, shadow-root controls | whether the preference applied, whether it keeps following the system, and whether content inside a shadow root changed with it |
+| Resources and controls | resource catalogue, native disclosure, labelled filter, decorative image, inactive receipt, colour-only session availability, misleading image alternative | whether a non-empty alt is equivalent, whether information is available without colour, whether a native pattern is being misreported, and whether a clean scan is being mistaken for a pass |
 
 ### Classification, not just pass/fail
 

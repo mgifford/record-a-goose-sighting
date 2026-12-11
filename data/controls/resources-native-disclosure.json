@@ -1,0 +1,70 @@
+{
+  "id": "resources-native-disclosure",
+  "title": "Native details disclosure on the resources page",
+  "kind": "conforming-control",
+  "service": "goose",
+  "url": "resources/",
+  "component": "How this list is maintained",
+  "description": "A native details and summary element provides disclosure semantics without custom ARIA state management.",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#resources-about",
+      "note": "The native details element exposes its own expanded state."
+    }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "4.1.2",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "The browser exposes the summary as a button with an expanded state and the details content as a group. No author-managed aria-expanded state is required."
+    },
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "1.3.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "The relationship between the summary and the disclosed content is provided by the native element."
+    }
+  ],
+  "actRules": [],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright test opens and closes the native disclosure and checks that the summary remains the only interactive control for it."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "The disclosure uses details and summary with no custom ARIA state.",
+      "The summary is keyboard operable and exposes the expanded state."
+    ],
+    "tests": [
+      "tests/resources.spec.js: keeps the native disclosure keyboard operable"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/resources.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 4.1.2: Name, Role, Value",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+    }
+  ],
+  "introducedIn": "resources-page@2026-12-11",
+  "lastVerified": "2026-12-11",
+  "notApplicable": [],
+  "interactionSteps": [
+    "Open and close the details element with the keyboard."
+  ],
+  "environment": null
+}
