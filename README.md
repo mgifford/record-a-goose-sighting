@@ -130,6 +130,18 @@ npm test
 
 Playwright tests help preserve intentional defects, validate laboratory fixtures, and detect unintended regressions.
 
+For documentation changes, run the lightweight documentation checks before the browser suite:
+
+```bash
+npm run quality:check
+```
+
+The checks cover spelling, Markdown structure, links, and the quality scripts themselves. See
+[QUALITY-TOOLING.md](docs/QUALITY-TOOLING.md) for scope and limitations.
+
+AI-assisted contributions should start with [AGENTS.md](AGENTS.md) and the
+[development practice](docs/DEVELOPMENT-PRACTICE.md).
+
 See the [documentation](docs/README.md) for detailed development and testing guidance.
 
 ## Project status and limitations
@@ -159,6 +171,9 @@ The [documentation index](docs/README.md) provides more detailed information, in
 - [ACT fixture guidance](docs/ACT-MANIFEST-GUIDE.md)
 - [Detection matrix](docs/DETECTION-MATRIX.md)
 - [Fixture coverage and limitations](docs/COVERAGE-MATRIX.md)
+- [Accessibility testing boundaries](docs/ACCESSIBILITY-TESTING-BOUNDARIES.md)
+- [Development practice](docs/DEVELOPMENT-PRACTICE.md)
+- [Documentation quality tooling](docs/QUALITY-TOOLING.md)
 - [Original exercise and preservation history](docs/original-goose-baseline.md)
 
 ## License and attribution
