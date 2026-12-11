@@ -91,7 +91,17 @@ do not infer them from markup or automation.
 ## Implementation and verification
 
 Use the existing commands in [QUALITY-TOOLING.md](QUALITY-TOOLING.md) and the
-project scripts in `package.json`. A practical routine is:
+project scripts in `package.json`.
+
+| Change | Required verification |
+| :--- | :--- |
+| Documentation-only | `npm run quality:check` (or `quality:check:changed`). Do not run the browser suite unless the change affects rendered behaviour. |
+| Ordinary application | `npm run build`, the affected Playwright specs, and a target-scoped axe check of the changed page. |
+| Intentional defect | `defects:validate`, `defects:generate`, `defects:check-sync`, the preservation and control specs, and `defects:verify -- --id <id>` when a locator changes. |
+| Schema, fingerprint, or published data | `defects:validate`, `defects:check-sync`, the fingerprint and download-contract tests, and the full `npm test` suite. Use `defects:verify` without `--id` for a full locator recomputation. |
+| Maintenance or full regression | `npm test` (Chromium) or `npm run test:all` (Chromium, Firefox, WebKit), `defects:verify`, and `quality:links --fail-on-warn` when reviewing link warnings. |
+
+A practical routine is:
 
 ```bash
 npm run defects:check-sync          # generated data still agrees with sources
@@ -99,9 +109,9 @@ npm run quality:check               # spelling, Markdown, links, and quality tes
 npx playwright test tests/<spec>.spec.js
 ```
 
-Use `npm test` for the full Chromium suite and `npm run test:all` when
-cross-browser coverage is warranted. Do not run the expensive suite for a
-documentation-only change that cannot affect rendered behaviour.
+Do not run the expensive suite for a documentation-only change that cannot
+affect rendered behaviour. Do not skip preservation checks or fingerprint
+verification merely to save time.
 
 ## Review and handoff
 
