@@ -1,0 +1,105 @@
+{% extends "layout_unbranded.html" %}
+
+{% block pageTitle %}
+Set up your fan club membership - Record a goose sighting
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds app-club-page">
+
+    <a href="{{ siteUrl('steps/end/') }}" class="govuk-back-link govuk-!-margin-top-0">Back</a>
+
+    <div class="govuk-notification-banner" id="club-timed-out" role="region" aria-labelledby="club-timed-out-title" hidden>
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="club-timed-out-title">Important</h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <p class="govuk-notification-banner__heading">Your session has timed out. We have cleared your answers.</p>
+      </div>
+    </div>
+
+    <div class="govuk-error-summary" id="club-error-summary" role="alert" aria-labelledby="club-error-summary-title" tabindex="-1" hidden>
+      <h2 class="govuk-error-summary__title" id="club-error-summary-title">There is a problem</h2>
+      <div class="govuk-error-summary__body">
+        <ul class="govuk-list govuk-error-summary__list" id="club-error-list"></ul>
+      </div>
+    </div>
+
+    <h1 class="govuk-heading-xl">Set up your fan club membership</h1>
+
+    <p class="govuk-body">Tell us a little about yourself and we will send you a fan club membership card.</p>
+
+    <form id="fan-club-form" action="{{ siteUrl('steps/fan-club/') }}" method="get" novalidate>
+
+      <div class="govuk-form-group" id="club-name-group">
+        <label class="govuk-label govuk-label--m" for="club-name">Your name</label>
+        <p class="govuk-error-message" id="club-name-error" hidden><span class="govuk-visually-hidden">Error:</span> Enter your name</p>
+        <input class="govuk-input" id="club-name" name="club-name" type="text" autocomplete="email" spellcheck="false">
+      </div>
+
+      <div class="govuk-form-group" id="club-email-group">
+        <label class="govuk-label govuk-label--m" for="club-email">Email address</label>
+        <div class="govuk-hint" id="club-email-hint">We will send your membership card to this address.</div>
+        <p class="govuk-error-message" id="club-email-error" hidden><span class="govuk-visually-hidden">Error:</span> Invalid input.</p>
+        <input class="govuk-input" id="club-email" name="club-email" type="email" autocomplete="email" spellcheck="false" aria-describedby="club-email-hint">
+      </div>
+
+      <div class="govuk-form-group" id="club-email-confirm-group">
+        <label class="govuk-label govuk-label--m" for="club-email-confirm">Confirm email address</label>
+        <p class="govuk-error-message" id="club-email-confirm-error" hidden><span class="govuk-visually-hidden">Error:</span> The email addresses do not match</p>
+        <input class="govuk-input" id="club-email-confirm" name="club-email-confirm" type="email" autocomplete="email" spellcheck="false">
+      </div>
+
+      <div class="govuk-form-group app-club-field" id="club-town-group">
+        <label class="govuk-label govuk-label--m" for="club-town">Where do you usually see geese?</label>
+        <div class="govuk-hint" id="club-town-hint">Town or city</div>
+        <input class="govuk-input govuk-!-width-two-thirds" id="club-town" name="club-town" type="text" autocomplete="address-level2" aria-describedby="club-town-hint">
+      </div>
+
+      <div class="govuk-form-group" id="club-level-group">
+        <fieldset class="govuk-fieldset">
+          <legend class="govuk-fieldset__legend govuk-fieldset__legend--m">Membership level</legend>
+          <div class="govuk-radios">
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="club-level" name="club-level" type="radio" value="gosling">
+              <label class="govuk-label govuk-radios__label" for="club-level">Gosling</label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="club-level-2" name="club-level" type="radio" value="goose">
+              <label class="govuk-label govuk-radios__label" for="club-level-2">Goose</label>
+            </div>
+            <div class="govuk-radios__item">
+              <input class="govuk-radios__input" id="club-level-3" name="club-level" type="radio" value="golden-goose">
+              <label class="govuk-label govuk-radios__label" for="club-level-3">Golden goose</label>
+            </div>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="govuk-form-group" id="club-fact-group">
+        <label class="govuk-label govuk-label--m" for="club-fact">Your favourite goose fact (optional)</label>
+        <textarea class="govuk-textarea" id="club-fact" name="club-fact" rows="4" maxlength="200" aria-describedby="club-fact-count"></textarea>
+        <p class="govuk-hint" id="club-fact-count" aria-live="assertive">You can enter up to 200 characters</p>
+      </div>
+
+      <button class="govuk-button" id="club-submit" type="submit">Set up membership</button>
+    </form>
+
+    <div class="govuk-panel govuk-panel--confirmation" id="club-welcome" hidden>
+      <h2 class="govuk-panel__title" id="club-welcome-title" tabindex="-1">Membership set up</h2>
+      <div class="govuk-panel__body">Welcome to the club, <span id="club-welcome-name"></span></div>
+    </div>
+
+    <p class="govuk-body"><a class="govuk-link" href="{{ siteUrl('steps/end/') }}">Back to the confirmation page</a></p>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  <script src="{{ siteUrl('public/javascripts/fan-club.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,141 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [
+    {
+      "action": "click",
+      "selector": "#club-submit",
+      "note": "Select \"Set up membership\"."
+    },
+    {
+      "action": "assert",
+      "selector": "#club-town-group.is-invalid",
+      "state": "attached"
+    }
+  ],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "fan-club-town-error-colour-only",
+  "title": "A missing town is shown only by turning the field red",
+  "description": "If the town field on the fan club form is empty when the form is submitted, its label and border turn red. There is no message, the error summary does not mention it, the border stays the same width, and the field is not marked as invalid.",
+  "component": "Fan club membership form",
+  "category": "forms",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/fan-club/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#club-town"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "css": "#club-name-error",
+      "note": "The name field's error has a message, a left border and a summary link."
+    }
+  ],
+  "expectedBehaviour": "A required field that was left empty is identified in text, for example \"Enter the town or city where you see geese\", and listed in the error summary.",
+  "actualBehaviour": "Only the colour of the label and border changes. Nothing in text or in the accessibility tree identifies the error.",
+  "userImpact": "People who cannot distinguish red, screen reader users and people using forced colours or high contrast themes are not told that the town is missing. They submit again and again without knowing why the form will not finish.",
+  "affectedCapabilities": [
+    "low-vision",
+    "screen-reader",
+    "forced-colours",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.3.1",
+      "status": "candidate",
+      "note": "The error is detected but not described in text. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "1.4.1",
+      "status": "candidate",
+      "note": "Colour is the only visual means of showing the error."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-pointer-interaction",
+      "computed-style-analysis",
+      "assisted-visual-review"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "after submitting the form with the town field empty",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, after submitting the form with the town field empty, scoped to the target. The red label passes color-contrast. No rule recognises a colour change as an error.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "The red label has enough contrast, so a contrast check passes it."
+  },
+  "manualTests": [
+    "Submit the form with the town field empty. Look for any text that says what is wrong.",
+    "Repeat in greyscale or with forced colours on."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Firefox",
+      "assistiveTechnology": "NVDA",
+      "procedure": "Submit the form with the town field empty and move to the town field. Record what is announced.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "After submission the town label and border are red.",
+      "The border width does not change.",
+      "There is no error message, no aria-invalid and no summary link for the town."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the town error shown only in colour"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.3.1: Error Identification",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 1.4.1: Use of Color",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+    },
+    {
+      "title": "GOV.UK Design System: Error message",
+      "url": "https://design-system.service.gov.uk/components/error-message/"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test submits the form and measures the colour change. No screen reader output was observed."
+  }
+}

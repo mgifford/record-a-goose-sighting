@@ -436,3 +436,19 @@ dd {
   max-width: 100%;
   height: auto;
 }
+
+// Third batch: the fan club membership form. GOV.UK components set their own
+// display value, which would otherwise override the hidden attribute.
+.app-club-page [hidden] {
+  display: none;
+}
+
+// A field that the script marks as invalid only changes colour: no message,
+// no width change, no left border.
+.app-club-field.is-invalid .govuk-label {
+  color: $govuk-error-colour;
+}
+
+.app-club-field.is-invalid .govuk-input {
+  border-color: $govuk-error-colour;
+}

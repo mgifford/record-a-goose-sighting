@@ -6,10 +6,12 @@ so that a tester who has learned the original 19 issues still has something to
 find. Each one is a declared, reproducible defect or a conforming "good egg"
 control, recorded in the same registries as every other target.
 
-The eggs were added in two batches on the same day. The
+The eggs were added in three batches on the same day. The
 [second batch](#second-batch-language-metadata-motion-and-unicode) adds
 language, metadata, motion and Unicode eggs, and a bonus page linked from the
-confirmation page.
+confirmation page. The
+[third batch](#third-batch-form-errors-that-appear-when-you-interact) adds a
+bonus form whose errors only appear when someone interacts with it.
 
 > **This page is part of the answer key.** Do not give it to someone who is about
 > to do the exercise or to an evaluator during a blind comparison.
@@ -404,6 +406,140 @@ Recorded after implementation and compared with the plan above.
   page. The facts page is 7.2 KB of HTML, a 1.5 KB script and 2.7 KB of SVG
   images. The three Markdown files total 1.7 KB and are only downloaded by
   software that asks for them.
+
+## Third batch: form errors that appear when you interact
+
+### Problem
+
+The maintainer asked for more form errors, especially ones that only appear
+when someone interacts with the form. Most of the existing eggs can be found by
+reading the page or running a scan in its first state. Many real form barriers
+only appear after a person types, pastes, moves through radio buttons, submits
+with a mistake or takes a while to finish.
+
+### Classification and approval
+
+- **Category:** intentional defect, plus resource-or-control for the good eggs.
+- **Approval:** requested by the repository maintainer in the same
+  conversation as the first two batches.
+- **Schemas:** unchanged. The existing interaction actions (`click`, `focus`,
+  `press`, `type`, `waitFor`, `assert`) describe every reproduction except
+  pasting and waiting for a time limit, which are recorded as preconditions and
+  reproduced by the tests.
+
+### What stays unchanged
+
+- The six-page journey keeps its original behaviour. It has no validation, and
+  `tests/journey.spec.js` checks that empty answers can still be submitted.
+  Adding validation there would change the original exercise.
+- **When did you see the goose?** stays free of issues.
+- Every earlier egg, identifier and test, and the original 19 issues.
+
+### Design decisions
+
+**A second bonus page holds the form.** The confirmation page already says
+"You are now a member of the Canada Goose Fan Club". A new link under it opens
+**Set up your fan club membership** (`/steps/fan-club/`), a short GOV.UK-style
+form. Putting the eggs there keeps the journey intact and lets each finding be
+attributed to one form.
+
+**Most eggs need an interaction.** Only one egg is visible in the page's first
+state. The others need a tester to paste, use the arrow keys, type, submit with
+mistakes, move to a field with an error, or wait.
+
+**Some parts are built correctly on purpose.** The error summary appears when
+the form is submitted with mistakes. It takes focus, starts the page title with
+"Error:", and its links move focus to the fields. The name field's error
+message is shown in text, starts with a visually hidden "Error:", and is
+connected to the field. These are good eggs: they show what the other errors
+should have done, and a tool or tester that reports them is wrong.
+
+**The time limit happens once.** Two minutes after the page loads, the form is
+cleared and a message says the session timed out. There is no warning
+beforehand and no way to ask for more time. It happens once per visit, so
+testers can still try the other eggs afterwards. The facilitator guide and the
+instructions page say that the bonus form clears itself.
+
+**Served files stay neutral.** The script and styles describe what they do,
+not which barrier they create.
+
+### The third-batch eggs
+
+| Identifier | Kind | Interaction | What a tester can find |
+| :--- | :--- | :--- | :--- |
+| `fan-club-name-autocomplete-wrong-purpose` | Defect | None | The name field has `autocomplete="email"`, so autofill offers an email address. |
+| `fan-club-email-error-no-suggestion` | Defect | Submit an invalid email address | The error only says "Invalid input." and does not say how to fix it. |
+| `fan-club-confirm-email-paste-blocked` | Defect | Paste into the field | Pasting into the confirmation field does nothing. |
+| `fan-club-confirm-error-removed-on-focus` | Defect | Submit different addresses, then move to the field | The error disappears as soon as the field gets focus, before it can be read. |
+| `fan-club-town-error-colour-only` | Defect | Submit without a town | The field and its label turn red. No text says what is wrong, and the error summary leaves it out. |
+| `fan-club-membership-focus-moves-on-change` | Defect | Choose a membership level | Focus jumps to the next field, so arrow keys cannot move through the options. |
+| `fan-club-fact-counter-assertive` | Defect | Type a goose fact | An assertive live region announces the remaining characters after every keystroke. |
+| `fan-club-answers-cleared-after-error` | Defect | Submit with any mistake | Everything already typed is cleared, including the correct answers. |
+| `fan-club-session-timeout-no-warning` | Defect | Wait two minutes | The form is cleared without a warning or a way to ask for more time. |
+| `fan-club-error-summary-moves-focus` | Good egg | Submit with any mistake | The error summary takes focus and its links move focus to the fields. |
+| `fan-club-name-error-associated` | Good egg | Submit without a name | The error is in text, starts with "Error:" and is connected to the field. |
+
+### Third-batch acceptance criteria
+
+- Every egg above has one source record and one pattern identity, and both
+  check-sync commands exit 0.
+- Each egg has a preservation test that performs the interaction. Pasting uses
+  the real clipboard, and the time limit uses Playwright's clock.
+- Each defect's recorded axe-core observation is checked against its own
+  element, after the record's interaction steps.
+- The journey still accepts empty answers, and `tests/journey.spec.js` is
+  unchanged.
+- The new page passes axe-core in its first state, apart from any declared
+  egg, and is in the static-build, layout and base-path checks.
+- The answer sheet lists every egg on its page with who is affected.
+- The instructions page, worksheet and answer sheet stay free of automated
+  WCAG 2.2 AA violations.
+
+### Third-batch limitations
+
+- No assistive-technology procedure has been run. How often a screen reader
+  speaks the assertive counter, and whether it reads the vanishing error
+  before it goes, are expectations, not observations.
+- Browser autofill is not exercised. The autocomplete egg is checked from the
+  markup only.
+- Whether a failed submission on a single page counts as "the same process"
+  for Redundant Entry (3.3.7) has not been independently reviewed. The record
+  is a candidate.
+- Two minutes is short enough to be found during a session, and long enough
+  that the time limit may surprise testers who are working on the other eggs.
+
+### Third-batch differences found during implementation
+
+Recorded after implementation and compared with the plan above.
+
+- **GOV.UK styles override the `hidden` attribute.** `.govuk-error-message`
+  sets `display: block`, which beats the browser's rule for `hidden`, so every
+  error message was visible before the form was submitted. A rule scoped to
+  the fan club page restores `display: none` for hidden elements. The rest of
+  the site is unchanged.
+- **With only the town missing, there is no message anywhere.** The town error
+  is colour-only and the summary leaves it out, so a submission whose only
+  mistake is the town shows no summary and no text at all, and still clears
+  every answer. This follows from two separate eggs and is not recorded as a
+  third. The test for cleared answers includes a second mistake so that the
+  summary appears, as its record says.
+- **Control interaction steps are text.** In `known-controls/1`,
+  `interactionSteps` is a list of instructions for people, not actions. The
+  two good eggs describe the submission in words, and
+  `tests/easter-eggs.spec.js` keeps a small map that performs it. The schema is
+  unchanged.
+- **The spec reuses the verifier's interaction runner.**
+  `performInteractions` in `scripts/lib/defects/verify.mjs` is now exported.
+  The per-egg axe-core check runs each record's interaction steps before the
+  scan, and fails if a record with steps claims a default-state observation.
+- **Pasting is tested in Chromium only.** The clipboard permission used by the
+  paste test is granted only in Chromium, so that one test is skipped in
+  Firefox and WebKit. The other fan club tests are not browser-specific, but
+  they were run locally in Chromium only.
+- **Page weight.** The batch adds 179 bytes of uncompressed CSS to the shared
+  stylesheet and 156 bytes to the confirmation page. The fan club page is
+  7.3 KB of HTML and a 5.4 KB script, uncompressed and loaded only on that
+  page.
 
 ## Related documents
 

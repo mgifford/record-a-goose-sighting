@@ -19,6 +19,7 @@ export const ROUTES = [
   { path: 'steps/check-your-answers/', name: 'check-your-answers' },
   { path: 'steps/end/', name: 'end' },
   { path: 'steps/goose-facts/', name: 'goose-facts' },
+  { path: 'steps/fan-club/', name: 'fan-club' },
   { path: 'steps/worksheet/', name: 'worksheet' },
   { path: 'steps/answers/', name: 'answers' },
   { path: 'steps/keyboard-practice/', name: 'keyboard-practice' },

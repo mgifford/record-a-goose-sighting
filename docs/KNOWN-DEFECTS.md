@@ -9,7 +9,7 @@
 This is the answer key. It is not part of a blind evaluation, and an entry here is a declared
 defect with a stated expected outcome, not proof that a person has experienced the barrier.
 
-The registry describes **105 defects** across 6 services.
+The registry describes **114 defects** across 6 services.
 
 An expected outcome is a hypothesis until the review dimensions show an independent review.
 
@@ -17,8 +17,8 @@ An expected outcome is a hypothesis until the review dimensions show an independ
 
 | Dimension | Count |
 | :--- | ---: |
-| Defects | 105 |
-| Service: goose | 51 |
+| Defects | 114 |
+| Service: goose | 60 |
 | Service: hedgehog | 1 |
 | Service: kestrel | 9 |
 | Service: lab | 41 |
@@ -26,10 +26,10 @@ An expected outcome is a hypothesis until the review dimensions show an independ
 | Service: wombat | 1 |
 | Classification: act-rule-failure | 20 |
 | Classification: best-practice | 14 |
-| Classification: candidate-wcag-failure | 42 |
+| Classification: candidate-wcag-failure | 49 |
 | Classification: exploratory | 1 |
 | Classification: interoperability-issue | 3 |
-| Classification: usability-concern | 14 |
+| Classification: usability-concern | 16 |
 | Classification: wcag-failure | 11 |
 
 See [DEFECT-COVERAGE.md](DEFECT-COVERAGE.md) for WCAG, ACT, capability, detection and
@@ -44,7 +44,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `docs/original-goose-issues.json` | goose-inventory | `d161c9d46e2f74fa9cc469638eeee46a785cf5b73a83b5c696128d81af54f001` |
 | `services/lab/fixtures.json` | act-fixture-manifest | `0066f64fedf2b6bf4f57af7689436256d7388099d8c7fc85ac6835c667b386a0` |
 | `data/defect-annotations.json` | annotation | `7e4606251a6a74cc1fe50cba90068e8ca84abf8959ca1a864c40e6099203fb72` |
-| `data/defect-patterns.json` | pattern | `ca21d57d7d2cf52c3c945791e83cf303c597661237da5a6bff1664cd6c869ec7` |
+| `data/defect-patterns.json` | pattern | `62b2743eba8a80511b987b20a90f68028f2045e22621a77b2a76223730e8e4b8` |
 | `data/defects/busy-state-not-cleared.json` | defect-record | `ef87796caf4003d743cb591a779a8fa1675dae4d071e54452c90812102980752` |
 | `data/defects/check-abbreviation-wrong-expansion.json` | defect-record | `940c5eb8d7a1df15c4749af26272a02bc74c0fae6867ab5a25a5beaff1bec2df` |
 | `data/defects/check-decorative-image-missing-alt.json` | defect-record | `bf13ced6012243938887620d4ff8bd0039ec1f86eb42dc53c9a96a8f6a39e97f` |
@@ -70,6 +70,15 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/facts-metadata-false-accessibility-claims.json` | defect-record | `3c34156bed88dcfd5afda224ff378cface7fbf69e11b15d57817acb69cf61ee0` |
 | `data/defects/facts-page-language-wrong.json` | defect-record | `b32316d0d621f69f1916bd40a16cd5f3c688f0194105d879d0fb2a99e1116efa` |
 | `data/defects/facts-parallax-ignores-reduced-motion.json` | defect-record | `1f93bfb722cc1b642ac54aeb6bec417883d5eeba238ae615db45929da180129d` |
+| `data/defects/fan-club-answers-cleared-after-error.json` | defect-record | `71eeef3208100345d214b45034caeddcd0b4aa9b000949580909c3b02feb7bfc` |
+| `data/defects/fan-club-confirm-email-paste-blocked.json` | defect-record | `b1804cbb0f25da99487568786bbd140cc91abe8d3e8ce3f32fb3dff4a399ed0e` |
+| `data/defects/fan-club-confirm-error-removed-on-focus.json` | defect-record | `08ab2ef37f2f6bbf896b93de382f812b71a0f0f6757f57ac9f53f25c8b398d80` |
+| `data/defects/fan-club-email-error-no-suggestion.json` | defect-record | `644a76a1683d34668520804dd20230224f69d75658885a4b07ed40ab644d0acf` |
+| `data/defects/fan-club-fact-counter-assertive.json` | defect-record | `043d219b77da021ed3baa6f9c6f947cd5674560e1dbe5cea05a9f17369d3fc43` |
+| `data/defects/fan-club-membership-focus-moves-on-change.json` | defect-record | `602fdbad0b1391f2818f881d6735a33f0cfada17cda2bd57465fb161058d5b55` |
+| `data/defects/fan-club-name-autocomplete-wrong-purpose.json` | defect-record | `65e15fba47c94e089dfe179171d6e6bfc139dfa69869fbc2bb7cfb199ad4dc6a` |
+| `data/defects/fan-club-session-timeout-no-warning.json` | defect-record | `b19b03dde28a5075f75ff2dca04a4ac979f320de5c7e12a552d9a6c56bb83c68` |
+| `data/defects/fan-club-town-error-colour-only.json` | defect-record | `72d0f3e07c181b8448049a3c2e7654cefe3f8a2f82bb77e63bff4df81f5335d8` |
 | `data/defects/focus-lost-after-item-removal.json` | defect-record | `d7847473b0287daad2bab8e90d1502713b470baf7da5cfcf58cfa3da0e017da2` |
 | `data/defects/geese-decorative-image-announced.json` | defect-record | `10c3ef77232eea419428424b02e17916857f42594653236ceebc98f82676a46e` |
 | `data/defects/geese-inline-flag-svg-hidden.json` | defect-record | `ec1b84e1a64cb226947093918470fee04396e31ecfc8f946a5bb4b718eb50c4a` |
@@ -112,7 +121,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/visual-heading-not-semantic.json` | defect-record | `77e14b011e0e106af81687f3353679713f1ed86d218812a2d1cb822db2a1ebfb` |
 | `data/schemas/known-defects.schema.json` | schema | `e662cd64b3db27b0d19fb61622b213732a7128aeb120b418372b188f65d15daf` |
 
-## Service: goose (51)
+## Service: goose (60)
 
 ### `start-two-h1` Two first-level headings
 
@@ -1114,6 +1123,264 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Evidence:** With reduced motion emulated, nothing moves before scrolling.; After scrolling, the fox moves right and the geese move left.; The geese are blurred and the fox is not.; The warning comes before the scene in the DOM and on screen.; The page has no control to stop the motion.; tests/easter-eggs.spec.js: keeps the animals moving when reduced motion is requested
 - **Sources:** [WCAG 2.2 Understanding 2.3.3: Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions); [Media Queries Level 5: prefers-reduced-motion](https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion)
 - **Provenance:** curated from `data/defects/facts-parallax-ignores-reduced-motion.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-answers-cleared-after-error` A failed submission clears every answer
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-78B65FDE3D19` (`78b65fde3d19e638d20765593ca9c6ea51db26b29f65675cf31eb6fe70bd68a4`)
+- **Pattern fingerprint:** `A11Y-PAT-FDD33B69E433` (`fdd33b69e433e15a876cd2cdfa651b88dfd980c71dae4d50e00bc39d750d2c7a`)
+- **Component:** Fan club membership form
+- **Category:** forms
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.3.7 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#fan-club-form`
+- **Preconditions:** none
+- **Interaction:** type `#club-name`; type `#club-fact`; click `#club-submit`; assert `#club-error-summary`
+- **Expected behaviour:** After a failed submission, the form keeps everything the user entered, so only the mistakes need to be fixed.
+- **Actual behaviour:** Every field is reset, including fields that had no error.
+- **User impact:** Everyone has to start again, but the cost is highest for people who type slowly or with effort: people using switches, voice control or a mouth stick, and people with cognitive disabilities who may not remember what they entered. Some will not try again.
+- **Affected capabilities:** switch-control; voice-control; cognitive
+- **Detection:** automated-pointer-interaction; dom-inspection. Finding it means filling in the form, submitting it and comparing the values.
+- **Manual test:** Fill in every field except the town and submit. Check which answers are still there.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test fills in the form, submits it and preserves the reset.
+- **Comparison control:** none recorded
+- **Evidence:** After a failed submission the name, email, confirmation, town and goose fact fields are empty.; No membership level is selected.; The error summary is shown.; tests/easter-eggs.spec.js: keeps every answer cleared after a failed submission
+- **Sources:** [WCAG 2.2 Understanding 3.3.7: Redundant Entry](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry)
+- **Provenance:** curated from `data/defects/fan-club-answers-cleared-after-error.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-confirm-email-paste-blocked` Pasting into the confirmation email field does nothing
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-8F9E00463F06` (`8f9e00463f0676588aede0fbc5b1f9f54b14966baf8ff7979b8a4fc192c79b91`)
+- **Pattern fingerprint:** `A11Y-PAT-9ED68A6413A9` (`9ed68a6413a9f5773fe90c47b41c95a46abcf5599772e7e6c89ab20230e9007d`)
+- **Component:** Fan club membership form
+- **Category:** forms
+- **Classification:** usability-concern
+- **WCAG:** 3.3.8 (informational)
+- **ACT rules:** none
+- **Locators:** css `#club-email-confirm`
+- **Preconditions:** The fan club form is open.; An email address is on the clipboard.; The confirmation field has focus. The interaction vocabulary has no paste action, so the test pastes with the real clipboard.
+- **Interaction:** none
+- **Expected behaviour:** People can paste into any field, including a confirmation field.
+- **Actual behaviour:** The paste event is cancelled, so the field stays empty and nothing explains why.
+- **User impact:** People who paste to avoid typing, including people with motor disabilities, people who use voice control, switch users and people with dyslexia or memory difficulties, must type the address again character by character. Some will give up, or type it wrongly and fail the confirmation check.
+- **Affected capabilities:** cognitive; switch-control; voice-control
+- **Detection:** manual-keyboard-evaluation; static-markup-analysis. The behaviour is in a script event handler and only shows when someone pastes.
+- **Manual test:** Copy an email address, then paste it into the email field and into the confirmation field.
+- **Assistive technology:** Windows / Chrome / Dragon NaturallySpeaking: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test pastes with the real clipboard and preserves the block. No voice control software was run.
+- **Comparison control:** none recorded
+- **Evidence:** Pasting the clipboard into the email field fills it.; Pasting the same text into the confirmation field leaves it empty.; No message about pasting appears.; tests/easter-eggs.spec.js: keeps paste blocked in the confirmation email field
+- **Sources:** [WCAG 2.2 Understanding 3.3.8: Accessible Authentication (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum)
+- **Provenance:** curated from `data/defects/fan-club-confirm-email-paste-blocked.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-confirm-error-removed-on-focus` The email mismatch error disappears when the field gets focus
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-9639ABE22CD5` (`9639abe22cd552ed2d59a146ab21afcec62146a17a6dc4dfcb45870fcac463e4`)
+- **Pattern fingerprint:** `A11Y-PAT-619DFB4E2123` (`619dfb4e2123732b2e4c1311bdf58568681cac416e0dbfac4f07bd50e7cb254f`)
+- **Component:** Fan club membership form
+- **Category:** forms
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.3.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#club-email-confirm` The message is #club-email-confirm-error, immediately before the field.
+- **Preconditions:** none
+- **Interaction:** type `#club-email`; type `#club-email-confirm`; click `#club-submit`; assert `#club-email-confirm-error`; focus `#club-email-confirm`; assert `#club-email-confirm-error`
+- **Expected behaviour:** An error message stays visible and connected to its field until the user has corrected the answer and submitted again.
+- **Actual behaviour:** Focusing the field hides the message and removes it from the field's aria-describedby, so the field is announced without it.
+- **User impact:** Screen reader users reach the field after the message has gone, so they hear no error. Screen magnifier users who zoom in on the field see the message vanish. People with memory or attention difficulties lose the instruction at the moment they need it.
+- **Affected capabilities:** screen-reader; screen-magnification; cognitive
+- **Detection:** automated-keyboard-interaction; accessibility-tree-inspection; screen-reader-evaluation. A scan after submission sees a correct error. The defect appears only after the next interaction.
+- **Manual test:** Submit the form with two different email addresses, then tab to the confirmation field. Check whether the error is still there.; Select the error summary link for the mismatch and check the field.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test performs the submission and focus change and preserves the removal. No screen reader output was observed.
+- **Comparison control:** none recorded
+- **Evidence:** After a failed submission the mismatch error is visible and connected to the field.; After the field receives focus, the error is hidden.; The field no longer references the error in aria-describedby.; tests/easter-eggs.spec.js: keeps the email mismatch error vanishing on focus
+- **Sources:** [WCAG 2.2 Understanding 3.3.1: Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification); [GOV.UK Design System: Error message](https://design-system.service.gov.uk/components/error-message/)
+- **Provenance:** curated from `data/defects/fan-club-confirm-error-removed-on-focus.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-email-error-no-suggestion` The email error says only "Invalid input."
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-7666A239933C` (`7666a239933c737af50d610e36c1be30ab67426702c192f6689e3f8b32217027`)
+- **Pattern fingerprint:** `A11Y-PAT-C239295FF21C` (`c239295ff21ce2ae560c677f5572c560e96e8cf41db6d5d4057bbfda02fffe58`)
+- **Component:** Fan club membership form
+- **Category:** forms
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.3.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#club-email-error` The message is hidden until the form is submitted.
+- **Preconditions:** none
+- **Interaction:** type `#club-email`; click `#club-submit`; assert `#club-email-error`
+- **Expected behaviour:** The message says what is wrong and how to fix it, for example "Enter an email address in the correct format, like name@example.com".
+- **Actual behaviour:** The message is "Invalid input." for an empty address and for a badly formed one.
+- **User impact:** People have to guess what is wrong. People with cognitive or learning disabilities, and screen reader users who cannot easily compare what they typed with an example, may not be able to correct the address, so they cannot finish the form.
+- **Affected capabilities:** cognitive; screen-reader; low-vision
+- **Detection:** automated-pointer-interaction; ai-text-evaluation. The message only exists after a failed submission, and judging it is a language task.
+- **Manual test:** Submit the form with an email address that has no @ sign and read the error.
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test submits the form and preserves the wording. No screen reader output was observed.
+- **Comparison control:** none recorded
+- **Evidence:** After a failed submission the email error is visible.; Its text is "Error: Invalid input."; The error summary link for it also says "Invalid input."; tests/easter-eggs.spec.js: keeps "Invalid input." as the only email error
+- **Sources:** [WCAG 2.2 Understanding 3.3.3: Error Suggestion](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion); [GOV.UK Design System: Error message](https://design-system.service.gov.uk/components/error-message/)
+- **Provenance:** curated from `data/defects/fan-club-email-error-no-suggestion.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-fact-counter-assertive` The character counter interrupts after every keystroke
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-FCC72C1AB693` (`fcc72c1ab6936c080551bfab8db1eab8cad2e37f3d9f155e5eede799fdf291ea`)
+- **Pattern fingerprint:** `A11Y-PAT-D7EB725C6AE4` (`d7eb725c6ae481164a04a37fff53904409356a1ea890ea1b1d2305209a2a454c`)
+- **Component:** Fan club membership form
+- **Category:** dynamic-content
+- **Classification:** usability-concern
+- **WCAG:** 4.1.3 (informational)
+- **ACT rules:** none
+- **Locators:** css `#club-fact-count`
+- **Preconditions:** none
+- **Interaction:** type `#club-fact`
+- **Expected behaviour:** A character count is announced politely, after the user pauses, and only when it is useful, for example near the limit.
+- **Actual behaviour:** Every keystroke rewrites an assertive live region.
+- **User impact:** Screen reader users hear the count after every character, which can cut off the echo of what they typed and makes writing slow and tiring. Braille display users get the display rewritten constantly. People with attention difficulties are distracted.
+- **Affected capabilities:** screen-reader; braille; cognitive
+- **Detection:** mutation-observation; accessibility-tree-inspection; screen-reader-evaluation. Observing the problem means counting changes to the region while typing.
+- **Manual test:** Type a sentence into the goose fact field with a screen reader running and listen to the announcements.
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test counts changes with a mutation observer. No screen reader output was observed.
+- **Comparison control:** none recorded
+- **Evidence:** The counter has aria-live="assertive".; Typing ten characters changes it ten times.; Its final text reports the remaining characters.; tests/easter-eggs.spec.js: keeps the character counter assertive on every keystroke
+- **Sources:** [WCAG 2.2 Understanding 4.1.3: Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages); [WAI-ARIA 1.2: aria-live](https://www.w3.org/TR/wai-aria-1.2/#aria-live)
+- **Provenance:** curated from `data/defects/fan-club-fact-counter-assertive.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-membership-focus-moves-on-change` Choosing a membership level moves focus to the next field
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-964604172737` (`964604172737d2579dd3c7333bc6f5d68c96343a77aa17cc34541345f54862bc`)
+- **Pattern fingerprint:** `A11Y-PAT-63CD4159EA8C` (`63cd4159ea8c2d16dbf0d035b05878b3b1d562384a1e1893c8495145322ffb28`)
+- **Component:** Fan club membership form
+- **Category:** forms
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.2.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#club-level-group`
+- **Preconditions:** none
+- **Interaction:** focus `#club-level`; press `#club-level` `ArrowDown`
+- **Expected behaviour:** Changing a radio button selection changes only the selection. Focus stays in the group until the user moves it.
+- **Actual behaviour:** Every change of selection moves focus to the goose fact field.
+- **User impact:** Keyboard and switch users cannot move through the options with the arrow keys: after one press they are in a different field. Screen reader users hear a new field announced without warning and may not know which level was chosen. Reaching "Golden goose" takes repeated tabbing back.
+- **Affected capabilities:** keyboard-only; screen-reader; switch-control; cognitive
+- **Detection:** automated-keyboard-interaction; manual-keyboard-evaluation. The behaviour only appears when the selection changes.
+- **Manual test:** Tab to the membership level options and press the down arrow key. Note where focus goes.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test presses the arrow key and records the focus change. No screen reader output was observed.
+- **Comparison control:** none recorded
+- **Evidence:** Pressing the down arrow key on the first option selects the second option.; Focus then moves to the goose fact field.; Clicking an option also moves focus to the goose fact field.; tests/easter-eggs.spec.js: keeps focus jumping when a membership level is chosen
+- **Sources:** [WCAG 2.2 Understanding 3.2.2: On Input](https://www.w3.org/WAI/WCAG22/Understanding/on-input)
+- **Provenance:** curated from `data/defects/fan-club-membership-focus-moves-on-change.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-name-autocomplete-wrong-purpose` The name field tells browsers it wants an email address
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-72F238A7436F` (`72f238a7436fc7d95bda7dcc919d8212fd6e7975544e47e9e3c604f728ba1bb6`)
+- **Pattern fingerprint:** `A11Y-PAT-6F1DFA353136` (`6f1dfa353136a7e33f91e274264046f84bc1d8fe94ce6fcf500109709fb34120`)
+- **Component:** Fan club membership form
+- **Category:** forms
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.3.5 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#club-name`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** A field that collects the user's name declares autocomplete="name", so that autofill and personalisation tools can identify it.
+- **Actual behaviour:** The name field declares autocomplete="email".
+- **User impact:** People who rely on autofill to avoid typing, including people with motor disabilities and people who use voice control or switches, are offered their email address for their name and must correct it. Tools that add familiar icons to fields by purpose, which some people with cognitive disabilities use, mark the field as an email field.
+- **Affected capabilities:** cognitive; switch-control; voice-control
+- **Detection:** static-markup-analysis; heuristic-analysis. Finding the mismatch means comparing the token with the field's label or purpose.
+- **Manual test:** Inspect the autocomplete attribute of each field and compare it with the label.; Let the browser autofill the form and check what it puts in the name field.
+- **Engine observations:** axe-core 4.14.1 not-detected (autocomplete-valid) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the wrong token. Browser autofill was not exercised.
+- **Comparison control:** none recorded
+- **Evidence:** The name field is labelled "Your name".; It has autocomplete="email".; The email field also has autocomplete="email".; tests/easter-eggs.spec.js: keeps autocomplete="email" on the name field
+- **Sources:** [WCAG 2.2 Understanding 1.3.5: Identify Input Purpose](https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose); [HTML Living Standard: autofill](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill)
+- **Provenance:** curated from `data/defects/fan-club-name-autocomplete-wrong-purpose.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-session-timeout-no-warning` The form times out after two minutes without warning
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-451683C228AE` (`451683c228ae3ce3c264e5a6757a64e5fe69b462d396d36fc83027bc3926915d`)
+- **Pattern fingerprint:** `A11Y-PAT-C2DE98B608F3` (`c2de98b608f34bc67a6b5718a7bde9ebb43339b77d0bae60b46ac100357e1794`)
+- **Component:** Fan club membership form
+- **Category:** forms
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.2.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#fan-club-form` The timeout banner is #club-timed-out, hidden until the time limit passes.
+- **Preconditions:** The fan club form is open.; Two minutes pass after the page loads. The interaction vocabulary has no wait action, so the test advances the clock.
+- **Interaction:** none
+- **Expected behaviour:** Before a time limit ends, the user is warned and can extend it with a simple action, or the limit can be turned off or adjusted.
+- **Actual behaviour:** The form is cleared at two minutes with no warning, no extension and no setting.
+- **User impact:** People who need longer to read, type or understand, including screen reader users, screen magnifier users, switch and voice control users and people with cognitive disabilities, lose what they entered. Anyone who stops to check an email address or find a fact loses their answers.
+- **Affected capabilities:** cognitive; screen-reader; screen-magnification; switch-control; voice-control
+- **Detection:** environment-emulation; dom-inspection; user-testing. The defect needs time to pass. Automated runs must wait or control the clock.
+- **Manual test:** Open the form, start filling it in and wait two minutes without submitting.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test controls the clock and preserves the time limit.
+- **Comparison control:** none recorded
+- **Evidence:** At one minute 59 seconds the answers are still there and no banner is shown.; At two minutes the answers are cleared and the timeout banner is visible.; Before that, nothing on the page mentions a time limit and there is no control to extend it.; tests/easter-eggs.spec.js: keeps the two-minute time limit without a warning
+- **Sources:** [WCAG 2.2 Understanding 2.2.1: Timing Adjustable](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable)
+- **Provenance:** curated from `data/defects/fan-club-session-timeout-no-warning.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-town-error-colour-only` A missing town is shown only by turning the field red
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-5E7A08455C85` (`5e7a08455c8512a2192987bd0cd93abbf48d1323597bda5981367e16d40f0473`)
+- **Pattern fingerprint:** `A11Y-PAT-EDBBD2589C63` (`edbbd2589c63ed5d5bd635f27952ace5af2c8e9f08e1c136d535322dd053d32e`)
+- **Component:** Fan club membership form
+- **Category:** forms
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.3.1 (candidate); 1.4.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#club-town`
+- **Preconditions:** none
+- **Interaction:** click `#club-submit`; assert `#club-town-group.is-invalid`
+- **Expected behaviour:** A required field that was left empty is identified in text, for example "Enter the town or city where you see geese", and listed in the error summary.
+- **Actual behaviour:** Only the colour of the label and border changes. Nothing in text or in the accessibility tree identifies the error.
+- **User impact:** People who cannot distinguish red, screen reader users and people using forced colours or high contrast themes are not told that the town is missing. They submit again and again without knowing why the form will not finish.
+- **Affected capabilities:** low-vision; screen-reader; forced-colours; cognitive
+- **Detection:** automated-pointer-interaction; computed-style-analysis; assisted-visual-review. The red label has enough contrast, so a contrast check passes it.
+- **Manual test:** Submit the form with the town field empty. Look for any text that says what is wrong.; Repeat in greyscale or with forced colours on.
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test submits the form and measures the colour change. No screen reader output was observed.
+- **Comparison control:** none recorded
+- **Evidence:** After submission the town label and border are red.; The border width does not change.; There is no error message, no aria-invalid and no summary link for the town.; tests/easter-eggs.spec.js: keeps the town error shown only in colour
+- **Sources:** [WCAG 2.2 Understanding 3.3.1: Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification); [WCAG 2.2 Understanding 1.4.1: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color); [GOV.UK Design System: Error message](https://design-system.service.gov.uk/components/error-message/)
+- **Provenance:** curated from `data/defects/fan-club-town-error-colour-only.json`
 - **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
 
 ### `geese-decorative-image-announced` Decorative footprints have a non-empty alternative

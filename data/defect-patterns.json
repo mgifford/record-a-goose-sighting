@@ -421,6 +421,42 @@
     "facts-image-alt-too-long": {
       "namespace": "project",
       "id": "image-alt-excessive"
+    },
+    "fan-club-name-autocomplete-wrong-purpose": {
+      "namespace": "project",
+      "id": "autocomplete-wrong-purpose"
+    },
+    "fan-club-email-error-no-suggestion": {
+      "namespace": "project",
+      "id": "form-error-no-suggestion"
+    },
+    "fan-club-confirm-email-paste-blocked": {
+      "namespace": "project",
+      "id": "paste-blocked"
+    },
+    "fan-club-confirm-error-removed-on-focus": {
+      "namespace": "project",
+      "id": "form-error-removed-on-focus"
+    },
+    "fan-club-town-error-colour-only": {
+      "namespace": "project",
+      "id": "form-error-colour-only"
+    },
+    "fan-club-membership-focus-moves-on-change": {
+      "namespace": "project",
+      "id": "focus-moves-on-input"
+    },
+    "fan-club-fact-counter-assertive": {
+      "namespace": "project",
+      "id": "live-region-assertive-every-keystroke"
+    },
+    "fan-club-answers-cleared-after-error": {
+      "namespace": "project",
+      "id": "form-cleared-after-error"
+    },
+    "fan-club-session-timeout-no-warning": {
+      "namespace": "project",
+      "id": "time-limit-no-warning"
     }
   }
 }

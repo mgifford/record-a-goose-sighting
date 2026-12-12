@@ -1,0 +1,126 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [
+    {
+      "action": "focus",
+      "selector": "#club-level"
+    },
+    {
+      "action": "press",
+      "selector": "#club-level",
+      "key": "ArrowDown",
+      "note": "Selects \"Goose\"; focus then moves to the goose fact field."
+    }
+  ],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "fan-club-membership-focus-moves-on-change",
+  "title": "Choosing a membership level moves focus to the next field",
+  "description": "The membership level radio buttons on the fan club form move focus to the goose fact field as soon as the selection changes. With a keyboard, the arrow keys change the selection, so the first arrow press throws focus out of the group.",
+  "component": "Fan club membership form",
+  "category": "forms",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/fan-club/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#club-level-group"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "css": "#club-fact",
+      "note": "Focus lands on this field after any change of membership level."
+    }
+  ],
+  "expectedBehaviour": "Changing a radio button selection changes only the selection. Focus stays in the group until the user moves it.",
+  "actualBehaviour": "Every change of selection moves focus to the goose fact field.",
+  "userImpact": "Keyboard and switch users cannot move through the options with the arrow keys: after one press they are in a different field. Screen reader users hear a new field announced without warning and may not know which level was chosen. Reaching \"Golden goose\" takes repeated tabbing back.",
+  "affectedCapabilities": [
+    "keyboard-only",
+    "screen-reader",
+    "switch-control",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.2.2",
+      "status": "candidate",
+      "note": "A change of focus is a change of context, and it happens on input without warning. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-keyboard-interaction",
+      "manual-keyboard-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "after pressing the down arrow key on the first membership option",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, after pressing the down arrow key on the first membership option, scoped to the target. No rule observes focus movement.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "The behaviour only appears when the selection changes."
+  },
+  "manualTests": [
+    "Tab to the membership level options and press the down arrow key. Note where focus goes."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Move to the membership level options and use the arrow keys to choose \"Golden goose\". Record what is announced.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "Pressing the down arrow key on the first option selects the second option.",
+      "Focus then moves to the goose fact field.",
+      "Clicking an option also moves focus to the goose fact field."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps focus jumping when a membership level is chosen"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.2.2: On Input",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/on-input"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test presses the arrow key and records the focus change. No screen reader output was observed."
+  }
+}

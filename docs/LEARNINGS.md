@@ -173,6 +173,22 @@ Firefox and WebKit were not run locally; CI remains the authoritative cross-brow
 
 The same scratch Chromium configuration was used. Firefox and WebKit were not run locally.
 
+### After the third Easter-egg batch (2026-12-12)
+
+| Measure | Value |
+| :--- | ---: |
+| Declared defects | 114 |
+| Easter-egg defects | 39, including 9 on the fan club form |
+| Easter-egg defects that need an interaction or time to appear | 8 of the 9 form eggs |
+| Easter eggs not claimed as WCAG failures | 17 of 39 |
+| Curated conforming controls | 12, including 6 "good eggs" |
+| Easter eggs reported as axe-core violations | 4 of 39 (none of the form eggs) |
+| Assistive-technology procedures run for the eggs | 0 of 30 |
+| Playwright tests (Chromium) | 582 (549 before) |
+| Locator verification | 113 resolved, 1 documented closed-shadow limitation |
+
+The same scratch Chromium configuration was used. Firefox and WebKit were not run locally.
+
 ## What we learned
 
 ### 1. A registry must be generated, not curated twice
@@ -707,18 +723,54 @@ The first draft of the parallax script named the missing reduced-motion check in
 Comments in served JavaScript, CSS and markup are visible to every tester who opens the
 developer tools. Keep defect names in the registry and in silent Sass comments only.
 
+### 59. Scan after the right interaction, not just after one
+
+A scan after submitting the fan club form sees a correct error message for the email
+mismatch. The defect appears only after the next interaction, when the field gets focus and
+the message is removed. Each record now says which state its axe-core observation was taken
+in, and the test runs the record's interaction steps before scanning. A record with
+interaction steps that claims a default-state observation fails the test.
+
+### 60. Record what the vocabulary cannot express, do not stretch it
+
+The interaction actions have no paste and no wait. Rather than adding actions without a
+schema review, the paste and time-limit records describe those steps as preconditions, and
+the tests use the real clipboard and Playwright's clock. The verifier still resolves their
+targets. A schema change can come later, with approval.
+
+### 61. Barriers compound
+
+The town error is colour-only and the error summary leaves it out. Separately, every failed
+submission clears the form. Together, a person whose only mistake is the town sees no text
+at all and loses every answer. Each egg is recorded once; the combination is described in
+EASTER-EGGS.md rather than counted as another defect.
+
+### 62. Component styles can defeat the `hidden` attribute
+
+GOV.UK Frontend sets `display: block` on error messages, which overrides the browser's rule
+for `hidden`. Every error on the new form was visible before submission until a page-scoped
+rule restored `display: none`. When a script shows and hides components, test the hidden
+state as well as the shown one.
+
+### 63. Keep the original contract when adding to it
+
+The original journey has no validation, and a test preserves that. Adding validation there
+would have changed the original exercise and its answer key. The form eggs went on a separate
+bonus page, and a test checks that its script is not loaded in the journey.
+
 ## Next steps, in priority order
 
-1. **Independent review.** All 105 declared defects remain unreviewed. A second person
+1. **Independent review.** All 114 declared defects remain unreviewed. A second person
    reproducing five of them is worth more than twenty more fixtures. Record reviewer,
    method, observation and limitation in the record; do not flip expectations to make a
    test pass.
 2. **Assistive-technology evidence.** Run the recorded VoiceOver and NVDA procedures and
    capture actual output. Every procedure is currently `not-run`; that is honest but it
-   means no claim about speech has been verified. The Easter eggs add 24 procedures. The
+   means no claim about speech has been verified. The Easter eggs add 30 procedures. The
    icon-font link, the ligature keyword, the Unicode script letters, the blank-character
-   heading and the wrongly declared languages are where screen reader output is most
-   likely to differ between products.
+   heading, the wrongly declared languages, the assertive character count and the error
+   that vanishes on focus are where screen reader output is most likely to differ between
+   products.
 3. **Journey depth.** Add a conditional keyboard trap and a correction loop that cannot be
    completed, then test the journey as a process rather than page by page.
 4. **Tables and virtualisation.** Grouped headers with `colspan`/`rowspan`, a grid that
@@ -749,7 +801,7 @@ developer tools. Keep defect names in the registry and in silent Sass comments o
     if install time regresses consistently.
 14. **Run the controls through Open Scans.** Match observations to control ids and record
     confirmed false positives only when the evaluator's claim is demonstrably incorrect.
-    Review the ten curated controls and the derived ACT examples first.
+    Review the twelve curated controls and the derived ACT examples first.
 
 ## What not to do next
 
@@ -767,11 +819,12 @@ developer tools. Keep defect names in the registry and in silent Sass comments o
 - Do not treat an `A11Y-OCC-…` or `A11Y-PAT-…` display alias as the authoritative identity;
   confirm the full digest before merging two findings.
 - Do not state a defect count without its scope: 19 exercise answer-key issues is not the
-  same population as 105 declared defects, and neither includes the Easter eggs unless
+  same population as 114 declared defects, and neither includes the Easter eggs unless
   the scope says so.
 - Do not suppress every axe violation on a route because one declared target is defective.
 - Do not make an intentional barrier appear at random. Scatter it deterministically.
 - Do not treat a non-empty accessible name as a meaningful one.
+- Do not add validation to the original journey; it has none on purpose.
 - Do not count a barrier only when it fails WCAG. Record who it affects and say that it is
   outside WCAG.
 - Do not hand-edit generated Markdown to satisfy a linter; fix the generator or template.

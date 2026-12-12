@@ -239,7 +239,7 @@ async function resolveAll (page, defect, options) {
   return entries
 }
 
-async function performInteractions (page, defect) {
+export async function performInteractions (page, defect) {
   const performed = []
   for (const step of defect.interactionSteps || []) {
     const target = step.selector ? page.locator(step.selector) : null

@@ -1,0 +1,127 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [
+    {
+      "action": "type",
+      "selector": "#club-name",
+      "value": "Ada"
+    },
+    {
+      "action": "type",
+      "selector": "#club-fact",
+      "value": "Geese mate for life."
+    },
+    {
+      "action": "click",
+      "selector": "#club-submit",
+      "note": "Select \"Set up membership\"."
+    },
+    {
+      "action": "assert",
+      "selector": "#club-error-summary",
+      "state": "visible"
+    }
+  ],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "fan-club-answers-cleared-after-error",
+  "title": "A failed submission clears every answer",
+  "description": "When the fan club form is submitted with any mistake, it shows the errors and then clears every field: the name, both email addresses, the town, the membership level and the goose fact. Correct answers have to be entered again.",
+  "component": "Fan club membership form",
+  "category": "forms",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/fan-club/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#fan-club-form"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "css": "#club-error-summary",
+      "note": "The error summary appears correctly; the answers have gone by the time the user reads it."
+    }
+  ],
+  "expectedBehaviour": "After a failed submission, the form keeps everything the user entered, so only the mistakes need to be fixed.",
+  "actualBehaviour": "Every field is reset, including fields that had no error.",
+  "userImpact": "Everyone has to start again, but the cost is highest for people who type slowly or with effort: people using switches, voice control or a mouth stick, and people with cognitive disabilities who may not remember what they entered. Some will not try again.",
+  "affectedCapabilities": [
+    "switch-control",
+    "voice-control",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.3.7",
+      "status": "candidate",
+      "note": "Information the user already entered must be entered again to finish the same task. Whether a failed submission on one page is part of \"the same process\" has not been independently reviewed."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-pointer-interaction",
+      "dom-inspection"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "after filling in the name and goose fact and submitting with other mistakes",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, after filling in the name and goose fact and submitting with other mistakes, scoped to the target. No rule compares field values before and after a submission.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Finding it means filling in the form, submitting it and comparing the values."
+  },
+  "manualTests": [
+    "Fill in every field except the town and submit. Check which answers are still there."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "After a failed submission the name, email, confirmation, town and goose fact fields are empty.",
+      "No membership level is selected.",
+      "The error summary is shown."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps every answer cleared after a failed submission"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.3.7: Redundant Entry",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test fills in the form, submits it and preserves the reset."
+  }
+}

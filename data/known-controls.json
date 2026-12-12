@@ -4,6 +4,18 @@
   "generatedBy": "npm run controls:generate",
   "sources": [
     {
+      "path": "data/controls/fan-club-error-summary-moves-focus.json",
+      "kind": "control-record",
+      "description": "Hand-authored conforming control or false-positive candidate.",
+      "sha256": "929614892e71218f0dcc1aee023081dc19f78baaf6b8ef2d4e9650c62fe48e53"
+    },
+    {
+      "path": "data/controls/fan-club-name-error-associated.json",
+      "kind": "control-record",
+      "description": "Hand-authored conforming control or false-positive candidate.",
+      "sha256": "d484691216a382cb806c6c1bc89784bdc0b9139a845e5c94a9227895ff0252df"
+    },
+    {
       "path": "data/controls/geese-diagram-described-by-adjacent-text.json",
       "kind": "control-record",
       "description": "Hand-authored conforming control or false-positive candidate.",
@@ -79,7 +91,7 @@
       "path": "data/known-defects.json",
       "kind": "defect-registry",
       "description": "Generated defect registry; comparison-control relationships are derived from it, not re-entered.",
-      "sha256": "e7fb91c468b418d7000165f818faafbb4afbd2bff3861465896106d7b12ac642"
+      "sha256": "c36d3d970b9e070b681c3d80303316ac440284bf896e974fc653c14cb64da009"
     },
     {
       "path": "data/schemas/known-controls.schema.json",
@@ -89,15 +101,15 @@
     }
   ],
   "counts": {
-    "curated": 10,
+    "curated": 12,
     "actExamples": 16,
     "comparisonControls": 44,
     "byKind": {
-      "conforming-control": 9,
+      "conforming-control": 11,
       "context-dependent": 1
     },
     "byService": {
-      "goose": 9,
+      "goose": 11,
       "hedgehog": 1,
       "kestrel": 1,
       "lab": 13,
@@ -106,10 +118,173 @@
     },
     "byOutcome": {
       "inapplicable": 3,
-      "passed": 26
+      "passed": 29
     }
   },
   "controls": [
+    {
+      "id": "fan-club-error-summary-moves-focus",
+      "title": "Error summary that takes focus and links to each field",
+      "kind": "conforming-control",
+      "service": "goose",
+      "url": "steps/fan-club/",
+      "component": "Fan club membership form",
+      "description": "When the fan club form is submitted with mistakes, an error summary titled \"There is a problem\" appears at the top. It receives focus, the page title starts with \"Error:\", and each link moves focus to its field. It follows the GOV.UK error summary pattern. The colour-only town error and the vanishing mismatch error are separate defects; the summary itself is not one of them.",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#club-error-summary",
+          "note": "Hidden until the form is submitted with a mistake."
+        }
+      ],
+      "expectations": [
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "3.3.1",
+          "level": "A",
+          "outcome": "passed",
+          "rationale": "Each error the summary lists is identified and described in text, and the summary is announced and focused when it appears. This expectation is about the summary component only: the town error, which the summary leaves out, is a separate defect."
+        }
+      ],
+      "actRules": [],
+      "reviewStatus": {
+        "lifecycle": "implemented",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright test submits the empty form and checks focus, the page title and each link."
+      },
+      "observations": [],
+      "evidence": {
+        "assertions": [
+          "After a failed submission the summary is visible and has focus.",
+          "The page title starts with \"Error:\".",
+          "Each summary link moves focus to its field."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the error summary focused with working links"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 3.3.1: Error Identification",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification"
+        },
+        {
+          "title": "GOV.UK Design System: Error summary",
+          "url": "https://design-system.service.gov.uk/components/error-summary/"
+        }
+      ],
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [],
+      "interactionSteps": [
+        "Select \"Set up membership\" with the form empty.",
+        "The error summary appears and receives focus."
+      ],
+      "environment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/controls/fan-club-error-summary-moves-focus.json"
+        ],
+        "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
+      }
+    },
+    {
+      "id": "fan-club-name-error-associated",
+      "title": "Name error shown in text and connected to its field",
+      "kind": "conforming-control",
+      "service": "goose",
+      "url": "steps/fan-club/",
+      "component": "Fan club membership form",
+      "description": "If the name is missing, the fan club form shows \"Enter your name\" above the name field, with a visually hidden \"Error:\" prefix, a red left border and a link in the error summary. The field references the message with aria-describedby, so it is announced with the field. It is the pattern the other errors on the form should have followed.",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#club-name-error",
+          "note": "Hidden until the form is submitted without a name."
+        }
+      ],
+      "expectations": [
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "3.3.1",
+          "level": "A",
+          "outcome": "passed",
+          "rationale": "The missing name is identified and described in text."
+        },
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "1.3.1",
+          "level": "A",
+          "outcome": "passed",
+          "rationale": "The message is programmatically associated with the field through aria-describedby."
+        }
+      ],
+      "actRules": [],
+      "reviewStatus": {
+        "lifecycle": "implemented",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright test submits the empty form and checks the message text, its association and the accessible description of the field."
+      },
+      "observations": [],
+      "evidence": {
+        "assertions": [
+          "After a failed submission the name error is visible.",
+          "Its text starts with a visually hidden \"Error:\".",
+          "The field's accessible description is the error message."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the name error in text and connected to the field"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 3.3.1: Error Identification",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification"
+        },
+        {
+          "title": "WCAG 2.2 Understanding 1.3.1: Info and Relationships",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+        },
+        {
+          "title": "GOV.UK Design System: Error message",
+          "url": "https://design-system.service.gov.uk/components/error-message/"
+        }
+      ],
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [],
+      "interactionSteps": [
+        "Select \"Set up membership\" without entering a name.",
+        "The name error appears above the name field."
+      ],
+      "environment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/controls/fan-club-name-error-associated.json"
+        ],
+        "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
+      }
+    },
     {
       "id": "geese-diagram-described-by-adjacent-text",
       "title": "Informative diagram with alt=\"\" because the paragraph above describes it",

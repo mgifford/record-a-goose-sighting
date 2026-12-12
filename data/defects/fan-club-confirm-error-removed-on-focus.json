@@ -1,0 +1,151 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [
+    {
+      "action": "type",
+      "selector": "#club-email",
+      "value": "goose@example.com"
+    },
+    {
+      "action": "type",
+      "selector": "#club-email-confirm",
+      "value": "geese@example.com"
+    },
+    {
+      "action": "click",
+      "selector": "#club-submit",
+      "note": "Select \"Set up membership\"."
+    },
+    {
+      "action": "assert",
+      "selector": "#club-email-confirm-error",
+      "state": "visible"
+    },
+    {
+      "action": "focus",
+      "selector": "#club-email-confirm"
+    },
+    {
+      "action": "assert",
+      "selector": "#club-email-confirm-error",
+      "state": "hidden"
+    }
+  ],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "fan-club-confirm-error-removed-on-focus",
+  "title": "The email mismatch error disappears when the field gets focus",
+  "description": "When the two email addresses do not match, the form shows \"The email addresses do not match\" above the confirmation field and in the error summary. As soon as the confirmation field receives focus, by tabbing, clicking or following the error summary link, the message is removed and disconnected from the field.",
+  "component": "Fan club membership form",
+  "category": "forms",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/fan-club/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#club-email-confirm",
+      "note": "The message is #club-email-confirm-error, immediately before the field."
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "css": "#club-error-summary",
+      "note": "The error summary link for this error moves focus to the field, which removes the message the link was about."
+    }
+  ],
+  "expectedBehaviour": "An error message stays visible and connected to its field until the user has corrected the answer and submitted again.",
+  "actualBehaviour": "Focusing the field hides the message and removes it from the field's aria-describedby, so the field is announced without it.",
+  "userImpact": "Screen reader users reach the field after the message has gone, so they hear no error. Screen magnifier users who zoom in on the field see the message vanish. People with memory or attention difficulties lose the instruction at the moment they need it.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "screen-magnification",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.3.1",
+      "status": "candidate",
+      "note": "The error is identified in text, but only until the user moves to the field to correct it. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-keyboard-interaction",
+      "accessibility-tree-inspection",
+      "screen-reader-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "after submitting different email addresses and moving focus to the confirmation field",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, after submitting different email addresses and moving focus to the confirmation field, scoped to the target. No rule observes a message being removed.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "A scan after submission sees a correct error. The defect appears only after the next interaction."
+  },
+  "manualTests": [
+    "Submit the form with two different email addresses, then tab to the confirmation field. Check whether the error is still there.",
+    "Select the error summary link for the mismatch and check the field."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Submit two different email addresses, then follow the error summary link and record what is announced for the confirmation field.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "After a failed submission the mismatch error is visible and connected to the field.",
+      "After the field receives focus, the error is hidden.",
+      "The field no longer references the error in aria-describedby."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the email mismatch error vanishing on focus"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.3.1: Error Identification",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification"
+    },
+    {
+      "title": "GOV.UK Design System: Error message",
+      "url": "https://design-system.service.gov.uk/components/error-message/"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test performs the submission and focus change and preserves the removal. No screen reader output was observed."
+  }
+}

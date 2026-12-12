@@ -1,0 +1,80 @@
+{
+  "id": "fan-club-name-error-associated",
+  "title": "Name error shown in text and connected to its field",
+  "kind": "conforming-control",
+  "service": "goose",
+  "url": "steps/fan-club/",
+  "component": "Fan club membership form",
+  "description": "If the name is missing, the fan club form shows \"Enter your name\" above the name field, with a visually hidden \"Error:\" prefix, a red left border and a link in the error summary. The field references the message with aria-describedby, so it is announced with the field. It is the pattern the other errors on the form should have followed.",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#club-name-error",
+      "note": "Hidden until the form is submitted without a name."
+    }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "3.3.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "The missing name is identified and described in text."
+    },
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "1.3.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "The message is programmatically associated with the field through aria-describedby."
+    }
+  ],
+  "actRules": [],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright test submits the empty form and checks the message text, its association and the accessible description of the field."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "After a failed submission the name error is visible.",
+      "Its text starts with a visually hidden \"Error:\".",
+      "The field's accessible description is the error message."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the name error in text and connected to the field"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.3.1: Error Identification",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 1.3.1: Info and Relationships",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+    },
+    {
+      "title": "GOV.UK Design System: Error message",
+      "url": "https://design-system.service.gov.uk/components/error-message/"
+    }
+  ],
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [],
+  "interactionSteps": [
+    "Select \"Set up membership\" without entering a name.",
+    "The name error appears above the name field."
+  ],
+  "environment": null
+}

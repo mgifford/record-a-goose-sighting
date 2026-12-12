@@ -4,11 +4,58 @@
 
 This is a companion to the [known defect catalogue](KNOWN-DEFECTS.md). It records patterns that are expected to conform, context-dependent candidates and false-positive candidates. **A conforming control is not a defect, and an empty observation list is not a pass.**
 
-- Curated controls: **10**
+- Curated controls: **12**
 - Derived ACT conforming examples: **16**
 - Comparison controls derived from defect records: **44**
 
 ## Curated controls
+
+### Error summary that takes focus and links to each field
+
+- ID: `fan-club-error-summary-moves-focus`
+- Kind: conforming-control
+- Service: goose
+- Page: `steps/fan-club/`
+- Component: Fan club membership form
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+When the fan club form is submitted with mistakes, an error summary titled "There is a problem" appears at the top. It receives focus, the page title starts with "Error:", and each link moves focus to its field. It follows the GOV.UK error summary pattern. The colour-only town error and the vanishing mismatch error are separate defects; the summary itself is not one of them.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 3.3.1 | A | passed | Each error the summary lists is identified and described in text, and the summary is announced and focused when it appears. This expectation is about the summary component only: the town error, which the summary leaves out, is a separate defect. |
+
+Locators: `css: #club-error-summary`
+
+Interaction: Select "Set up membership" with the form empty. The error summary appears and receives focus.
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/easter-eggs.spec.js: keeps the error summary focused with working links`
+
+### Name error shown in text and connected to its field
+
+- ID: `fan-club-name-error-associated`
+- Kind: conforming-control
+- Service: goose
+- Page: `steps/fan-club/`
+- Component: Fan club membership form
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+If the name is missing, the fan club form shows "Enter your name" above the name field, with a visually hidden "Error:" prefix, a red left border and a link in the error summary. The field references the message with aria-describedby, so it is announced with the field. It is the pattern the other errors on the form should have followed.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 3.3.1 | A | passed | The missing name is identified and described in text. |
+| WCAG 2.2 1.3.1 | A | passed | The message is programmatically associated with the field through aria-describedby. |
+
+Locators: `css: #club-name-error`
+
+Interaction: Select "Set up membership" without entering a name. The name error appears above the name field.
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/easter-eggs.spec.js: keeps the name error in text and connected to the field`
 
 ### Informative diagram with alt="" because the paragraph above describes it
 

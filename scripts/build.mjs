@@ -67,11 +67,12 @@ const EASTER_EGG_PAGES = [
   ['steps/date-saw-goose/', 'When did you see the goose'],
   ['steps/check-your-answers/', 'Check your answers'],
   ['steps/end/', 'End page'],
-  ['steps/goose-facts/', 'Canada goose facts page (linked from the end page)']
+  ['steps/goose-facts/', 'Canada goose facts page (linked from the end page)'],
+  ['steps/fan-club/', 'Fan club membership form (linked from the end page)']
 ]
 
-// The bonus page is outside the original six-page journey.
-const BONUS_PAGE = 'steps/goose-facts/'
+// The bonus pages are outside the original six-page journey.
+const BONUS_PAGES = new Set(['steps/goose-facts/', 'steps/fan-club/'])
 
 const CLASSIFICATION_LABELS = {
   'wcag-failure': 'WCAG failure',
@@ -172,7 +173,8 @@ function easterEggContext (registry, controlRegistry) {
   return {
     easterEggCount: eggs.length,
     easterEggNotWcagCount: eggs.filter((egg) => !egg.claimsWcagFailure).length,
-    easterEggJourneyPageCount: groups.filter((group) => group.url !== BONUS_PAGE).length,
+    easterEggJourneyPageCount: groups.filter((group) => !BONUS_PAGES.has(group.url)).length,
+    easterEggBonusPageCount: groups.filter((group) => BONUS_PAGES.has(group.url)).length,
     easterEggGroups: groups,
     goodEggs
   }
@@ -191,7 +193,8 @@ const PAGES = [
   'steps/worksheet',
   'steps/answers',
   'steps/keyboard-practice',
-  'steps/goose-facts'
+  'steps/goose-facts',
+  'steps/fan-club'
 ]
 
 /**
@@ -232,7 +235,8 @@ function buildStyles () {
     '.app-sticker:hover',
     '.app-whisper',
     '.app-parade',
-    '.app-parade__geese'
+    '.app-parade__geese',
+    '.app-club-field.is-invalid'
   ]
 
   for (const selector of expectedSelectors) {
@@ -460,6 +464,7 @@ function validateOutput () {
     'public/javascripts/goose-parade.js',
     'public/images/parade-fox.svg',
     'public/images/parade-goose.svg',
+    'public/javascripts/fan-club.js',
     'steps/start/index.md',
     'steps/check-your-answers/index.md',
     'steps/goose-facts/index.md',

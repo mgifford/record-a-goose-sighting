@@ -93,15 +93,20 @@ Do not let the group open the answers during the review. The worksheet is at
 ## Optional: the Easter-egg hunt
 
 Fast finishers can hunt for the Easter eggs: extra barriers scattered across
-five of the six pages and a bonus page about Canada geese, linked from the
-confirmation page, plus four "good eggs" that look similar but are built
-correctly. The worksheet has hunting questions, and the answer key lists every
+five of the six pages and two bonus pages linked from the confirmation page (a
+page of Canada goose facts and a fan club membership form), plus six "good
+eggs" that look similar but are built correctly. The worksheet has hunting questions, and the answer key lists every
 egg after the original issues. The full list is in [EASTER-EGGS.md](EASTER-EGGS.md).
 
 The bonus page has pictures of animals that move sideways as the page scrolls.
 A warning comes first, but tell participants before they open it, and invite
 anyone who is affected by motion to skip it. The answer key describes
 everything on the page, so nobody needs to look at the motion to discuss it.
+
+The fan club form clears every answer 2 minutes after it opens, without a
+warning. That is one of the eggs. Tell participants before they start, so it is
+a finding rather than a frustration. Its other eggs only appear when you type,
+paste, use the arrow keys or submit with mistakes.
 
 Debrief prompts:
 
@@ -118,6 +123,9 @@ Debrief prompts:
   the wrong language?
 - Did anyone read the page source? What did the description, the structured
   data and the Markdown versions say, and was it true?
+- On the fan club form, which errors were described in words? Which ones
+  disappeared, or were only red? What happened to your other answers?
+- Could you paste? Could you use the arrow keys on the membership options?
 - Which barriers are not WCAG failures? Who do they still affect?
 
 ## Common traps

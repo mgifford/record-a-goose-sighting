@@ -31,6 +31,7 @@ const PAGES = {
   'steps-check-your-answers': 'steps/check-your-answers/',
   'steps-end': 'steps/end/',
   'steps-goose-facts': 'steps/goose-facts/',
+  'steps-fan-club': 'steps/fan-club/',
   'steps-worksheet': 'steps/worksheet/',
   'steps-answers': 'steps/answers/'
 }

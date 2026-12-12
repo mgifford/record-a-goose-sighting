@@ -15,6 +15,7 @@ import path from 'node:path'
 
 import { test, expect } from '@playwright/test'
 
+import { performInteractions } from '../scripts/lib/defects/verify.mjs'
 import { contrastRatio } from './support/exercise.js'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
@@ -38,6 +39,7 @@ const DATE = 'steps/date-saw-goose/'
 const CHECK = 'steps/check-your-answers/'
 const END = 'steps/end/'
 const FACTS = 'steps/goose-facts/'
+const FAN_CLUB = 'steps/fan-club/'
 
 const LINK_COLOUR = 'rgb(29, 112, 184)'
 const FOCUS_COLOUR = 'rgb(255, 221, 0)'
@@ -619,6 +621,189 @@ test.describe('Easter eggs on the facts page', () => {
   })
 })
 
+test.describe('Easter eggs on the fan club form', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(FAN_CLUB)
+  })
+
+  const submit = (page) => page.locator('#club-submit').click()
+
+  test('keeps autocomplete="email" on the name field', async ({ page }) => {
+    await expect(page.getByLabel('Your name')).toHaveAttribute('autocomplete', 'email')
+    await expect(page.locator('#club-name')).toHaveAttribute('type', 'text')
+    await expect(page.getByLabel('Email address', { exact: true })).toHaveAttribute('autocomplete', 'email')
+  })
+
+  test('keeps "Invalid input." as the only email error', async ({ page }) => {
+    await page.fill('#club-email', 'goose.example.com')
+    await submit(page)
+
+    const error = page.locator('#club-email-error')
+    await expect(error).toBeVisible()
+    expect((await error.textContent()).replace(/\s+/g, ' ').trim()).toBe('Error: Invalid input.')
+    await expect(page.locator('#club-email')).toHaveAttribute('aria-describedby', /club-email-error/)
+    await expect(page.locator('#club-error-list a[href="#club-email"]')).toHaveText('Invalid input.')
+  })
+
+  test('keeps paste blocked in the confirmation email field', async ({ page, context, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Clipboard permissions are granted only in Chromium.')
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await page.evaluate(() => navigator.clipboard.writeText('goose@example.com'))
+
+    await page.locator('#club-email').focus()
+    await page.keyboard.press('ControlOrMeta+V')
+    await expect(page.locator('#club-email')).toHaveValue('goose@example.com')
+
+    await page.locator('#club-email-confirm').focus()
+    await page.keyboard.press('ControlOrMeta+V')
+    await expect(page.locator('#club-email-confirm')).toHaveValue('')
+    await expect(page.locator('main')).not.toContainText(/past/i)
+  })
+
+  test('keeps the email mismatch error vanishing on focus', async ({ page }) => {
+    const field = page.locator('#club-email-confirm')
+    const error = page.locator('#club-email-confirm-error')
+
+    await page.fill('#club-email', 'goose@example.com')
+    await field.fill('geese@example.com')
+    await submit(page)
+    await expect(error).toBeVisible()
+    await expect(field).toHaveAccessibleDescription(/The email addresses do not match/)
+
+    await field.focus()
+    await expect(error).toBeHidden()
+    expect(await field.getAttribute('aria-describedby')).toBeNull()
+    await expect(field).toHaveAccessibleDescription('')
+  })
+
+  test('keeps the town error shown only in colour', async ({ page }) => {
+    const field = page.locator('#club-town')
+    const label = page.locator('label[for="club-town"]')
+    const before = {
+      border: await computed(field, 'border-top-color'),
+      width: await computed(field, 'border-top-width'),
+      label: await computed(label, 'color')
+    }
+
+    await submit(page)
+
+    expect(await computed(field, 'border-top-color')).toBe('rgb(212, 53, 28)')
+    expect(await computed(label, 'color')).toBe('rgb(212, 53, 28)')
+    expect(before.border).not.toBe('rgb(212, 53, 28)')
+    expect(before.label).not.toBe('rgb(212, 53, 28)')
+    expect(await computed(field, 'border-top-width')).toBe(before.width)
+
+    expect(await field.getAttribute('aria-invalid')).toBeNull()
+    await expect(field).toHaveAccessibleDescription('Town or city')
+    await expect(page.locator('#club-town-group .govuk-error-message')).toHaveCount(0)
+    await expect(page.locator('#club-error-list a[href="#club-town"]')).toHaveCount(0)
+  })
+
+  test('keeps focus jumping when a membership level is chosen', async ({ page }) => {
+    await page.locator('#club-level').focus()
+    await page.keyboard.press('ArrowDown')
+
+    await expect(page.locator('#club-level-2')).toBeChecked()
+    await expect(page.locator('#club-fact')).toBeFocused()
+
+    await page.getByLabel('Golden goose').check()
+    await expect(page.locator('#club-fact')).toBeFocused()
+  })
+
+  test('keeps the character counter assertive on every keystroke', async ({ page }) => {
+    const counter = page.locator('#club-fact-count')
+    await expect(counter).toHaveAttribute('aria-live', 'assertive')
+
+    await page.evaluate(() => {
+      window.counterChanges = 0
+      new MutationObserver(() => { window.counterChanges += 1 })
+        .observe(document.getElementById('club-fact-count'), { childList: true, characterData: true, subtree: true })
+    })
+    await page.locator('#club-fact').focus()
+    await page.keyboard.type('Geese honk')
+
+    expect(await page.evaluate(() => window.counterChanges)).toBe(10)
+    await expect(counter).toHaveText('You have 190 characters remaining')
+  })
+
+  test('keeps every answer cleared after a failed submission', async ({ page }) => {
+    // Two mistakes: a mismatched confirmation and a missing town. The other
+    // answers are correct.
+    await page.fill('#club-name', 'Ada')
+    await page.fill('#club-email', 'goose@example.com')
+    await page.fill('#club-email-confirm', 'geese@example.com')
+    await page.getByLabel('Gosling').check()
+    await page.fill('#club-fact', 'Geese mate for life.')
+    await submit(page)
+
+    await expect(page.locator('#club-error-summary')).toBeVisible()
+    for (const id of ['club-name', 'club-email', 'club-email-confirm', 'club-town', 'club-fact']) {
+      await expect(page.locator(`#${id}`), id).toHaveValue('')
+    }
+    await expect(page.locator('input[name="club-level"]:checked')).toHaveCount(0)
+  })
+
+  test('keeps the two-minute time limit without a warning', async ({ page }) => {
+    await page.clock.install()
+    await page.goto(FAN_CLUB)
+
+    const text = await page.locator('main').innerText()
+    expect(text).not.toMatch(/minute|time limit|timed? out/i)
+    await expect(page.locator('main').getByRole('button')).toHaveCount(1)
+
+    await page.fill('#club-name', 'Ada')
+    await page.clock.fastForward('01:59')
+    await expect(page.locator('#club-name')).toHaveValue('Ada')
+    await expect(page.locator('#club-timed-out')).toBeHidden()
+
+    // Typing does not extend the limit.
+    await page.fill('#club-town', 'Ottawa')
+    await page.clock.fastForward('00:02')
+    await expect(page.locator('#club-timed-out')).toBeVisible()
+    await expect(page.locator('#club-name')).toHaveValue('')
+    await expect(page.locator('#club-town')).toHaveValue('')
+    await expect(page.locator('main').getByRole('button')).toHaveCount(1)
+  })
+
+  test('keeps the error summary focused with working links', async ({ page }) => {
+    await submit(page)
+
+    const summary = page.locator('#club-error-summary')
+    await expect(summary).toBeVisible()
+    await expect(summary).toBeFocused()
+    await expect(summary).toHaveAttribute('role', 'alert')
+    expect(await page.title()).toMatch(/^Error: /)
+
+    const targets = await summary.locator('a').evaluateAll((links) => links.map((link) => link.getAttribute('href')))
+    expect(targets).toEqual(['#club-name', '#club-email', '#club-email-confirm'])
+    for (const target of targets) {
+      await summary.locator(`a[href="${target}"]`).click()
+      await expect(page.locator(target)).toBeFocused()
+    }
+  })
+
+  test('keeps the name error in text and connected to the field', async ({ page }) => {
+    await submit(page)
+
+    const error = page.locator('#club-name-error')
+    await expect(error).toBeVisible()
+    await expect(error.locator('.govuk-visually-hidden')).toHaveText('Error:')
+    await expect(page.locator('#club-name')).toHaveAttribute('aria-describedby', 'club-name-error')
+    await expect(page.locator('#club-name')).toHaveAccessibleDescription('Error: Enter your name')
+    await expect(page.locator('#club-name-group')).toHaveClass(/govuk-form-group--error/)
+  })
+
+  test('keeps the journey free of the fan club validation', async ({ page }) => {
+    // The form's script is loaded only on its own page.
+    for (const url of [GEESE_LIKED, GOOSE_TYPE, DATE, CHECK, END]) {
+      await page.goto(url)
+      await expect(page.locator('script[src*="fan-club"]'), url).toHaveCount(0)
+    }
+    await page.goto(END)
+    await expect(page.locator('#fan-club-link a')).toHaveAttribute('href', /steps\/fan-club\/$/)
+  })
+})
+
 test.describe('Easter-egg records', () => {
   test('cite only tests that exist in this file', () => {
     const records = [...EGGS, ...GOOD_EGGS]
@@ -686,6 +871,12 @@ test.describe('Easter-egg records', () => {
       const selector = egg.locators.find((locator) => locator.type === 'css').value
       await expect(page.locator(selector)).toHaveCount(1)
 
+      // An egg that only appears after an interaction is scanned in the state
+      // its observation records.
+      expect(observation.interactionState === 'default page state', egg.id)
+        .toBe((egg.interactionSteps || []).length === 0)
+      await performInteractions(page, egg)
+
       const result = await runAxe(page, selector)
       if (observation.result === 'detected') {
         expect(result.violations).toContain(observation.ruleId)
@@ -701,11 +892,22 @@ test.describe('Easter-egg records', () => {
     })
   }
 
+  // Control interaction steps are written for people, so the tests that need
+  // one say how to reach the state here.
+  const CONTROL_SETUP = {
+    'fan-club-error-summary-moves-focus': (page) => page.locator('#club-submit').click(),
+    'fan-club-name-error-associated': (page) => page.locator('#club-submit').click()
+  }
+
   for (const control of GOOD_EGGS) {
     test(`${control.id} has no axe-core violations`, async ({ page }) => {
       await page.goto(control.url)
       const selector = control.locators.find((locator) => locator.type === 'css').value
       await expect(page.locator(selector)).toHaveCount(1)
+
+      expect(Boolean(CONTROL_SETUP[control.id]), control.id).toBe(control.interactionSteps.length > 0)
+      if (CONTROL_SETUP[control.id]) await CONTROL_SETUP[control.id](page)
+      await expect(page.locator(selector)).toBeVisible()
 
       expect((await runAxe(page, selector)).violations).toEqual([])
     })
