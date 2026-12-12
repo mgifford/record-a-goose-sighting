@@ -39,9 +39,15 @@
         ]
       }) }}
 
+      <p class="govuk-body"><span class="app-why-we-ask" id="why-we-ask">Why do we ask this?</span></p>
+
       <button class="govuk-button" tabindex="-1">Continue</button>
 
     </form>
+
+    <img class="app-footprints" id="liked-footprints" src="{{ asset_path }}images/goose-footprints.svg" alt="Decorative goose footprints divider image" width="320" height="32">
+
+    <p class="govuk-body" id="goose-fact"><strong>Did you know?</strong> {{ inlineFlag(true) }} geese often fly in a V formation and take turns at the front. <a class="govuk-link app-guide-link" href="https://en.wikipedia.org/wiki/V_formation">Read about V formations</a>.</p>
 
   </div>
 </div>
@@ -49,3 +55,4 @@
 {% endblock %}
 
 {% from "govuk/components/radios/macro.njk" import govukRadios %}
+{% from "includes/canada-flag.html" import inlineFlag %}

@@ -53,6 +53,87 @@ function siteUrl (route = '') {
   return baseUrl + String(route).replace(/^\/+/, '')
 }
 
+/**
+ * The Easter eggs are curated registry records from one tranche. The answer
+ * sheet lists them from the registry, so a new egg cannot be declared without
+ * appearing on it. See docs/EASTER-EGGS.md.
+ */
+const EASTER_EGG_TRANCHE = 'easter-eggs@'
+
+const EASTER_EGG_PAGES = [
+  ['steps/start/', 'Start page'],
+  ['steps/geese-liked/', 'Do you like geese page'],
+  ['steps/goose-type/', 'What type of goose did you see'],
+  ['steps/date-saw-goose/', 'When did you see the goose'],
+  ['steps/check-your-answers/', 'Check your answers'],
+  ['steps/end/', 'End page']
+]
+
+const CLASSIFICATION_LABELS = {
+  'wcag-failure': 'WCAG failure',
+  'candidate-wcag-failure': 'Candidate WCAG failure',
+  'best-practice': 'Best practice',
+  'usability-concern': 'Usability concern',
+  exploratory: 'Exploratory'
+}
+
+function describeAutomatedCheck (defect) {
+  const observation = (defect.detection.observed || []).find((entry) => entry.engine === 'axe-core')
+  if (!observation) return 'No automated observation is recorded.'
+
+  const engine = `axe-core ${observation.engineVersion}`
+  if (observation.result === 'detected') return `Reported by ${engine} (rule ${observation.ruleId}).`
+  if (observation.result === 'inconclusive') {
+    return `${engine} lists it as needing review (rule ${observation.ruleId}), not as a violation.`
+  }
+  return `Not reported by ${engine}.`
+}
+
+function easterEggContext (registry, controlRegistry) {
+  const inTranche = (record) => String(record.introducedIn || '').startsWith(EASTER_EGG_TRANCHE)
+  const pageLabels = Object.fromEntries(EASTER_EGG_PAGES)
+
+  const eggs = registry.defects.filter(inTranche).map((defect) => ({
+    id: defect.id,
+    title: defect.title,
+    url: defect.url,
+    fingerprint: defect.fingerprint.displayId,
+    whatHappens: defect.actualBehaviour,
+    whyItMatters: defect.userImpact,
+    classification: CLASSIFICATION_LABELS[defect.classification] || defect.classification,
+    wcag: defect.wcag.length > 0
+      ? defect.wcag.map((mapping) => `${mapping.criterion} (${mapping.status})`).join(', ')
+      : 'none claimed',
+    automated: describeAutomatedCheck(defect)
+  }))
+
+  const unknownPage = eggs.find((egg) => !pageLabels[egg.url])
+  if (unknownPage) {
+    throw new Error(`Easter egg ${unknownPage.id} is on a page the answer sheet does not list: ${unknownPage.url}`)
+  }
+
+  const groups = EASTER_EGG_PAGES
+    .map(([url, label]) => ({
+      label,
+      eggs: eggs.filter((egg) => egg.url === url).sort((first, second) => first.id.localeCompare(second.id))
+    }))
+    .filter((group) => group.eggs.length > 0)
+
+  const pageOrder = EASTER_EGG_PAGES.map(([url]) => url)
+  const goodEggs = controlRegistry.controls
+    .filter(inTranche)
+    .sort((first, second) => (pageOrder.indexOf(first.url) - pageOrder.indexOf(second.url)) ||
+      first.id.localeCompare(second.id))
+    .map((control) => ({
+      id: control.id,
+      title: control.title,
+      page: pageLabels[control.url] || control.url,
+      description: control.description
+    }))
+
+  return { easterEggCount: eggs.length, easterEggGroups: groups, goodEggs }
+}
+
 const PAGES = [
   'index',
   'resources',
@@ -96,7 +177,15 @@ function buildStyles () {
     '.link:focus',
     '.custom-list',
     '.govuk-panel--confirmation',
-    '.app-banner--warning'
+    '.app-banner--warning',
+    '.goose-glyphs',
+    '.goose-icon::before',
+    '.app-why-we-ask',
+    '.app-quiet-link',
+    '.app-guide-link',
+    '.app-tip-link',
+    '.app-sticker:hover',
+    '.app-whisper'
   ]
 
   for (const selector of expectedSelectors) {
@@ -141,6 +230,7 @@ function copyAssets () {
     [path.join(GOVUK_ROOT, 'govuk/assets/images'), path.join(DIST, 'public/images')],
     [path.join(ROOT, 'app/assets/images'), path.join(DIST, 'public/images')],
     [path.join(GOVUK_ROOT, 'govuk/assets/fonts'), path.join(DIST, 'public/fonts')],
+    [path.join(ROOT, 'app/assets/fonts'), path.join(DIST, 'public/fonts')],
     [path.join(ROOT, 'app/assets/javascripts'), path.join(DIST, 'public/javascripts')]
   ]
 
@@ -180,6 +270,7 @@ function buildPages (env) {
 
   const inventory = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/original-goose-issues.json'), 'utf8'))
   const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/known-defects.json'), 'utf8'))
+  const controlRegistry = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/known-controls.json'), 'utf8'))
   const fingerprints = Object.fromEntries(
     registry.defects.map((defect) => [defect.id, defect.fingerprint])
   )
@@ -196,6 +287,7 @@ function buildPages (env) {
     resources: resourceCatalogue.resources,
     resourcesByCategory: resourceCatalogue.resourcesByCategory,
     relatedProjects: resourceCatalogue.relatedProjects,
+    ...easterEggContext(registry, controlRegistry),
     releaseVersion: `v${pkg.version}`,
     useAutoStoreData: false,
     extensionConfig: {
@@ -313,6 +405,9 @@ function validateOutput () {
     'public/javascripts/govuk-frontend.js',
     'public/images/favicon.ico',
     'public/images/apple-touch-icon.png',
+    'public/images/canada-flag.svg',
+    'public/images/canada-flag.png',
+    'public/fonts/goose-glyphs.woff2',
     '.nojekyll'
   ]
 

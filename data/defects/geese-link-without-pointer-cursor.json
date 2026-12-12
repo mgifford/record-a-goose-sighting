@@ -1,0 +1,100 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "geese-link-without-pointer-cursor",
+  "title": "A link shows the arrow cursor instead of the pointer",
+  "description": "\"Read about V formations\" is styled as a link, but hovering over it shows the default arrow cursor. Every other link on the site shows the hand pointer.",
+  "component": "Do you like geese? fact",
+  "category": "visual-affordance",
+  "classification": "usability-concern",
+  "url": "steps/geese-liked/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#goose-fact a"
+    }
+  ],
+  "relatedElements": [],
+  "expectedBehaviour": "Links give the same pointer feedback as other links on the site.",
+  "actualBehaviour": "The link has cursor: default on hover.",
+  "userImpact": "Mouse users who look for the hand pointer to confirm a link, including people using screen magnification who see only part of the page, may conclude it is not a link.",
+  "affectedCapabilities": [
+    "screen-magnification",
+    "cognitive"
+  ],
+  "wcag": [],
+  "detection": {
+    "expectedMethods": [
+      "computed-style-analysis",
+      "automated-pointer-interaction"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the link. The pointer cursor is not part of any axe-core rule.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "The cursor is easy to measure but is not a WCAG requirement. It is a consistency and affordance concern."
+  },
+  "manualTests": [
+    "Hover over each link on the page and note the pointer shape."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Edge",
+      "assistiveTechnology": "Windows Magnifier",
+      "procedure": "Magnify the fact paragraph and move the mouse over the link. Record whether the pointer changes.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The link computes cursor: default on hover.",
+      "Other links on the page compute cursor: pointer."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the default arrow cursor on the V formation link"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "CSS Basic User Interface Module Level 4: cursor",
+      "url": "https://www.w3.org/TR/css-ui-4/#cursor"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the inconsistent cursor. No WCAG mapping is claimed."
+  }
+}

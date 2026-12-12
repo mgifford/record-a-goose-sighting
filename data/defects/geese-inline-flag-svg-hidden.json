@@ -1,0 +1,116 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "geese-inline-flag-svg-hidden",
+  "title": "An inline flag stands in for \"Canada\" but is hidden from assistive technology",
+  "description": "In the \"Did you know?\" fact, an inline SVG Canada flag replaces the word \"Canada\". The SVG has aria-hidden=\"true\", as icon systems often add to every icon, so the sentence is read as \"geese often fly in a V formation\".",
+  "component": "Do you like geese? fact",
+  "category": "image-alternative",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/geese-liked/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#goose-fact svg"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "comparison-control",
+      "note": "The goose type page uses the same inline SVG with role=\"img\" and the name \"Canada\" (control goose-type-inline-flag-svg-named)."
+    }
+  ],
+  "expectedBehaviour": "An image that replaces a word has a text alternative that supplies the word.",
+  "actualBehaviour": "The SVG is removed from the accessibility tree, so the word it represents disappears.",
+  "userImpact": "Screen reader and braille users hear a sentence that is missing its subject and do not learn which geese the fact is about.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "braille"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.1.1",
+      "status": "candidate",
+      "note": "The image conveys information and has no text alternative. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "accessibility-tree-inspection",
+      "assisted-visual-review",
+      "screen-reader-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the SVG. Hidden content is outside the scope of the image rules.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "aria-hidden is a valid way to hide a decorative icon. Only a person comparing the visible sentence with the accessible text can see that a word is missing."
+  },
+  "manualTests": [
+    "Compare the visible fact with the text in the accessibility tree, or with what a screen reader reads."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Read the fact paragraph and note whether \"Canada\" is announced.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The SVG has aria-hidden=\"true\".",
+      "The paragraph has no text alternative for the flag."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the inline flag hidden from the accessibility tree"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+    },
+    {
+      "title": "W3C WAI Images Tutorial: Functional images",
+      "url": "https://www.w3.org/WAI/tutorials/images/functional/"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the hidden SVG inside the sentence. It does not record what a screen reader says."
+  }
+}

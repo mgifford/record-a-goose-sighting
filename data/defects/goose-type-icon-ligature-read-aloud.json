@@ -1,0 +1,115 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "goose-type-icon-ligature-read-aloud",
+  "title": "An icon-font ligature puts \"maple_leaf\" in a link name",
+  "description": "The \"Read about Canada geese\" link starts with a maple leaf icon drawn by a self-hosted ligature icon font, in the style of Material Symbols. The markup contains the word maple_leaf, which the font draws as a leaf. The word remains in the accessible name: \"maple_leaf Read about Canada geese\".",
+  "component": "Goose type identification tips",
+  "category": "typography",
+  "classification": "usability-concern",
+  "url": "steps/goose-type/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#canada-goose-reading"
+    }
+  ],
+  "relatedElements": [],
+  "expectedBehaviour": "A decorative icon is hidden from assistive technology, and the accessible name of a link starts with its visible label.",
+  "actualBehaviour": "The ligature keyword is exposed as text, so the link name starts with \"maple_leaf\".",
+  "userImpact": "Screen reader and braille users hear or read \"maple underscore leaf\" before the link text. Voice-control users may need to say a word they cannot see. If the font fails to load, or a user applies letter spacing, the ligature breaks: the font draws the letters as blank, so the icon disappears.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "braille",
+    "voice-control",
+    "increased-text-spacing"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.5.3",
+      "status": "informational",
+      "note": "The visible label is contained in the name, so 2.5.3 is met, but the name does not start with it as the Understanding document recommends."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "accessibility-tree-inspection",
+      "computed-style-analysis",
+      "screen-reader-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the link. The visible label is contained in the accessible name.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Chromium exposes the name \"maple_leaf Read about Canada geese\". Recognising the first word as an icon keyword needs a person or a list of known icon names. During development, applying 0.12em letter spacing in Chromium 158 removed the icon; that was a visual check, not a recorded assistive-technology observation."
+  },
+  "manualTests": [
+    "Inspect the link's accessible name.",
+    "Apply a text-spacing bookmarklet and check whether the icon is still visible.",
+    "Block web fonts and check what replaces the icon."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Open the links rotor and record the name given to the Canada geese link.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The link contains a span using the icon font with the text \"maple_leaf\".",
+      "The link's accessible name starts with \"maple_leaf\"."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the ligature keyword in the link name"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.5.3: Label in Name",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the ligature keyword in the accessible name. It does not record what a screen reader says."
+  }
+}

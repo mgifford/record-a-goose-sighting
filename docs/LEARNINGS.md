@@ -133,6 +133,28 @@ accessibility boundaries, static build and journey changes. Firefox used the loc
 8m52s. The published homepage, `/resources/` and `/lab/catalogue/` were verified live after
 deployment.
 
+### After the Easter-egg tranche (2026-12-12)
+
+| Measure | Value |
+| :--- | ---: |
+| Declared defects | 94 |
+| Easter-egg defects on the goose pages | 19 |
+| Curated conforming controls | 9, including 3 "good eggs" |
+| Comparison controls derived from defect records | 42 |
+| Easter eggs reported as axe-core violations | 3 of 19 |
+| Easter eggs listed by axe-core as needing review | 1 |
+| Easter eggs that pass the axe-core rule aimed at them | 2 (`link-in-text-block`) |
+| Assistive-technology procedures run for the eggs | 0 of 19 |
+| Playwright tests (Chromium) | 512 (442 before) |
+| Locator verification | 93 resolved, 1 documented closed-shadow limitation |
+| Hand-authored Markdown checked | 38 |
+| Added page weight | 3.1 KB CSS (uncompressed), 880 B font, 6.8 KB images |
+
+Local verification for this tranche used Chromium 158.0.8127.88 through a scratch
+configuration, because the pinned Playwright expects a headless shell build that was not
+installed in the working container. The dated axe-core observations name that browser.
+Firefox and WebKit were not run locally; CI remains the authoritative cross-browser run.
+
 ## What we learned
 
 ### 1. A registry must be generated, not curated twice
@@ -545,15 +567,84 @@ local branch can therefore be fully merged by content and still fail a simple `g
 Delete branches only after confirming the corresponding PR is merged, and verify the content is on
 `master` rather than relying on ancestry alone.
 
+### 44. A tool's pass can be the defect
+
+Two Easter eggs pass the axe-core rule written for them. `link-in-text-block` passes a link
+that has exactly the same colour as its sentence, because the rule's `allowSameColor` option
+treats an identical colour as a pass rather than a question. It also passes a link that differs
+from its text by colour alone at about 3.8:1, because it checks contrast between link and text
+but not whether a non-colour cue appears on hover or focus. The records state the pass and the
+tests assert it, so an engine change in either direction is visible.
+
+### 45. "Needs review" is a result, not a pass
+
+The paragraph with identical text and background colours is not an axe-core violation: it is
+listed as `incomplete` for `color-contrast`. A pipeline that reads only `violations` reports
+the page as clean. The registry has an `inconclusive` result for exactly this, and the
+per-target test checks the `incomplete` list.
+
+### 46. A non-empty name is not a meaningful name
+
+The icon-font link was planned as "unnamed". In practice, Chromium's accessibility tree and
+Playwright both give it the name U+E000, a Private Use Area character from the CSS generated
+content. axe-core discards such characters and reports `link-name`. A check that only looks for
+a non-empty name passes the link. The first inspection also printed the name as blank, because
+the character is invisible in a terminal. When an accessible name matters, print its code
+points.
+
+### 47. An image's semantics stop at the `img` element
+
+The same `canada-flag.svg` file has `role="img"` and `<title>Canada</title>`. It is a
+conforming control on the start page, where the `img` has `alt="Canada"`, and a defect on the
+confirmation page, where the `img` has no `alt`: nothing inside the SVG document is exposed
+through an `img` element. Whether an asset is accessible depends on the markup that uses it, so
+the registry records the occurrence, not the file.
+
+### 48. Absence is evidence, including `alt=""`
+
+Lesson 4 taught the verifier to accept an empty accessibility snapshot for `aria-hidden`
+targets. The first defect target removed from the tree by `alt=""` failed the same check. The
+verifier now records `presentational: true` for an image with an empty alternative or an
+explicit `none` or `presentation` role, and accepts an empty snapshot only then. Any rule that
+treats a missing node as a capture failure has to know every way a node can be removed on
+purpose.
+
+### 49. Derived registries have an order
+
+Correcting a defect title made `controls:check-sync` report drift, because comparison controls
+are derived from defect records. `npm run build` regenerates both in the right order, but
+running `defects:generate` on its own does not. A `relatedElements` entry is labelled
+`comparison-control` only when it points at a conforming pattern. Entries that pointed at
+other defects were relabelled `context`, so they are not counted as controls.
+
+### 50. Scatter barriers; do not randomize them
+
+The request was for errors added "randomly". A barrier that appears only on some visits cannot
+be located, reproduced or compared between evaluators. The eggs are spread unevenly across five
+pages and use different image formats on different pages, which gives the surprise without
+losing reproducibility.
+
+### 51. Font tricks are small but fragile
+
+The icon font is 880 bytes and the images of text are a few kilobytes, but each depends on
+rendering details. Ligature icons draw nothing if letter-spacing breaks the ligature, because
+the component letters are blank. An image of text drawn in the page's font stack is hard to
+spot at default size and only gives itself away when text is zoomed, restyled or selected. At
+320 CSS pixels it shrinks instead of wrapping onto new lines. Tests for these eggs measure
+rendered width and check that no live-text copy exists. They do not compare pixels, which vary
+by platform.
+
 ## Next steps, in priority order
 
-1. **Independent review.** All 75 declared defects remain unreviewed. A second person
+1. **Independent review.** All 94 declared defects remain unreviewed. A second person
    reproducing five of them is worth more than twenty more fixtures. Record reviewer,
    method, observation and limitation in the record; do not flip expectations to make a
    test pass.
 2. **Assistive-technology evidence.** Run the recorded VoiceOver and NVDA procedures and
    capture actual output. Every procedure is currently `not-run`; that is honest but it
-   means no claim about speech has been verified.
+   means no claim about speech has been verified. The Easter eggs add 19 procedures. The
+   icon-font link, the ligature keyword and the Unicode script letters are where screen
+   reader output is most likely to differ between products.
 3. **Journey depth.** Add a conditional keyboard trap and a correction loop that cannot be
    completed, then test the journey as a process rather than page by page.
 4. **Tables and virtualisation.** Grouped headers with `colspan`/`rowspan`, a grid that
@@ -584,7 +675,7 @@ Delete branches only after confirming the corresponding PR is merged, and verify
     if install time regresses consistently.
 14. **Run the controls through Open Scans.** Match observations to control ids and record
     confirmed false positives only when the evaluator's claim is demonstrably incorrect.
-    Review the six curated controls and the derived ACT examples first.
+    Review the nine curated controls and the derived ACT examples first.
 
 ## What not to do next
 
@@ -602,8 +693,11 @@ Delete branches only after confirming the corresponding PR is merged, and verify
 - Do not treat an `A11Y-OCC-…` or `A11Y-PAT-…` display alias as the authoritative identity;
   confirm the full digest before merging two findings.
 - Do not state a defect count without its scope: 19 exercise answer-key issues is not the
-  same population as 75 declared defects.
+  same population as 94 declared defects, and neither includes the Easter eggs unless the
+  scope says so.
 - Do not suppress every axe violation on a route because one declared target is defective.
+- Do not make an intentional barrier appear at random. Scatter it deterministically.
+- Do not treat a non-empty accessible name as a meaningful one.
 - Do not hand-edit generated Markdown to satisfy a linter; fix the generator or template.
 - Do not convert historical or imported UK wording to Canadian spelling for consistency.
 - Do not treat a warning about a transient external link as permission to delete the

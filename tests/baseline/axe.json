@@ -10,10 +10,12 @@
   "steps-goose-type": [],
   "steps-date-saw-goose": [],
   "steps-check-your-answers": [
-    "heading-order"
+    "heading-order",
+    "image-alt"
   ],
   "steps-end": [
-    "image-alt"
+    "image-alt",
+    "link-name"
   ],
   "steps-worksheet": [],
   "steps-answers": []

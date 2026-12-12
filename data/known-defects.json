@@ -25,13 +25,37 @@
       "path": "data/defect-patterns.json",
       "kind": "pattern",
       "description": "Stable pattern identities used to compute a11y/pattern/v1 and a11y/occurrence/v1 fingerprints.",
-      "sha256": "e99d622000723d0157ab367b70aa8484299635f8a33b50ce5873938edf648f54"
+      "sha256": "5fc6624693f5c766cbf7b70c4ea51e20572afb18f73a29c447051f6bb8367480"
     },
     {
       "path": "data/defects/busy-state-not-cleared.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
       "sha256": "ef87796caf4003d743cb591a779a8fa1675dae4d071e54452c90812102980752"
+    },
+    {
+      "path": "data/defects/check-abbreviation-wrong-expansion.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "940c5eb8d7a1df15c4749af26272a02bc74c0fae6867ab5a25a5beaff1bec2df"
+    },
+    {
+      "path": "data/defects/check-decorative-image-missing-alt.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "bf13ced6012243938887620d4ff8bd0039ec1f86eb42dc53c9a96a8f6a39e97f"
+    },
+    {
+      "path": "data/defects/check-flag-png-empty-alt.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "e98e4d65fa59444c306a99bf3e8125bd77e32f6936316f14ff30451314a63986"
+    },
+    {
+      "path": "data/defects/check-image-of-text-generic-alt.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "62e4ad1709c2142d443f0cc27b55bc05fc9cf5935c1091b508afff993a492505"
     },
     {
       "path": "data/defects/combobox-active-descendant-stale.json",
@@ -58,6 +82,36 @@
       "sha256": "5b804d2d11289b2cdc3417db78bbb3b3133ee083d82ae625479e3eceadbf43fb"
     },
     {
+      "path": "data/defects/end-flag-svg-alt-missing.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "42ddc02da36cacdab359a14b9395d491216c781e4318eba2ee0f63c012736e02"
+    },
+    {
+      "path": "data/defects/end-icon-font-link-unnamed.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "f6524b5508f5fc2ce6abc4ef6f41c3cd24146b9d3fc4c4a06995c8bd857f9ffa"
+    },
+    {
+      "path": "data/defects/end-pointer-cursor-on-static-image.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "c99fdf32b5e1d216a54b4e176e6b608d066c32df526201e2e2993ab612f67dad"
+    },
+    {
+      "path": "data/defects/end-text-same-colour-as-background.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "275bde57c33755b622975955e0aa74616d261bd2caebf2df7fa74ce6bd3092d6"
+    },
+    {
+      "path": "data/defects/end-unicode-styled-text.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "6a59b040b8ef9fd7c02c64933d313b5b9d052d3b10cb718be1274256f2fdda2c"
+    },
+    {
       "path": "data/defects/error-focus-not-moved-to-summary.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
@@ -80,6 +134,48 @@
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
       "sha256": "d7847473b0287daad2bab8e90d1502713b470baf7da5cfcf58cfa3da0e017da2"
+    },
+    {
+      "path": "data/defects/geese-decorative-image-announced.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "10c3ef77232eea419428424b02e17916857f42594653236ceebc98f82676a46e"
+    },
+    {
+      "path": "data/defects/geese-inline-flag-svg-hidden.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "ec1b84e1a64cb226947093918470fee04396e31ecfc8f946a5bb4b718eb50c4a"
+    },
+    {
+      "path": "data/defects/geese-link-without-pointer-cursor.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "b8eed5ed0fffd694c6d6e6e14d8dc21195a9954badbd172e42ad79769c780b77"
+    },
+    {
+      "path": "data/defects/geese-underlined-text-not-a-link.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "0fc9ba988b196945f2cf5bba708da84ee416fefd5654e9874cd029af19ad5e47"
+    },
+    {
+      "path": "data/defects/goose-type-flag-png-descriptive-alt.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "f0900f79ea7e4f1c672d540104b4eefebc7712818b5a8e6465578d5c2eed4dc1"
+    },
+    {
+      "path": "data/defects/goose-type-icon-ligature-read-aloud.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "321da85369d307afdd65d96e6c4a6e51192b4779e22125443919d601e704e81f"
+    },
+    {
+      "path": "data/defects/goose-type-link-colour-only.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "e8e95cbbb721a7ca4166b9e385aed07bbfecf944e5515404abdca5739fa25832"
     },
     {
       "path": "data/defects/grid-row-count-stale.json",
@@ -178,6 +274,24 @@
       "sha256": "48bbc99b3872fb4662cc4d409b8a41b43bdcf2a02aa2dd1ffcd6cdfbeb416aa3"
     },
     {
+      "path": "data/defects/start-abbreviation-not-expanded.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "b9c59acafb68ccc77eecd55e9ef67ebd63dae61008ed4ec0d08fa8127be1d085"
+    },
+    {
+      "path": "data/defects/start-image-of-text-matching-alt.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "5104f0cc73a0f3f0691dbfba7ddf1bca13861dbbf27debb04dcc1e4ee3a2e41e"
+    },
+    {
+      "path": "data/defects/start-link-styled-as-text.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "bbb726cc9e74048a50e15c2a629e3c9892c585cad26cf479a866bdf7b3dc38ef"
+    },
+    {
       "path": "data/defects/status-message-not-announced.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
@@ -245,9 +359,9 @@
     }
   ],
   "counts": {
-    "defects": 75,
+    "defects": 94,
     "byService": {
-      "goose": 21,
+      "goose": 40,
       "hedgehog": 1,
       "kestrel": 9,
       "lab": 41,
@@ -255,21 +369,22 @@
       "wombat": 1
     },
     "byCategory": {
-      "accessible-name": 15,
+      "accessible-name": 16,
       "aria-state": 2,
       "aria-validity": 4,
-      "colour": 2,
+      "colour": 3,
       "content": 4,
       "dynamic-content": 3,
       "focus-management": 2,
       "focus-order": 1,
       "focus-visible": 2,
       "forms": 6,
-      "image-alternative": 4,
+      "image-alternative": 10,
       "images": 2,
+      "images-of-text": 2,
       "journey": 3,
       "keyboard": 4,
-      "language": 1,
+      "language": 3,
       "motion": 1,
       "navigation": 1,
       "page-title": 3,
@@ -277,40 +392,43 @@
       "responsive": 1,
       "structure": 3,
       "tables": 3,
-      "typography": 1
+      "typography": 3,
+      "visual-affordance": 5
     },
     "byClassification": {
       "act-rule-failure": 20,
-      "best-practice": 11,
-      "candidate-wcag-failure": 27,
+      "best-practice": 13,
+      "candidate-wcag-failure": 38,
       "exploratory": 1,
-      "usability-concern": 5,
+      "usability-concern": 11,
       "wcag-failure": 11
     },
     "byReviewLifecycle": {
-      "reproduced-automatically": 75
+      "reproduced-automatically": 94
     },
     "wcagCriteria": {
-      "1.1.1": 3,
+      "1.1.1": 10,
       "1.3.1": 7,
-      "1.4.1": 1,
+      "1.4.1": 3,
       "1.4.10": 1,
-      "1.4.3": 3,
+      "1.4.3": 4,
       "1.4.4": 1,
+      "1.4.5": 2,
       "1.4.8": 1,
       "2.1.1": 3,
       "2.2.2": 2,
       "2.3.3": 1,
       "2.4.2": 3,
       "2.4.3": 3,
-      "2.4.4": 3,
+      "2.4.4": 4,
       "2.4.7": 2,
-      "2.5.3": 2,
+      "2.5.3": 3,
       "3.1.2": 1,
+      "3.1.4": 2,
       "3.2.5": 1,
       "3.3.1": 2,
       "3.3.2": 3,
-      "4.1.2": 6,
+      "4.1.2": 7,
       "4.1.3": 4
     },
     "actRules": {
@@ -322,6 +440,481 @@
     }
   },
   "defects": [
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "check-abbreviation-wrong-expansion",
+      "title": "\"CDN\" is expanded as \"Content Delivery Network\" in a goose census",
+      "description": "The census sentence marks CDN with an abbr element, but its title says \"Content Delivery Network\". In context CDN means Canadian. The expansion is also only available as a mouse hover tooltip.",
+      "component": "Check your answers declaration",
+      "category": "language",
+      "classification": "best-practice",
+      "url": "steps/check-your-answers/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#goose-census abbr"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "context",
+          "note": "The start page uses CDN with no expansion (start-abbreviation-not-expanded)."
+        }
+      ],
+      "expectedBehaviour": "An abbreviation's expansion matches its meaning in context and is available to every user.",
+      "actualBehaviour": "The abbr title gives an unrelated expansion, shown only on mouse hover.",
+      "userImpact": "Readers who check the expansion are misled. Keyboard and touch users cannot open the tooltip. Some screen readers announce the title and some do not.",
+      "affectedCapabilities": [
+        "cognitive",
+        "keyboard-only",
+        "screen-reader"
+      ],
+      "wcag": [
+        {
+          "criterion": "3.1.4",
+          "status": "candidate",
+          "note": "Level AAA. A mechanism exists but identifies the wrong expanded form. No independent conformance review is recorded."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "dom-inspection",
+          "ai-text-evaluation"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the abbreviation.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "Markup checks see a well-formed abbr element. Whether the expansion is right needs a reading of the sentence."
+      },
+      "manualTests": [
+        "Hover over CDN and read the expansion. Decide whether it fits the sentence. Then try to reach the expansion with the keyboard."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "Windows",
+          "browser": "Firefox",
+          "assistiveTechnology": "NVDA",
+          "procedure": "Read the census sentence and record whether the abbreviation title is announced.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The abbr element contains \"CDN\".",
+          "Its title is \"Content Delivery Network\"."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps CDN expanded as Content Delivery Network"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 3.1.4: Abbreviations",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/abbreviations"
+        },
+        {
+          "title": "HTML Living Standard: the abbr element",
+          "url": "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-abbr-element"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves the wrong expansion. It does not decide the WCAG outcome."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/check-abbreviation-wrong-expansion.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "61c7532ec278c88b7c9b3ea5ad50221f8ec7c99a395cda6d705ff01d6ad2a1b0",
+        "displayId": "A11Y-OCC-61C7532EC278",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "67512f2b614cb1d773b1b32fb09e7a9ca9dee41187c4741523f62d18ca56a30c",
+          "displayId": "A11Y-PAT-67512F2B614C",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "abbreviation-expansion-wrong"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#goose-census abbr"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/check-your-answers/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId"
+      ],
+      "id": "check-decorative-image-missing-alt",
+      "title": "Decorative footprints have no alt attribute",
+      "description": "The same decorative goose footprints appear below the summary list with no alt attribute at all, so assistive technology cannot tell that the image may be ignored.",
+      "component": "Check your answers divider",
+      "category": "image-alternative",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/check-your-answers/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#check-footprints"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "comparison-control",
+          "note": "The start page uses the same image with alt=\"\" (control start-decorative-footprints-empty-alt)."
+        }
+      ],
+      "expectedBehaviour": "Every img element has an alt attribute. A decorative image has alt=\"\".",
+      "actualBehaviour": "The img element has no alt attribute.",
+      "userImpact": "Some screen readers announce the image file name or \"image\", which is noise.",
+      "affectedCapabilities": [
+        "screen-reader",
+        "braille"
+      ],
+      "wcag": [
+        {
+          "criterion": "1.1.1",
+          "status": "candidate",
+          "note": "Matches failure technique F65. No independent conformance review is recorded."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "static-markup-analysis",
+          "dom-inspection"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": "image-alt",
+            "result": "detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. image-alt reported #check-footprints.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "A missing alt attribute is reliably detectable. ACT rule 23a2a8 applies; this occurrence is part of the exercise and is not an ACT fixture case."
+      },
+      "manualTests": [
+        "Inspect every image on the page and check that each has an alt attribute."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "macOS",
+          "browser": "Safari",
+          "assistiveTechnology": "VoiceOver",
+          "procedure": "Read past the summary list and record how the footprints image is announced.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The footprints image has no alt attribute."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the decorative footprints without an alt attribute"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+        },
+        {
+          "title": "WCAG 2.2 Technique F65: Failure due to omitting the alt attribute",
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F65"
+        },
+        {
+          "title": "W3C WAI Images Tutorial: Decorative images",
+          "url": "https://www.w3.org/WAI/tutorials/images/decorative/"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves the missing alt attribute, and the axe observation is asserted per target."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/check-decorative-image-missing-alt.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "b2b8d00f9d31c04c47ab95511552c581c3545a2a9e5f62b603aa207901072792",
+        "displayId": "A11Y-OCC-B2B8D00F9D31",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "fd0ca21e18b1ebb9ce3f2b64b17d676866c208abbdf175369366700562df6297",
+          "displayId": "A11Y-PAT-FD0CA21E18B1",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "image-alt-missing"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#check-footprints"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/check-your-answers/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "check-flag-png-empty-alt",
+      "title": "A PNG flag stands in for \"Canada\" but has an empty alternative",
+      "description": "The sentence \"Sightings of [flag] geese are shared with wildlife groups\" uses a PNG Canada flag in place of the word \"Canada\". The image has alt=\"\", so assistive technology treats it as decorative and the word disappears.",
+      "component": "Check your answers declaration",
+      "category": "image-alternative",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/check-your-answers/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#sighting-sharing img"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "comparison-control",
+          "note": "The start page uses the SVG flag with alt=\"Canada\" (control start-flag-image-named)."
+        }
+      ],
+      "expectedBehaviour": "An image that replaces a word has an alternative that supplies the word.",
+      "actualBehaviour": "The image has an empty alternative and is removed from the accessibility tree.",
+      "userImpact": "Screen reader and braille users hear \"Sightings of geese are shared with wildlife groups\" and do not learn which geese.",
+      "affectedCapabilities": [
+        "screen-reader",
+        "braille"
+      ],
+      "wcag": [
+        {
+          "criterion": "1.1.1",
+          "status": "candidate",
+          "note": "The image conveys information but is marked as decorative. No independent conformance review is recorded."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "dom-inspection",
+          "ai-image-evaluation",
+          "screen-reader-evaluation"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. An empty alt attribute is a valid way to mark a decorative image, so no rule reported it.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "alt=\"\" passes every presence check. Only a person comparing the sentence and the image can tell that the image carries a word."
+      },
+      "manualTests": [
+        "Read the sentence with images replaced by their alternatives and check whether it still makes sense."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "Windows",
+          "browser": "Firefox",
+          "assistiveTechnology": "NVDA",
+          "procedure": "Read the declaration paragraph and record whether \"Canada\" is announced.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The flag is a PNG img with alt=\"\" inside the sentence.",
+          "The paragraph text does not contain \"Canada\"."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the PNG flag with an empty alternative inside a sentence"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+        },
+        {
+          "title": "W3C WAI Images Tutorial: Functional images",
+          "url": "https://www.w3.org/WAI/tutorials/images/functional/"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves the empty alternative on an informative image. It does not record what a screen reader says."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/check-flag-png-empty-alt.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "42f3b54d86881b60f90618a4509afdaa9798e329549a4234b7742272d83fbb1a",
+        "displayId": "A11Y-OCC-42F3B54D8688",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "716252733cf0b97178626f515024cde28ab46bae4866c9a071ccf67806a36daf",
+          "displayId": "A11Y-PAT-716252733CF0",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "informative-image-empty-alt"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#sighting-sharing img"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/check-your-answers/"
+        },
+        "test_profile": null
+      }
+    },
     {
       "id": "check-heading-order",
       "aliases": [
@@ -575,6 +1168,178 @@
       }
     },
     {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "check-image-of-text-generic-alt",
+      "title": "A sentence before the Continue button is an SVG image with a generic alternative",
+      "description": "\"You cannot change your answers after you send them.\" is an SVG image that uses the page's own font stack, so it is indistinguishable from the body text and stays sharp when zoomed. Its alternative is \"Important information\", which does not say what the information is.",
+      "component": "Check your answers declaration",
+      "category": "images-of-text",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/check-your-answers/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#send-note"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "context",
+          "note": "The start page has a PNG image of text with a matching alternative (start-image-of-text-matching-alt). No conforming comparison exists: the conforming version is ordinary text."
+        }
+      ],
+      "expectedBehaviour": "The sentence is real text. If an image were essential, its alternative would contain the same words.",
+      "actualBehaviour": "The sentence is an image of text with a generic alternative.",
+      "userImpact": "Screen reader and braille users are told there is important information but not what it is. People who restyle or re-space text cannot change the sentence, and it does not reflow.",
+      "affectedCapabilities": [
+        "screen-reader",
+        "braille",
+        "low-vision",
+        "increased-text-spacing"
+      ],
+      "wcag": [
+        {
+          "criterion": "1.1.1",
+          "status": "candidate",
+          "note": "The alternative does not present the equivalent information. No independent conformance review is recorded."
+        },
+        {
+          "criterion": "1.4.5",
+          "status": "candidate",
+          "note": "The text is not essential as an image. Vector rendering keeps it sharp but does not make it customisable."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "ai-image-evaluation",
+          "assisted-visual-review",
+          "dom-inspection"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. image-alt passed because the image has a non-empty alternative.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "Because the SVG uses the page font stack and scales cleanly, zooming does not reveal it. Selecting the text or applying text spacing does."
+      },
+      "manualTests": [
+        "Try to select the sentence.",
+        "Apply a text-spacing bookmarklet and compare the sentence with the paragraph above it.",
+        "Compare the image alternative with the visible words."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "macOS",
+          "browser": "Safari",
+          "assistiveTechnology": "VoiceOver",
+          "procedure": "Read the declaration and record how the sentence before the Continue button is announced.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The sentence is an img element pointing at an SVG.",
+          "Its alternative is \"Important information\".",
+          "No live text on the page contains the sentence."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the SVG sentence with a generic alternative"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+        },
+        {
+          "title": "WCAG 2.2 Understanding 1.4.5: Images of Text",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/images-of-text"
+        },
+        {
+          "title": "W3C WAI Images Tutorial: Images of text",
+          "url": "https://www.w3.org/WAI/tutorials/images/textual/"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves the SVG image of text and its generic alternative. It does not decide the WCAG outcome."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/check-image-of-text-generic-alt.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "5503dd48817a8cf6476ad903c7093f9239393136aa3d9b0d1ac9cc79fe12d98e",
+        "displayId": "A11Y-OCC-5503DD48817A",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "8652d2bb930379a5a228b9e2a8dd6c1b8f379a4e353fdd47129076a01f809989",
+          "displayId": "A11Y-PAT-8652D2BB9303",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "image-of-text-alt-generic"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#send-note"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/check-your-answers/"
+        },
+        "test_profile": null
+      }
+    },
+    {
       "id": "end-animation-control",
       "aliases": [
         "answer-key:18"
@@ -704,6 +1469,163 @@
       }
     },
     {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId"
+      ],
+      "id": "end-flag-svg-alt-missing",
+      "title": "An SVG flag in an img has no alt, despite the title inside the file",
+      "description": "\"Thank you for helping us count [flag] geese\" uses canada-flag.svg in an img element with no alt attribute. The SVG file itself is well formed: it has role=\"img\" and a title of \"Canada\". But an img element does not expose the contents of the file, so the image has no accessible name and the word is lost.",
+      "component": "Confirmation thank-you message",
+      "category": "image-alternative",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/end/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#thank-you-count img"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "comparison-control",
+          "note": "The start page uses the same SVG file with alt=\"Canada\" (control start-flag-image-named)."
+        }
+      ],
+      "expectedBehaviour": "The img element has an alt attribute that supplies the word the flag replaces.",
+      "actualBehaviour": "The img element has no alt attribute. The title inside the SVG file is not used.",
+      "userImpact": "Screen reader users may hear \"image\", a file name or nothing, and do not learn which geese they helped to count.",
+      "affectedCapabilities": [
+        "screen-reader",
+        "braille"
+      ],
+      "wcag": [
+        {
+          "criterion": "1.1.1",
+          "status": "candidate",
+          "note": "Matches failure technique F65. No independent conformance review is recorded."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "static-markup-analysis",
+          "dom-inspection",
+          "accessibility-tree-inspection"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": "image-alt",
+            "result": "detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. image-alt reported #thank-you-count img (as .app-inline-flag). The page also has the original GIF without alt, so the page-level baseline cannot show this occurrence on its own; the test asserts it per target.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "Chromium exposes the image with an empty name. ACT rule 23a2a8 applies; this occurrence is part of the exercise and is not an ACT fixture case."
+      },
+      "manualTests": [
+        "Open the SVG file and note its title. Then inspect the accessible name of the img element on the page."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "macOS",
+          "browser": "Safari",
+          "assistiveTechnology": "VoiceOver",
+          "procedure": "Read the thank-you message and record how the flag is announced.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The img element has no alt attribute.",
+          "The referenced SVG file contains role=\"img\" and a title of \"Canada\"."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the SVG flag image without alt despite its internal title"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+        },
+        {
+          "title": "WCAG 2.2 Technique F65: Failure due to omitting the alt attribute",
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F65"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves the missing alt attribute and the internal title, and the axe observation is asserted per target."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/end-flag-svg-alt-missing.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "5f3872e47e8eeafa5fe07b40d808e604c525ba3f9449e907686d7378f7c8f2ea",
+        "displayId": "A11Y-OCC-5F3872E47E8E",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "d4daa49317165742fab0f0a8fed354b68e0940434b73cf3a68d644cf0f0611a3",
+          "displayId": "A11Y-PAT-D4DAA4931716",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "image-alt-missing"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#thank-you-count img"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/end/"
+        },
+        "test_profile": null
+      }
+    },
+    {
       "id": "end-gif-alt",
       "aliases": [
         "answer-key:17"
@@ -813,6 +1735,164 @@
               "type": "css",
               "normalization_profile": "a11y/css-locator/v1",
               "value": "img[src*=\"goose-celebration.gif\"]"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/end/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId"
+      ],
+      "id": "end-icon-font-link-unnamed",
+      "title": "An icon-font link has no meaningful accessible name",
+      "description": "After the club name, a goose icon links to an encyclopaedia article. The link contains only an empty i element, and the icon is drawn by ::before content from a self-hosted icon font, as Font Awesome does. Nothing in the markup names the link.",
+      "component": "Confirmation fan club badge",
+      "category": "accessible-name",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/end/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#fan-club a"
+        }
+      ],
+      "relatedElements": [],
+      "expectedBehaviour": "An icon-only link has an accessible name that describes its destination, and the decorative glyph is hidden.",
+      "actualBehaviour": "The link has no text, no aria-label and no title. Its only content is a Private Use Area character (U+E000) in generated content, which Chromium exposes as the link's name.",
+      "userImpact": "Screen reader users get no word that describes the destination. Depending on the screen reader, they may hear only \"link\" or an unpronounceable symbol. Voice-control users have no word to say to activate it.",
+      "affectedCapabilities": [
+        "screen-reader",
+        "voice-control",
+        "braille"
+      ],
+      "wcag": [
+        {
+          "criterion": "2.4.4",
+          "status": "candidate",
+          "note": "The link has no purpose that can be determined from its text or context. No independent conformance review is recorded."
+        },
+        {
+          "criterion": "4.1.2",
+          "status": "candidate",
+          "note": "The link has no meaningful accessible name. No independent conformance review is recorded."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "accessibility-tree-inspection",
+          "dom-inspection"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": "link-name",
+            "result": "detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. link-name reported .app-icon-link.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "Chromium's accessibility tree exposes the Private Use Area character U+E000 as the link's name, so a check that only looks for a non-empty name passes it. Playwright's accessible name calculation also returns the character. axe-core discards Private Use Area characters and reports link-name."
+      },
+      "manualTests": [
+        "Tab to the goose icon and inspect its accessible name."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "macOS",
+          "browser": "Safari",
+          "assistiveTechnology": "VoiceOver",
+          "procedure": "Tab to the goose icon link and record the announcement.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The link contains only an empty i element.",
+          "The i element has ::before content from the icon font.",
+          "The link's accessible name contains nothing but Private Use Area characters."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the icon-font link without a meaningful accessible name"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 2.4.4: Link Purpose (In Context)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context"
+        },
+        {
+          "title": "WCAG 2.2 Understanding 4.1.2: Name, Role, Value",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves the unnamed icon link, and the axe observation is asserted per target."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/end-icon-font-link-unnamed.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "3c669b994a3b4c2c26194a1ff38efeb199ac391889674556f7dd4acc5ec78d67",
+        "displayId": "A11Y-OCC-3C669B994A3B",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "1ae1082b780d5899adc89e5ec161731d483b22862bd5b0269c547a4c0b22fc84",
+          "displayId": "A11Y-PAT-1AE1082B780D",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "icon-font-link-unnamed"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#fan-club a"
             },
             "state_key": null
           }
@@ -949,6 +2029,443 @@
       }
     },
     {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "end-pointer-cursor-on-static-image",
+      "title": "A sticker shows a pointer and a hover effect but does nothing",
+      "description": "Next to the fan club badge, a Canada goose sticker shows the hand pointer and tilts when the mouse is over it. It is a plain image: clicking it does nothing and it cannot be focused.",
+      "component": "Confirmation fan club badge",
+      "category": "visual-affordance",
+      "classification": "usability-concern",
+      "url": "steps/end/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#fan-club img"
+        }
+      ],
+      "relatedElements": [],
+      "expectedBehaviour": "The pointer cursor and hover feedback are used only on elements that can be activated.",
+      "actualBehaviour": "The image has cursor: pointer and a hover transform but no link, button or handler.",
+      "userImpact": "Mouse users expect something to happen and are confused when it does not. Keyboard users never meet it, so the two groups get different impressions of the page.",
+      "affectedCapabilities": [
+        "cognitive",
+        "screen-magnification"
+      ],
+      "wcag": [],
+      "detection": {
+        "expectedMethods": [
+          "computed-style-analysis",
+          "automated-pointer-interaction"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the image. It has a correct alternative.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "A tool could flag pointer cursors on non-interactive elements; whether it misleads is a judgement."
+      },
+      "manualTests": [
+        "Hover over the sticker and then click it. Note the pointer shape and what happens."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "Windows",
+          "browser": "Edge",
+          "assistiveTechnology": "Windows Magnifier",
+          "procedure": "Magnify the badge, hover over the sticker and record the pointer shape and any response to a click.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The sticker image computes cursor: pointer.",
+          "Its transform changes on hover.",
+          "It is not inside a link or button and has no tabindex."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the pointer cursor and hover effect on the static sticker"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "CSS Basic User Interface Module Level 4: cursor",
+          "url": "https://www.w3.org/TR/css-ui-4/#cursor"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves the pointer cursor and hover effect. No WCAG mapping is claimed."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/end-pointer-cursor-on-static-image.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "659ef3f870778bc1b8074f8e066e56488fc2f6d88dfe3b33d314c7cb20984bb5",
+        "displayId": "A11Y-OCC-659EF3F87077",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "1a57f0bd1af045bea102d2f02c3c64337e5136ebb043382a32e55c85470b9c23",
+          "displayId": "A11Y-PAT-1A57F0BD1AF0",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "static-element-pointer-cursor"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#fan-club img"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/end/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "end-text-same-colour-as-background",
+      "title": "The last paragraph is the same colour as its background",
+      "description": "At the bottom of the confirmation page, a paragraph has text and background colours that are both #f3f2f1. It looks like an empty grey box. Selecting the text, or using forced colours, reveals a message that a screen reader reads normally.",
+      "component": "Confirmation page footer",
+      "category": "colour",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/end/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#goose-whisper"
+        }
+      ],
+      "relatedElements": [],
+      "expectedBehaviour": "Text meant to be read has at least 4.5:1 contrast with its background.",
+      "actualBehaviour": "The contrast ratio is 1:1.",
+      "userImpact": "Sighted users cannot read content that screen reader users hear, so people using the same page get different information.",
+      "affectedCapabilities": [
+        "low-vision",
+        "cognitive"
+      ],
+      "wcag": [
+        {
+          "criterion": "1.4.3",
+          "status": "candidate",
+          "note": "The 1.4.3 exception for text that is not visible to anyone is meant for incidental text. This text carries a message and is exposed to assistive technology, so the exception is arguable. No independent conformance review is recorded."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "computed-style-analysis",
+          "assisted-visual-review"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": "color-contrast",
+            "result": "inconclusive",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. color-contrast listed #goose-whisper as needing review, not as a violation, because the foreground and background colours are identical.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "Accessibility Insights FastPass reports failures, not items that need review, so this paragraph is likely to be missed there."
+      },
+      "manualTests": [
+        "Select all the text on the page and look for text that appears.",
+        "Turn on forced colours or a high-contrast theme and look at the bottom of the page."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "Windows",
+          "browser": "Firefox",
+          "assistiveTechnology": "NVDA",
+          "procedure": "Read to the end of the confirmation page and record whether the last paragraph is announced.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The paragraph's computed colour equals its computed background colour.",
+          "It is the last paragraph in the main content."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the last paragraph the same colour as its background"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.4.3: Contrast (Minimum)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves the 1:1 contrast. It does not decide whether the 1.4.3 exception applies."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/end-text-same-colour-as-background.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "6147271cd8b55e78f2a9c3c04e7fe049119e5b31552300d733402501011bcd37",
+        "displayId": "A11Y-OCC-6147271CD8B5",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "c166c6506a13b81102160a81fc82613a8072a3ea56c5b3b6046ba44548bd277e",
+          "displayId": "A11Y-PAT-C166C6506A13",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "text-same-colour-as-background"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#goose-whisper"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/end/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "end-unicode-styled-text",
+      "title": "The fan club name is written in Unicode mathematical script letters",
+      "description": "The badge says \"You are now a member of the Canada Goose Fan Club\", but the club name is made of Unicode mathematical bold script characters, as produced by \"fancy font\" generators. It looks like a script typeface, but it is not ordinary text.",
+      "component": "Confirmation fan club badge",
+      "category": "typography",
+      "classification": "usability-concern",
+      "url": "steps/end/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#fan-club .app-club__name"
+        }
+      ],
+      "relatedElements": [],
+      "expectedBehaviour": "Text uses ordinary letters, and a decorative typeface is applied with CSS.",
+      "actualBehaviour": "Each letter is a mathematical alphanumeric symbol, such as U+1D4D2 for the capital C.",
+      "userImpact": "Screen readers may announce each letter as a mathematical symbol, spell it out or skip it. Braille displays, search, translation and copy-and-paste give the wrong result.",
+      "affectedCapabilities": [
+        "screen-reader",
+        "braille",
+        "cognitive"
+      ],
+      "wcag": [],
+      "detection": {
+        "expectedMethods": [
+          "static-markup-analysis",
+          "ai-text-evaluation",
+          "screen-reader-evaluation"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the characters.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "Detecting the characters is simple; no WCAG criterion clearly covers the pattern, so it is recorded as a usability concern."
+      },
+      "manualTests": [
+        "Copy the club name into a plain text editor and inspect the characters.",
+        "Search the page for \"Canada\" and check whether the club name is found."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "macOS",
+          "browser": "Safari",
+          "assistiveTechnology": "VoiceOver",
+          "procedure": "Read the badge and record how the club name is announced.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "Every letter in the club name is in the Mathematical Alphanumeric Symbols block.",
+          "The club name does not contain the ASCII word \"Canada\"."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the club name in Unicode mathematical script letters"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "Unicode chart: Mathematical Alphanumeric Symbols (U+1D400 to U+1D7FF)",
+          "url": "https://www.unicode.org/charts/PDF/U1D400.pdf"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves the code points. No WCAG mapping is claimed."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/end-unicode-styled-text.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "a583af89e93b5dc3cffafa55b90dfbe0bd24b4de019ba03c985c0fe70b068133",
+        "displayId": "A11Y-OCC-A583AF89E93B",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "fd2c7cf9572b7f87c270a198c160225178f8b5275bafb03100ae88892037645a",
+          "displayId": "A11Y-PAT-FD2C7CF9572B",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "unicode-styled-text"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#fan-club .app-club__name"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/end/"
+        },
+        "test_profile": null
+      }
+    },
+    {
       "id": "end-uppercase-heading",
       "aliases": [
         "answer-key:15"
@@ -1066,6 +2583,172 @@
       }
     },
     {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "geese-decorative-image-announced",
+      "title": "Decorative footprints have a non-empty alternative",
+      "description": "A row of goose footprints decorates the page. Its alternative, \"Decorative goose footprints divider image\", tells a screen reader user that something unimportant is there instead of letting them skip it.",
+      "component": "Do you like geese? divider",
+      "category": "image-alternative",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/geese-liked/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#liked-footprints"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "comparison-control",
+          "note": "The start page uses the same image with alt=\"\" (control start-decorative-footprints-empty-alt)."
+        },
+        {
+          "purpose": "context",
+          "note": "The check your answers page uses the same image with no alt attribute (check-decorative-image-missing-alt)."
+        }
+      ],
+      "expectedBehaviour": "A purely decorative image is implemented so that assistive technology can ignore it, for example with alt=\"\".",
+      "actualBehaviour": "The image is exposed with the name \"Decorative goose footprints divider image\".",
+      "userImpact": "Screen reader users hear noise, and may wonder whether the image matters.",
+      "affectedCapabilities": [
+        "screen-reader",
+        "braille"
+      ],
+      "wcag": [
+        {
+          "criterion": "1.1.1",
+          "status": "candidate",
+          "note": "Matches the pattern described by failure technique F39. No independent conformance review is recorded."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "dom-inspection",
+          "ai-image-evaluation",
+          "assisted-visual-review"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. image-alt passed because the image has a non-empty alternative.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "The alternative is present, so presence checks pass. Deciding that the image is decorative needs a person."
+      },
+      "manualTests": [
+        "Decide whether the footprints add information. If not, check that assistive technology can ignore them."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "macOS",
+          "browser": "Safari",
+          "assistiveTechnology": "VoiceOver",
+          "procedure": "Read the page in order and note whether the footprints are announced.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The footprints image has a non-empty alt attribute.",
+          "The same image file is used with alt=\"\" on the start page."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps a non-empty alternative on the decorative footprints"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+        },
+        {
+          "title": "WCAG 2.2 Technique F39: Failure due to providing a non-null text alternative for images that should be ignored",
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F39"
+        },
+        {
+          "title": "W3C WAI Images Tutorial: Decorative images",
+          "url": "https://www.w3.org/WAI/tutorials/images/decorative/"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves the non-empty alternative on a decorative image. It does not decide the WCAG outcome."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/geese-decorative-image-announced.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "c6b7a3938fde478622663638e6417ce63cb639665ca1e1c249c3676895502248",
+        "displayId": "A11Y-OCC-C6B7A3938FDE",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "1477b60f195e9d85dc8e6cc30916fe5a3610ccc44030cda9967217662ac94d73",
+          "displayId": "A11Y-PAT-1477B60F195E",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "decorative-image-alt-not-empty"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#liked-footprints"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/geese-liked/"
+        },
+        "test_profile": null
+      }
+    },
+    {
       "id": "geese-empty-title",
       "aliases": [
         "answer-key:6"
@@ -1177,6 +2860,306 @@
               "type": "human-description",
               "normalization_profile": "a11y/exact-resource/v1",
               "value": "document title"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/geese-liked/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "geese-inline-flag-svg-hidden",
+      "title": "An inline flag stands in for \"Canada\" but is hidden from assistive technology",
+      "description": "In the \"Did you know?\" fact, an inline SVG Canada flag replaces the word \"Canada\". The SVG has aria-hidden=\"true\", as icon systems often add to every icon, so the sentence is read as \"geese often fly in a V formation\".",
+      "component": "Do you like geese? fact",
+      "category": "image-alternative",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/geese-liked/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#goose-fact svg"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "comparison-control",
+          "note": "The goose type page uses the same inline SVG with role=\"img\" and the name \"Canada\" (control goose-type-inline-flag-svg-named)."
+        }
+      ],
+      "expectedBehaviour": "An image that replaces a word has a text alternative that supplies the word.",
+      "actualBehaviour": "The SVG is removed from the accessibility tree, so the word it represents disappears.",
+      "userImpact": "Screen reader and braille users hear a sentence that is missing its subject and do not learn which geese the fact is about.",
+      "affectedCapabilities": [
+        "screen-reader",
+        "braille"
+      ],
+      "wcag": [
+        {
+          "criterion": "1.1.1",
+          "status": "candidate",
+          "note": "The image conveys information and has no text alternative. No independent conformance review is recorded."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "accessibility-tree-inspection",
+          "assisted-visual-review",
+          "screen-reader-evaluation"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the SVG. Hidden content is outside the scope of the image rules.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "aria-hidden is a valid way to hide a decorative icon. Only a person comparing the visible sentence with the accessible text can see that a word is missing."
+      },
+      "manualTests": [
+        "Compare the visible fact with the text in the accessibility tree, or with what a screen reader reads."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "macOS",
+          "browser": "Safari",
+          "assistiveTechnology": "VoiceOver",
+          "procedure": "Read the fact paragraph and note whether \"Canada\" is announced.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The SVG has aria-hidden=\"true\".",
+          "The paragraph has no text alternative for the flag."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the inline flag hidden from the accessibility tree"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+        },
+        {
+          "title": "W3C WAI Images Tutorial: Functional images",
+          "url": "https://www.w3.org/WAI/tutorials/images/functional/"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves the hidden SVG inside the sentence. It does not record what a screen reader says."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/geese-inline-flag-svg-hidden.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "b270f2e5c8f54e36ded768284d79e328d3698a4d018ea98bbee2386c4a9a8411",
+        "displayId": "A11Y-OCC-B270F2E5C8F5",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "393ea9fb96c7d1be3c5c7fe6d6cf3519e95a024e49dcb16468bd29a1e27e2b24",
+          "displayId": "A11Y-PAT-393EA9FB96C7",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "informative-image-hidden"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#goose-fact svg"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/geese-liked/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "geese-link-without-pointer-cursor",
+      "title": "A link shows the arrow cursor instead of the pointer",
+      "description": "\"Read about V formations\" is styled as a link, but hovering over it shows the default arrow cursor. Every other link on the site shows the hand pointer.",
+      "component": "Do you like geese? fact",
+      "category": "visual-affordance",
+      "classification": "usability-concern",
+      "url": "steps/geese-liked/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#goose-fact a"
+        }
+      ],
+      "relatedElements": [],
+      "expectedBehaviour": "Links give the same pointer feedback as other links on the site.",
+      "actualBehaviour": "The link has cursor: default on hover.",
+      "userImpact": "Mouse users who look for the hand pointer to confirm a link, including people using screen magnification who see only part of the page, may conclude it is not a link.",
+      "affectedCapabilities": [
+        "screen-magnification",
+        "cognitive"
+      ],
+      "wcag": [],
+      "detection": {
+        "expectedMethods": [
+          "computed-style-analysis",
+          "automated-pointer-interaction"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the link. The pointer cursor is not part of any axe-core rule.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "The cursor is easy to measure but is not a WCAG requirement. It is a consistency and affordance concern."
+      },
+      "manualTests": [
+        "Hover over each link on the page and note the pointer shape."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "Windows",
+          "browser": "Edge",
+          "assistiveTechnology": "Windows Magnifier",
+          "procedure": "Magnify the fact paragraph and move the mouse over the link. Record whether the pointer changes.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The link computes cursor: default on hover.",
+          "Other links on the page compute cursor: pointer."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the default arrow cursor on the V formation link"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "CSS Basic User Interface Module Level 4: cursor",
+          "url": "https://www.w3.org/TR/css-ui-4/#cursor"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves the inconsistent cursor. No WCAG mapping is claimed."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/geese-link-without-pointer-cursor.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "92af770115984bbff5589b8dadc08c34fc8d480a38525dcc80928c25c9382abf",
+        "displayId": "A11Y-OCC-92AF77011598",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "fb9182c0a20cd8b0fd2f07c1fe050d237ddcd3c02bfe0c530f6d297c3b7aecb7",
+          "displayId": "A11Y-PAT-FB9182C0A20C",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "link-cursor-inconsistent"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#goose-fact a"
             },
             "state_key": null
           }
@@ -1580,6 +3563,145 @@
       }
     },
     {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "geese-underlined-text-not-a-link",
+      "title": "\"Why do we ask this?\" looks like a link but is plain text",
+      "description": "Below the radio buttons, \"Why do we ask this?\" is blue and underlined like every link on the site, but it is a span. Clicking it, tabbing to it or saying it does nothing.",
+      "component": "Do you like geese? question",
+      "category": "visual-affordance",
+      "classification": "usability-concern",
+      "url": "steps/geese-liked/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#why-we-ask"
+        }
+      ],
+      "relatedElements": [],
+      "expectedBehaviour": "Text is only styled as a link when it is a link. Help that is offered is available.",
+      "actualBehaviour": "The text uses the link colour and an underline but has no link role, no destination and no keyboard focus.",
+      "userImpact": "Users try to open the help and nothing happens. Keyboard and screen reader users never meet it as a control, so sighted and non-sighted users get different impressions of what help exists.",
+      "affectedCapabilities": [
+        "cognitive",
+        "voice-control",
+        "keyboard-only"
+      ],
+      "wcag": [],
+      "detection": {
+        "expectedMethods": [
+          "computed-style-analysis",
+          "assisted-visual-review",
+          "automated-pointer-interaction"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the text.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "A tool could flag non-link text that copies link styling, but whether a person reads it as a link is a judgement."
+      },
+      "manualTests": [
+        "Click \"Why do we ask this?\" and note what happens. Then try to reach it with the Tab key."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "macOS",
+          "browser": "Safari",
+          "assistiveTechnology": "Voice Control",
+          "procedure": "Say \"Click Why do we ask this\" and record the response.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The text is a span with no role, href or tabindex.",
+          "Its computed colour equals the link colour and it is underlined."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps underlined link-coloured text that is not a link"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves the link styling on non-interactive text. No WCAG mapping is claimed."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/geese-underlined-text-not-a-link.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "3389692030e349b9e7055369db1de7529f352ec5fbc0e59569e1045cf24085bf",
+        "displayId": "A11Y-OCC-3389692030E3",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "9c2399b6a7a87df4c28dca73071700eae0349fe3091706c7aa056990ba8fcb94",
+          "displayId": "A11Y-PAT-9C2399B6A7A8",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "non-link-styled-as-link"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#why-we-ask"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/geese-liked/"
+        },
+        "test_profile": null
+      }
+    },
+    {
       "id": "goose-type-boop-title",
       "aliases": [
         "answer-key:10"
@@ -1705,6 +3827,166 @@
       }
     },
     {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "goose-type-flag-png-descriptive-alt",
+      "title": "A PNG flag describes itself instead of saying \"Canada\"",
+      "description": "In the identification tip, a PNG Canada flag replaces the word \"Canada\". Its alternative describes the picture: \"Red and white flag with a red maple leaf in the centre\". Read in place, the sentence becomes \"Compare your goose with a red and white flag with a red maple leaf in the centre goose\".",
+      "component": "Goose type identification tips",
+      "category": "image-alternative",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/goose-type/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#compare-goose img"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "comparison-control",
+          "css": "#most-reported svg",
+          "note": "The sentence above uses an inline SVG flag named \"Canada\"."
+        }
+      ],
+      "expectedBehaviour": "An image that stands in for a word has an alternative that serves the same purpose as the word.",
+      "actualBehaviour": "The alternative describes the flag's appearance, so the sentence no longer makes sense.",
+      "userImpact": "Screen reader and braille users hear a confusing sentence and must work out that the flag means \"Canada\".",
+      "affectedCapabilities": [
+        "screen-reader",
+        "braille",
+        "cognitive"
+      ],
+      "wcag": [
+        {
+          "criterion": "1.1.1",
+          "status": "candidate",
+          "note": "The alternative is accurate as a description but does not serve the equivalent purpose in context. Context-dependent; no independent conformance review is recorded."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "ai-text-evaluation",
+          "ai-image-evaluation",
+          "screen-reader-evaluation"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. image-alt passed because the image has a non-empty alternative.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "Judging whether an alternative fits its sentence needs a reading of the surrounding text."
+      },
+      "manualTests": [
+        "Read the sentence aloud, replacing the flag with its alternative text. Decide whether it makes sense."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "Windows",
+          "browser": "Firefox",
+          "assistiveTechnology": "NVDA",
+          "procedure": "Read the identification tip and record how the flag is announced within the sentence.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The flag is a PNG img inside the sentence.",
+          "Its alternative describes the flag and does not contain \"Canada\"."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the PNG flag alternative describing the flag instead of the word"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+        },
+        {
+          "title": "W3C WAI Images Tutorial: Functional images",
+          "url": "https://www.w3.org/WAI/tutorials/images/functional/"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves the descriptive alternative. It does not decide the context-dependent WCAG outcome."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/goose-type-flag-png-descriptive-alt.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "3c6f74b128588eb716ac2114345fb96a605f45fd5bb96936e5fd893800b3e5ee",
+        "displayId": "A11Y-OCC-3C6F74B12858",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "1a67f0008e28685df59c063c4fc08174879ba48e0da665e0a45d43f71f805fbd",
+          "displayId": "A11Y-PAT-1A67F0008E28",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "image-alt-describes-appearance-not-purpose"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#compare-goose img"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/goose-type/"
+        },
+        "test_profile": null
+      }
+    },
+    {
       "id": "goose-type-ghost-goose",
       "aliases": [
         "answer-key:11"
@@ -1816,6 +4098,326 @@
               "type": "human-description",
               "normalization_profile": "a11y/exact-resource/v1",
               "value": "Ghost goose"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/goose-type/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "goose-type-icon-ligature-read-aloud",
+      "title": "An icon-font ligature puts \"maple_leaf\" in a link name",
+      "description": "The \"Read about Canada geese\" link starts with a maple leaf icon drawn by a self-hosted ligature icon font, in the style of Material Symbols. The markup contains the word maple_leaf, which the font draws as a leaf. The word remains in the accessible name: \"maple_leaf Read about Canada geese\".",
+      "component": "Goose type identification tips",
+      "category": "typography",
+      "classification": "usability-concern",
+      "url": "steps/goose-type/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#canada-goose-reading"
+        }
+      ],
+      "relatedElements": [],
+      "expectedBehaviour": "A decorative icon is hidden from assistive technology, and the accessible name of a link starts with its visible label.",
+      "actualBehaviour": "The ligature keyword is exposed as text, so the link name starts with \"maple_leaf\".",
+      "userImpact": "Screen reader and braille users hear or read \"maple underscore leaf\" before the link text. Voice-control users may need to say a word they cannot see. If the font fails to load, or a user applies letter spacing, the ligature breaks: the font draws the letters as blank, so the icon disappears.",
+      "affectedCapabilities": [
+        "screen-reader",
+        "braille",
+        "voice-control",
+        "increased-text-spacing"
+      ],
+      "wcag": [
+        {
+          "criterion": "2.5.3",
+          "status": "informational",
+          "note": "The visible label is contained in the name, so 2.5.3 is met, but the name does not start with it as the Understanding document recommends."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "accessibility-tree-inspection",
+          "computed-style-analysis",
+          "screen-reader-evaluation"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the link. The visible label is contained in the accessible name.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "Chromium exposes the name \"maple_leaf Read about Canada geese\". Recognising the first word as an icon keyword needs a person or a list of known icon names. During development, applying 0.12em letter spacing in Chromium 158 removed the icon; that was a visual check, not a recorded assistive-technology observation."
+      },
+      "manualTests": [
+        "Inspect the link's accessible name.",
+        "Apply a text-spacing bookmarklet and check whether the icon is still visible.",
+        "Block web fonts and check what replaces the icon."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "macOS",
+          "browser": "Safari",
+          "assistiveTechnology": "VoiceOver",
+          "procedure": "Open the links rotor and record the name given to the Canada geese link.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The link contains a span using the icon font with the text \"maple_leaf\".",
+          "The link's accessible name starts with \"maple_leaf\"."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the ligature keyword in the link name"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 2.5.3: Label in Name",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name"
+        },
+        {
+          "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves the ligature keyword in the accessible name. It does not record what a screen reader says."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/goose-type-icon-ligature-read-aloud.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "01354237200d0776614dac651f1f9f380930e6305eea82e122e224c5a4d5a8a7",
+        "displayId": "A11Y-OCC-01354237200D",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "50e79d53f4a258f3f5ddbafb58ab96d25a6384c94a02edf128ee50b9b560fd98",
+          "displayId": "A11Y-PAT-50E79D53F4A2",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "icon-ligature-in-accessible-name"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#canada-goose-reading"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/goose-type/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "goose-type-link-colour-only",
+      "title": "A link is distinguished from its sentence only by colour",
+      "description": "In the identification tip, \"see how it differs from a cackling goose\" is a link in the standard link blue with no underline, even on hover. The blue has a contrast of about 3.8:1 with the surrounding text, so engines that test only that contrast pass it.",
+      "component": "Goose type identification tips",
+      "category": "visual-affordance",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/goose-type/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#compare-goose a"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "context",
+          "css": "#canada-goose-reading",
+          "note": "The link below is underlined. It is not a comparison control because its accessible name carries the icon-ligature defect. This defect has no conforming comparison on the page."
+        }
+      ],
+      "expectedBehaviour": "A link in a block of text has a non-colour cue, such as an underline, or meets 3:1 contrast with the text and gains a non-colour cue on hover and focus.",
+      "actualBehaviour": "The link is blue and not underlined. On hover only the colour changes. On focus the standard yellow focus style appears.",
+      "userImpact": "People who cannot distinguish the blue from the black text, including some people with colour vision deficiencies or low vision, may not find the link.",
+      "affectedCapabilities": [
+        "low-vision",
+        "cognitive"
+      ],
+      "wcag": [
+        {
+          "criterion": "1.4.1",
+          "status": "candidate",
+          "note": "The 3:1 contrast with surrounding text is met, but technique G183 also needs a non-colour cue on hover. Whether this fails 1.4.1 is a judgement. No independent conformance review is recorded."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "computed-style-analysis",
+          "automated-pointer-interaction",
+          "assisted-visual-review"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": "link-in-text-block",
+            "result": "not-detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. link-in-text-block passed because the link colour has at least 3:1 contrast with the surrounding text. The rule does not test the hover state.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "An engine would have to hover over the link and compare the styles to apply the full G183 technique."
+      },
+      "manualTests": [
+        "View the tip in greyscale and look for the link. Then hover over it and check for a non-colour change."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "Windows",
+          "browser": "Edge",
+          "assistiveTechnology": "Windows colour filters (greyscale)",
+          "procedure": "Turn on the greyscale colour filter and record whether the link can be identified in the sentence.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The link has no text decoration, including on hover.",
+          "The link colour has at least 3:1 and less than 4.5:1 contrast with the paragraph text."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps a link distinguished only by colour, including on hover"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.4.1: Use of Color",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+        },
+        {
+          "title": "WCAG 2.2 Technique G183: Using a contrast ratio of 3:1 with surrounding text and additional visual cues on hover and focus",
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/general/G183"
+        },
+        {
+          "title": "WCAG 2.2 Technique F73: Failure due to links that are not visually evident without color vision",
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F73"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves the colour-only link and measures its contrast with the text. It does not decide the WCAG outcome."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/goose-type-link-colour-only.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "af65696da8e40eb7ba4977f24dd846e6435b54276b6b2078233c73551f8ad38b",
+        "displayId": "A11Y-OCC-AF65696DA8E4",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "c23a5fa09a3cc03f2ba47b6db8f4b4eeb472226847609f9bafbfeea2f5426adf",
+          "displayId": "A11Y-PAT-C23A5FA09A3C",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "link-distinguished-by-colour-only"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#compare-goose a"
             },
             "state_key": null
           }
@@ -2260,6 +4862,164 @@
           "scope": "exact-resource",
           "normalization_profile": "a11y/exact-resource/v1",
           "key": "/resources/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "start-abbreviation-not-expanded",
+      "title": "\"CDN\" is used for Canadian without an expansion",
+      "description": "The related-links panel says every sighting is added to the \"CDN goose census\". CDN is used here to mean Canadian, but the abbreviation is never expanded. Many readers know CDN as a content delivery network.",
+      "component": "Start page related-links panel",
+      "category": "language",
+      "classification": "best-practice",
+      "url": "steps/start/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#goose-census"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "context",
+          "note": "The check your answers page uses an abbr element for the same abbreviation, with the wrong expansion (check-abbreviation-wrong-expansion)."
+        }
+      ],
+      "expectedBehaviour": "An abbreviation is expanded the first time it is used, or a mechanism identifies its expanded form.",
+      "actualBehaviour": "\"CDN\" appears as plain text with no expansion anywhere on the page.",
+      "userImpact": "Readers who do not know the abbreviation, including some people with cognitive or learning disabilities, cannot tell what the census is. A screen reader spells out or guesses the letters.",
+      "affectedCapabilities": [
+        "cognitive",
+        "screen-reader"
+      ],
+      "wcag": [
+        {
+          "criterion": "3.1.4",
+          "status": "candidate",
+          "note": "Level AAA, so not required for AA conformance. Recorded as best practice. No independent conformance review is recorded."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "ai-text-evaluation",
+          "heuristic-analysis",
+          "user-testing"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the abbreviation. axe-core has no rule for unexpanded abbreviations.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "A tool cannot know which strings are abbreviations, or which meaning is intended, without language understanding."
+      },
+      "manualTests": [
+        "Read the related-links panel and list every abbreviation. Check whether each one is expanded on first use."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "macOS",
+          "browser": "Safari",
+          "assistiveTechnology": "VoiceOver",
+          "procedure": "Read the census sentence and note how \"CDN\" is announced.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The census sentence contains \"CDN\".",
+          "The sentence has no abbr element and no expansion of CDN."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps CDN unexpanded in the census note"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 3.1.4: Abbreviations",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/abbreviations"
+        },
+        {
+          "title": "HTML Living Standard: the abbr element",
+          "url": "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-abbr-element"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves the bare abbreviation. It does not decide whether readers understand it."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/start-abbreviation-not-expanded.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "a5b9266a96c6c8356c0b868aa03f86b46bc83a80a831694d692ecf07f75e9348",
+        "displayId": "A11Y-OCC-A5B9266A96C6",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "b1a6605b73350ae69e46bda545d7db39cdf7e288f8ae1270c796de6921f156bf",
+          "displayId": "A11Y-PAT-B1A6605B7335",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "abbreviation-not-expanded"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#goose-census"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/start/"
         },
         "test_profile": null
       }
@@ -2755,6 +5515,331 @@
               "type": "css",
               "normalization_profile": "a11y/css-locator/v1",
               "value": "img[src*=\"goose-illustration.svg\"]"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/start/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "start-image-of-text-matching-alt",
+      "title": "A sentence on the start page is an image of text",
+      "description": "The sentence \"It takes about 3 minutes to record a sighting.\" is a PNG drawn to look like the surrounding body text. Its alternative repeats the words exactly, so a screen reader user receives the same information, but the text cannot be resized without blurring, reflowed, restyled or re-spaced by the user.",
+      "component": "Start page introduction",
+      "category": "images-of-text",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/start/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#time-to-complete"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "context",
+          "note": "The SVG sentence on the check your answers page (check-image-of-text-generic-alt) is the same pattern with a generic alternative. The correct alternative here does not make the image of text acceptable. No conforming comparison exists: the conforming version is ordinary text."
+        }
+      ],
+      "expectedBehaviour": "Text that is not essential as an image is presented as real text that users can resize, restyle, re-space and select.",
+      "actualBehaviour": "The sentence is a raster image. Its alt attribute matches the visible words, but the words are pixels.",
+      "userImpact": "People who enlarge text, change fonts or spacing, or use high-contrast colours see a blurred or unchanged picture. The sentence cannot be selected, translated or searched with the browser.",
+      "affectedCapabilities": [
+        "low-vision",
+        "screen-magnification",
+        "increased-text-spacing",
+        "cognitive"
+      ],
+      "wcag": [
+        {
+          "criterion": "1.4.5",
+          "status": "candidate",
+          "note": "The image is not essential and the text could be presented as text. 1.1.1 is satisfied because the alternative is equivalent. No independent conformance review is recorded."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "assisted-visual-review",
+          "ai-image-evaluation",
+          "dom-inspection",
+          "environment-emulation"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the image. axe-core has no rule for images of text.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "A presence check sees a correct, non-empty alternative and passes. Recognising that the image contains text that could be real text needs a person or image analysis."
+      },
+      "manualTests": [
+        "Zoom the page to 400% and compare the sentence with the live text around it.",
+        "Try to select the sentence with the mouse or keyboard.",
+        "Apply a text-spacing bookmarklet and check whether the sentence changes."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "macOS",
+          "browser": "Safari",
+          "assistiveTechnology": "VoiceOver",
+          "procedure": "Read the start page in order and compare the announcement of the sentence with the visible words.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The sentence is an img element pointing at a PNG.",
+          "Its alt attribute is exactly the visible sentence.",
+          "No live text on the page contains the sentence."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the sentence drawn as an image with a matching alternative"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.4.5: Images of Text",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/images-of-text"
+        },
+        {
+          "title": "W3C WAI Images Tutorial: Images of text",
+          "url": "https://www.w3.org/WAI/tutorials/images/textual/"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The Playwright test preserves the image, its matching alternative and the absence of a live-text copy. It does not decide the 1.4.5 outcome."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/start-image-of-text-matching-alt.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "2a4502585271896e753663769197f97c233829ecaa97a9968166a79b77e41cc3",
+        "displayId": "A11Y-OCC-2A4502585271",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "e71a8c3fef0014021e3bc12409ee696ff577f6eb25ed4cdaeb4a158891b4321c",
+          "displayId": "A11Y-PAT-E71A8C3FEF00",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "image-of-text"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#time-to-complete"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/start/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "start-link-styled-as-text",
+      "title": "A link is styled exactly like the sentence around it",
+      "description": "In the census note, the words \"Canada geese\" are a link to an encyclopaedia article. The link has the same colour as the surrounding text and no underline, including on hover. Only the pointer cursor and the keyboard focus style reveal it.",
+      "component": "Start page related-links panel",
+      "category": "visual-affordance",
+      "classification": "usability-concern",
+      "url": "steps/start/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#goose-census a"
+        }
+      ],
+      "relatedElements": [
+        {
+          "purpose": "context",
+          "css": ".custom-list a",
+          "note": "The related links above use the standard underlined link style. They are not a comparison control: they carry the original focus-style and focus-order defects."
+        }
+      ],
+      "expectedBehaviour": "A link is visually identifiable as a link without needing to hover over it or focus it.",
+      "actualBehaviour": "The link inherits the paragraph colour, has no underline and does not change on hover.",
+      "userImpact": "Sighted mouse, touch and voice-control users cannot see that the words are a link, so they cannot find, say or choose it. People who rely on consistent link styling may miss content.",
+      "affectedCapabilities": [
+        "cognitive",
+        "voice-control",
+        "low-vision"
+      ],
+      "wcag": [
+        {
+          "criterion": "1.4.1",
+          "status": "informational",
+          "note": "Colour is not used to distinguish the link at all, so this is not a use-of-colour failure in the narrow sense. No WCAG success criterion explicitly requires links to look like links. Recorded as a usability concern, not a WCAG failure."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "computed-style-analysis",
+          "assisted-visual-review",
+          "manual-keyboard-evaluation"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-12",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "ruleId": "link-in-text-block",
+            "result": "not-detected",
+            "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. link-in-text-block passed this link. axe-core 4.14.1 runs the rule with allowSameColor: true, so a link with the same text and background colour as its paragraph passes.",
+            "evidence": "tests/easter-eggs.spec.js"
+          }
+        ],
+        "note": "An engine can measure that the link and its text have identical styles, but deciding whether that is a barrier is a judgement about discoverability."
+      },
+      "manualTests": [
+        "Look at the related-links panel without hovering or tabbing, and list every link you can see. Then tab through the panel and compare."
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "macOS",
+          "browser": "Safari",
+          "assistiveTechnology": "Voice Control",
+          "procedure": "Ask Voice Control to show numbers and check whether the census link is offered, then try to say its visible words.",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The link and its paragraph have the same computed colour.",
+          "The link has no text decoration, including on hover.",
+          "The link has the standard keyboard focus style."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the census link styled exactly like its sentence"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.4.1: Use of Color",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+        },
+        {
+          "title": "WCAG 2.2 Technique F73: Failure due to links that are not visually evident without color vision",
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F73"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test preserves identical link and text styling. It does not decide whether the pattern fails a WCAG criterion."
+      },
+      "fragment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/start-link-styled-as-text.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "06a070305e76de238488ea1ec67af8e82568c33a32aaf453524fa9c48e4aa753",
+        "displayId": "A11Y-OCC-06A070305E76",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "6215af99791cc6a60610036df14ef3f50b4dc700f2e2956e262faa054f1d64bc",
+          "displayId": "A11Y-PAT-6215AF99791C",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "link-not-visually-distinct"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#goose-census a"
             },
             "state_key": null
           }

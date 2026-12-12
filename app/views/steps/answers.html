@@ -24,6 +24,9 @@ Answers - Record a goose sighting
       <p>The identifiers are recorded in the <a class="govuk-link" href="{{ siteUrl('defects/') }}">known defect catalogue</a>, which covers every declared defect in the exercise and the laboratory. You can download the <a class="govuk-link" href="{{ siteUrl('defects/known-defects.json') }}" download>JSON registry</a> or the <a class="govuk-link" href="{{ siteUrl('defects/known-defects.csv') }}" download>CSV spreadsheet</a>. The CSV has a header row and one row per defect.</p>
     </div>
 
+    <p>Found all 19? This version of the exercise also hides {{ easterEggCount }} Easter eggs: extra barriers scattered through the journey. They are listed after the original issues, in the <a class="govuk-link" href="#easter-eggs-heading">Easter eggs</a> section.</p>
+
+    <div id="original-issues">
     <h2 class="govuk-heading-m">Pages</h2>
 
     <h3 class="govuk-heading-s">Start page</h3>
@@ -112,6 +115,42 @@ Answers - Record a goose sighting
       <dd>Moving content such as the happy goose can be a severe distraction for people with conditions such as attention deficit disorders, making it difficult to use the rest of the page. It should run no longer than 5 seconds or be able to be paused or hidden by the users.</dd>
 
     </dl>
+
+    </div>
+
+  <section id="easter-eggs" aria-labelledby="easter-eggs-heading">
+    <h2 class="govuk-heading-m" id="easter-eggs-heading">Easter eggs</h2>
+
+    <p>These {{ easterEggCount }} barriers were added after the original exercise. They are hidden on five of the six pages; the date page is still free of issues. They stay in the same place on every visit, so that different testers and tools can compare what they found.</p>
+
+    <p>Most of them are missed by automated checks. Some are not WCAG failures at all, but they still make the service harder to use. Each entry shows how it is classified and what axe-core reported in Chromium. Accessibility Insights uses axe-core for its automated checks, although its version may differ.</p>
+
+    {% for group in easterEggGroups %}
+    <h3 class="govuk-heading-s">{{ group.label }}</h3>
+
+    <dl class="govuk-body">
+      {% for egg in group.eggs %}
+      <dt class="govuk-!-font-weight-bold">{{ egg.title }}<br><span class="govuk-body-s">ID: <a class="govuk-link" data-defect-id="{{ egg.id }}" href="{{ siteUrl('defects/#defect-' + egg.id) }}">{{ egg.id }}</a> · {{ egg.fingerprint }}</span></dt>
+      <dd>
+        <p class="govuk-body">{{ egg.whatHappens }} {{ egg.whyItMatters }}</p>
+        <p class="govuk-body-s">{{ egg.classification }}. WCAG: {{ egg.wcag }}. {{ egg.automated }}</p>
+      </dd>
+      {% endfor %}
+    </dl>
+    {% endfor %}
+
+    <h3 class="govuk-heading-s" id="good-eggs-heading">Good eggs</h3>
+
+    <p>Not every egg is a barrier. These look like the problems above but are implemented correctly. Use them to check that you, or your tools, are not reporting a correct pattern as a failure.</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      {% for control in goodEggs %}
+      <li><strong>{{ control.title }}</strong> ({{ control.page }}). {{ control.description }} ID: <a class="govuk-link" data-control-id="{{ control.id }}" href="{{ siteUrl('controls/#control-' + control.id) }}">{{ control.id }}</a></li>
+      {% endfor %}
+    </ul>
+
+    <p>Every Easter egg and good egg is also listed in the <a class="govuk-link" href="{{ siteUrl('defects/') }}">known defect catalogue</a> and the <a class="govuk-link" href="{{ siteUrl('controls/') }}">conforming control catalogue</a>.</p>
+  </section>
 
   <h2 class="govuk-heading-m">Extra keyboard practice</h2>
 

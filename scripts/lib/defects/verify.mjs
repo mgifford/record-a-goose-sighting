@@ -118,6 +118,13 @@ async function elementEvidence (locator) {
     const style = getComputedStyle(element)
     const rect = element.getBoundingClientRect()
 
+    // An image with alt="" (and nothing else that names it), or an explicit
+    // presentational role, is left out of the accessibility tree on purpose.
+    const explicitRole = (element.getAttribute('role') || '').trim().split(/\s+/)[0]
+    const namedOtherwise = ['aria-label', 'aria-labelledby', 'title'].some((name) => element.hasAttribute(name))
+    const presentational = explicitRole === 'none' || explicitRole === 'presentation' ||
+      (element.tagName === 'IMG' && element.getAttribute('alt') === '' && !explicitRole && !namedOtherwise)
+
     return {
       html: element.outerHTML.length > 2000 ? `${element.outerHTML.slice(0, 2000)}…` : element.outerHTML,
       absoluteXPath: walk(element),
@@ -136,7 +143,8 @@ async function elementEvidence (locator) {
         height: Math.round(rect.height)
       },
       connected: element.isConnected,
-      ariaHidden: Boolean(element.closest('[aria-hidden="true"]'))
+      ariaHidden: Boolean(element.closest('[aria-hidden="true"]')),
+      presentational
     }
   })
 }

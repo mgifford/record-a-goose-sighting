@@ -301,6 +301,82 @@
     "resources-misleading-illustration-alt": {
       "namespace": "project",
       "id": "image-alt-misleading"
+    },
+    "start-image-of-text-matching-alt": {
+      "namespace": "project",
+      "id": "image-of-text"
+    },
+    "start-abbreviation-not-expanded": {
+      "namespace": "project",
+      "id": "abbreviation-not-expanded"
+    },
+    "start-link-styled-as-text": {
+      "namespace": "project",
+      "id": "link-not-visually-distinct"
+    },
+    "geese-underlined-text-not-a-link": {
+      "namespace": "project",
+      "id": "non-link-styled-as-link"
+    },
+    "geese-inline-flag-svg-hidden": {
+      "namespace": "project",
+      "id": "informative-image-hidden"
+    },
+    "geese-link-without-pointer-cursor": {
+      "namespace": "project",
+      "id": "link-cursor-inconsistent"
+    },
+    "geese-decorative-image-announced": {
+      "namespace": "project",
+      "id": "decorative-image-alt-not-empty"
+    },
+    "goose-type-flag-png-descriptive-alt": {
+      "namespace": "project",
+      "id": "image-alt-describes-appearance-not-purpose"
+    },
+    "goose-type-link-colour-only": {
+      "namespace": "project",
+      "id": "link-distinguished-by-colour-only"
+    },
+    "goose-type-icon-ligature-read-aloud": {
+      "namespace": "project",
+      "id": "icon-ligature-in-accessible-name"
+    },
+    "check-flag-png-empty-alt": {
+      "namespace": "project",
+      "id": "informative-image-empty-alt"
+    },
+    "check-decorative-image-missing-alt": {
+      "namespace": "project",
+      "id": "image-alt-missing"
+    },
+    "check-abbreviation-wrong-expansion": {
+      "namespace": "project",
+      "id": "abbreviation-expansion-wrong"
+    },
+    "check-image-of-text-generic-alt": {
+      "namespace": "project",
+      "id": "image-of-text-alt-generic"
+    },
+    "end-flag-svg-alt-missing": {
+      "namespace": "project",
+      "id": "image-alt-missing"
+    },
+    "end-unicode-styled-text": {
+      "namespace": "project",
+      "id": "unicode-styled-text"
+    },
+    "end-pointer-cursor-on-static-image": {
+      "namespace": "project",
+      "id": "static-element-pointer-cursor"
+    },
+    "end-icon-font-link-unnamed": {
+      "namespace": "project",
+      "id": "icon-font-link-unnamed"
+    },
+    "end-text-same-colour-as-background": {
+      "namespace": "project",
+      "id": "text-same-colour-as-background"
     }
   }
 }

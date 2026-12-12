@@ -1,0 +1,118 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "goose-type-flag-png-descriptive-alt",
+  "title": "A PNG flag describes itself instead of saying \"Canada\"",
+  "description": "In the identification tip, a PNG Canada flag replaces the word \"Canada\". Its alternative describes the picture: \"Red and white flag with a red maple leaf in the centre\". Read in place, the sentence becomes \"Compare your goose with a red and white flag with a red maple leaf in the centre goose\".",
+  "component": "Goose type identification tips",
+  "category": "image-alternative",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-type/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#compare-goose img"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "comparison-control",
+      "css": "#most-reported svg",
+      "note": "The sentence above uses an inline SVG flag named \"Canada\"."
+    }
+  ],
+  "expectedBehaviour": "An image that stands in for a word has an alternative that serves the same purpose as the word.",
+  "actualBehaviour": "The alternative describes the flag's appearance, so the sentence no longer makes sense.",
+  "userImpact": "Screen reader and braille users hear a confusing sentence and must work out that the flag means \"Canada\".",
+  "affectedCapabilities": [
+    "screen-reader",
+    "braille",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.1.1",
+      "status": "candidate",
+      "note": "The alternative is accurate as a description but does not serve the equivalent purpose in context. Context-dependent; no independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "ai-text-evaluation",
+      "ai-image-evaluation",
+      "screen-reader-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. image-alt passed because the image has a non-empty alternative.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Judging whether an alternative fits its sentence needs a reading of the surrounding text."
+  },
+  "manualTests": [
+    "Read the sentence aloud, replacing the flag with its alternative text. Decide whether it makes sense."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Firefox",
+      "assistiveTechnology": "NVDA",
+      "procedure": "Read the identification tip and record how the flag is announced within the sentence.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The flag is a PNG img inside the sentence.",
+      "Its alternative describes the flag and does not contain \"Canada\"."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the PNG flag alternative describing the flag instead of the word"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+    },
+    {
+      "title": "W3C WAI Images Tutorial: Functional images",
+      "url": "https://www.w3.org/WAI/tutorials/images/functional/"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the descriptive alternative. It does not decide the context-dependent WCAG outcome."
+  }
+}

@@ -4,6 +4,12 @@
   "generatedBy": "npm run controls:generate",
   "sources": [
     {
+      "path": "data/controls/goose-type-inline-flag-svg-named.json",
+      "kind": "control-record",
+      "description": "Hand-authored conforming control or false-positive candidate.",
+      "sha256": "978edb3625b6d4ea99a08e25aaeb8ce669ebd075036088dc369de0e150c7f0e0"
+    },
+    {
       "path": "data/controls/kestrel-inactive-receipt.json",
       "kind": "control-record",
       "description": "Hand-authored conforming control or false-positive candidate.",
@@ -40,6 +46,18 @@
       "sha256": "8d974b4186d52ce82c281d2c73e1cd2dfba6031a509ea6e7853d8383bda47244"
     },
     {
+      "path": "data/controls/start-decorative-footprints-empty-alt.json",
+      "kind": "control-record",
+      "description": "Hand-authored conforming control or false-positive candidate.",
+      "sha256": "d7ab50c5d38a950ea59630b084f2241c2ae1220787ca8a66ad5cfc7be5b78045"
+    },
+    {
+      "path": "data/controls/start-flag-image-named.json",
+      "kind": "control-record",
+      "description": "Hand-authored conforming control or false-positive candidate.",
+      "sha256": "6315d2b391bd361897e9a7d1424f2258c524febdf506645a9dcfb7555ca79136"
+    },
+    {
       "path": "data/resources.json",
       "kind": "resource-catalogue",
       "description": "Authoritative external resource catalogue used by the resources page.",
@@ -55,7 +73,7 @@
       "path": "data/known-defects.json",
       "kind": "defect-registry",
       "description": "Generated defect registry; comparison-control relationships are derived from it, not re-entered.",
-      "sha256": "dec2ef49545497ed5b3781b77cba07711cbce8304545b867d8dc00b9f4d0dda6"
+      "sha256": "78614b9f7d76f9cb86e4d82b75d54bdd33ee2f2bb446fcba42fbd81705dbc055"
     },
     {
       "path": "data/schemas/known-controls.schema.json",
@@ -65,14 +83,14 @@
     }
   ],
   "counts": {
-    "curated": 6,
+    "curated": 9,
     "actExamples": 16,
-    "comparisonControls": 36,
+    "comparisonControls": 42,
     "byKind": {
-      "conforming-control": 6
+      "conforming-control": 9
     },
     "byService": {
-      "goose": 5,
+      "goose": 8,
       "hedgehog": 1,
       "kestrel": 1,
       "lab": 13,
@@ -81,10 +99,89 @@
     },
     "byOutcome": {
       "inapplicable": 3,
-      "passed": 22
+      "passed": 25
     }
   },
   "controls": [
+    {
+      "id": "goose-type-inline-flag-svg-named",
+      "title": "Inline SVG flag that stands in for \"Canada\" with role=\"img\" and a name",
+      "kind": "conforming-control",
+      "service": "goose",
+      "url": "steps/goose-type/",
+      "component": "Goose type identification tips",
+      "description": "In \"Most people tell us they saw a [flag] goose\", an inline SVG flag has role=\"img\" and aria-label=\"Canada\", so the sentence reads correctly. The same SVG markup is hidden with aria-hidden on the Do you like geese? page.",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#most-reported svg",
+          "note": "The inline SVG replaces a word in the sentence."
+        }
+      ],
+      "expectations": [
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "1.1.1",
+          "level": "A",
+          "outcome": "passed",
+          "rationale": "The SVG is exposed as an image whose name supplies the word it replaces."
+        }
+      ],
+      "actRules": [
+        {
+          "ruleId": "7d6734",
+          "status": "passed",
+          "ruleName": "svg element with explicit role has non-empty accessible name",
+          "ruleUrl": "https://www.w3.org/WAI/standards-guidelines/act/rules/7d6734/"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "implemented",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright test checks the role and accessible name of the inline SVG in its sentence."
+      },
+      "observations": [],
+      "evidence": {
+        "assertions": [
+          "The SVG has role=\"img\".",
+          "Its accessible name is \"Canada\"."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the inline SVG flag named \"Canada\""
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+        },
+        {
+          "title": "W3C WAI Images Tutorial: Functional images",
+          "url": "https://www.w3.org/WAI/tutorials/images/functional/"
+        }
+      ],
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [],
+      "interactionSteps": [],
+      "environment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/controls/goose-type-inline-flag-svg-named.json"
+        ],
+        "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
+      }
+    },
     {
       "id": "kestrel-inactive-receipt",
       "title": "Inactive receipt download on the booking confirmation",
@@ -526,6 +623,150 @@
         ],
         "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
       }
+    },
+    {
+      "id": "start-decorative-footprints-empty-alt",
+      "title": "Decorative goose footprints with an empty alternative",
+      "kind": "conforming-control",
+      "service": "goose",
+      "url": "steps/start/",
+      "component": "Start page divider",
+      "description": "A row of goose footprints decorates the start page and adds no information. It has alt=\"\", so assistive technology can ignore it. The same image is used with a non-empty alternative and with no alt attribute on other pages.",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#start-footprints",
+          "note": "The image is a purely visual divider."
+        }
+      ],
+      "expectations": [
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "1.1.1",
+          "level": "A",
+          "outcome": "passed",
+          "rationale": "The image is pure decoration and is implemented so that assistive technology can ignore it."
+        }
+      ],
+      "actRules": [],
+      "reviewStatus": {
+        "lifecycle": "implemented",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright test checks that the image has an empty alt attribute and is not in the accessibility tree as a named image."
+      },
+      "observations": [],
+      "evidence": {
+        "assertions": [
+          "The footprints image has alt=\"\".",
+          "It has no accessible name."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the decorative footprints silent with an empty alt"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+        },
+        {
+          "title": "W3C WAI Images Tutorial: Decorative images",
+          "url": "https://www.w3.org/WAI/tutorials/images/decorative/"
+        }
+      ],
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [],
+      "interactionSteps": [],
+      "environment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/controls/start-decorative-footprints-empty-alt.json"
+        ],
+        "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
+      }
+    },
+    {
+      "id": "start-flag-image-named",
+      "title": "SVG flag that stands in for \"Canada\" with a matching alternative",
+      "kind": "conforming-control",
+      "service": "goose",
+      "url": "steps/start/",
+      "component": "Start page introduction",
+      "description": "In \"Most of the geese reported to us are [flag] geese\", canada-flag.svg is used in an img element with alt=\"Canada\". The alternative supplies the word the image replaces, so the sentence reads correctly. The same file is used without alt on the confirmation page.",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#common-species img",
+          "note": "The image is inline in the sentence and replaces a word."
+        }
+      ],
+      "expectations": [
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "1.1.1",
+          "level": "A",
+          "outcome": "passed",
+          "rationale": "The alternative \"Canada\" serves the same purpose as the word the image replaces."
+        }
+      ],
+      "actRules": [],
+      "reviewStatus": {
+        "lifecycle": "implemented",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright test checks the alt attribute and the accessible name of the image in its sentence."
+      },
+      "observations": [],
+      "evidence": {
+        "assertions": [
+          "The image has alt=\"Canada\".",
+          "Its accessible name is \"Canada\"."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the SVG flag named \"Canada\""
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+        },
+        {
+          "title": "W3C WAI Images Tutorial: Functional images",
+          "url": "https://www.w3.org/WAI/tutorials/images/functional/"
+        }
+      ],
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [],
+      "interactionSteps": [],
+      "environment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/controls/start-flag-image-named.json"
+        ],
+        "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
+      }
     }
   ],
   "actExamples": [
@@ -733,6 +974,24 @@
       "url": "defects/#defect-busy-state-not-cleared"
     },
     {
+      "id": "control-check-decorative-image-missing-alt-1",
+      "defectId": "check-decorative-image-missing-alt",
+      "defectTitle": "Decorative footprints have no alt attribute",
+      "purpose": "comparison-control",
+      "selector": null,
+      "note": "The start page uses the same image with alt=\"\" (control start-decorative-footprints-empty-alt).",
+      "url": "defects/#defect-check-decorative-image-missing-alt"
+    },
+    {
+      "id": "control-check-flag-png-empty-alt-1",
+      "defectId": "check-flag-png-empty-alt",
+      "defectTitle": "A PNG flag stands in for \"Canada\" but has an empty alternative",
+      "purpose": "comparison-control",
+      "selector": null,
+      "note": "The start page uses the SVG flag with alt=\"Canada\" (control start-flag-image-named).",
+      "url": "defects/#defect-check-flag-png-empty-alt"
+    },
+    {
       "id": "control-combobox-active-descendant-stale-1",
       "defectId": "combobox-active-descendant-stale",
       "defectTitle": "Combobox active descendant points at a filtered-out option",
@@ -805,6 +1064,15 @@
       "url": "defects/#defect-disclosure-expanded-state-stale"
     },
     {
+      "id": "control-end-flag-svg-alt-missing-1",
+      "defectId": "end-flag-svg-alt-missing",
+      "defectTitle": "An SVG flag in an img has no alt, despite the title inside the file",
+      "purpose": "comparison-control",
+      "selector": null,
+      "note": "The start page uses the same SVG file with alt=\"Canada\" (control start-flag-image-named).",
+      "url": "defects/#defect-end-flag-svg-alt-missing"
+    },
+    {
       "id": "control-error-focus-not-moved-to-summary-1",
       "defectId": "error-focus-not-moved-to-summary",
       "defectTitle": "Focus stays on the submit button after validation fails",
@@ -839,6 +1107,33 @@
       "selector": "#remove-b-2",
       "note": "Moves focus to the next remaining Remove button.",
       "url": "defects/#defect-focus-lost-after-item-removal"
+    },
+    {
+      "id": "control-geese-decorative-image-announced-1",
+      "defectId": "geese-decorative-image-announced",
+      "defectTitle": "Decorative footprints have a non-empty alternative",
+      "purpose": "comparison-control",
+      "selector": null,
+      "note": "The start page uses the same image with alt=\"\" (control start-decorative-footprints-empty-alt).",
+      "url": "defects/#defect-geese-decorative-image-announced"
+    },
+    {
+      "id": "control-geese-inline-flag-svg-hidden-1",
+      "defectId": "geese-inline-flag-svg-hidden",
+      "defectTitle": "An inline flag stands in for \"Canada\" but is hidden from assistive technology",
+      "purpose": "comparison-control",
+      "selector": null,
+      "note": "The goose type page uses the same inline SVG with role=\"img\" and the name \"Canada\" (control goose-type-inline-flag-svg-named).",
+      "url": "defects/#defect-geese-inline-flag-svg-hidden"
+    },
+    {
+      "id": "control-goose-type-flag-png-descriptive-alt-1",
+      "defectId": "goose-type-flag-png-descriptive-alt",
+      "defectTitle": "A PNG flag describes itself instead of saying \"Canada\"",
+      "purpose": "comparison-control",
+      "selector": "#most-reported svg",
+      "note": "The sentence above uses an inline SVG flag named \"Canada\".",
+      "url": "defects/#defect-goose-type-flag-png-descriptive-alt"
     },
     {
       "id": "control-grid-row-count-stale-1",

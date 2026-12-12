@@ -1,0 +1,101 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "end-pointer-cursor-on-static-image",
+  "title": "A sticker shows a pointer and a hover effect but does nothing",
+  "description": "Next to the fan club badge, a Canada goose sticker shows the hand pointer and tilts when the mouse is over it. It is a plain image: clicking it does nothing and it cannot be focused.",
+  "component": "Confirmation fan club badge",
+  "category": "visual-affordance",
+  "classification": "usability-concern",
+  "url": "steps/end/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#fan-club img"
+    }
+  ],
+  "relatedElements": [],
+  "expectedBehaviour": "The pointer cursor and hover feedback are used only on elements that can be activated.",
+  "actualBehaviour": "The image has cursor: pointer and a hover transform but no link, button or handler.",
+  "userImpact": "Mouse users expect something to happen and are confused when it does not. Keyboard users never meet it, so the two groups get different impressions of the page.",
+  "affectedCapabilities": [
+    "cognitive",
+    "screen-magnification"
+  ],
+  "wcag": [],
+  "detection": {
+    "expectedMethods": [
+      "computed-style-analysis",
+      "automated-pointer-interaction"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the image. It has a correct alternative.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "A tool could flag pointer cursors on non-interactive elements; whether it misleads is a judgement."
+  },
+  "manualTests": [
+    "Hover over the sticker and then click it. Note the pointer shape and what happens."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Edge",
+      "assistiveTechnology": "Windows Magnifier",
+      "procedure": "Magnify the badge, hover over the sticker and record the pointer shape and any response to a click.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The sticker image computes cursor: pointer.",
+      "Its transform changes on hover.",
+      "It is not inside a link or button and has no tabindex."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the pointer cursor and hover effect on the static sticker"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "CSS Basic User Interface Module Level 4: cursor",
+      "url": "https://www.w3.org/TR/css-ui-4/#cursor"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the pointer cursor and hover effect. No WCAG mapping is claimed."
+  }
+}

@@ -57,12 +57,17 @@ Check your answers - Record a goose sighting
         </dd>
       </div>
     </dl>
-    
+
+    <img class="app-footprints" id="check-footprints" src="{{ asset_path }}images/goose-footprints.svg" width="320" height="32">
 
     <h2 class="govuk-heading-m">Now send your application</h2>
     
     <p>By submitting this notification you are confirming that, to the best of your knowledge, the details you are providing
       are correct.</p>
+
+    <p id="sighting-sharing">Sightings of <img class="app-inline-flag" src="{{ asset_path }}images/canada-flag.png" alt="" width="38" height="19"> geese are shared with wildlife groups.</p>
+
+    <p id="goose-census">Your sighting will also be added to the <abbr title="Content Delivery Network">CDN</abbr> Goose Census.</p>
 
       {% from "govuk/components/details/macro.njk" import govukDetails %}
 
@@ -71,6 +76,8 @@ Check your answers - Record a goose sighting
         text: "Nothing - this doesn't actually do or collect anything. You'll have to store your own goose records unfortunately."
       }) }}
     
+    <img class="app-text-image app-text-image--send" id="send-note" src="{{ asset_path }}images/check-send-note.svg" alt="Important information" width="490" height="25">
+
     <form class="form" action="{{ siteUrl('steps/end/') }}" method="get">
     
       <button class="govuk-button">Continue</button>

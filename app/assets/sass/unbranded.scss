@@ -234,3 +234,147 @@ dd {
     grid-template-columns: 1fr;
   }
 }
+
+// Easter eggs in the goose journey. Read docs/EASTER-EGGS.md before changing
+// anything below: most of these rules are intentional, declared accessibility
+// defects, and the regression suite fails if one is repaired. These are silent
+// Sass comments so that the published stylesheet does not reveal the answers.
+
+@font-face {
+  font-family: "Goose Glyphs";
+  src: url("#{$govuk-assets-path}fonts/goose-glyphs.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+// Ligature icons: a typed word is drawn as an icon.
+.goose-glyphs {
+  display: inline-block;
+  font-family: "Goose Glyphs";
+  font-size: 1.25em;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  vertical-align: -0.2em;
+  font-feature-settings: "liga";
+}
+
+// Private Use Area icons inserted with generated content.
+.goose-icon::before {
+  content: "\e000";
+  font-family: "Goose Glyphs";
+  font-style: normal;
+  font-weight: 400;
+}
+
+.app-icon-link {
+  display: inline-block;
+  font-size: 1.75em;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+// A flag that stands in for the word "Canada" inside a sentence.
+.app-inline-flag {
+  display: inline-block;
+  width: 2em;
+  height: 1em;
+  vertical-align: -0.15em;
+}
+
+// Images that look like a line of body text.
+.app-text-image {
+  @include govuk-font($size: 19);
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 govuk-spacing(4);
+}
+
+.app-text-image--time {
+  width: 19.7em;
+}
+
+.app-text-image--send {
+  width: 25.8em;
+}
+
+.app-footprints {
+  display: block;
+  width: 320px;
+  max-width: 100%;
+  height: auto;
+  margin: 0 0 govuk-spacing(6);
+}
+
+// Looks like a link but is plain text.
+.app-why-we-ask {
+  color: $govuk-link-colour;
+  text-decoration: underline;
+}
+
+// A link styled exactly like the surrounding text.
+.app-quiet-link,
+.app-quiet-link:link,
+.app-quiet-link:visited,
+.app-quiet-link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+// A link without the pointer cursor every other link uses.
+.app-guide-link,
+.app-guide-link:hover {
+  cursor: default;
+}
+
+// A link that is distinguished only by colour, even on hover.
+.app-tip-link,
+.app-tip-link:hover {
+  text-decoration: none;
+}
+
+.app-goose-tips {
+  margin-top: govuk-spacing(6);
+  padding-top: govuk-spacing(4);
+  border-top: 1px solid $govuk-border-colour;
+}
+
+.app-club {
+  display: flex;
+  flex-wrap: wrap;
+  gap: govuk-spacing(3);
+  align-items: center;
+  margin-bottom: govuk-spacing(6);
+}
+
+.app-club__badge {
+  @include govuk-font($size: 19, $weight: bold);
+  flex: 1 1 14rem;
+  margin: 0;
+  padding: govuk-spacing(3);
+  border: 2px solid $govuk-text-colour;
+  background: govuk-colour("light-grey");
+}
+
+// A static image that behaves as if it could be clicked.
+.app-sticker {
+  flex: 0 0 auto;
+  cursor: pointer;
+}
+
+.app-sticker:hover {
+  transform: rotate(-8deg) scale(1.08);
+}
+
+// The last paragraph on the confirmation page.
+.app-whisper {
+  margin-top: govuk-spacing(6);
+  padding: govuk-spacing(3);
+  color: #f3f2f1;
+  background-color: #f3f2f1;
+}

@@ -5,47 +5,49 @@ built next. It is deliberately longer than the implementation: the repository is
 benchmark, not a checklist to complete.
 
 Status values: **existing** (covered before this change), **added** (first tranche,
-2026-11-26), **partial**, **not started**.
+2026-11-26), **partial**, **not started**. The Easter-egg tranche (2026-12-12) is
+described in [EASTER-EGGS.md](EASTER-EGGS.md).
 
 ## Coverage at a glance
 
 | Measure | Value |
 | :--- | ---: |
-| Declared defects | 75 |
+| Declared defects | 94 |
 | Preserved original defects | 19 |
 | ACT fixture defects | 21 |
 | New comparison and journey defects | 35 |
-| Defects with a comparison control | 36 |
+| Easter-egg defects on the goose exercise pages | 19 |
+| Defects with a comparison control | 42 |
 | Interaction-dependent defects | 26 |
 | Independently reviewed defects | 0 |
-| Recorded AT procedures (all unexecuted) | 35 |
-| Engine observations recorded on new defects | 37 (axe-core 4.14.1) |
+| Recorded AT procedures (all unexecuted) | 54 |
+| Engine observations recorded on new defects | 56 (axe-core 4.14.1) |
 
 ## Families
 
 | Family | Status | What exists | Main gap | Next tranche |
 | :--- | :--- | :--- | :--- | :--- |
-| A. Accessible names and descriptions | partial | ACT name fixtures; misleading label; control | No wrong `aria-labelledby` target, name order, stale name after interaction, verbose name, localised name | 8 defects with paired controls across buttons, links and fields |
+| A. Accessible names and descriptions | partial | ACT name fixtures; misleading label; control; Easter eggs: icon-font link named only by a Private Use Area glyph, ligature keyword in a link name | No wrong `aria-labelledby` target, name order, stale name after interaction, verbose name, localised name | 8 defects with paired controls across buttons, links and fields |
 | B. Keyboard interaction | partial | Original tabindex, focusable hidden content; pointer-only switch | No keyboard trap, positive tabindex, roving tabindex, single-character shortcuts, drag alternative | Trap in a widget and a modal; roving-tabindex tabs; shortcut that cannot be remapped |
 | C. Focus management | partial | Focus lost after removal; error summary not focused; original focus-order and focus-style defects | No dialog focus, focus restoration, nested dialog, sticky-header obscuring, focus after Back | Dialog open/close/restore trio, nested dialogs, sticky header overlap |
 | D. Screen reader reading and navigation | partial | Original heading and legend defects; visual-only heading; hidden hint | No incorrect landmark structure, `aria-owns`, virtualised list, conflicting reading order | Landmark noise, virtualised observations list, CSS-generated content |
 | E. Dynamic content and status messages | partial | Silent save; uncleared busy state; existing reveal fixture | No assertive overuse, competing regions, stale status, auto-updating content | Two competing live regions; status removed before review; stale count |
 | F. Forms and error recovery | partial | Four new error defects; original field-level defects | No conditional question, multi-step data loss, autocomplete token, timeout, password-manager block | Multi-step form that loses data; conditional field not announced; paste-blocked confirmation |
 | G. Complex ARIA widgets | partial | Combobox with a stale active descendant; tabs with incorrect roving tabindex and no arrow keys; disclosure; switch; ACT role fixtures | No listbox, menu, tree, grid, date picker, slider or toggle button | Grid with a wrong row count; date picker; menu with broken focus return |
-| H. Images, graphics and alternative text | existing | Original missing alt, file-name alt; ACT image fixtures | No charts, maps, SVG names, icon-only controls, paired visual comparisons | Chart with a data-table alternative; SVG with misleading title; icon-only button |
+| H. Images, graphics and alternative text | partial | Original missing alt, file-name alt; ACT image fixtures; Easter eggs: SVG and PNG flags that replace a word, with matching, descriptive, empty and missing alternatives; decorative images with and without `alt=""`; images of text; hidden inline SVG | No charts, maps or icon-only buttons | Chart with a data-table alternative; SVG with misleading title; icon-only button |
 | I. Tables and structured data | partial | Unmarked column headers; stale `aria-sort`; stale grid row count after expanding | No grouped headers, virtualised grid or layout-table case | Colspan/rowspan association; virtualised grid with recycled rows; layout table exposed as data |
 | J. Responsive accessibility and reflow | partial | Stacked table loses column headers at 320px; text-spacing page; manual scripts | No clipped dialog, sticky overlap or 200% zoom measurement | Clipped dialog at 320px; sticky footer overlap; content lost at 200% |
-| K. Text spacing and typography | existing | Fixed-height containers and text-spacing page; justified text | No clipping measured under 1.4.12 overrides | Clipped label at letter-spacing; truncated control; contrast under custom spacing |
+| K. Text spacing and typography | existing | Fixed-height containers and text-spacing page; justified text; Easter eggs: Unicode mathematical script letters, raster and SVG images of text, text the same colour as its background | No clipping measured under 1.4.12 overrides | Clipped label at letter-spacing; truncated control; contrast under custom spacing |
 | L. Forced colours, themes and preferences | partial | Forced-colours focus comparison; reduced-motion page; seven preference defects with dark-theme contrast pairs, a text preset and shadow-root controls | No `prefers-contrast` or `prefers-reduced-transparency` case; no `forced-color-adjust: none` misuse | A theme that repairs contrast only after the control is used; `prefers-contrast: custom` mishandled |
 | M. Motion, animation and time | partial | Uncontrollable GIF; reduced-motion comparison; auto-advancing carousel that ignores both the system preference and the site setting | No pause control that works, timeout or disappearing notification | A working pause control; session timeout; toast removed too quickly |
 | N. Audio, video and multimedia | not started | - | No captions, audio description or media controls | Short local clip with mis-timed captions; audio-only with no transcript |
 | O. Language and internationalisation | partial | French passage without `lang` | No wrong page language, untranslated accessible name or bidi example | Wrong `lang`; untranslated accessible name; RTL reading order |
-| P. Cognitive accessibility and comprehension | partial | Original content defects; usability-concern classification | No jargon, inconsistent terminology, memory burden or confirmation ambiguity | Three-step process with inconsistent labels; help text in the wrong place |
+| P. Cognitive accessibility and comprehension | partial | Original content defects; usability-concern classification; Easter eggs: unexpanded and wrongly expanded abbreviation, underlined text that is not a link, links styled as text, inconsistent pointer cursors | No jargon, inconsistent terminology, memory burden or confirmation ambiguity | Three-step process with inconsistent labels; help text in the wrong place |
 | Q. Voice control and alternative input | partial | Pointer-only switch; label-in-name mismatch | No overlay numbers, drag-only, small targets, gesture-only | Drag-and-drop without an alternative; 24×24 target; multipoint gesture |
 | R. JavaScript lifecycle and dynamic state | partial | React/Vue async name; node replacement; client-side route change with a stale title and no announcement | No hydration mismatch, duplicate ids or lost listeners | Hydration that drops a name; duplicate ids from a repeated component; Back-state mismatch |
 | S. Web Components, shadow DOM and iframes | existing | Open, closed, nested shadow roots; single, nested and multiple frames | No cross-root `aria-labelledby`, focus delegation or slotted semantics | Named slot that loses its label; focus restore across frame boundaries |
 | T. Multi-page journeys | partial | Three-step Wildlife observation service: hidden step indicator, unannounced conditional question, lost state on Back, colour-only session availability | No journey that becomes inaccessible only after a specific choice; no correction loop; no progress indicator semantics beyond the step text | A conditional keyboard trap, a correction workflow that cannot be completed, and data loss across a multi-step form |
-| U. Community resources, controls and false positives | added | `/resources/` catalogue; three non-ACT defects; six curated controls; derived ACT passed/inapplicable examples; comparison controls; no confirmed false positives | No independently reviewed false positive; no observation history | Review the controls, run them in Open Scans, and record confirmed false positives with evidence |
+| U. Community resources, controls and false positives | added | `/resources/` catalogue; three non-ACT defects; nine curated controls, three of them Easter-egg "good eggs"; derived ACT passed/inapplicable examples; comparison controls; no confirmed false positives | No independently reviewed false positive; no observation history | Review the controls, run them in Open Scans, and record confirmed false positives with evidence |
 
 ## Deliberate non-goals for now
 

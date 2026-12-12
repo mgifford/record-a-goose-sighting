@@ -1,0 +1,124 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "geese-decorative-image-announced",
+  "title": "Decorative footprints have a non-empty alternative",
+  "description": "A row of goose footprints decorates the page. Its alternative, \"Decorative goose footprints divider image\", tells a screen reader user that something unimportant is there instead of letting them skip it.",
+  "component": "Do you like geese? divider",
+  "category": "image-alternative",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/geese-liked/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#liked-footprints"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "comparison-control",
+      "note": "The start page uses the same image with alt=\"\" (control start-decorative-footprints-empty-alt)."
+    },
+    {
+      "purpose": "context",
+      "note": "The check your answers page uses the same image with no alt attribute (check-decorative-image-missing-alt)."
+    }
+  ],
+  "expectedBehaviour": "A purely decorative image is implemented so that assistive technology can ignore it, for example with alt=\"\".",
+  "actualBehaviour": "The image is exposed with the name \"Decorative goose footprints divider image\".",
+  "userImpact": "Screen reader users hear noise, and may wonder whether the image matters.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "braille"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.1.1",
+      "status": "candidate",
+      "note": "Matches the pattern described by failure technique F39. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "dom-inspection",
+      "ai-image-evaluation",
+      "assisted-visual-review"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. image-alt passed because the image has a non-empty alternative.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "The alternative is present, so presence checks pass. Deciding that the image is decorative needs a person."
+  },
+  "manualTests": [
+    "Decide whether the footprints add information. If not, check that assistive technology can ignore them."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Read the page in order and note whether the footprints are announced.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The footprints image has a non-empty alt attribute.",
+      "The same image file is used with alt=\"\" on the start page."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps a non-empty alternative on the decorative footprints"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+    },
+    {
+      "title": "WCAG 2.2 Technique F39: Failure due to providing a non-null text alternative for images that should be ignored",
+      "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F39"
+    },
+    {
+      "title": "W3C WAI Images Tutorial: Decorative images",
+      "url": "https://www.w3.org/WAI/tutorials/images/decorative/"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the non-empty alternative on a decorative image. It does not decide the WCAG outcome."
+  }
+}

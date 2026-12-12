@@ -90,6 +90,25 @@ Do not let the group open the answers during the review. The worksheet is at
 - Can you pause the animation?
 - Read the paragraph: do the spaces between words look even?
 
+## Optional: the Easter-egg hunt
+
+Fast finishers can hunt for the Easter eggs: extra barriers scattered across
+five of the six pages, plus three "good eggs" that look similar but are built
+correctly. The worksheet has hunting questions, and the answer key lists every
+egg after the original issues. The full list is in [EASTER-EGGS.md](EASTER-EGGS.md).
+
+Debrief prompts:
+
+- Which underlined or blue text was not a link? Which links did not look like
+  links?
+- Did the pointer change the same way everywhere you hovered?
+- Which pictures stood in for a word? What did each one say to a screen reader?
+- Which sentences were really images? What happened when you zoomed in or
+  changed the text spacing?
+- What did the automated check report? axe-core reports three of the eggs as
+  violations, and lists one more as needing review.
+- Did you find the paragraph you cannot see?
+
 ## Common traps
 
 - **"The tool passed it."** Automated checks catch 4 of the 19 described

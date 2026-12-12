@@ -1,0 +1,116 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "start-abbreviation-not-expanded",
+  "title": "\"CDN\" is used for Canadian without an expansion",
+  "description": "The related-links panel says every sighting is added to the \"CDN goose census\". CDN is used here to mean Canadian, but the abbreviation is never expanded. Many readers know CDN as a content delivery network.",
+  "component": "Start page related-links panel",
+  "category": "language",
+  "classification": "best-practice",
+  "url": "steps/start/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#goose-census"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "note": "The check your answers page uses an abbr element for the same abbreviation, with the wrong expansion (check-abbreviation-wrong-expansion)."
+    }
+  ],
+  "expectedBehaviour": "An abbreviation is expanded the first time it is used, or a mechanism identifies its expanded form.",
+  "actualBehaviour": "\"CDN\" appears as plain text with no expansion anywhere on the page.",
+  "userImpact": "Readers who do not know the abbreviation, including some people with cognitive or learning disabilities, cannot tell what the census is. A screen reader spells out or guesses the letters.",
+  "affectedCapabilities": [
+    "cognitive",
+    "screen-reader"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.1.4",
+      "status": "candidate",
+      "note": "Level AAA, so not required for AA conformance. Recorded as best practice. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "ai-text-evaluation",
+      "heuristic-analysis",
+      "user-testing"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the abbreviation. axe-core has no rule for unexpanded abbreviations.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "A tool cannot know which strings are abbreviations, or which meaning is intended, without language understanding."
+  },
+  "manualTests": [
+    "Read the related-links panel and list every abbreviation. Check whether each one is expanded on first use."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Read the census sentence and note how \"CDN\" is announced.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The census sentence contains \"CDN\".",
+      "The sentence has no abbr element and no expansion of CDN."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps CDN unexpanded in the census note"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.1.4: Abbreviations",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/abbreviations"
+    },
+    {
+      "title": "HTML Living Standard: the abbr element",
+      "url": "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-abbr-element"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the bare abbreviation. It does not decide whether readers understand it."
+  }
+}

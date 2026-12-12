@@ -4,11 +4,34 @@
 
 This is a companion to the [known defect catalogue](KNOWN-DEFECTS.md). It records patterns that are expected to conform, context-dependent candidates and false-positive candidates. **A conforming control is not a defect, and an empty observation list is not a pass.**
 
-- Curated controls: **6**
+- Curated controls: **9**
 - Derived ACT conforming examples: **16**
-- Comparison controls derived from defect records: **36**
+- Comparison controls derived from defect records: **42**
 
 ## Curated controls
+
+### Inline SVG flag that stands in for "Canada" with role="img" and a name
+
+- ID: `goose-type-inline-flag-svg-named`
+- Kind: conforming-control
+- Service: goose
+- Page: `steps/goose-type/`
+- Component: Goose type identification tips
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+In "Most people tell us they saw a [flag] goose", an inline SVG flag has role="img" and aria-label="Canada", so the sentence reads correctly. The same SVG markup is hidden with aria-hidden on the Do you like geese? page.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 1.1.1 | A | passed | The SVG is exposed as an image whose name supplies the word it replaces. |
+
+Locators: `css: #most-reported svg`
+
+ACT rules: `7d6734` (passed)
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/easter-eggs.spec.js: keeps the inline SVG flag named "Canada"`
 
 ### Inactive receipt download on the booking confirmation
 
@@ -147,6 +170,48 @@ Observations: none recorded. This is not an explicit pass and not a confirmed fa
 
 Evidence: `tests/resources.spec.js: keeps the native disclosure keyboard operable`
 
+### Decorative goose footprints with an empty alternative
+
+- ID: `start-decorative-footprints-empty-alt`
+- Kind: conforming-control
+- Service: goose
+- Page: `steps/start/`
+- Component: Start page divider
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+A row of goose footprints decorates the start page and adds no information. It has alt="", so assistive technology can ignore it. The same image is used with a non-empty alternative and with no alt attribute on other pages.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 1.1.1 | A | passed | The image is pure decoration and is implemented so that assistive technology can ignore it. |
+
+Locators: `css: #start-footprints`
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/easter-eggs.spec.js: keeps the decorative footprints silent with an empty alt`
+
+### SVG flag that stands in for "Canada" with a matching alternative
+
+- ID: `start-flag-image-named`
+- Kind: conforming-control
+- Service: goose
+- Page: `steps/start/`
+- Component: Start page introduction
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+In "Most of the geese reported to us are [flag] geese", canada-flag.svg is used in an img element with alt="Canada". The alternative supplies the word the image replaces, so the sentence reads correctly. The same file is used without alt on the confirmation page.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 1.1.1 | A | passed | The alternative "Canada" serves the same purpose as the word the image replaces. |
+
+Locators: `css: #common-species img`
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/easter-eggs.spec.js: keeps the SVG flag named "Canada"`
+
 ## Derived ACT conforming examples
 
 These examples come from `services/lab/fixtures.json`. They are not duplicated here by hand; the build derives them from the fixture manifest.
@@ -177,6 +242,8 @@ These entries are derived from `controlFixtureId` and `relatedElements` in the d
 | Control | Defect | Selector or note |
 | :--- | :--- | :--- |
 | `control-busy-state-not-cleared-1` | `busy-state-not-cleared` | #results-b |
+| `control-check-decorative-image-missing-alt-1` | `check-decorative-image-missing-alt` | The start page uses the same image with alt="" (control start-decorative-footprints-empty-alt). |
+| `control-check-flag-png-empty-alt-1` | `check-flag-png-empty-alt` | The start page uses the SVG flag with alt="Canada" (control start-flag-image-named). |
 | `control-combobox-active-descendant-stale-1` | `combobox-active-descendant-stale` | #species-b |
 | `control-correlation-repeated-unnamed-a-fixture` | `correlation-repeated-unnamed-a` | Separate comparison fixture: correlation-repeated-named-a |
 | `control-correlation-repeated-unnamed-b-fixture` | `correlation-repeated-unnamed-b` | Separate comparison fixture: correlation-repeated-named-a |
@@ -185,10 +252,14 @@ These entries are derived from `controlFixtureId` and `relatedElements` in the d
 | `control-correlation-two-images-a-fixture` | `correlation-two-images-a` | Separate comparison fixture: correlation-two-images-control |
 | `control-correlation-two-images-b-fixture` | `correlation-two-images-b` | Separate comparison fixture: correlation-two-images-control |
 | `control-disclosure-expanded-state-stale-1` | `disclosure-expanded-state-stale` | #toggle-b |
+| `control-end-flag-svg-alt-missing-1` | `end-flag-svg-alt-missing` | The start page uses the same SVG file with alt="Canada" (control start-flag-image-named). |
 | `control-error-focus-not-moved-to-summary-1` | `error-focus-not-moved-to-summary` | #summary-b-heading |
 | `control-error-not-associated-with-field-1` | `error-not-associated-with-field` | #date-b |
 | `control-error-summary-link-broken-1` | `error-summary-link-broken` | #summary-b a |
 | `control-focus-lost-after-item-removal-1` | `focus-lost-after-item-removal` | #remove-b-2 |
+| `control-geese-decorative-image-announced-1` | `geese-decorative-image-announced` | The start page uses the same image with alt="" (control start-decorative-footprints-empty-alt). |
+| `control-geese-inline-flag-svg-hidden-1` | `geese-inline-flag-svg-hidden` | The goose type page uses the same inline SVG with role="img" and the name "Canada" (control goose-type-inline-flag-svg-named). |
+| `control-goose-type-flag-png-descriptive-alt-1` | `goose-type-flag-png-descriptive-alt` | #most-reported svg |
 | `control-grid-row-count-stale-1` | `grid-row-count-stale` | #grid-b |
 | `control-hint-hidden-from-accessibility-tree-1` | `hint-hidden-from-accessibility-tree` | #reference-b |
 | `control-html-button-unnamed-fixture` | `html-button-unnamed` | Separate comparison fixture: html-button-named |

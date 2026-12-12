@@ -318,7 +318,9 @@ test.describe('answer sheet integrity', () => {
     // The published count and the number of described issues are recorded as
     // they were found. Correcting either is a separate content decision.
     await expect(page.locator('p').first()).toContainText('There are 19 issues in total')
-    await expect(page.locator('dt')).toHaveCount(19)
+    // The Easter eggs are listed in their own section; see
+    // tests/easter-eggs.spec.js.
+    await expect(page.locator('#original-issues dt')).toHaveCount(19)
   })
 
   test('keeps the worksheet available', async ({ page }) => {
