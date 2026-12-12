@@ -1,0 +1,118 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "facts-image-alt-too-long",
+  "title": "The formation diagram has far too much alternative text",
+  "description": "The V-formation diagram on the facts page has an alternative of 781 characters. It starts with \"Image of a diagram graphic illustration\", gives the scientific name, describes the drawing style and background, and ends by repeating the visible caption.",
+  "component": "Canada goose facts page",
+  "category": "image-alternative",
+  "classification": "usability-concern",
+  "url": "steps/goose-facts/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#facts-formation img"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "note": "The same diagram on the Do you like geese? page has alt=\"\" because the paragraph above it describes it (geese-diagram-described-by-adjacent-text, a context-dependent control)."
+    }
+  ],
+  "expectedBehaviour": "An alternative is a short equivalent of what the image conveys: here, that one goose leads and the others follow in a V.",
+  "actualBehaviour": "The alternative is 781 characters of redundant and decorative detail and repeats the caption.",
+  "userImpact": "Screen reader users must listen to a long description, cannot easily skip part of it, and hear the caption twice. Braille readers must pan through many lines. The key point is buried.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "braille",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.1.1",
+      "status": "informational",
+      "note": "The alternative is equivalent, only excessive, so Non-text Content is satisfied. No WCAG criterion limits length. Recorded as a usability concern, not a WCAG failure."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "static-markup-analysis",
+      "heuristic-analysis",
+      "ai-image-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": "image-alt",
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. image-alt passed: the image has a non-empty alternative.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Some checkers warn about long alternatives with a length threshold. Judging what is redundant needs a person."
+  },
+  "manualTests": [
+    "Read the alternative of the diagram aloud and time it. Compare it with what the diagram shows."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Move to the formation diagram and record how long the announcement takes.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The alternative is more than 600 characters long.",
+      "It starts with \"Image of\".",
+      "It repeats the caption."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the formation diagram alternative far too long"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+    },
+    {
+      "title": "W3C WAI Images Tutorial: Informative images",
+      "url": "https://www.w3.org/WAI/tutorials/images/informative/"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the long alternative. It does not judge what a good alternative is."
+  }
+}

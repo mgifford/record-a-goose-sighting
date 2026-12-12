@@ -155,6 +155,24 @@ configuration, because the pinned Playwright expects a headless shell build that
 installed in the working container. The dated axe-core observations name that browser.
 Firefox and WebKit were not run locally; CI remains the authoritative cross-browser run.
 
+### After the second Easter-egg batch (2026-12-12)
+
+| Measure | Value |
+| :--- | ---: |
+| Declared defects | 105 |
+| Easter-egg defects | 30, including 11 on the bonus page and in metadata |
+| Easter eggs not claimed as WCAG failures | 15 of 30 |
+| Curated conforming controls | 10, including 4 "good eggs" (1 context-dependent) |
+| Comparison controls derived from defect records | 44 |
+| Easter eggs reported as axe-core violations | 4 of 30 |
+| Easter eggs listed by axe-core as needing review | 1 |
+| Easter eggs that pass the axe-core rule aimed at them | 7 |
+| Assistive-technology procedures run for the eggs | 0 of 24 |
+| Playwright tests (Chromium) | 549 (512 before) |
+| Locator verification | 104 resolved, 1 documented closed-shadow limitation |
+
+The same scratch Chromium configuration was used. Firefox and WebKit were not run locally.
+
 ## What we learned
 
 ### 1. A registry must be generated, not curated twice
@@ -634,25 +652,81 @@ spot at default size and only gives itself away when text is zoomed, restyled or
 rendered width and check that no live-text copy exists. They do not compare pixels, which vary
 by platform.
 
+### 52. A blank-looking character is not empty to a checker
+
+axe-core's `empty-heading` rule treats a heading as empty when its text is white space.
+U+3164 HANGUL FILLER, U+2800 BRAILLE PATTERN BLANK and U+200B ZERO WIDTH SPACE are not white
+space, so a heading made of one passes `empty-heading`, and an `h2` made of one also
+satisfies `heading-order` between an `h1` and an `h3`. A no-break space was reported. Checks
+that look for emptiness need a list of invisible and blank-looking characters, and a person
+listing the headings sees the gap at once.
+
+### 53. A valid language code can be the wrong one
+
+`html-lang-valid` and `valid-lang` check that a code is well formed, not that it matches the
+text. An English page declared `fr-CA` and a French passage marked `es` both pass. Finding them
+needs language identification of the text, which is a job for a person or a language model,
+and should be recorded as such.
+
+### 54. Metadata is now an accessibility surface
+
+People increasingly reach a page through a summary: a search snippet, a browser preview or an
+AI assistant reading a Markdown alternate or structured data. When that metadata is wrong,
+the person relying on it gets a different page from everyone else. No WCAG criterion covers
+a meta description, a Markdown alternate or `accessibilitySummary`, so these eggs are
+classified as usability concerns or interoperability issues, not WCAG failures. They are still
+recorded, with the people affected.
+
+### 55. Head elements need their own evidence
+
+A `meta`, `link` or `script` element is never visible and has no accessibility snapshot. The
+verifier first reported all five metadata eggs as `hidden`. It now records `metadata: true`
+and skips the visibility check for anything inside `head`. axe-core can still be scoped to a
+head element, which is how the viewport tag's `meta-viewport` result is tied to the element
+itself.
+
+### 56. Context decides whether `alt=""` is right
+
+The same V-formation diagram appears twice. Beside a paragraph that describes it, `alt=""` is
+correct, because the text already carries the information; that case is a context-dependent
+control, not a defect. On the facts page it has a 781-character alternative that passes
+`image-alt` and buries the point. Neither is visible to a rule that only checks whether an
+alternative exists.
+
+### 57. A warning is not a way out
+
+The parallax section has a GOV.UK warning before it, which helps people decide. Its only
+advice is to stop scrolling, which means not reading the rest of the page. The test emulates
+`prefers-reduced-motion: reduce`, scrolls, and measures that the fox and geese still move in
+opposite directions. Animation from Interactions is Level AAA, so the record is classified as
+best practice and still lists the people affected.
+
+### 58. Served files must not carry the answers
+
+The first draft of the parallax script named the missing reduced-motion check in a comment.
+Comments in served JavaScript, CSS and markup are visible to every tester who opens the
+developer tools. Keep defect names in the registry and in silent Sass comments only.
+
 ## Next steps, in priority order
 
-1. **Independent review.** All 94 declared defects remain unreviewed. A second person
+1. **Independent review.** All 105 declared defects remain unreviewed. A second person
    reproducing five of them is worth more than twenty more fixtures. Record reviewer,
    method, observation and limitation in the record; do not flip expectations to make a
    test pass.
 2. **Assistive-technology evidence.** Run the recorded VoiceOver and NVDA procedures and
    capture actual output. Every procedure is currently `not-run`; that is honest but it
-   means no claim about speech has been verified. The Easter eggs add 19 procedures. The
-   icon-font link, the ligature keyword and the Unicode script letters are where screen
-   reader output is most likely to differ between products.
+   means no claim about speech has been verified. The Easter eggs add 24 procedures. The
+   icon-font link, the ligature keyword, the Unicode script letters, the blank-character
+   heading and the wrongly declared languages are where screen reader output is most
+   likely to differ between products.
 3. **Journey depth.** Add a conditional keyboard trap and a correction loop that cannot be
    completed, then test the journey as a process rather than page by page.
 4. **Tables and virtualisation.** Grouped headers with `colspan`/`rowspan`, a grid that
    recycles rows, and a layout table exposed as data.
 5. **Responsive and zoom.** A dialog whose close button falls outside a 320px viewport,
    sticky overlap, and a measured 200% zoom check kept separate from viewport emulation.
-6. **Language and RTL.** Wrong document `lang`, an untranslated accessible name, and a
-   right-to-left reading-order case.
+6. **Language and RTL.** An untranslated accessible name and a right-to-left
+   reading-order case. A wrong document `lang` now exists on the facts page.
 7. **JavaScript lifecycle.** Hydration that drops an accessible name, duplicate ids from a
    repeated component, and Back-navigation state mismatch.
 8. **Blind runner.** Publish the rule that an evaluator receives URLs and task instructions
@@ -675,7 +749,7 @@ by platform.
     if install time regresses consistently.
 14. **Run the controls through Open Scans.** Match observations to control ids and record
     confirmed false positives only when the evaluator's claim is demonstrably incorrect.
-    Review the nine curated controls and the derived ACT examples first.
+    Review the ten curated controls and the derived ACT examples first.
 
 ## What not to do next
 
@@ -693,11 +767,13 @@ by platform.
 - Do not treat an `A11Y-OCC-…` or `A11Y-PAT-…` display alias as the authoritative identity;
   confirm the full digest before merging two findings.
 - Do not state a defect count without its scope: 19 exercise answer-key issues is not the
-  same population as 94 declared defects, and neither includes the Easter eggs unless the
-  scope says so.
+  same population as 105 declared defects, and neither includes the Easter eggs unless
+  the scope says so.
 - Do not suppress every axe violation on a route because one declared target is defective.
 - Do not make an intentional barrier appear at random. Scatter it deterministically.
 - Do not treat a non-empty accessible name as a meaningful one.
+- Do not count a barrier only when it fails WCAG. Record who it affects and say that it is
+  outside WCAG.
 - Do not hand-edit generated Markdown to satisfy a linter; fix the generator or template.
 - Do not convert historical or imported UK wording to Canadian spelling for consistency.
 - Do not treat a warning about a transient external link as permission to delete the

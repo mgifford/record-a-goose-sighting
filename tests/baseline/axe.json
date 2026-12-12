@@ -7,7 +7,9 @@
     "color-contrast",
     "document-title"
   ],
-  "steps-goose-type": [],
+  "steps-goose-type": [
+    "meta-viewport"
+  ],
   "steps-date-saw-goose": [],
   "steps-check-your-answers": [
     "heading-order",
@@ -17,6 +19,7 @@
     "image-alt",
     "link-name"
   ],
+  "steps-goose-facts": [],
   "steps-worksheet": [],
   "steps-answers": []
 }

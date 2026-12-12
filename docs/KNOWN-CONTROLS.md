@@ -4,11 +4,32 @@
 
 This is a companion to the [known defect catalogue](KNOWN-DEFECTS.md). It records patterns that are expected to conform, context-dependent candidates and false-positive candidates. **A conforming control is not a defect, and an empty observation list is not a pass.**
 
-- Curated controls: **9**
+- Curated controls: **10**
 - Derived ACT conforming examples: **16**
-- Comparison controls derived from defect records: **42**
+- Comparison controls derived from defect records: **44**
 
 ## Curated controls
+
+### Informative diagram with alt="" because the paragraph above describes it
+
+- ID: `geese-diagram-described-by-adjacent-text`
+- Kind: context-dependent
+- Service: goose
+- Page: `steps/geese-liked/`
+- Component: Do you like geese? page
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+The V-formation diagram is informative, but the paragraph immediately above it describes everything it shows: one goose at the front, three behind on each side, spreading out like a V, flying towards the point. The image has alt="", so a screen reader does not repeat the description. A tester or tool that reports "informative image marked as decorative" here would be making a false claim. The same diagram has a 781-character alternative on the facts page.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 1.1.1 | A | passed | The information in the image is presented as text immediately before it, so the image is redundant to that text and can be ignored by assistive technology, as the W3C images tutorial advises. This depends on the paragraph: if it were removed or no longer described the diagram, the outcome would change. |
+
+Locators: `css: #liked-formation`
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/easter-eggs.spec.js: keeps the formation diagram silent beside its description`
 
 ### Inline SVG flag that stands in for "Canada" with role="img" and a name
 
@@ -244,6 +265,7 @@ These entries are derived from `controlFixtureId` and `relatedElements` in the d
 | `control-busy-state-not-cleared-1` | `busy-state-not-cleared` | #results-b |
 | `control-check-decorative-image-missing-alt-1` | `check-decorative-image-missing-alt` | The start page uses the same image with alt="" (control start-decorative-footprints-empty-alt). |
 | `control-check-flag-png-empty-alt-1` | `check-flag-png-empty-alt` | The start page uses the SVG flag with alt="Canada" (control start-flag-image-named). |
+| `control-check-markdown-alternate-contradicts-page-1` | `check-markdown-alternate-contradicts-page` | On the start page, link[rel="alternate"][type="text/markdown"] points to a Markdown version that gives the same information as the page. It is the conforming comparison for this pattern. |
 | `control-combobox-active-descendant-stale-1` | `combobox-active-descendant-stale` | #species-b |
 | `control-correlation-repeated-unnamed-a-fixture` | `correlation-repeated-unnamed-a` | Separate comparison fixture: correlation-repeated-named-a |
 | `control-correlation-repeated-unnamed-b-fixture` | `correlation-repeated-unnamed-b` | Separate comparison fixture: correlation-repeated-named-a |
@@ -256,6 +278,7 @@ These entries are derived from `controlFixtureId` and `relatedElements` in the d
 | `control-error-focus-not-moved-to-summary-1` | `error-focus-not-moved-to-summary` | #summary-b-heading |
 | `control-error-not-associated-with-field-1` | `error-not-associated-with-field` | #date-b |
 | `control-error-summary-link-broken-1` | `error-summary-link-broken` | #summary-b a |
+| `control-facts-markdown-alternate-out-of-date-1` | `facts-markdown-alternate-out-of-date` | On the start page, link[rel="alternate"][type="text/markdown"] points to a Markdown version that gives the same information as the page. It is the conforming comparison for this pattern. |
 | `control-focus-lost-after-item-removal-1` | `focus-lost-after-item-removal` | #remove-b-2 |
 | `control-geese-decorative-image-announced-1` | `geese-decorative-image-announced` | The start page uses the same image with alt="" (control start-decorative-footprints-empty-alt). |
 | `control-geese-inline-flag-svg-hidden-1` | `geese-inline-flag-svg-hidden` | The goose type page uses the same inline SVG with role="img" and the name "Canada" (control goose-type-inline-flag-svg-named). |

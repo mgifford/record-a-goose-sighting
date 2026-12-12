@@ -4,6 +4,11 @@
 Check your answers - Record a goose sighting
 {% endblock %}
 
+{% block head %}
+  {{ super() }}
+  <link rel="alternate" type="text/markdown" href="{{ siteUrl('steps/check-your-answers/index.md') }}" title="Check your answers (Markdown)">
+{% endblock %}
+
 {% block content %}
 
 <div class="govuk-grid-row">

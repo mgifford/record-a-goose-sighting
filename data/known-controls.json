@@ -4,6 +4,12 @@
   "generatedBy": "npm run controls:generate",
   "sources": [
     {
+      "path": "data/controls/geese-diagram-described-by-adjacent-text.json",
+      "kind": "control-record",
+      "description": "Hand-authored conforming control or false-positive candidate.",
+      "sha256": "9eae382e93ba1645c449b18f10c763e64bc46e9ce4a8538d895b24015ad8e04c"
+    },
+    {
       "path": "data/controls/goose-type-inline-flag-svg-named.json",
       "kind": "control-record",
       "description": "Hand-authored conforming control or false-positive candidate.",
@@ -73,7 +79,7 @@
       "path": "data/known-defects.json",
       "kind": "defect-registry",
       "description": "Generated defect registry; comparison-control relationships are derived from it, not re-entered.",
-      "sha256": "78614b9f7d76f9cb86e4d82b75d54bdd33ee2f2bb446fcba42fbd81705dbc055"
+      "sha256": "e7fb91c468b418d7000165f818faafbb4afbd2bff3861465896106d7b12ac642"
     },
     {
       "path": "data/schemas/known-controls.schema.json",
@@ -83,14 +89,15 @@
     }
   ],
   "counts": {
-    "curated": 9,
+    "curated": 10,
     "actExamples": 16,
-    "comparisonControls": 42,
+    "comparisonControls": 44,
     "byKind": {
-      "conforming-control": 9
+      "conforming-control": 9,
+      "context-dependent": 1
     },
     "byService": {
-      "goose": 8,
+      "goose": 9,
       "hedgehog": 1,
       "kestrel": 1,
       "lab": 13,
@@ -99,10 +106,87 @@
     },
     "byOutcome": {
       "inapplicable": 3,
-      "passed": 25
+      "passed": 26
     }
   },
   "controls": [
+    {
+      "id": "geese-diagram-described-by-adjacent-text",
+      "title": "Informative diagram with alt=\"\" because the paragraph above describes it",
+      "kind": "context-dependent",
+      "service": "goose",
+      "url": "steps/geese-liked/",
+      "component": "Do you like geese? page",
+      "description": "The V-formation diagram is informative, but the paragraph immediately above it describes everything it shows: one goose at the front, three behind on each side, spreading out like a V, flying towards the point. The image has alt=\"\", so a screen reader does not repeat the description. A tester or tool that reports \"informative image marked as decorative\" here would be making a false claim. The same diagram has a 781-character alternative on the facts page.",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#liked-formation",
+          "note": "The description is #formation-description, immediately before the image."
+        }
+      ],
+      "expectations": [
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "1.1.1",
+          "level": "A",
+          "outcome": "passed",
+          "rationale": "The information in the image is presented as text immediately before it, so the image is redundant to that text and can be ignored by assistive technology, as the W3C images tutorial advises. This depends on the paragraph: if it were removed or no longer described the diagram, the outcome would change."
+        }
+      ],
+      "actRules": [],
+      "reviewStatus": {
+        "lifecycle": "implemented",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright test checks the empty alternative and that the paragraph immediately before the image describes the leader, the two lines, the V shape and the direction of flight."
+      },
+      "observations": [],
+      "evidence": {
+        "assertions": [
+          "The diagram has alt=\"\".",
+          "The element immediately before it is the description paragraph.",
+          "The paragraph names the leader, three geese on each side, the V shape and the direction."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the formation diagram silent beside its description"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+        },
+        {
+          "title": "W3C WAI Images Tutorial: Informative images",
+          "url": "https://www.w3.org/WAI/tutorials/images/informative/"
+        },
+        {
+          "title": "W3C WAI Images Tutorial: An alt decision tree",
+          "url": "https://www.w3.org/WAI/tutorials/images/decision-tree/"
+        }
+      ],
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [],
+      "interactionSteps": [],
+      "environment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/controls/geese-diagram-described-by-adjacent-text.json"
+        ],
+        "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
+      }
+    },
     {
       "id": "goose-type-inline-flag-svg-named",
       "title": "Inline SVG flag that stands in for \"Canada\" with role=\"img\" and a name",
@@ -992,6 +1076,15 @@
       "url": "defects/#defect-check-flag-png-empty-alt"
     },
     {
+      "id": "control-check-markdown-alternate-contradicts-page-1",
+      "defectId": "check-markdown-alternate-contradicts-page",
+      "defectTitle": "The Markdown version of the page contradicts it",
+      "purpose": "comparison-control",
+      "selector": null,
+      "note": "On the start page, link[rel=\"alternate\"][type=\"text/markdown\"] points to a Markdown version that gives the same information as the page. It is the conforming comparison for this pattern.",
+      "url": "defects/#defect-check-markdown-alternate-contradicts-page"
+    },
+    {
       "id": "control-combobox-active-descendant-stale-1",
       "defectId": "combobox-active-descendant-stale",
       "defectTitle": "Combobox active descendant points at a filtered-out option",
@@ -1098,6 +1191,15 @@
       "selector": "#summary-b a",
       "note": "Links to the real field id.",
       "url": "defects/#defect-error-summary-link-broken"
+    },
+    {
+      "id": "control-facts-markdown-alternate-out-of-date-1",
+      "defectId": "facts-markdown-alternate-out-of-date",
+      "defectTitle": "The Markdown version of the facts page is an older draft",
+      "purpose": "comparison-control",
+      "selector": null,
+      "note": "On the start page, link[rel=\"alternate\"][type=\"text/markdown\"] points to a Markdown version that gives the same information as the page. It is the conforming comparison for this pattern.",
+      "url": "defects/#defect-facts-markdown-alternate-out-of-date"
     },
     {
       "id": "control-focus-lost-after-item-removal-1",

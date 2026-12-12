@@ -6,6 +6,11 @@ so that a tester who has learned the original 19 issues still has something to
 find. Each one is a declared, reproducible defect or a conforming "good egg"
 control, recorded in the same registries as every other target.
 
+The eggs were added in two batches on the same day. The
+[second batch](#second-batch-language-metadata-motion-and-unicode) adds
+language, metadata, motion and Unicode eggs, and a bonus page linked from the
+confirmation page.
+
 > **This page is part of the answer key.** Do not give it to someone who is about
 > to do the exercise or to an evaluator during a blind comparison.
 
@@ -45,8 +50,9 @@ answer sheet.
 
 ## "Random" means scattered, not changing
 
-The eggs are spread unevenly across five pages, so a tester cannot predict where
-the next one is. They do not change between visits. A barrier that appears only
+The eggs are spread unevenly across five pages, and in the second batch a
+bonus page, so a tester cannot predict where the next one is. They do not
+change between visits. A barrier that appears only
 some of the time cannot be located, verified or compared between evaluators,
 and [CONTRIBUTING-DEFECTS.md](CONTRIBUTING-DEFECTS.md#writing-the-fixture-page)
 requires deterministic state. The "sometimes an SVG, sometimes a PNG" variety
@@ -194,11 +200,210 @@ Recorded after implementation and compared with the plan above.
   alphabetically.
 - **The confirmation page already overflows at 320 CSS pixels** because of the
   original celebration GIF. That is outside this tranche, so the overflow test
-  checks each egg's own box on that page instead of the whole page. The GIF is
-  reported as an unverified finding, not recorded as a defect.
+  checks each egg's own box on that page instead of the whole page. The
+  overflow was already known: `tests/journey.spec.js` documents it as
+  inherited from the original Express app.
 - **Page weight.** The eggs add about 3.1 KB of uncompressed CSS, an 880-byte
   font loaded only on the two pages that use it, and 6.8 KB of new images. The
   start page gains the most, about 5.3 KB.
+
+## Second batch: language, metadata, motion and Unicode
+
+### Problem
+
+The maintainer asked for more eggs after the first batch:
+
+- Unicode used to fool tools, for example a heading made of a blank-looking
+  character so that a skipped heading level looks correct to a checker.
+- Text in another language with the wrong language of parts, and a page with
+  the wrong page language.
+- Bad metadata, because more people use AI assistants that read it. Some pages
+  should link to a Markdown file whose information is wrong, or just different
+  from the page.
+- An image with far too much alternative text, and an informative image marked
+  as decorative whose description is right above it.
+- A page with parallax: animals running in different directions as you scroll,
+  with a visual warning before it happens.
+- A reminder that not every barrier fails WCAG. People are affected by things
+  the standards do not cover.
+
+The maintainer also noted that the answer page might be out of date. The local
+answer sheet was current, but the published site is built from `master`, and
+the first batch had not been pushed or merged. The published answer page will
+stay without Easter eggs until this branch is merged and deployed.
+
+### Classification and approval
+
+- **Category:** intentional defect, plus resource-or-control for the good eggs.
+- **Approval:** requested by the repository maintainer in the same
+  conversation as the first batch. The pull request records the approval.
+- **Schemas:** unchanged. No new field, enum value, classification or
+  interaction action is introduced.
+
+### What stays unchanged
+
+- Every first-batch egg, identifier and test.
+- The original 19 issues, their wording and the stated total.
+- **When did you see the goose?** stays free of issues.
+- The six-page journey. The new page is a bonus page outside the form flow.
+
+### Design decisions
+
+**A bonus page carries the motion.** Parallax needs a page that is long enough
+to scroll, and motion on a form page would mix with the original defects there.
+The new **Canada goose facts** page (`/steps/goose-facts/`) is linked from the
+confirmation page. Its motion is not mixed with the original uncontrollable
+GIF, so each finding can be attributed.
+
+**The motion is warned about, but cannot be stopped.** A GOV.UK warning text
+component at the top of the page says that animals run across the page as you
+scroll. Nothing moves until the user scrolls. As you scroll, a fox in sharp
+focus runs one way in the foreground, and a family of geese, blurred as if out
+of focus, hurries the other way behind it. The motion ignores the
+reduced-motion preference and has no off switch. Animation from Interactions
+(2.3.3) is Level AAA, so this is recorded as best practice, not as a failure
+against the AA target. The warning helps people decide, but it does not remove
+the need for a way to stop the motion. The instructions page also mentions that
+one bonus page moves, so nobody meets it unprepared.
+
+**Unicode that fools a checker.** The facts page goes from its `h1` straight to
+`h3` headings, with an `h2` in between that contains only U+3164 HANGUL
+FILLER. On screen there is a blank gap. axe-core's `empty-heading` and
+`heading-order` rules pass, because the heading has a character that is not
+whitespace. During planning, U+2800 BRAILLE PATTERN BLANK and U+200B ZERO
+WIDTH SPACE behaved the same way, and only a no-break space was reported. A
+second Unicode egg uses Cyrillic letters that look like Latin ones: the link
+to the facts page reads "Canada", but three of its letters are Cyrillic "а"
+(U+0430). Find-in-page, voice control commands and translation can fail to
+match it. Its accessible name matches the visible label exactly, so Label in
+Name (2.5.3) is satisfied.
+
+**Language.** The facts page is English but declares `lang="fr-CA"`, as if a
+French template had been reused. On the goose type page, the French name of
+the bird, « bernache du Canada », is marked `lang="es"`. Both codes are valid,
+so automated checks that only validate the code pass.
+
+**Metadata that AI assistants read.** Pages link to Markdown versions with
+`<link rel="alternate" type="text/markdown">`:
+
+- the start page's Markdown version matches the page (a comparison control);
+- the check your answers page's Markdown version says that answers can be
+  changed for 30 days. The page says, in an image of text, that they cannot;
+- the facts page's Markdown version is an older draft. It describes sections
+  that no longer exist and does not mention the moving animals.
+
+The facts page also has structured data (JSON-LD) that declares
+`noMotionSimulationHazard` and claims WCAG 2.2 AAA conformance. The goose type
+page adds a second viewport tag that disables zoom on mobile devices. The
+Do you like geese? page, which already has an empty title, has a meta
+description copied from the date page.
+
+**Alternative text.** The V-formation diagram appears twice. On the Do you
+like geese? page it has `alt=""`, and the paragraph immediately above it
+describes everything the diagram shows. The W3C images tutorial treats an
+image whose information is already in nearby text as one that should be
+ignored, so this is recorded as a context-dependent good egg, not as a defect.
+It would become a defect if the paragraph were removed or changed. On the facts
+page the same diagram has an alternative of more than 600 characters that
+repeats the caption and adds needless detail.
+
+**Not every barrier fails WCAG.** The answer sheet now lists who each egg
+affects, and states how many eggs are not claimed as WCAG failures.
+
+### The second-batch eggs
+
+| Page | Identifier | Kind | What a tester can find |
+| :--- | :--- | :--- | :--- |
+| Do you like geese? | `geese-meta-description-wrong-page` | Defect | The meta description describes the date page. |
+| Do you like geese? | `geese-diagram-described-by-adjacent-text` | Good egg | The diagram has `alt=""` and the paragraph above describes it fully. |
+| What type of goose did you see? | `goose-type-french-name-wrong-language` | Defect | « bernache du Canada » is marked `lang="es"`. |
+| What type of goose did you see? | `goose-type-viewport-blocks-zoom` | Defect | A second viewport tag sets `maximum-scale=1` and `user-scalable=no`. |
+| Check your answers | `check-markdown-alternate-contradicts-page` | Defect | The Markdown version says answers can be changed for 30 days. |
+| Confirmation page | `end-link-text-homoglyphs` | Defect | The link to the facts page spells "Canada" with Cyrillic letters. |
+| Canada goose facts | `facts-page-language-wrong` | Defect | The English page declares `lang="fr-CA"`. |
+| Canada goose facts | `facts-blank-character-heading` | Defect | An `h2` made only of U+3164 HANGUL FILLER sits between the `h1` and the `h3` headings. |
+| Canada goose facts | `facts-parallax-ignores-reduced-motion` | Defect | A fox and blurred geese run in opposite directions as you scroll, even with reduced motion requested, and there is no way to stop them. |
+| Canada goose facts | `facts-metadata-false-accessibility-claims` | Defect | JSON-LD declares no motion hazard and claims WCAG 2.2 AAA. |
+| Canada goose facts | `facts-markdown-alternate-out-of-date` | Defect | The Markdown version is an older draft with different sections. |
+| Canada goose facts | `facts-image-alt-too-long` | Defect | The diagram's alternative is more than 600 characters long. |
+
+The start page's accurate Markdown version is recorded as a comparison
+control on `check-markdown-alternate-contradicts-page`. It is not a curated
+good egg, because the control registry requires a WCAG expectation and no
+success criterion covers alternate versions.
+
+### Second-batch acceptance criteria
+
+- Every egg above has one source record and one pattern identity, and both
+  check-sync commands exit 0.
+- Each egg has a preservation test, and each defect's recorded axe-core
+  observation is checked against its own element.
+- The parallax test emulates `prefers-reduced-motion: reduce`, confirms that
+  nothing moves before the user scrolls, and confirms that the animals move
+  after scrolling.
+- The warning comes before the moving section in both reading order and
+  visual order.
+- The Markdown files are served with a Markdown content type, contain no
+  links, and pass the documentation spelling and Markdown checks.
+- The new page is in the static-build, layout and base-path checks. Its only
+  exception is the declared page language.
+- The answer sheet lists every egg on its page, shows who is affected, and
+  counts the eggs that are not claimed as WCAG failures.
+- The instructions page, worksheet and answer sheet stay free of automated
+  WCAG 2.2 AA violations.
+
+### Second-batch limitations
+
+- No assistive-technology procedure has been run. How a screen reader
+  pronounces a blank-looking heading, a Cyrillic word or English text in a
+  French voice is an expectation, not an observation.
+- The viewport egg only affects mobile browsers that honour the tag. Desktop
+  browsers ignore it.
+- No AI assistant was run against the Markdown or structured data. The records
+  describe what a consumer would receive, not what any particular assistant
+  says.
+- Motion sensitivity varies. The motion is moderate and tied to scrolling, and
+  the warning comes first, but some people may still be affected by it.
+
+### Second-batch differences found during implementation
+
+Recorded after implementation and compared with the plan above.
+
+- **The facts page's Back link moved inside `main`.** In the layout's
+  `beforeContent` block it sat outside every landmark, and axe-core reported
+  `region`. That would have been a new defect in the surrounding page, so the
+  link now opens the main content. The facts page has no page-level axe-core
+  findings.
+- **A served file nearly gave the answer away.** The first draft of the
+  parallax script had a comment naming the missing reduced-motion check. Served
+  JavaScript, CSS and markup must not name defects, so the comment now only
+  describes what the script does.
+- **The locator verifier needed to understand the document head.** A `meta`,
+  `link` or `script` element is never rendered, so the verifier reported it as
+  `hidden`, and it has no accessibility snapshot. The verifier now records
+  `metadata: true` for an element inside `head`, skips the visibility check and
+  screenshot for it, and `tests/defect-locators.spec.js` accepts the empty
+  snapshot. The change applies to every record.
+- **The build test forbade every Markdown file in the output.** It guards
+  against publishing source documentation. It now allows exactly the three
+  declared alternates and still fails on any other `.md` file.
+- **axe-core can be scoped to head elements.** Running it on the restrictive
+  viewport tag alone reports `meta-viewport`; on the meta description, the
+  Markdown link or the structured data it runs no rules. The per-egg
+  observation check therefore works for metadata too.
+- **`meta-viewport` is the only new page-level finding.** The goose type page's
+  entry in `tests/baseline/axe.json` now lists it, and the facts page has an
+  empty entry.
+- **The start page's Markdown check reads the first `h1`.** The start page has
+  two, which is one of the original 19 issues.
+- **Categories follow the existing ones.** The long alternative is
+  `image-alternative`, the blank heading is `structure` and the Cyrillic link
+  text is `typography`, like the Unicode script letters on the same page.
+- **Page weight.** The second batch adds 770 bytes of uncompressed CSS to the
+  shared stylesheet and between 150 and 550 bytes of markup to each existing
+  page. The facts page is 7.2 KB of HTML, a 1.5 KB script and 2.7 KB of SVG
+  images. The three Markdown files total 1.7 KB and are only downloaded by
+  software that asks for them.
 
 ## Related documents
 

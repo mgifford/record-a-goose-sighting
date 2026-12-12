@@ -28,7 +28,7 @@ document to contribute.
 | [FACILITATOR-GUIDE.md](FACILITATOR-GUIDE.md) | Running the exercise as a workshop, debrief prompts, and common traps |
 | [MANUAL-TEST-SCRIPTS.md](MANUAL-TEST-SCRIPTS.md) | Keyboard, screen reader, zoom, forced-colours, motion, and content scripts |
 | [KEYBOARD-PRACTICE.md](KEYBOARD-PRACTICE.md) | Optional keyboard-only practice for focus failures a fast pass does not report |
-| [EASTER-EGGS.md](EASTER-EGGS.md) | The hidden extra barriers and "good egg" controls in the goose journey (part of the answer key) |
+| [EASTER-EGGS.md](EASTER-EGGS.md) | The hidden extra barriers and "good egg" controls in the goose journey and its bonus page (part of the answer key) |
 | [EVIDENCE-LOG-TEMPLATE.md](EVIDENCE-LOG-TEMPLATE.md) | A consistent way to record observations |
 | [original-goose-baseline.md](original-goose-baseline.md) | Provenance, artifacts, and method for the pre-migration baseline |
 

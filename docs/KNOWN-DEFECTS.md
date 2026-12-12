@@ -9,7 +9,7 @@
 This is the answer key. It is not part of a blind evaluation, and an entry here is a declared
 defect with a stated expected outcome, not proof that a person has experienced the barrier.
 
-The registry describes **94 defects** across 6 services.
+The registry describes **105 defects** across 6 services.
 
 An expected outcome is a hypothesis until the review dimensions show an independent review.
 
@@ -17,18 +17,19 @@ An expected outcome is a hypothesis until the review dimensions show an independ
 
 | Dimension | Count |
 | :--- | ---: |
-| Defects | 94 |
-| Service: goose | 40 |
+| Defects | 105 |
+| Service: goose | 51 |
 | Service: hedgehog | 1 |
 | Service: kestrel | 9 |
 | Service: lab | 41 |
 | Service: paca | 2 |
 | Service: wombat | 1 |
 | Classification: act-rule-failure | 20 |
-| Classification: best-practice | 13 |
-| Classification: candidate-wcag-failure | 38 |
+| Classification: best-practice | 14 |
+| Classification: candidate-wcag-failure | 42 |
 | Classification: exploratory | 1 |
-| Classification: usability-concern | 11 |
+| Classification: interoperability-issue | 3 |
+| Classification: usability-concern | 14 |
 | Classification: wcag-failure | 11 |
 
 See [DEFECT-COVERAGE.md](DEFECT-COVERAGE.md) for WCAG, ACT, capability, detection and
@@ -43,32 +44,43 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `docs/original-goose-issues.json` | goose-inventory | `d161c9d46e2f74fa9cc469638eeee46a785cf5b73a83b5c696128d81af54f001` |
 | `services/lab/fixtures.json` | act-fixture-manifest | `0066f64fedf2b6bf4f57af7689436256d7388099d8c7fc85ac6835c667b386a0` |
 | `data/defect-annotations.json` | annotation | `7e4606251a6a74cc1fe50cba90068e8ca84abf8959ca1a864c40e6099203fb72` |
-| `data/defect-patterns.json` | pattern | `5fc6624693f5c766cbf7b70c4ea51e20572afb18f73a29c447051f6bb8367480` |
+| `data/defect-patterns.json` | pattern | `ca21d57d7d2cf52c3c945791e83cf303c597661237da5a6bff1664cd6c869ec7` |
 | `data/defects/busy-state-not-cleared.json` | defect-record | `ef87796caf4003d743cb591a779a8fa1675dae4d071e54452c90812102980752` |
 | `data/defects/check-abbreviation-wrong-expansion.json` | defect-record | `940c5eb8d7a1df15c4749af26272a02bc74c0fae6867ab5a25a5beaff1bec2df` |
 | `data/defects/check-decorative-image-missing-alt.json` | defect-record | `bf13ced6012243938887620d4ff8bd0039ec1f86eb42dc53c9a96a8f6a39e97f` |
 | `data/defects/check-flag-png-empty-alt.json` | defect-record | `e98e4d65fa59444c306a99bf3e8125bd77e32f6936316f14ff30451314a63986` |
 | `data/defects/check-image-of-text-generic-alt.json` | defect-record | `62e4ad1709c2142d443f0cc27b55bc05fc9cf5935c1091b508afff993a492505` |
+| `data/defects/check-markdown-alternate-contradicts-page.json` | defect-record | `7b97c3f9869f9c13087e1b8d8ebb4f613f16f1f77ef7892a9816381ca9b33485` |
 | `data/defects/combobox-active-descendant-stale.json` | defect-record | `c3dc231b7f0882558e6deb7d944cfc7609077d3120bd3117cd9c171846ab3159` |
 | `data/defects/dark-theme-hint-contrast-in-shadow-root.json` | defect-record | `6ea3ddc78e5a678f22ce9d33a4d486c3d60124e479b5d326e5fbdbc1d4de95eb` |
 | `data/defects/dark-theme-link-contrast-fails.json` | defect-record | `06aa98468bcc1e15daa3391f11e55c542873cf81364b6adbfcc20be2e7230064` |
 | `data/defects/disclosure-expanded-state-stale.json` | defect-record | `5b804d2d11289b2cdc3417db78bbb3b3133ee083d82ae625479e3eceadbf43fb` |
 | `data/defects/end-flag-svg-alt-missing.json` | defect-record | `42ddc02da36cacdab359a14b9395d491216c781e4318eba2ee0f63c012736e02` |
 | `data/defects/end-icon-font-link-unnamed.json` | defect-record | `f6524b5508f5fc2ce6abc4ef6f41c3cd24146b9d3fc4c4a06995c8bd857f9ffa` |
+| `data/defects/end-link-text-homoglyphs.json` | defect-record | `6c280e07eeea7781e5b7ff53a8a483d69e8050b4fb50f616244924bdcf21f0b8` |
 | `data/defects/end-pointer-cursor-on-static-image.json` | defect-record | `c99fdf32b5e1d216a54b4e176e6b608d066c32df526201e2e2993ab612f67dad` |
 | `data/defects/end-text-same-colour-as-background.json` | defect-record | `275bde57c33755b622975955e0aa74616d261bd2caebf2df7fa74ce6bd3092d6` |
 | `data/defects/end-unicode-styled-text.json` | defect-record | `6a59b040b8ef9fd7c02c64933d313b5b9d052d3b10cb718be1274256f2fdda2c` |
 | `data/defects/error-focus-not-moved-to-summary.json` | defect-record | `efb0acb6a802abcb99ba801cafdeec6592e8c90afcdacba320c6be5dbd7906a3` |
 | `data/defects/error-not-associated-with-field.json` | defect-record | `226ad1880fb4a7f9a64e5a3b69a44d5a7a0971583dddc2a6e40803df27b4068c` |
 | `data/defects/error-summary-link-broken.json` | defect-record | `49f187f0861361c1d21f1d2d149e6d7793e4fbfe523a25f2329da21b31a350dd` |
+| `data/defects/facts-blank-character-heading.json` | defect-record | `a65604bac4eda356982f324cc898ed3660ab98bc1a5594115cc5fcc1ed40d055` |
+| `data/defects/facts-image-alt-too-long.json` | defect-record | `bec654db262cab7de4befbe974b3f6b982720b991e6373cd20b2d4eac0dbc5fa` |
+| `data/defects/facts-markdown-alternate-out-of-date.json` | defect-record | `b164b21b87180735362ece89e61ca51b3204b119bf11cf131ff0dff7cf168087` |
+| `data/defects/facts-metadata-false-accessibility-claims.json` | defect-record | `3c34156bed88dcfd5afda224ff378cface7fbf69e11b15d57817acb69cf61ee0` |
+| `data/defects/facts-page-language-wrong.json` | defect-record | `b32316d0d621f69f1916bd40a16cd5f3c688f0194105d879d0fb2a99e1116efa` |
+| `data/defects/facts-parallax-ignores-reduced-motion.json` | defect-record | `1f93bfb722cc1b642ac54aeb6bec417883d5eeba238ae615db45929da180129d` |
 | `data/defects/focus-lost-after-item-removal.json` | defect-record | `d7847473b0287daad2bab8e90d1502713b470baf7da5cfcf58cfa3da0e017da2` |
 | `data/defects/geese-decorative-image-announced.json` | defect-record | `10c3ef77232eea419428424b02e17916857f42594653236ceebc98f82676a46e` |
 | `data/defects/geese-inline-flag-svg-hidden.json` | defect-record | `ec1b84e1a64cb226947093918470fee04396e31ecfc8f946a5bb4b718eb50c4a` |
 | `data/defects/geese-link-without-pointer-cursor.json` | defect-record | `b8eed5ed0fffd694c6d6e6e14d8dc21195a9954badbd172e42ad79769c780b77` |
+| `data/defects/geese-meta-description-wrong-page.json` | defect-record | `abad68594c0847b4c5ad713695479a9ab5aee2f085d0c53cedfaea2ad57efb31` |
 | `data/defects/geese-underlined-text-not-a-link.json` | defect-record | `0fc9ba988b196945f2cf5bba708da84ee416fefd5654e9874cd029af19ad5e47` |
 | `data/defects/goose-type-flag-png-descriptive-alt.json` | defect-record | `f0900f79ea7e4f1c672d540104b4eefebc7712818b5a8e6465578d5c2eed4dc1` |
+| `data/defects/goose-type-french-name-wrong-language.json` | defect-record | `9f54053f737d1ff71c3c8ba76bfaa1ac1e6abb7fb36f4b5dfc9510fa65ec2a40` |
 | `data/defects/goose-type-icon-ligature-read-aloud.json` | defect-record | `321da85369d307afdd65d96e6c4a6e51192b4779e22125443919d601e704e81f` |
 | `data/defects/goose-type-link-colour-only.json` | defect-record | `e8e95cbbb721a7ca4166b9e385aed07bbfecf944e5515404abdca5739fa25832` |
+| `data/defects/goose-type-viewport-blocks-zoom.json` | defect-record | `e090d74757078d207ab12fab851dbe3db10e762dab728537bfcaaa2f409781e9` |
 | `data/defects/grid-row-count-stale.json` | defect-record | `19916bfb1b7b4d9b304ddf9167c0222d135aefae7fd4b1f9e8f583efa2502197` |
 | `data/defects/hint-hidden-from-accessibility-tree.json` | defect-record | `573eec73047d294eff52b2a0fa84e8c79f60693c5f99db7702b4fa04e36836d1` |
 | `data/defects/journey-conditional-question-unannounced.json` | defect-record | `8f8f7aed2195e76729e94d5497f7fe44c6141c8ba916dc6b96ec35d7067ef65b` |
@@ -100,7 +112,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/visual-heading-not-semantic.json` | defect-record | `77e14b011e0e106af81687f3353679713f1ed86d218812a2d1cb822db2a1ebfb` |
 | `data/schemas/known-defects.schema.json` | schema | `e662cd64b3db27b0d19fb61622b213732a7128aeb120b418372b188f65d15daf` |
 
-## Service: goose (40)
+## Service: goose (51)
 
 ### `start-two-h1` Two first-level headings
 
@@ -731,6 +743,34 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Provenance:** curated from `data/defects/check-image-of-text-generic-alt.json`
 - **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
 
+### `check-markdown-alternate-contradicts-page` The Markdown version of the page contradicts it
+
+- **Page:** [steps/check-your-answers/](https://mgifford.github.io/record-a-goose-sighting/steps/check-your-answers/)
+- **Fingerprint:** `A11Y-OCC-FA2940E8548F` (`fa2940e8548ff366fa764d4ade2db0c0a5b4cc4364117ca7fee1d8a3690cad5a`)
+- **Pattern fingerprint:** `A11Y-PAT-0C9E93431207` (`0c9e9343120759bcad68e32376c932fd2697348c2029c7192771764df093900c`)
+- **Component:** Check your answers page metadata
+- **Category:** metadata
+- **Classification:** interoperability-issue
+- **WCAG:** none
+- **ACT rules:** none
+- **Locators:** css `link[rel="alternate"][type="text/markdown"]` The element is in the document head. The Markdown file is served at steps/check-your-answers/index.md.
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** An alternate version of a page gives the same information as the page.
+- **Actual behaviour:** The Markdown version says "You can change your answers for 30 days after you send them". The page says the opposite.
+- **User impact:** People who use an AI assistant or a text-only reader to read or summarise the page, including some disabled people, are told they can change their answers later. They may send wrong answers believing they can correct them.
+- **Affected capabilities:** cognitive; screen-reader; low-vision
+- **Detection:** static-markup-analysis; ai-text-evaluation. Finding the contradiction means fetching the alternate file and comparing its meaning with the page, including the image of text.
+- **Manual test:** Open steps/check-your-answers/index.md and compare each statement with the page.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the contradiction. No AI assistant was run against the file.
+- **Comparison control:** `On the start page, link[rel="alternate"][type="text/markdown"] points to a Markdown version that gives the same information as the page. It is the conforming comparison for this pattern.` (On the start page, link[rel="alternate"][type="text/markdown"] points to a Markdown version that gives the same information as the page. It is the conforming comparison for this pattern.)
+- **Evidence:** The page links to a Markdown alternate.; The Markdown file is served as Markdown.; It says answers can be changed for 30 days.; The page image says answers cannot be changed after sending.; tests/easter-eggs.spec.js: keeps a markdown alternate that contradicts the page
+- **Sources:** [HTML Living Standard: link type "alternate"](https://html.spec.whatwg.org/multipage/links.html#rel-alternate)
+- **Provenance:** curated from `data/defects/check-markdown-alternate-contradicts-page.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
 ### `end-flag-svg-alt-missing` An SVG flag in an img has no alt, despite the title inside the file
 
 - **Page:** [steps/end/](https://mgifford.github.io/record-a-goose-sighting/steps/end/)
@@ -788,6 +828,35 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Sources:** [WCAG 2.2 Understanding 2.4.4: Link Purpose (In Context)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context); [WCAG 2.2 Understanding 4.1.2: Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value)
 - **Provenance:** curated from `data/defects/end-icon-font-link-unnamed.json`
 - **Not applicable:** `fixtureId`, `controlFixtureId`
+
+### `end-link-text-homoglyphs` The link to the facts page spells "Canada" with Cyrillic letters
+
+- **Page:** [steps/end/](https://mgifford.github.io/record-a-goose-sighting/steps/end/)
+- **Fingerprint:** `A11Y-OCC-E26F0F7162A8` (`e26f0f7162a8985ed17849fc71d014b3553352462d4ef031822a27c2274bed11`)
+- **Pattern fingerprint:** `A11Y-PAT-073140250517` (`073140250517fe977bf81573bddd0f8bb948467acb0b7d1ab8a47807ae0171b1`)
+- **Component:** Confirmation page
+- **Category:** typography
+- **Classification:** usability-concern
+- **WCAG:** 2.5.3 (informational)
+- **ACT rules:** none
+- **Locators:** css `#meet-the-neighbours a`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Words are written with the characters of their own script, so that searching, speaking and matching them works.
+- **Actual behaviour:** The visible word "Canada" is "Cаnаdа", with Cyrillic letters. The link's accessible name matches its visible text character for character.
+- **User impact:** Voice control users who say "click Canada" may not reach the link, because the spoken word does not match the characters. Find in page does not find "Canada". Screen readers may mispronounce the word or switch voice, and translation tools may not recognise it.
+- **Affected capabilities:** voice-control; screen-reader; cognitive
+- **Detection:** static-markup-analysis; heuristic-analysis; voice-control-evaluation. A mixed-script check, such as the confusable detection in Unicode Technical Standard #39, would find it. Accessibility checkers do not run one.
+- **Manual test:** Use find in page to search for "Canada" on the confirmation page.; Try to activate the link by voice, saying the visible words.
+- **Assistive technology:** Windows / Chrome / Dragon NaturallySpeaking: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected (link-name) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the mixed-script text. No voice control software was run.
+- **Comparison control:** none recorded
+- **Evidence:** The link text contains three U+0430 characters.; The link text does not contain the Latin word "Canada".; Replacing the Cyrillic letters with Latin ones gives "Meet the Canada geese and their neighbours".; tests/easter-eggs.spec.js: keeps Cyrillic letters in the facts link text
+- **Sources:** [WCAG 2.2 Understanding 2.5.3: Label in Name](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name); [Unicode Technical Standard #39: Unicode Security Mechanisms (confusables)](https://www.unicode.org/reports/tr39/)
+- **Provenance:** curated from `data/defects/end-link-text-homoglyphs.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
 
 ### `end-pointer-cursor-on-static-image` A sticker shows a pointer and a hover effect but does nothing
 
@@ -874,6 +943,177 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Evidence:** Every letter in the club name is in the Mathematical Alphanumeric Symbols block.; The club name does not contain the ASCII word "Canada".; tests/easter-eggs.spec.js: keeps the club name in Unicode mathematical script letters
 - **Sources:** [Unicode chart: Mathematical Alphanumeric Symbols (U+1D400 to U+1D7FF)](https://www.unicode.org/charts/PDF/U1D400.pdf)
 - **Provenance:** curated from `data/defects/end-unicode-styled-text.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `facts-blank-character-heading` A heading made of a blank-looking character hides a skipped level
+
+- **Page:** [steps/goose-facts/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-facts/)
+- **Fingerprint:** `A11Y-OCC-6004733BCDCC` (`6004733bcdccfa561eb13c34093f5687135de390f8e442a0e948b6d8b1917662`)
+- **Pattern fingerprint:** `A11Y-PAT-51BF3C9CCBA4` (`51bf3c9ccba4cc60e91133b57c98ba02754d984fd1fd27564d0e09685565f0b9`)
+- **Component:** Canada goose facts page
+- **Category:** structure
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.4.6 (candidate); 1.3.1 (informational)
+- **ACT rules:** none
+- **Locators:** css `#goose-facts-heading`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Every heading has text that describes the section it introduces, and heading levels are not filled with placeholders.
+- **Actual behaviour:** The h2 contains only U+3164. Its accessible name is that single character.
+- **User impact:** Screen reader users who move by heading land on a level 2 heading with no words, which may be announced as blank, as an unknown character or in a Korean voice. The heading list shows an unnamed entry. Sighted users see an unexplained gap.
+- **Affected capabilities:** screen-reader; braille; cognitive
+- **Detection:** accessibility-tree-inspection; heuristic-analysis; screen-reader-evaluation. A check would need to treat invisible and blank-looking characters as empty, not only white space.
+- **Manual test:** List the headings on the page with a bookmarklet or screen reader and look for one with no visible text.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected (empty-heading) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the blank-character heading and the h3 headings after it. No screen reader announcement was observed.
+- **Comparison control:** none recorded
+- **Evidence:** The second heading is an h2 whose text is exactly U+3164.; The headings after it are h3.; Its accessible name is U+3164.; tests/easter-eggs.spec.js: keeps an h2 made of a blank Hangul filler character
+- **Sources:** [WCAG 2.2 Understanding 2.4.6: Headings and Labels](https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels); [WCAG 2.2 Understanding 1.3.1: Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships); [Unicode chart: Hangul Compatibility Jamo, including U+3164 HANGUL FILLER](https://www.unicode.org/charts/PDF/U3130.pdf)
+- **Provenance:** curated from `data/defects/facts-blank-character-heading.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `facts-image-alt-too-long` The formation diagram has far too much alternative text
+
+- **Page:** [steps/goose-facts/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-facts/)
+- **Fingerprint:** `A11Y-OCC-C25A0A8637E5` (`c25a0a8637e52d8cf7e05f3d7e74aab68ce819c750f02debef0a3d7f1f073266`)
+- **Pattern fingerprint:** `A11Y-PAT-618E1FE5BD5A` (`618e1fe5bd5a462b7520ed82bc9fd731db2ede50578850a93096ccb30dd2aeff`)
+- **Component:** Canada goose facts page
+- **Category:** image-alternative
+- **Classification:** usability-concern
+- **WCAG:** 1.1.1 (informational)
+- **ACT rules:** none
+- **Locators:** css `#facts-formation img`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** An alternative is a short equivalent of what the image conveys: here, that one goose leads and the others follow in a V.
+- **Actual behaviour:** The alternative is 781 characters of redundant and decorative detail and repeats the caption.
+- **User impact:** Screen reader users must listen to a long description, cannot easily skip part of it, and hear the caption twice. Braille readers must pan through many lines. The key point is buried.
+- **Affected capabilities:** screen-reader; braille; cognitive
+- **Detection:** static-markup-analysis; heuristic-analysis; ai-image-evaluation. Some checkers warn about long alternatives with a length threshold. Judging what is redundant needs a person.
+- **Manual test:** Read the alternative of the diagram aloud and time it. Compare it with what the diagram shows.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected (image-alt) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the long alternative. It does not judge what a good alternative is.
+- **Comparison control:** none recorded
+- **Evidence:** The alternative is more than 600 characters long.; It starts with "Image of".; It repeats the caption.; tests/easter-eggs.spec.js: keeps the formation diagram alternative far too long
+- **Sources:** [WCAG 2.2 Understanding 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content); [W3C WAI Images Tutorial: Informative images](https://www.w3.org/WAI/tutorials/images/informative/)
+- **Provenance:** curated from `data/defects/facts-image-alt-too-long.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `facts-markdown-alternate-out-of-date` The Markdown version of the facts page is an older draft
+
+- **Page:** [steps/goose-facts/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-facts/)
+- **Fingerprint:** `A11Y-OCC-4EB4F46E77B0` (`4eb4f46e77b0253235be91f4059678818a2d2f3796ef9e9af71b6e62a20c5ec0`)
+- **Pattern fingerprint:** `A11Y-PAT-00ECA3100674` (`00eca3100674baedcad9407e905f45a0f71297e4f9a48a4995b05ba322129cf0`)
+- **Component:** Canada goose facts page metadata
+- **Category:** metadata
+- **Classification:** interoperability-issue
+- **WCAG:** none
+- **ACT rules:** none
+- **Locators:** css `link[rel="alternate"][type="text/markdown"]` The element is in the document head. The Markdown file is served at steps/goose-facts/index.md.
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** An alternate version of a page is kept up to date with the page.
+- **Actual behaviour:** The Markdown version describes different sections, promises features that do not exist and omits the motion warning.
+- **User impact:** People who use an AI assistant or a text-only reader get a different page from everyone else. They look for features that are not there, and they are not warned about the motion if they open the page itself.
+- **Affected capabilities:** cognitive; screen-reader; reduced-motion
+- **Detection:** static-markup-analysis; ai-text-evaluation. Finding the difference means fetching the alternate file and comparing it with the page.
+- **Manual test:** Open steps/goose-facts/index.md and compare its sections with the page.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the differences. No AI assistant was run against the file.
+- **Comparison control:** `On the start page, link[rel="alternate"][type="text/markdown"] points to a Markdown version that gives the same information as the page. It is the conforming comparison for this pattern.` (On the start page, link[rel="alternate"][type="text/markdown"] points to a Markdown version that gives the same information as the page. It is the conforming comparison for this pattern.)
+- **Evidence:** The page links to a Markdown alternate.; The Markdown has sections the page does not have.; The Markdown does not mention the moving animals.; tests/easter-eggs.spec.js: keeps an out-of-date markdown alternate
+- **Sources:** [HTML Living Standard: link type "alternate"](https://html.spec.whatwg.org/multipage/links.html#rel-alternate)
+- **Provenance:** curated from `data/defects/facts-markdown-alternate-out-of-date.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `facts-metadata-false-accessibility-claims` Structured data claims the page has no motion and no barriers
+
+- **Page:** [steps/goose-facts/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-facts/)
+- **Fingerprint:** `A11Y-OCC-A8E63DEA159B` (`a8e63dea159b84d9527ae77c19a9b8c8acf674033942da5a44454a8252292ce4`)
+- **Pattern fingerprint:** `A11Y-PAT-94820D847251` (`94820d8472519b8481174be56166e438e3ec051c2e21e2032e8aef4cb4b95902`)
+- **Component:** Canada goose facts page metadata
+- **Category:** metadata
+- **Classification:** interoperability-issue
+- **WCAG:** none
+- **ACT rules:** none
+- **Locators:** css `script[type="application/ld+json"]` The element is in the document head and is not rendered.
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Accessibility metadata describes the page accurately, including its hazards and known barriers, or is left out.
+- **Actual behaviour:** The metadata denies a motion hazard that exists and claims AAA conformance for a page with declared barriers.
+- **User impact:** People who use accessibility metadata to avoid motion, whether through a search filter, a catalogue or an AI assistant, are told the page is safe. People who trust the conformance claim may not look for help when they meet a barrier.
+- **Affected capabilities:** reduced-motion; cognitive
+- **Detection:** static-markup-analysis; ai-text-evaluation; assisted-visual-review. Checking the claims means comparing the metadata with the page's behaviour, including motion that only appears while scrolling.
+- **Manual test:** Read the JSON-LD in the page source and check each claim against the page.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test parses the metadata and preserves the false claims. No search engine or AI assistant was observed.
+- **Comparison control:** none recorded
+- **Evidence:** The page has one JSON-LD block that parses.; It declares noMotionSimulationHazard.; Its summary claims WCAG 2.2 Level AAA and no moving content.; tests/easter-eggs.spec.js: keeps structured data that denies the motion hazard
+- **Sources:** [Schema.org: accessibilityHazard](https://schema.org/accessibilityHazard); [Schema.org: accessibilitySummary](https://schema.org/accessibilitySummary)
+- **Provenance:** curated from `data/defects/facts-metadata-false-accessibility-claims.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `facts-page-language-wrong` The English facts page declares itself French
+
+- **Page:** [steps/goose-facts/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-facts/)
+- **Fingerprint:** `A11Y-OCC-3E4DC57C7CB1` (`3e4dc57c7cb17bd7cde7670a04be376b2a0f3c37edfd539bd856f8d294d17978`)
+- **Pattern fingerprint:** `A11Y-PAT-C4F3D3002509` (`c4f3d30025097057858e46b7b64401ed99a16008834486bfd3a4a6530dd24bcf`)
+- **Component:** Canada goose facts page
+- **Category:** language
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.1.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `html`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** The html element declares the language the page is written in, here English.
+- **Actual behaviour:** The page declares lang="fr-CA". The code is valid, so a check that only validates codes passes.
+- **User impact:** Screen readers that follow the page language may read the English text with French pronunciation rules, which can make it hard to understand. Braille translation, hyphenation, spell checking and browser translation are given the wrong language. A browser may offer to translate the page from French.
+- **Affected capabilities:** screen-reader; braille; cognitive
+- **Detection:** static-markup-analysis; ai-text-evaluation; screen-reader-evaluation. Detecting the mismatch needs language identification of the page text.
+- **Manual test:** Inspect the lang attribute of the html element and compare it with the language of the page.
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected (html-lang-valid) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the wrong page language. No screen reader pronunciation was observed.
+- **Comparison control:** none recorded
+- **Evidence:** The html element has lang="fr-CA".; The page heading and text are in English.; tests/easter-eggs.spec.js: keeps the English facts page declared as French
+- **Sources:** [WCAG 2.2 Understanding 3.1.1: Language of Page](https://www.w3.org/WAI/WCAG22/Understanding/language-of-page); [HTML Living Standard: the lang and xml:lang attributes](https://html.spec.whatwg.org/multipage/dom.html#attr-lang)
+- **Provenance:** curated from `data/defects/facts-page-language-wrong.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `facts-parallax-ignores-reduced-motion` Animals run across the page as you scroll, even with reduced motion requested
+
+- **Page:** [steps/goose-facts/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-facts/)
+- **Fingerprint:** `A11Y-OCC-2AB3532047A6` (`2ab3532047a60c2ff6947513555dc134abe9d09087d919c0c0f0ae6765db96cd`)
+- **Pattern fingerprint:** `A11Y-PAT-C5B022082C3F` (`c5b022082c3f4a13e58a6bf0b14735883a606363a6164dc3311fc3cecfdd6909`)
+- **Component:** Canada goose facts page scene
+- **Category:** motion
+- **Classification:** best-practice
+- **WCAG:** 2.3.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#goose-parade`
+- **Preconditions:** The facts page is open.; The reduced-motion preference is active.; The page is scrolled so that the scene passes through the viewport.
+- **Interaction:** none
+- **Expected behaviour:** Non-essential motion triggered by scrolling can be turned off, and is turned off when the user has asked their system to reduce motion.
+- **Actual behaviour:** Each scroll moves the fox, geese and hills sideways at different speeds, whether or not reduced motion is requested. The page has no control to stop the animation.
+- **User impact:** People with vestibular disorders, migraine or some cognitive and attention-related disabilities can feel dizzy, nauseous or distracted when content moves against the direction of scrolling. The warning tells them to stop scrolling, which means they cannot read the rest of the page.
+- **Affected capabilities:** reduced-motion; cognitive
+- **Detection:** environment-emulation; automated-pointer-interaction; assisted-visual-review. The defect exists only while scrolling with reduced motion requested. A static scan sees decorative images.
+- **Manual test:** Turn on the operating system setting to reduce motion, open the facts page and scroll slowly past the warning. Watch whether the animals move.; Look for a control that stops the animation.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test emulates reduced motion, scrolls and measures the transforms. Motion sensitivity was not assessed with users.
+- **Comparison control:** none recorded
+- **Evidence:** With reduced motion emulated, nothing moves before scrolling.; After scrolling, the fox moves right and the geese move left.; The geese are blurred and the fox is not.; The warning comes before the scene in the DOM and on screen.; The page has no control to stop the motion.; tests/easter-eggs.spec.js: keeps the animals moving when reduced motion is requested
+- **Sources:** [WCAG 2.2 Understanding 2.3.3: Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions); [Media Queries Level 5: prefers-reduced-motion](https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion)
+- **Provenance:** curated from `data/defects/facts-parallax-ignores-reduced-motion.json`
 - **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
 
 ### `geese-decorative-image-announced` Decorative footprints have a non-empty alternative
@@ -963,6 +1203,34 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Provenance:** curated from `data/defects/geese-link-without-pointer-cursor.json`
 - **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
 
+### `geese-meta-description-wrong-page` The meta description describes a different page
+
+- **Page:** [steps/geese-liked/](https://mgifford.github.io/record-a-goose-sighting/steps/geese-liked/)
+- **Fingerprint:** `A11Y-OCC-7F0910EEDD14` (`7f0910eedd14b1fa9b0352dfd14eebd84885eec1ddc8c4e65f0568b92f8076d9`)
+- **Pattern fingerprint:** `A11Y-PAT-396F23F530C5` (`396f23f530c58911c97719535153b62aa52755a471c70be5017e86b9fa4700a7`)
+- **Component:** Do you like geese? page metadata
+- **Category:** metadata
+- **Classification:** usability-concern
+- **WCAG:** 2.4.2 (informational)
+- **ACT rules:** none
+- **Locators:** css `meta[name="description"]` The element is in the document head and is not rendered.
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Page metadata, when present, describes the page it is on.
+- **Actual behaviour:** The meta description describes the date question, not the "Do you like geese?" question.
+- **User impact:** People who choose pages from search results, bookmarks or an AI assistant's summary are told the page asks for a date. People who rely on summaries to orient themselves, including some people with cognitive disabilities and some screen reader users, get the wrong idea of where they are.
+- **Affected capabilities:** cognitive; screen-reader
+- **Detection:** static-markup-analysis; ai-text-evaluation. Finding the mismatch needs a comparison of the description with the page content, which is a language task.
+- **Manual test:** View the page source and compare the meta description with the question on the page.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the mismatched description. No search engine or AI assistant was observed.
+- **Comparison control:** none recorded
+- **Evidence:** The page has a meta description.; It mentions the day, month and year, and does not mention liking geese.; The page heading asks "Do you like geese?".; tests/easter-eggs.spec.js: keeps a meta description written for another page
+- **Sources:** [HTML Living Standard: standard metadata names (description)](https://html.spec.whatwg.org/multipage/semantics.html#meta-description); [WCAG 2.2 Understanding 2.4.2: Page Titled](https://www.w3.org/WAI/WCAG22/Understanding/page-titled)
+- **Provenance:** curated from `data/defects/geese-meta-description-wrong-page.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
 ### `geese-underlined-text-not-a-link` "Why do we ask this?" looks like a link but is plain text
 
 - **Page:** [steps/geese-liked/](https://mgifford.github.io/record-a-goose-sighting/steps/geese-liked/)
@@ -1021,6 +1289,35 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Provenance:** curated from `data/defects/goose-type-flag-png-descriptive-alt.json`
 - **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
 
+### `goose-type-french-name-wrong-language` The French name of the goose is marked as Spanish
+
+- **Page:** [steps/goose-type/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-type/)
+- **Fingerprint:** `A11Y-OCC-41B35E72D343` (`41b35e72d3437007f7d5864e1a42b8803fb4959e945f449b8d62d072763b14a0`)
+- **Pattern fingerprint:** `A11Y-PAT-A67515239653` (`a675152396538625d00d8bde38307690f127e5c8ab9b4ccdf68afdd50ae2d0a0`)
+- **Component:** Goose type identification tips
+- **Category:** language
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.1.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#french-name [lang]`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** A passage in another language is marked with the language it is written in, here lang="fr".
+- **Actual behaviour:** The French passage is marked lang="es". The code is valid, so a check that only validates codes passes.
+- **User impact:** Screen readers that switch voice by language may read the French with Spanish pronunciation. Braille translation, hyphenation, spell checking and translation tools are also told the wrong language.
+- **Affected capabilities:** screen-reader; braille; cognitive
+- **Detection:** static-markup-analysis; ai-text-evaluation; screen-reader-evaluation. Detecting the mismatch needs language identification of the text, which validity checks do not do.
+- **Manual test:** Find the French name in the tips and inspect its lang attribute. Compare it with the language of the words.
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected (valid-lang) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the wrong language code. No screen reader pronunciation was observed.
+- **Comparison control:** none recorded
+- **Evidence:** The French name is in an element with lang="es".; The words are "la bernache du Canada".; tests/easter-eggs.spec.js: keeps the French name marked as Spanish
+- **Sources:** [WCAG 2.2 Understanding 3.1.2: Language of Parts](https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts); [HTML Living Standard: the lang and xml:lang attributes](https://html.spec.whatwg.org/multipage/dom.html#attr-lang)
+- **Provenance:** curated from `data/defects/goose-type-french-name-wrong-language.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
 ### `goose-type-icon-ligature-read-aloud` An icon-font ligature puts "maple_leaf" in a link name
 
 - **Page:** [steps/goose-type/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-type/)
@@ -1077,6 +1374,34 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Evidence:** The link has no text decoration, including on hover.; The link colour has at least 3:1 and less than 4.5:1 contrast with the paragraph text.; tests/easter-eggs.spec.js: keeps a link distinguished only by colour, including on hover
 - **Sources:** [WCAG 2.2 Understanding 1.4.1: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color); [WCAG 2.2 Technique G183: Using a contrast ratio of 3:1 with surrounding text and additional visual cues on hover and focus](https://www.w3.org/WAI/WCAG22/Techniques/general/G183); [WCAG 2.2 Technique F73: Failure due to links that are not visually evident without color vision](https://www.w3.org/WAI/WCAG22/Techniques/failures/F73)
 - **Provenance:** curated from `data/defects/goose-type-link-colour-only.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `goose-type-viewport-blocks-zoom` A second viewport tag stops people zooming on mobile
+
+- **Page:** [steps/goose-type/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-type/)
+- **Fingerprint:** `A11Y-OCC-DD55DDB8EB98` (`dd55ddb8eb98d13913f1d41da1e4779cec5b84806186818ac654d4cc6580c92c`)
+- **Pattern fingerprint:** `A11Y-PAT-753E32548344` (`753e32548344c84aeff7084c053650bc0dd0c7933d75dba71c492de73a17c77c`)
+- **Component:** Goose type page metadata
+- **Category:** metadata
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.4.4 (candidate)
+- **ACT rules:** none
+- **Locators:** css `meta[name="viewport"][content*="user-scalable"]` The element is in the document head and is not rendered.
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** The page lets people pinch to zoom on mobile devices.
+- **Actual behaviour:** A viewport element sets maximum-scale=1 and user-scalable=no. Browsers that honour it block pinch zoom. Desktop browsers ignore it.
+- **User impact:** People with low vision on phones and tablets cannot enlarge the question, the input or the tips. The page has a text input, so the restriction matters while typing.
+- **Affected capabilities:** low-vision; screen-magnification
+- **Detection:** static-markup-analysis; environment-emulation. This is one of the few metadata defects that automated checks find reliably.
+- **Manual test:** Open the page on a phone and try to pinch to zoom on the question.
+- **Engine observations:** axe-core 4.14.1 detected (meta-viewport) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the restrictive viewport element and asserts the axe observation. No mobile device was tested.
+- **Comparison control:** none recorded
+- **Evidence:** The page has two viewport meta elements.; One sets maximum-scale=1 and user-scalable=no.; tests/easter-eggs.spec.js: keeps a second viewport tag that blocks zoom
+- **Sources:** [WCAG 2.2 Understanding 1.4.4: Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text); [CSS Viewport Module Level 1: the viewport meta element](https://www.w3.org/TR/css-viewport-1/#viewport-meta)
+- **Provenance:** curated from `data/defects/goose-type-viewport-blocks-zoom.json`
 - **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
 
 ### `resources-ambiguous-more-link` Community link text is only meaningful in context

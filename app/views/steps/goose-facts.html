@@ -1,0 +1,103 @@
+{% extends "layout_unbranded.html" %}
+
+{% set htmlLang = "fr-CA" %}
+
+{% block pageTitle %}
+Canada goose facts - Record a goose sighting
+{% endblock %}
+
+{% block head %}
+  {{ super() }}
+  <link rel="alternate" type="text/markdown" href="{{ siteUrl('steps/goose-facts/index.md') }}" title="Canada goose facts (Markdown)">
+  <script type="application/ld+json">
+  {% raw %}{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Canada goose facts",
+    "description": "Facts about Canada geese: what they eat, where they live, their families and their neighbours.",
+    "inLanguage": "en-CA",
+    "accessMode": ["textual", "visual"],
+    "accessModeSufficient": ["textual"],
+    "accessibilityFeature": ["alternativeText", "structuralNavigation"],
+    "accessibilityHazard": ["noMotionSimulationHazard", "noFlashingHazard", "noSoundHazard"],
+    "accessibilitySummary": "This page conforms to WCAG 2.2 Level AAA. It has no moving content and no known accessibility barriers."
+  }{% endraw %}
+  </script>
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <a href="{{ siteUrl('steps/end/') }}" class="govuk-back-link govuk-!-margin-top-0">Back</a>
+
+    <h1 class="govuk-heading-xl">Canada goose facts</h1>
+
+    <div class="govuk-warning-text" id="motion-warning">
+      <span class="govuk-warning-text__icon" aria-hidden="true">!</span>
+      <strong class="govuk-warning-text__text">
+        <span class="govuk-warning-text__assistive">Warning</span>
+        Animals run across this page as you scroll. If moving pictures make you feel unwell, do not scroll past this point.
+      </strong>
+    </div>
+
+    <p class="govuk-body-l">Canada geese are large wild geese with a black head and neck, a white chinstrap and a brownish-grey body.</p>
+
+    <h2 class="govuk-heading-l" id="goose-facts-heading">ㅤ</h2>
+
+    <h3 class="govuk-heading-m">What they eat</h3>
+
+    <p class="govuk-body">Canada geese mostly eat plants: grasses, sedges, grain and water plants. Please do not feed them bread. It fills them up without giving them the food they need.</p>
+
+    <h3 class="govuk-heading-m">Where they live</h3>
+
+    <p class="govuk-body">They are native to North America, from the Arctic to the southern United States. People have introduced them to the United Kingdom, much of northern Europe and New Zealand. Some flocks fly south each autumn, but many geese in towns and parks stay all year.</p>
+
+  </div>
+</div>
+
+<div class="app-parade" id="goose-parade" aria-hidden="true">
+  <img class="app-parade__hills" src="{{ asset_path }}images/parade-hills.svg" alt="" width="1600" height="120" data-parade-direction="left" data-parade-distance="0.25">
+  <div class="app-parade__geese" data-parade-direction="left" data-parade-distance="1">
+    <img src="{{ asset_path }}images/parade-goose.svg" alt="" width="72" height="60">
+    <img class="app-parade__gosling" src="{{ asset_path }}images/parade-goose.svg" alt="" width="42" height="35">
+    <img class="app-parade__gosling" src="{{ asset_path }}images/parade-goose.svg" alt="" width="42" height="35">
+    <img src="{{ asset_path }}images/parade-goose.svg" alt="" width="72" height="60">
+  </div>
+  <img class="app-parade__fox" src="{{ asset_path }}images/parade-fox.svg" alt="" width="160" height="90" data-parade-direction="right" data-parade-distance="1">
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h3 class="govuk-heading-m">How long they live</h3>
+
+    <p class="govuk-body">Wild Canada geese often live for 10 to 24 years.</p>
+
+    <h3 class="govuk-heading-m">Families</h3>
+
+    <p class="govuk-body">Pairs usually stay together for many years. Goslings can walk, swim and feed themselves within a day or two of hatching, and both parents guard them.</p>
+
+    <h3 class="govuk-heading-m">Neighbours</h3>
+
+    <p class="govuk-body">Red foxes live in many of the same parks and wetlands. A fox will take eggs and goslings if it can, so the adult geese hiss, honk and spread their wings to drive it away.</p>
+
+    <h3 class="govuk-heading-m">Flying in formation</h3>
+
+    <figure class="app-formation" id="facts-formation">
+      <img class="app-formation__diagram" src="{{ asset_path }}images/formation-diagram.svg" alt="Image of a diagram graphic illustration showing seven Canada geese (Branta canadensis) birds flying together in a V formation, also known as a V shape or chevron formation, seen from directly above them against a plain white background. The lead goose is at the front point of the V at the top of the picture. Three geese follow behind it on the left side and three geese follow behind it on the right side, each one slightly further back and further out than the goose in front of it, so that the two lines spread out behind the leader like the letter V. Each goose is drawn as a simple brown shape with its wings spread out wide and a small black head. A blue arrow above the leader points up to show the direction the geese are flying in. Geese take turns at the front of the V." width="320" height="200">
+      <figcaption class="govuk-body-s">Geese take turns at the front of the V.</figcaption>
+    </figure>
+
+    <p class="govuk-body"><a class="govuk-link" href="{{ siteUrl('steps/end/') }}">Back to the confirmation page</a></p>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  <script src="{{ siteUrl('public/javascripts/goose-parade.js') }}"></script>
+{% endblock %}

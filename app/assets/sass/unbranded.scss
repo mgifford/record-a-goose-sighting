@@ -378,3 +378,61 @@ dd {
   color: #f3f2f1;
   background-color: #f3f2f1;
 }
+
+// Second batch: the scene on the Canada goose facts page. The script moves
+// each layer sideways as the page scrolls. The scene clips its layers so the
+// page never scrolls sideways.
+.app-parade {
+  position: relative;
+  height: 190px;
+  margin: govuk-spacing(4) 0 govuk-spacing(6);
+  overflow: hidden;
+  border-bottom: 14px solid #85994b;
+  background: linear-gradient(#dbe7f0, #f3f2f1);
+}
+
+.app-parade img {
+  display: block;
+  max-width: none;
+}
+
+.app-parade__hills {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  height: 120px;
+}
+
+// Out of focus: the geese are further away and blurred.
+.app-parade__geese {
+  display: flex;
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  align-items: flex-end;
+  gap: 10px;
+  opacity: .85;
+  filter: blur(2.5px);
+}
+
+// In focus: the fox runs in front.
+.app-parade__fox {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
+
+.app-parade [data-parade-direction] {
+  will-change: transform;
+}
+
+.app-formation {
+  margin: 0 0 govuk-spacing(6);
+}
+
+.app-formation__diagram {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

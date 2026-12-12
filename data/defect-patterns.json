@@ -377,6 +377,50 @@
     "end-text-same-colour-as-background": {
       "namespace": "project",
       "id": "text-same-colour-as-background"
+    },
+    "geese-meta-description-wrong-page": {
+      "namespace": "project",
+      "id": "meta-description-mismatch"
+    },
+    "goose-type-french-name-wrong-language": {
+      "namespace": "project",
+      "id": "language-of-parts-wrong"
+    },
+    "goose-type-viewport-blocks-zoom": {
+      "namespace": "project",
+      "id": "viewport-zoom-disabled"
+    },
+    "check-markdown-alternate-contradicts-page": {
+      "namespace": "project",
+      "id": "markdown-alternate-contradicts-page"
+    },
+    "end-link-text-homoglyphs": {
+      "namespace": "project",
+      "id": "link-text-homoglyphs"
+    },
+    "facts-page-language-wrong": {
+      "namespace": "project",
+      "id": "page-language-wrong"
+    },
+    "facts-blank-character-heading": {
+      "namespace": "project",
+      "id": "heading-blank-unicode"
+    },
+    "facts-parallax-ignores-reduced-motion": {
+      "namespace": "project",
+      "id": "motion-scroll-linked-ignores-preference"
+    },
+    "facts-metadata-false-accessibility-claims": {
+      "namespace": "project",
+      "id": "structured-data-false-accessibility-claims"
+    },
+    "facts-markdown-alternate-out-of-date": {
+      "namespace": "project",
+      "id": "markdown-alternate-out-of-date"
+    },
+    "facts-image-alt-too-long": {
+      "namespace": "project",
+      "id": "image-alt-excessive"
     }
   }
 }

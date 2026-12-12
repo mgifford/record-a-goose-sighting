@@ -66,15 +66,50 @@ const EASTER_EGG_PAGES = [
   ['steps/goose-type/', 'What type of goose did you see'],
   ['steps/date-saw-goose/', 'When did you see the goose'],
   ['steps/check-your-answers/', 'Check your answers'],
-  ['steps/end/', 'End page']
+  ['steps/end/', 'End page'],
+  ['steps/goose-facts/', 'Canada goose facts page (linked from the end page)']
 ]
+
+// The bonus page is outside the original six-page journey.
+const BONUS_PAGE = 'steps/goose-facts/'
 
 const CLASSIFICATION_LABELS = {
   'wcag-failure': 'WCAG failure',
   'candidate-wcag-failure': 'Candidate WCAG failure',
+  'act-rule-failure': 'ACT rule failure',
   'best-practice': 'Best practice',
   'usability-concern': 'Usability concern',
+  'interoperability-issue': 'Interoperability issue',
+  disputed: 'Disputed',
   exploratory: 'Exploratory'
+}
+
+// Classifications that claim a WCAG failure. Every other egg is still a
+// barrier for someone, which the answer sheet says.
+const WCAG_FAILURE_CLASSIFICATIONS = new Set(['wcag-failure', 'candidate-wcag-failure', 'act-rule-failure'])
+
+// Plain-language names for the registry's affectedCapabilities values.
+const AFFECTED_PEOPLE = {
+  'screen-reader': 'screen reader users',
+  'keyboard-only': 'keyboard users',
+  'switch-control': 'switch users',
+  'voice-control': 'voice control users',
+  'screen-magnification': 'screen magnifier users',
+  braille: 'braille readers',
+  'forced-colours': 'people who use forced colours',
+  'increased-text-spacing': 'people who increase text spacing',
+  'colour-scheme': 'people who change the colour scheme',
+  'reduced-motion': 'people who are affected by motion',
+  cognitive: 'people with cognitive or learning disabilities',
+  'low-vision': 'people with low vision',
+  'deaf-or-hard-of-hearing': 'Deaf and hard of hearing people',
+  'pointer-precision': 'people with limited pointer precision'
+}
+
+function describeAffectedPeople (capabilities) {
+  const names = capabilities.map((capability) => AFFECTED_PEOPLE[capability] || capability)
+  if (names.length < 2) return names.join('')
+  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`
 }
 
 function describeAutomatedCheck (defect) {
@@ -104,7 +139,9 @@ function easterEggContext (registry, controlRegistry) {
     wcag: defect.wcag.length > 0
       ? defect.wcag.map((mapping) => `${mapping.criterion} (${mapping.status})`).join(', ')
       : 'none claimed',
-    automated: describeAutomatedCheck(defect)
+    automated: describeAutomatedCheck(defect),
+    affects: describeAffectedPeople(defect.affectedCapabilities),
+    claimsWcagFailure: WCAG_FAILURE_CLASSIFICATIONS.has(defect.classification)
   }))
 
   const unknownPage = eggs.find((egg) => !pageLabels[egg.url])
@@ -114,6 +151,7 @@ function easterEggContext (registry, controlRegistry) {
 
   const groups = EASTER_EGG_PAGES
     .map(([url, label]) => ({
+      url,
       label,
       eggs: eggs.filter((egg) => egg.url === url).sort((first, second) => first.id.localeCompare(second.id))
     }))
@@ -131,7 +169,13 @@ function easterEggContext (registry, controlRegistry) {
       description: control.description
     }))
 
-  return { easterEggCount: eggs.length, easterEggGroups: groups, goodEggs }
+  return {
+    easterEggCount: eggs.length,
+    easterEggNotWcagCount: eggs.filter((egg) => !egg.claimsWcagFailure).length,
+    easterEggJourneyPageCount: groups.filter((group) => group.url !== BONUS_PAGE).length,
+    easterEggGroups: groups,
+    goodEggs
+  }
 }
 
 const PAGES = [
@@ -146,7 +190,8 @@ const PAGES = [
   'steps/end',
   'steps/worksheet',
   'steps/answers',
-  'steps/keyboard-practice'
+  'steps/keyboard-practice',
+  'steps/goose-facts'
 ]
 
 /**
@@ -185,7 +230,9 @@ function buildStyles () {
     '.app-guide-link',
     '.app-tip-link',
     '.app-sticker:hover',
-    '.app-whisper'
+    '.app-whisper',
+    '.app-parade',
+    '.app-parade__geese'
   ]
 
   for (const selector of expectedSelectors) {
@@ -231,7 +278,9 @@ function copyAssets () {
     [path.join(ROOT, 'app/assets/images'), path.join(DIST, 'public/images')],
     [path.join(GOVUK_ROOT, 'govuk/assets/fonts'), path.join(DIST, 'public/fonts')],
     [path.join(ROOT, 'app/assets/fonts'), path.join(DIST, 'public/fonts')],
-    [path.join(ROOT, 'app/assets/javascripts'), path.join(DIST, 'public/javascripts')]
+    [path.join(ROOT, 'app/assets/javascripts'), path.join(DIST, 'public/javascripts')],
+    // Markdown versions of some pages, served next to each page's index.html.
+    [path.join(ROOT, 'app/alternates'), DIST]
   ]
 
   for (const [source, target] of assets) {
@@ -408,6 +457,12 @@ function validateOutput () {
     'public/images/canada-flag.svg',
     'public/images/canada-flag.png',
     'public/fonts/goose-glyphs.woff2',
+    'public/javascripts/goose-parade.js',
+    'public/images/parade-fox.svg',
+    'public/images/parade-goose.svg',
+    'steps/start/index.md',
+    'steps/check-your-answers/index.md',
+    'steps/goose-facts/index.md',
     '.nojekyll'
   ]
 

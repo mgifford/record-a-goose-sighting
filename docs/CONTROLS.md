@@ -33,6 +33,7 @@ Examples in this repository:
 | `resources-filter-status` | conforming-control | The result count is a present, polite status region. |
 | `resources-inline-resource-link` | conforming-control | The small link is inline in a sentence, so the 2.5.8 inline exception applies. |
 | `kestrel-inactive-receipt` | conforming-control | The button is genuinely disabled, so the inactive-control contrast exception applies. |
+| `geese-diagram-described-by-adjacent-text` | context-dependent | The diagram is informative, but the paragraph immediately before it describes it, so `alt=""` avoids repetition. The outcome changes if that paragraph is removed. |
 
 A conforming control is **not** a false positive by itself. A false positive requires an
 evaluator to report an incorrect failure. See [FALSE-POSITIVES.md](FALSE-POSITIVES.md).

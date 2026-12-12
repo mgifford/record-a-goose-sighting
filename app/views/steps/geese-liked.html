@@ -2,6 +2,11 @@
 
 {% block pageTitle %}{% endblock %}
 
+{% block head %}
+  {{ super() }}
+  <meta name="description" content="When did you see the goose? Tell us the day, month and year you saw it.">
+{% endblock %}
+
 {% block content %}
 
 <div class="govuk-grid-row">
@@ -48,6 +53,10 @@
     <img class="app-footprints" id="liked-footprints" src="{{ asset_path }}images/goose-footprints.svg" alt="Decorative goose footprints divider image" width="320" height="32">
 
     <p class="govuk-body" id="goose-fact"><strong>Did you know?</strong> {{ inlineFlag(true) }} geese often fly in a V formation and take turns at the front. <a class="govuk-link app-guide-link" href="https://en.wikipedia.org/wiki/V_formation">Read about V formations</a>.</p>
+
+    <p class="govuk-body" id="formation-description">In a V formation, one goose flies at the front. Three geese fly behind it on each side, each a little further back and further out, so that the two lines spread out like the letter V. They fly towards the point of the V.</p>
+
+    <img class="app-formation__diagram" id="liked-formation" src="{{ asset_path }}images/formation-diagram.svg" alt="" width="320" height="200">
 
   </div>
 </div>

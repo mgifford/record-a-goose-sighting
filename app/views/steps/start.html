@@ -4,6 +4,11 @@
 Start page - Record a goose sighting
 {% endblock %}
 
+{% block head %}
+  {{ super() }}
+  <link rel="alternate" type="text/markdown" href="{{ siteUrl('steps/start/index.md') }}" title="Record a goose sighting (Markdown)">
+{% endblock %}
+
 
 {% block beforeContent %}
 <div class="app-banner app-banner--warning" data-module="app-banner">

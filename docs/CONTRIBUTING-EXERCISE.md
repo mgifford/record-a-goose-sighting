@@ -57,9 +57,9 @@ change the stated total of 19.
    good egg) with `introducedIn` starting `easter-eggs@`, and add a pattern
    identity to `data/defect-patterns.json`. Do not add the egg to
    `docs/original-goose-issues.json`.
-2. Keep the egg on one of the five pages that have eggs. The date page stays
-   free of issues, and the build fails if an egg names a page the answer sheet
-   does not list.
+2. Keep the egg on one of the pages that have eggs: five of the six journey
+   pages and the bonus facts page. The date page stays free of issues, and the
+   build fails if an egg names a page the answer sheet does not list.
 3. Add a test to `tests/easter-eggs.spec.js` and cite its exact title in the
    record's `evidence.tests`. A test checks that every cited title exists.
 4. Record a dated axe-core observation. The spec checks it against the egg's

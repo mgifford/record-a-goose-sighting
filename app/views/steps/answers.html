@@ -24,7 +24,7 @@ Answers - Record a goose sighting
       <p>The identifiers are recorded in the <a class="govuk-link" href="{{ siteUrl('defects/') }}">known defect catalogue</a>, which covers every declared defect in the exercise and the laboratory. You can download the <a class="govuk-link" href="{{ siteUrl('defects/known-defects.json') }}" download>JSON registry</a> or the <a class="govuk-link" href="{{ siteUrl('defects/known-defects.csv') }}" download>CSV spreadsheet</a>. The CSV has a header row and one row per defect.</p>
     </div>
 
-    <p>Found all 19? This version of the exercise also hides {{ easterEggCount }} Easter eggs: extra barriers scattered through the journey. They are listed after the original issues, in the <a class="govuk-link" href="#easter-eggs-heading">Easter eggs</a> section.</p>
+    <p>Found all 19? This version of the exercise also hides {{ easterEggCount }} Easter eggs: extra barriers scattered through the journey and a bonus page. They are listed after the original issues, in the <a class="govuk-link" href="#easter-eggs-heading">Easter eggs</a> section.</p>
 
     <div id="original-issues">
     <h2 class="govuk-heading-m">Pages</h2>
@@ -121,9 +121,11 @@ Answers - Record a goose sighting
   <section id="easter-eggs" aria-labelledby="easter-eggs-heading">
     <h2 class="govuk-heading-m" id="easter-eggs-heading">Easter eggs</h2>
 
-    <p>These {{ easterEggCount }} barriers were added after the original exercise. They are hidden on five of the six pages; the date page is still free of issues. They stay in the same place on every visit, so that different testers and tools can compare what they found.</p>
+    <p>These {{ easterEggCount }} barriers were added after the original exercise. They are hidden on {{ easterEggJourneyPageCount }} of the 6 pages in the journey, and on a bonus page about Canada geese that is linked from the end page. The date page is still free of issues. The eggs stay in the same place on every visit, so that different testers and tools can compare what they found.</p>
 
-    <p>Most of them are missed by automated checks. Some are not WCAG failures at all, but they still make the service harder to use. Each entry shows how it is classified and what axe-core reported in Chromium. Accessibility Insights uses axe-core for its automated checks, although its version may differ.</p>
+    <p>Most of them are missed by automated checks. Each entry shows how it is classified, who it affects and what axe-core reported in Chromium. Accessibility Insights uses axe-core for its automated checks, although its version may differ.</p>
+
+    <p id="eggs-beyond-wcag">{{ easterEggNotWcagCount }} of the {{ easterEggCount }} eggs are not claimed as WCAG failures. WCAG does not cover every barrier, and passing it does not mean a service works for everyone. These eggs still make the service harder to use for the people listed, so report them too, and say that they are outside WCAG.</p>
 
     {% for group in easterEggGroups %}
     <h3 class="govuk-heading-s">{{ group.label }}</h3>
@@ -133,6 +135,7 @@ Answers - Record a goose sighting
       <dt class="govuk-!-font-weight-bold">{{ egg.title }}<br><span class="govuk-body-s">ID: <a class="govuk-link" data-defect-id="{{ egg.id }}" href="{{ siteUrl('defects/#defect-' + egg.id) }}">{{ egg.id }}</a> · {{ egg.fingerprint }}</span></dt>
       <dd>
         <p class="govuk-body">{{ egg.whatHappens }} {{ egg.whyItMatters }}</p>
+        <p class="govuk-body-s">Affects: {{ egg.affects }}.</p>
         <p class="govuk-body-s">{{ egg.classification }}. WCAG: {{ egg.wcag }}. {{ egg.automated }}</p>
       </dd>
       {% endfor %}

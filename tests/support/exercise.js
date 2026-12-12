@@ -18,6 +18,7 @@ export const ROUTES = [
   { path: 'steps/date-saw-goose/', name: 'date' },
   { path: 'steps/check-your-answers/', name: 'check-your-answers' },
   { path: 'steps/end/', name: 'end' },
+  { path: 'steps/goose-facts/', name: 'goose-facts' },
   { path: 'steps/worksheet/', name: 'worksheet' },
   { path: 'steps/answers/', name: 'answers' },
   { path: 'steps/keyboard-practice/', name: 'keyboard-practice' },

@@ -93,9 +93,15 @@ Do not let the group open the answers during the review. The worksheet is at
 ## Optional: the Easter-egg hunt
 
 Fast finishers can hunt for the Easter eggs: extra barriers scattered across
-five of the six pages, plus three "good eggs" that look similar but are built
+five of the six pages and a bonus page about Canada geese, linked from the
+confirmation page, plus four "good eggs" that look similar but are built
 correctly. The worksheet has hunting questions, and the answer key lists every
 egg after the original issues. The full list is in [EASTER-EGGS.md](EASTER-EGGS.md).
+
+The bonus page has pictures of animals that move sideways as the page scrolls.
+A warning comes first, but tell participants before they open it, and invite
+anyone who is affected by motion to skip it. The answer key describes
+everything on the page, so nobody needs to look at the motion to discuss it.
 
 Debrief prompts:
 
@@ -105,9 +111,14 @@ Debrief prompts:
 - Which pictures stood in for a word? What did each one say to a screen reader?
 - Which sentences were really images? What happened when you zoomed in or
   changed the text spacing?
-- What did the automated check report? axe-core reports three of the eggs as
+- What did the automated check report? axe-core reports four of the eggs as
   violations, and lists one more as needing review.
 - Did you find the paragraph you cannot see?
+- Which page was declared in the wrong language? Which words were marked as
+  the wrong language?
+- Did anyone read the page source? What did the description, the structured
+  data and the Markdown versions say, and was it true?
+- Which barriers are not WCAG failures? Who do they still affect?
 
 ## Common traps
 

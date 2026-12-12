@@ -48,10 +48,11 @@ test.describe('registry locators resolve', () => {
         if (locator.type === 'document-title') continue
         expect(locator.evidence?.absoluteXPath, `${defect.id}: missing XPath evidence`).toBeTruthy()
 
-        if (locator.evidence?.ariaHidden || locator.evidence?.presentational) {
+        if (locator.evidence?.ariaHidden || locator.evidence?.presentational || locator.evidence?.metadata) {
           // A target hidden from the accessibility tree (aria-hidden, alt="" or
-          // a presentational role) is expected to expose an empty snapshot; that
-          // absence is the evidence, not a capture failure.
+          // a presentational role), or a metadata element in the document head,
+          // is expected to expose an empty snapshot; that absence is the
+          // evidence, not a capture failure.
           expect(locator.accessibility?.snapshot, `${defect.id}: hidden target should have no snapshot`).toBe('')
         } else {
           expect(locator.accessibility?.snapshot, `${defect.id}: missing ARIA snapshot`).toBeTruthy()

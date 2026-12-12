@@ -144,7 +144,10 @@ async function elementEvidence (locator) {
       },
       connected: element.isConnected,
       ariaHidden: Boolean(element.closest('[aria-hidden="true"]')),
-      presentational
+      presentational,
+      // Elements in the document head (meta, link, script) are metadata. They
+      // are never rendered and have no place in the accessibility tree.
+      metadata: Boolean(element.closest('head'))
     }
   })
 }
@@ -197,7 +200,10 @@ async function resolveLocator (page, defect, locator, { screenshots, artifactDir
       entry.status = MULTIPLE_MATCHES
       return entry
     }
-    if (!(await handle.first().isVisible())) {
+    // Metadata in the document head (meta, link, script) is never rendered,
+    // so visibility is not evidence of anything there.
+    const metadata = await handle.first().evaluate((element) => Boolean(element.closest('head')))
+    if (!metadata && !(await handle.first().isVisible())) {
       entry.status = HIDDEN
       return entry
     }
@@ -207,7 +213,7 @@ async function resolveLocator (page, defect, locator, { screenshots, artifactDir
     entry.evidence = await elementEvidence(handle.first())
     if (entry.evidence && !entry.evidence.connected) entry.status = DETACHED
 
-    if (screenshots && artifactDirectory) {
+    if (screenshots && artifactDirectory && !metadata) {
       fs.mkdirSync(artifactDirectory, { recursive: true })
       const file = path.join(artifactDirectory, `${defect.id}-${pass}-${locator.type}.png`)
       await handle.first().screenshot({ path: file }).catch(() => {})

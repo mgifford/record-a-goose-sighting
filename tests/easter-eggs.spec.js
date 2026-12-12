@@ -37,6 +37,7 @@ const GOOSE_TYPE = 'steps/goose-type/'
 const DATE = 'steps/date-saw-goose/'
 const CHECK = 'steps/check-your-answers/'
 const END = 'steps/end/'
+const FACTS = 'steps/goose-facts/'
 
 const LINK_COLOUR = 'rgb(29, 112, 184)'
 const FOCUS_COLOUR = 'rgb(255, 221, 0)'
@@ -75,6 +76,30 @@ async function runAxe (page, selector) {
     const ids = (list) => list.map((rule) => rule.id).sort()
     return { violations: ids(result.violations), incomplete: ids(result.incomplete), passes: ids(result.passes) }
   }, { selector, tags: AXE_TAGS })
+}
+
+// Fetches the Markdown alternate that a page links to from its head.
+async function fetchMarkdownAlternate (page) {
+  const link = page.locator('link[rel="alternate"][type="text/markdown"]')
+  await expect(link).toHaveCount(1)
+  const href = await link.getAttribute('href')
+  const response = await page.request.get(new URL(href, page.url()).href)
+  expect(response.status(), href).toBe(200)
+  expect(response.headers()['content-type'], href).toMatch(/^text\/markdown/)
+  return response.text()
+}
+
+// Reads the left edge of each moving layer in the facts page scene.
+const sceneEdges = (page) => page.evaluate(() => ({
+  fox: document.querySelector('.app-parade__fox').getBoundingClientRect().left,
+  geese: document.querySelector('.app-parade__geese').getBoundingClientRect().left,
+  hills: document.querySelector('.app-parade__hills').getBoundingClientRect().left
+}))
+
+// Scrolls, then waits two frames for the scroll handler to run.
+async function scrollToY (page, y) {
+  await page.evaluate((top) => window.scrollTo(0, top), y)
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
 }
 
 test.describe('Easter eggs on the start page', () => {
@@ -139,6 +164,20 @@ test.describe('Easter eggs on the start page', () => {
     expect(await computed(link, 'color')).toBe(paragraphColour)
     expect(await computed(link, 'text-decoration-line')).toBe('none')
   })
+
+  test('keeps the start page markdown alternate in step with the page', async ({ page }) => {
+    // Comparison control for the Markdown alternates on the check your
+    // answers and facts pages: this one says what the page says.
+    const markdown = await fetchMarkdownAlternate(page)
+    const heading = (await page.locator('h1').first().innerText()).trim()
+
+    expect(markdown.split('\n')[0]).toBe(`# ${heading}`)
+    expect(markdown).toContain(await page.locator('#time-to-complete').getAttribute('alt'))
+    expect(markdown).toContain('CDN goose census')
+    for (const item of await page.locator('main ul.govuk-list--bullet li').allInnerTexts()) {
+      expect(markdown, item).toContain(item.trim())
+    }
+  })
 })
 
 test.describe('Easter eggs on the geese page', () => {
@@ -196,6 +235,34 @@ test.describe('Easter eggs on the geese page', () => {
     await expect(footprints).toHaveAttribute('alt', 'Decorative goose footprints divider image')
     await expect(footprints).toHaveAccessibleName('Decorative goose footprints divider image')
     await expect(footprints).toHaveRole('img')
+  })
+
+  test('keeps a meta description written for another page', async ({ page }) => {
+    const description = page.locator('meta[name="description"]')
+
+    await expect(description).toHaveCount(1)
+    const content = await description.getAttribute('content')
+    expect(content).toMatch(/day, month and year/)
+    expect(content).not.toMatch(/like geese/i)
+    await expect(page.locator('h1')).toHaveText('Do you like geese?')
+  })
+
+  test('keeps the formation diagram silent beside its description', async ({ page }) => {
+    const diagram = page.locator('#liked-formation')
+
+    await expect(diagram).toHaveAttribute('src', /images\/formation-diagram\.svg$/)
+    await expect(diagram).toHaveAttribute('alt', '')
+    await expect(diagram).toHaveRole('presentation')
+    await expect(diagram).toBeVisible()
+
+    // The paragraph immediately before the image says everything it shows.
+    const previous = await diagram.evaluate((element) => element.previousElementSibling.id)
+    expect(previous).toBe('formation-description')
+    const description = await page.locator('#formation-description').innerText()
+    expect(description).toContain('one goose flies at the front')
+    expect(description).toContain('Three geese fly behind it on each side')
+    expect(description).toContain('like the letter V')
+    expect(description).toContain('towards the point of the V')
   })
 })
 
@@ -267,6 +334,26 @@ test.describe('Easter eggs on the goose type page', () => {
     expect(width).toBeGreaterThan(0)
     expect(width).toBeLessThan(fontSize * 2)
   })
+
+  test('keeps the French name marked as Spanish', async ({ page }) => {
+    const name = page.locator('#french-name [lang]')
+
+    await expect(name).toHaveAttribute('lang', 'es')
+    await expect(name).toHaveText('la bernache du Canada')
+    await expect(page.locator('#french-name')).toContainText('In French, the Canada goose is called')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en')
+  })
+
+  test('keeps a second viewport tag that blocks zoom', async ({ page }) => {
+    const viewports = await page.locator('meta[name="viewport"]').evaluateAll((elements) =>
+      elements.map((element) => element.getAttribute('content'))
+    )
+
+    expect(viewports).toHaveLength(2)
+    expect(viewports[0]).not.toMatch(/user-scalable|maximum-scale/)
+    expect(viewports[1]).toMatch(/maximum-scale=1\b/)
+    expect(viewports[1]).toMatch(/user-scalable=no/)
+  })
 })
 
 test.describe('Easter eggs on the check your answers page', () => {
@@ -311,6 +398,14 @@ test.describe('Easter eggs on the check your answers page', () => {
     await expect(image).toHaveAttribute('alt', 'Important information')
     expect(readAsset('check-send-note.svg')).toContain(`>${sentence}</text>`)
     expect(await page.locator('body').innerText()).not.toContain(sentence)
+  })
+
+  test('keeps a markdown alternate that contradicts the page', async ({ page }) => {
+    const markdown = await fetchMarkdownAlternate(page)
+
+    expect(markdown).toContain('You can change your answers for 30 days after you send them.')
+    expect(readAsset('check-send-note.svg')).toContain('>You cannot change your answers after you send them.</text>')
+    expect(markdown).toContain('CDN Goose Census')
   })
 })
 
@@ -386,6 +481,17 @@ test.describe('Easter eggs on the end page', () => {
     expect(box.height).toBeGreaterThan(0)
   })
 
+  test('keeps Cyrillic letters in the facts link text', async ({ page }) => {
+    const link = page.locator('#meet-the-neighbours a')
+    const text = await link.innerText()
+
+    await expect(link).toHaveAttribute('href', /steps\/goose-facts\/$/)
+    expect([...text].filter((character) => character === '\u0430')).toHaveLength(3)
+    expect(text).not.toContain('Canada')
+    expect(text.replaceAll('\u0430', 'a')).toBe('Meet the Canada geese and their neighbours')
+    await expect(link).toHaveAccessibleName(text)
+  })
+
   test('keeps the last paragraph the same colour as its background', async ({ page }) => {
     const whisper = page.locator('#goose-whisper')
 
@@ -399,6 +505,117 @@ test.describe('Easter eggs on the end page', () => {
 
     const lastParagraph = await page.locator('main p').last().getAttribute('id')
     expect(lastParagraph).toBe('goose-whisper')
+  })
+})
+
+test.describe('Easter eggs on the facts page', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(FACTS)
+  })
+
+  test('keeps the English facts page declared as French', async ({ page }) => {
+    await expect(page.locator('html')).toHaveAttribute('lang', 'fr-CA')
+    await expect(page.locator('h1')).toHaveText('Canada goose facts')
+    await expect(page.locator('main')).toContainText('Please do not feed them bread')
+  })
+
+  test('keeps an h2 made of a blank Hangul filler character', async ({ page }) => {
+    const heading = page.locator('#goose-facts-heading')
+
+    expect(await heading.evaluate((element) => element.tagName)).toBe('H2')
+    expect(await heading.textContent()).toBe('\u3164')
+    await expect(heading).toHaveAccessibleName('\u3164')
+
+    const levels = await page.locator('main').locator('h1, h2, h3, h4, h5, h6').evaluateAll((elements) =>
+      elements.map((element) => element.tagName)
+    )
+    expect(levels[0]).toBe('H1')
+    expect(levels[1]).toBe('H2')
+    expect(levels.filter((level) => level === 'H2')).toHaveLength(1)
+    expect(levels.slice(2).length).toBeGreaterThan(3)
+    expect(new Set(levels.slice(2))).toEqual(new Set(['H3']))
+  })
+
+  test('keeps the animals moving when reduced motion is requested', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto(FACTS)
+    expect(await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)).toBe(true)
+
+    // A warning comes before the scene, in the DOM and on the screen.
+    const warning = page.locator('#motion-warning')
+    const scene = page.locator('#goose-parade')
+    await expect(warning).toContainText('Animals run across this page as you scroll')
+    const order = await page.evaluate(() =>
+      document.querySelector('#motion-warning').compareDocumentPosition(document.querySelector('#goose-parade'))
+    )
+    expect(order & 4).toBe(4)
+    const warningBox = await warning.boundingBox()
+    const sceneBox = await scene.boundingBox()
+    expect(warningBox.y + warningBox.height).toBeLessThan(sceneBox.y)
+
+    // Nothing moves until the page is scrolled.
+    const atRest = await sceneEdges(page)
+    await page.waitForTimeout(400)
+    expect(await sceneEdges(page)).toEqual(atRest)
+
+    // Scrolling moves the fox right, and the geese and hills left.
+    const viewport = page.viewportSize()
+    const top = sceneBox.y - viewport.height
+    await scrollToY(page, top + viewport.height * 0.3)
+    const before = await sceneEdges(page)
+    await scrollToY(page, top + viewport.height * 0.9)
+    const after = await sceneEdges(page)
+    expect(after.fox - before.fox).toBeGreaterThan(50)
+    expect(before.geese - after.geese).toBeGreaterThan(50)
+    expect(before.hills - after.hills).toBeGreaterThan(0)
+    expect(before.hills - after.hills).toBeLessThan(before.geese - after.geese)
+
+    // The fox is in focus; the geese behind it are blurred.
+    expect(await computed(page.locator('.app-parade__geese'), 'filter')).toMatch(/blur/)
+    expect(await computed(page.locator('.app-parade__fox'), 'filter')).toBe('none')
+
+    // There is no way to stop the motion, and the script does not check the
+    // preference.
+    await expect(page.locator('main').locator('button, input, select, [role="button"], [role="switch"]')).toHaveCount(0)
+    const script = fs.readFileSync(path.join(ROOT, 'app/assets/javascripts/goose-parade.js'), 'utf8')
+    expect(script).not.toMatch(/matchMedia|reduced-motion/)
+  })
+
+  test('keeps structured data that denies the motion hazard', async ({ page }) => {
+    const blocks = page.locator('script[type="application/ld+json"]')
+    await expect(blocks).toHaveCount(1)
+
+    const data = JSON.parse(await blocks.textContent())
+    expect(data.accessibilityHazard).toContain('noMotionSimulationHazard')
+    expect(data.accessibilitySummary).toContain('WCAG 2.2 Level AAA')
+    expect(data.accessibilitySummary).toContain('no moving content')
+    expect(data.inLanguage).toBe('en-CA')
+    await expect(page.locator('#goose-parade')).toHaveCount(1)
+  })
+
+  test('keeps an out-of-date markdown alternate', async ({ page }) => {
+    const markdown = await fetchMarkdownAlternate(page)
+
+    for (const heading of ['Goose of the month', 'Report a nest']) {
+      expect(markdown).toContain(`## ${heading}`)
+      await expect(page.getByRole('heading', { name: heading })).toHaveCount(0)
+    }
+    for (const heading of ['Flying in formation', 'Neighbours', 'Families', 'How long they live']) {
+      await expect(page.getByRole('heading', { name: heading })).toHaveCount(1)
+      expect(markdown).not.toContain(heading)
+    }
+    expect(markdown).not.toMatch(/scroll|warning|fox|move/i)
+  })
+
+  test('keeps the formation diagram alternative far too long', async ({ page }) => {
+    const diagram = page.locator('#facts-formation img')
+    const alt = await diagram.getAttribute('alt')
+    const caption = (await page.locator('#facts-formation figcaption').innerText()).trim()
+
+    expect(alt.length).toBeGreaterThan(600)
+    expect(alt).toMatch(/^Image of /)
+    expect(alt.replace(/\s+/g, ' ')).toContain(caption)
+    await expect(diagram).toHaveRole('img')
   })
 })
 
