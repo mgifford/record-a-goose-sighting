@@ -12,13 +12,19 @@ import path from 'node:path'
 import { test, expect } from '@playwright/test'
 
 import { BASE_PATH, contrastRatio, focusOrder } from './support/exercise.js'
-import { WCAG_AND_BEST_PRACTICE_TAGS } from './support/axe-tags.js'
+import { WCAG_AAA_TAGS, WCAG_AND_BEST_PRACTICE_TAGS } from './support/axe-tags.js'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 
 const AXE_PATH = path.join(ROOT, 'node_modules/axe-core/axe.min.js')
 const AXE_BASELINE = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'tests/baseline/axe.json'), 'utf8')
+)
+
+// AAA findings are recorded apart from the AA baseline. See "AAA scans" in
+// docs/ACCESSIBILITY-TESTING-BOUNDARIES.md.
+const AXE_AAA_BASELINE = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'tests/baseline/axe-aaa.json'), 'utf8')
 )
 
 const AXE_TAGS = WCAG_AND_BEST_PRACTICE_TAGS
@@ -36,11 +42,13 @@ const PAGES = {
   'steps-goose-video': 'steps/goose-video/',
   'steps-goose-pond': 'steps/goose-pond/',
   'steps-sign-in': 'steps/sign-in/',
+  'steps-goose-walk': 'steps/goose-walk/',
   'steps-worksheet': 'steps/worksheet/',
-  'steps-answers': 'steps/answers/'
+  'steps-answers': 'steps/answers/',
+  'reading-levels': 'reading-levels/'
 }
 
-async function runAxe (page) {
+async function runAxe (page, tags = AXE_TAGS) {
   await page.addScriptTag({ path: AXE_PATH })
 
   return page.evaluate(async (tags) => {
@@ -49,7 +57,7 @@ async function runAxe (page) {
     })
 
     return result.violations.map((violation) => violation.id).sort()
-  }, AXE_TAGS)
+  }, tags)
 }
 
 test.describe('start page defects', () => {
@@ -357,6 +365,24 @@ test.describe('axe baseline', () => {
         fixed,
         `${slug} no longer reproduces these recorded findings: ${fixed.join(', ')}`
       ).toEqual([])
+    })
+  }
+})
+
+test.describe('axe AAA baseline', () => {
+  // A ratchet, not a target of zero: the project aims for AA, with AAA where
+  // practical. A new AAA finding fails, and so does a recorded one that
+  // disappears, so that every change to this file is deliberate.
+  for (const [slug, route] of Object.entries(PAGES)) {
+    test(`${slug} introduces no new AAA findings`, async ({ page }) => {
+      await page.goto(route)
+
+      const found = await runAxe(page, WCAG_AAA_TAGS)
+      const expected = AXE_AAA_BASELINE[slug]
+      expect(expected, `${slug} has no entry in tests/baseline/axe-aaa.json`).toBeDefined()
+
+      expect(found.filter((rule) => !expected.includes(rule)), `${slug} has new AAA findings`).toEqual([])
+      expect(expected.filter((rule) => !found.includes(rule)), `${slug} no longer has these AAA findings`).toEqual([])
     })
   }
 })

@@ -25,7 +25,7 @@
       "path": "data/defect-patterns.json",
       "kind": "pattern",
       "description": "Stable pattern identities used to compute a11y/pattern/v1 and a11y/occurrence/v1 fingerprints.",
-      "sha256": "7d588a4b4ce1a14c045485f8a2c423103c16a840afdc111891d2007260e52f15"
+      "sha256": "8142312c045e4c65fdbe06398ab4fd0eb0265e3b9beccdd8d933485119fa2dbe"
     },
     {
       "path": "data/defects/busy-state-not-cleared.json",
@@ -187,7 +187,7 @@
       "path": "data/defects/facts-read-more-links.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "948b5d2bb5db4be240735ad1f21949b8c35dba2cd2a2a5c813b29a90f5eaa927"
+      "sha256": "78aa8e1018353afbc5a78f65dbd95cbd1b54aa9cd2cc1e0e7347109b25d468a8"
     },
     {
       "path": "data/defects/facts-reading-level.json",
@@ -397,7 +397,7 @@
       "path": "data/defects/pond-credit-contrast-below-aaa.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "9d478e6ae70e339c6d6b7e5a70b73c480db09b2f86d4bf82f80cf5e4467af610"
+      "sha256": "74a83f24a7ebe4d016564ed90404eb7392a47d5f9e71e8344b3cbc70938e5eb8"
     },
     {
       "path": "data/defects/pond-drag-only.json",
@@ -748,6 +748,18 @@
       "sha256": "00008e3c7913186f78abf26ad813c5be479b4c140795fceb36d11c1b6cf2979b"
     },
     {
+      "path": "data/defects/walk-calendar-not-a-control.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "7a1b5374436cb1a2d0631a844bbed49206f1c3011d1de001b7f4c79c2a0b6f6f"
+    },
+    {
+      "path": "data/defects/walk-date-error-silent.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "c5929b36f0ed8651b84c06a71c7fb7e22abd64206de554aee822e58a2556923c"
+    },
+    {
       "path": "data/schemas/known-defects.schema.json",
       "kind": "schema",
       "description": "JSON Schema for this registry.",
@@ -755,9 +767,9 @@
     }
   ],
   "counts": {
-    "defects": 160,
+    "defects": 162,
     "byService": {
-      "goose": 106,
+      "goose": 108,
       "hedgehog": 1,
       "kestrel": 9,
       "lab": 41,
@@ -765,7 +777,7 @@
       "wombat": 1
     },
     "byCategory": {
-      "accessible-name": 18,
+      "accessible-name": 19,
       "aria-state": 2,
       "aria-validity": 4,
       "authentication": 2,
@@ -775,7 +787,7 @@
       "focus-management": 3,
       "focus-order": 1,
       "focus-visible": 4,
-      "forms": 16,
+      "forms": 17,
       "image-alternative": 11,
       "images": 2,
       "images-of-text": 2,
@@ -800,7 +812,7 @@
     "byClassification": {
       "act-rule-failure": 20,
       "best-practice": 25,
-      "candidate-wcag-failure": 76,
+      "candidate-wcag-failure": 78,
       "disputed": 2,
       "exploratory": 3,
       "interoperability-issue": 4,
@@ -808,7 +820,7 @@
       "wcag-failure": 9
     },
     "byReviewLifecycle": {
-      "reproduced-automatically": 160
+      "reproduced-automatically": 162
     },
     "wcagCriteria": {
       "1.1.1": 12,
@@ -827,7 +839,7 @@
       "1.3.4": 1,
       "1.3.5": 1,
       "1.3.6": 1,
-      "1.4.1": 4,
+      "1.4.1": 5,
       "1.4.10": 2,
       "1.4.11": 1,
       "1.4.12": 1,
@@ -840,7 +852,7 @@
       "1.4.7": 1,
       "1.4.8": 1,
       "1.4.9": 2,
-      "2.1.1": 6,
+      "2.1.1": 7,
       "2.1.2": 1,
       "2.1.3": 1,
       "2.1.4": 1,
@@ -886,9 +898,9 @@
       "3.2.4": 1,
       "3.2.5": 2,
       "3.2.6": 1,
-      "3.3.1": 4,
+      "3.3.1": 5,
       "3.3.2": 4,
-      "3.3.3": 1,
+      "3.3.3": 2,
       "3.3.4": 1,
       "3.3.5": 1,
       "3.3.6": 1,
@@ -896,7 +908,7 @@
       "3.3.8": 3,
       "3.3.9": 1,
       "4.1.1": 1,
-      "4.1.2": 7,
+      "4.1.2": 8,
       "4.1.3": 6
     },
     "actRules": {
@@ -4472,7 +4484,7 @@
       "actRules": [],
       "controlFixtureId": null,
       "introducedIn": "easter-eggs@2026-12-12",
-      "lastVerified": "2026-12-12",
+      "lastVerified": "2026-12-13",
       "notApplicable": [
         "fixtureId",
         "controlFixtureId",
@@ -4526,9 +4538,20 @@
             "ruleId": "link-name",
             "result": "not-detected",
             "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. link-name passed."
+          },
+          {
+            "date": "2026-12-13",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "evidence": "tests/easter-eggs.spec.js",
+            "ruleId": "identical-links-same-purpose",
+            "result": "not-detected",
+            "note": "axe run scoped to the target, with tags wcag2aaa, wcag21aaa and wcag22aaa, in the default page state. identical-links-same-purpose passed: the three links share a name and point to different sections of the same page, and the rule did not report them. color-contrast-enhanced reported the GOV.UK link colour, which is not this egg."
           }
         ],
-        "note": "identical-links-same-purpose is tagged wcag2aaa, which the project scan does not use."
+        "note": "identical-links-same-purpose, the AAA rule for 2.4.9, passes the three links. Why it treats them as having the same purpose was not investigated."
       },
       "manualTests": [
         "List the links on the page with a screen reader."
@@ -9457,7 +9480,7 @@
       "actRules": [],
       "controlFixtureId": null,
       "introducedIn": "easter-eggs@2026-12-12",
-      "lastVerified": "2026-12-12",
+      "lastVerified": "2026-12-13",
       "notApplicable": [
         "fixtureId",
         "controlFixtureId",
@@ -9509,9 +9532,20 @@
             "ruleId": "color-contrast",
             "result": "not-detected",
             "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. color-contrast passed."
+          },
+          {
+            "date": "2026-12-13",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "evidence": "tests/easter-eggs.spec.js",
+            "ruleId": "color-contrast-enhanced",
+            "result": "detected",
+            "note": "axe run scoped to the target, with tags wcag2aaa, wcag21aaa and wcag22aaa, in the default page state. color-contrast-enhanced reported the credit."
           }
         ],
-        "note": "color-contrast-enhanced is in the wcag2aaa tag, which the project scan does not use."
+        "note": "The AA scan passes the credit. The AAA scan, added on 2026-12-13, reports it with color-contrast-enhanced."
       },
       "manualTests": [
         "Measure the contrast of the credit."
@@ -16804,6 +16838,343 @@
           "scope": "exact-resource",
           "normalization_profile": "a11y/exact-resource/v1",
           "key": "/steps/goose-video/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-13",
+      "lastVerified": "2026-12-13",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "walk-calendar-not-a-control",
+      "title": "The calendar button is a picture that only a mouse can open",
+      "description": "The calendar icon beside the goose walk date field is a span with a click handler. It has no role, no accessible name and no place in the tab order, and the days in the calendar are div elements that respond only to clicks.",
+      "component": "Goose walk booking page",
+      "category": "accessible-name",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/goose-walk/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#walk-calendar-open"
+        }
+      ],
+      "expectedBehaviour": "The calendar opens from a button with a name, and its days can be reached and chosen with a keyboard and assistive technology.",
+      "actualBehaviour": "Only a pointer can open the calendar or choose a day. Assistive technology is not told that the icon is a control.",
+      "userImpact": "Keyboard, screen reader, voice control and switch users cannot use the calendar, which is the only part of the page that fills in the date in the required format for them.",
+      "affectedCapabilities": [
+        "keyboard-only",
+        "screen-reader",
+        "braille",
+        "voice-control",
+        "switch-control"
+      ],
+      "wcag": [
+        {
+          "criterion": "4.1.2",
+          "status": "candidate",
+          "note": "Failure technique F59: script makes a span a control without a role or name. No independent conformance review is recorded."
+        },
+        {
+          "criterion": "2.1.1",
+          "status": "informational",
+          "note": "Related, not failed: the date can still be typed, and F54 applies only when pointer events are the only way to perform the function."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "automated-keyboard-interaction",
+          "automated-pointer-interaction",
+          "manual-keyboard-evaluation"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-13",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "evidence": "tests/easter-eggs.spec.js",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22a, wcag22aa and best-practice, in the default page state. No rule reported the span. A click handler added by script is not visible to static checks."
+          }
+        ],
+        "note": "A tool would need to find the click handler, or try the control with a keyboard."
+      },
+      "manualTests": [
+        "Tab through the date field. Can you reach the calendar? Ask a screen reader what is next to the field."
+      ],
+      "assistiveTechnologyTests": [],
+      "evidence": {
+        "assertions": [
+          "The calendar icon has no role, no accessible name and no tabindex.",
+          "Tab moves from the date field straight to Book a place.",
+          "Clicking the icon opens the calendar, and clicking a day fills in the date."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the goose walk calendar out of keyboard reach"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "F59: Failure of Success Criterion 4.1.2 due to using script to make div or span a user interface control in HTML without providing a role for the control",
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F59"
+        },
+        {
+          "title": "WCAG 2.2 Understanding 2.1.1: Keyboard",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test checks the markup, the tab order and the pointer path. No screen reader output was observed."
+      },
+      "fragment": null,
+      "relatedElements": [],
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/walk-calendar-not-a-control.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "291da0d344186df7cf5bd80031ca03eb48408daa98256ca352fb30d702b9d1c2",
+        "displayId": "A11Y-OCC-291DA0D34418",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "16a850ecb49c41490e255782f9915b779882c233f595bb2cd7ea69d7ff526b6f",
+          "displayId": "A11Y-PAT-16A850ECB49C",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "scripted-span-control-without-role"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#walk-calendar-open"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/goose-walk/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [
+        {
+          "action": "type",
+          "selector": "#walk-date",
+          "value": "1/4/2027",
+          "note": "A real date, typed without leading zeros."
+        },
+        {
+          "action": "click",
+          "selector": "#walk-submit",
+          "note": "Select \"Book a place\"."
+        },
+        {
+          "action": "assert",
+          "selector": "#walk-date.app-walk-date--refused",
+          "state": "attached"
+        }
+      ],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-13",
+      "lastVerified": "2026-12-13",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "walk-date-error-silent",
+      "title": "A date in the wrong format is refused without a message",
+      "description": "The goose walk booking page accepts a date only as day/month/year with two digits, two digits and four digits, such as 18/04/2027. Any other format, such as 1/4/2027 or 2027-04-18, stops the form from being sent. The only change is that the field's border turns dark red, at the same width. There is no message, the field is not marked as invalid, focus does not move and nothing is announced. The calendar beside the field writes the right format, but only a mouse can open it.",
+      "component": "Goose walk booking page",
+      "category": "forms",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/goose-walk/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#walk-date"
+        }
+      ],
+      "expectedBehaviour": "A date in another format is accepted, or the error is described in text next to the field and in an error summary, with the expected format, and the field is marked as invalid.",
+      "actualBehaviour": "The form is not sent and the only sign is a change in the border colour, from near-black to dark red (#8b0000). The two colours differ by about 1.9:1.",
+      "userImpact": "People who type the date, including keyboard, screen reader, voice control and switch users, cannot tell why nothing happened or how to fix it. People who do not see the colour change, or are zoomed in elsewhere on the page, see nothing at all.",
+      "affectedCapabilities": [
+        "screen-reader",
+        "braille",
+        "keyboard-only",
+        "voice-control",
+        "switch-control",
+        "low-vision",
+        "screen-magnification",
+        "cognitive"
+      ],
+      "wcag": [
+        {
+          "criterion": "3.3.1",
+          "status": "candidate",
+          "note": "An input error is detected automatically, but it is not described in text. No independent conformance review is recorded."
+        },
+        {
+          "criterion": "3.3.3",
+          "status": "candidate",
+          "note": "The required format is known, but no suggestion is offered. No independent conformance review is recorded."
+        },
+        {
+          "criterion": "1.4.1",
+          "status": "candidate",
+          "note": "Failure technique F81: the error is shown by a change of colour only. The border colours differ by about 1.9:1, so the change is in hue, not lightness. No independent conformance review is recorded."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "automated-keyboard-interaction",
+          "computed-style-analysis",
+          "assisted-visual-review"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-13",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "after typing 1/4/2027 and selecting Book a place",
+            "evidence": "tests/easter-eggs.spec.js",
+            "ruleId": "label",
+            "result": "not-detected",
+            "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22a, wcag22aa and best-practice, after typing 1/4/2027 and selecting Book a place. label passed. No rule recognises a colour change as an error."
+          }
+        ],
+        "note": "The field is labelled and described, so static checks pass it. The refusal happens only when the form is sent."
+      },
+      "manualTests": [
+        "Type a date in another format, such as 1/4/2027, and select Book a place. Is anything said or shown in words?"
+      ],
+      "assistiveTechnologyTests": [],
+      "evidence": {
+        "assertions": [
+          "A wrongly formatted date leaves the page with no new text, no aria-invalid and focus where it was.",
+          "Only the border colour changes, and the border width stays the same.",
+          "A date picked from the calendar is in the accepted format."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the goose walk date refusal silent"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 3.3.1: Error Identification",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification"
+        },
+        {
+          "title": "WCAG 2.2 Understanding 3.3.3: Error Suggestion",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion"
+        },
+        {
+          "title": "F81: Failure of Success Criterion 1.4.1 due to identifying required or error fields using color differences only",
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F81"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test types a wrongly formatted date, sends the form and measures the border. No screen reader output was observed."
+      },
+      "fragment": null,
+      "relatedElements": [],
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/walk-date-error-silent.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "97436d756be8cc056e729c31e6a77d44283fec32bba9a6fd324089f7bd70940f",
+        "displayId": "A11Y-OCC-97436D756BE8",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "7cc7b7c43ede1061d735833c7868cbb41b4ed8bce1d4f03ce05a64dd997b5bf4",
+          "displayId": "A11Y-PAT-7CC7B7C43EDE",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "form-submission-refused-silently"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#walk-date"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/goose-walk/"
         },
         "test_profile": null
       }

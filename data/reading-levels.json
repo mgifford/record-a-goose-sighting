@@ -1,0 +1,156 @@
+{
+  "$comment": "Build input for the reading-levels page. See docs/READING-LEVELS.md. The build measures every passage with scripts/lib/readability.mjs and fails if a passage is outside its band or if the grades do not rise from one level to the next.",
+  "topic": "Why the service asks when you saw the goose",
+  "points": [
+    "We ask for the date of your sighting.",
+    "Dates show when geese arrive and leave.",
+    "Many dates over many years can show whether that timing is changing.",
+    "A wrong date can mislead, so give the date you are most sure of."
+  ],
+  "levels": [
+    {
+      "id": "grade-6",
+      "label": "Grade 6",
+      "band": {
+        "min": 5,
+        "below": 7
+      },
+      "changes": "Short, everyday words. The text speaks to you as \"you\" and to the service as \"we\". Each sentence carries one idea.",
+      "passage": "We ask for the date when you saw the goose, because the date is the most useful part of what you tell us. Dates show us when geese come back in the spring and when they fly away again in the autumn. People from all over the country have been sending us these dates for many years. When we put all of the dates together, we can see whether the geese are arriving earlier or later than they used to. A wrong date can make it look as if something has changed when it really has not. If you are not certain, please give us the date that you feel most sure about."
+    },
+    {
+      "id": "grade-8",
+      "label": "Grade 8",
+      "band": {
+        "min": 7,
+        "below": 9
+      },
+      "changes": "Sentences join two ideas with \"because\", \"or\" and \"so\". A few longer words appear, such as \"migration\" and \"confident\".",
+      "passage": "The service asks for the date of your sighting because the date is the most useful part of a record. Each date shows when geese arrived in an area in the spring, or when they left it in the autumn. Over many years, thousands of records like yours can show whether the timing of migration is slowly changing. But a wrong date can suggest a change that never happened, so please choose the date you are most confident about, even if you are unsure of the exact day."
+    },
+    {
+      "id": "grade-10",
+      "label": "Grade 10",
+      "band": {
+        "min": 9,
+        "below": 11
+      },
+      "changes": "More formal words, such as \"observation\", \"particular\" and \"reliable\". A sentence can open with its reason.",
+      "passage": "We ask for the date of every sighting because the timing of an observation is the most valuable part of a record. Each date shows when geese arrived in a particular place during spring migration, or when they left during the autumn. Collected over many years, these observations make it possible to tell whether the seasonal timing of migration is shifting. Because an incorrect date can create the appearance of a change that did not happen, we ask you to give the date you think is most reliable."
+    },
+    {
+      "id": "grade-12",
+      "label": "Grade 12",
+      "band": {
+        "min": 11,
+        "below": 13
+      },
+      "changes": "\"The service\" and \"observers\" replace \"we\" and \"you\". The passive voice appears: \"observers are asked\".",
+      "passage": "The service requests the date of each sighting because the timing of an observation is the most valuable part of a record. Each record shows roughly when migrating geese arrived in, or departed from, a particular place during the spring and autumn migrations. Combined across many observers and many years, these records allow researchers to evaluate whether the seasonal timing of migration is gradually changing. Since a wrong date can suggest a trend that does not reflect a real change, observers are asked to report the date they consider most reliable."
+    },
+    {
+      "id": "undergraduate",
+      "label": "Undergraduate",
+      "band": {
+        "min": 13,
+        "below": 16
+      },
+      "changes": "Abstract nouns carry the meaning, such as \"date information\" and \"directional change\". The text describes research, not the reader.",
+      "passage": "Date information is the most important part of each submitted observation, because migration research depends on accurate timing. Each record documents the approximate arrival or departure of migrating geese at a specific location during the spring or autumn migration. When records from many independent observers are combined across consecutive years, researchers can test whether the seasonal timing of migration shows a consistent directional change. Inaccurate dates can introduce false trends that misrepresent the underlying biological process. Observers are therefore asked to report the date they consider most reliable, rather than a rough guess."
+    },
+    {
+      "id": "graduate",
+      "label": "Graduate",
+      "band": {
+        "min": 16,
+        "below": 19
+      },
+      "changes": "Specialist words, such as \"phenology\", \"detection probability\" and \"spurious\". The reader is expected to know how the data will be analysed.",
+      "passage": "The timing of each submitted observation is its main analytical contribution, since inferences about migratory phenology depend on the accuracy of recorded dates. Individual records provide approximate evidence of arrival and departure events at particular locations during the spring and autumn migrations. Observer effort and detection probability vary considerably between records. Aggregated across many independent observers and consecutive years, such records allow statistical tests of whether migratory phenology shows systematic directional shifts. Because erroneous dates can generate spurious trends that cannot be distinguished from genuine phenological change, observers are asked to report the date they consider most reliable."
+    },
+    {
+      "id": "post-doctoral",
+      "label": "Post-doctoral",
+      "band": {
+        "min": 19,
+        "below": null
+      },
+      "changes": "Long sentences with clauses inside clauses. Specialist methods are named, such as hierarchical models and temporal autocorrelation, without explanation.",
+      "passage": "Temporal information constitutes the principal inferential contribution of each submitted observation, insofar as quantitative characterization of migratory phenology is fundamentally contingent upon the accuracy and precision of recorded observational dates. Individual records constitute approximate, opportunistically collected documentation of arrival and departure events at particular localities during the vernal and autumnal migratory periods, notwithstanding considerable heterogeneity in observer effort, spatial coverage and detection probability. Aggregated longitudinally across numerous independent contributors and consecutive years, such observations permit the statistical evaluation, ideally through hierarchical models that accommodate temporal autocorrelation, of whether migratory phenology exhibits systematic directional shifts. Because erroneous dates can generate spurious temporal trends that are statistically indistinguishable from genuine phenological change, contributors are requested to report the date they consider most reliable."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "aggregated",
+      "definition": "Combined into one set, so the records can be looked at together."
+    },
+    {
+      "term": "autumnal",
+      "definition": "Of the autumn."
+    },
+    {
+      "term": "detection probability",
+      "definition": "The chance that an observer notices a goose that is there."
+    },
+    {
+      "term": "directional change",
+      "definition": "A change that keeps going the same way over time, such as arrivals getting steadily earlier. Also called a directional shift."
+    },
+    {
+      "term": "erroneous",
+      "definition": "Wrong."
+    },
+    {
+      "term": "heterogeneity",
+      "definition": "Variation: the records differ from one another."
+    },
+    {
+      "term": "hierarchical model",
+      "definition": "A statistical model with levels, such as sightings grouped by observer, and observers grouped by region."
+    },
+    {
+      "term": "inference",
+      "definition": "A conclusion drawn from evidence. \"Inferential\" means to do with drawing conclusions."
+    },
+    {
+      "term": "localities",
+      "definition": "Places."
+    },
+    {
+      "term": "longitudinally",
+      "definition": "Over a long period, following the same thing through time."
+    },
+    {
+      "term": "observer effort",
+      "definition": "How much time and attention someone spends looking."
+    },
+    {
+      "term": "opportunistically collected",
+      "definition": "Gathered whenever someone happened to look, not on a planned schedule."
+    },
+    {
+      "term": "phenology",
+      "definition": "The timing of events in nature that happen each year, such as migration, flowering or nesting, and the study of that timing. \"Phenological\" means to do with phenology."
+    },
+    {
+      "term": "spatial coverage",
+      "definition": "How much of an area is watched."
+    },
+    {
+      "term": "spurious",
+      "definition": "False, though it may look real."
+    },
+    {
+      "term": "temporal",
+      "definition": "To do with time."
+    },
+    {
+      "term": "temporal autocorrelation",
+      "definition": "The tendency for measurements taken close together in time to be similar to each other."
+    },
+    {
+      "term": "vernal",
+      "definition": "Of the spring."
+    }
+  ]
+}

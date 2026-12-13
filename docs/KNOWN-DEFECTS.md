@@ -9,7 +9,7 @@
 This is the answer key. It is not part of a blind evaluation, and an entry here is a declared
 defect with a stated expected outcome, not proof that a person has experienced the barrier.
 
-The registry describes **160 defects** across 6 services.
+The registry describes **162 defects** across 6 services.
 
 An expected outcome is a hypothesis until the review dimensions show an independent review.
 
@@ -17,8 +17,8 @@ An expected outcome is a hypothesis until the review dimensions show an independ
 
 | Dimension | Count |
 | :--- | ---: |
-| Defects | 160 |
-| Service: goose | 106 |
+| Defects | 162 |
+| Service: goose | 108 |
 | Service: hedgehog | 1 |
 | Service: kestrel | 9 |
 | Service: lab | 41 |
@@ -26,7 +26,7 @@ An expected outcome is a hypothesis until the review dimensions show an independ
 | Service: wombat | 1 |
 | Classification: act-rule-failure | 20 |
 | Classification: best-practice | 25 |
-| Classification: candidate-wcag-failure | 76 |
+| Classification: candidate-wcag-failure | 78 |
 | Classification: disputed | 2 |
 | Classification: exploratory | 3 |
 | Classification: interoperability-issue | 4 |
@@ -45,7 +45,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `docs/original-goose-issues.json` | goose-inventory | `d161c9d46e2f74fa9cc469638eeee46a785cf5b73a83b5c696128d81af54f001` |
 | `services/lab/fixtures.json` | act-fixture-manifest | `0066f64fedf2b6bf4f57af7689436256d7388099d8c7fc85ac6835c667b386a0` |
 | `data/defect-annotations.json` | annotation | `0309ad0ce3c1e5c4818d308fa7a198b779d9e51bdf50f02ef174165a10c9d398` |
-| `data/defect-patterns.json` | pattern | `7d588a4b4ce1a14c045485f8a2c423103c16a840afdc111891d2007260e52f15` |
+| `data/defect-patterns.json` | pattern | `8142312c045e4c65fdbe06398ab4fd0eb0265e3b9beccdd8d933485119fa2dbe` |
 | `data/defects/busy-state-not-cleared.json` | defect-record | `7ed1ac66e4ca1a09fba72daa32cc25914da1a38137bdff69d7b145ac73b2185b` |
 | `data/defects/check-abbreviation-wrong-expansion.json` | defect-record | `940c5eb8d7a1df15c4749af26272a02bc74c0fae6867ab5a25a5beaff1bec2df` |
 | `data/defects/check-decorative-image-missing-alt.json` | defect-record | `b4206a334d41a518bdbdfd4c219bbd3dfa2be88bc9ab4fa4d5bf2e22e25a1beb` |
@@ -72,7 +72,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/facts-metadata-false-accessibility-claims.json` | defect-record | `3c34156bed88dcfd5afda224ff378cface7fbf69e11b15d57817acb69cf61ee0` |
 | `data/defects/facts-page-language-wrong.json` | defect-record | `786d24fff6112a4ca3e59cf9456bc6cb4a2e7293e8f6b2e5112404d6c69c237d` |
 | `data/defects/facts-parallax-ignores-reduced-motion.json` | defect-record | `1f93bfb722cc1b642ac54aeb6bec417883d5eeba238ae615db45929da180129d` |
-| `data/defects/facts-read-more-links.json` | defect-record | `948b5d2bb5db4be240735ad1f21949b8c35dba2cd2a2a5c813b29a90f5eaa927` |
+| `data/defects/facts-read-more-links.json` | defect-record | `78aa8e1018353afbc5a78f65dbd95cbd1b54aa9cd2cc1e0e7347109b25d468a8` |
 | `data/defects/facts-reading-level.json` | defect-record | `fc02b3e0bd4d82e75725d394516bd1ab39272b33e35dc7ff0c42bfa0846913ed` |
 | `data/defects/facts-tip-clipped-by-spacing.json` | defect-record | `d20e62a48728ab2b6231c41f46fd31a7f4897aef16d7df3fa72eef64626a9f07` |
 | `data/defects/facts-unusual-words.json` | defect-record | `7dee85d0ac8e3f4e3626c6ee090a1f291cd986efba904b90986c0589ad5d2013` |
@@ -107,7 +107,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/pond-banner-hides-focus.json` | defect-record | `ac90ccdbc8a24ba650eba8ffdd65cb87ad51b7a345c718a474548e517b9eaae9` |
 | `data/defects/pond-call-label-mismatch.json` | defect-record | `3dff2a5f3f3c069c81bb43a5076176b5badb0e11ef3a2c2457c1a76a02108d40` |
 | `data/defects/pond-cards-swipe-only.json` | defect-record | `81cc7dccdb9e2d0ddb73247c9e44ac7ceded2e535e10c920fc18c0b5fa1408e5` |
-| `data/defects/pond-credit-contrast-below-aaa.json` | defect-record | `9d478e6ae70e339c6d6b7e5a70b73c480db09b2f86d4bf82f80cf5e4467af610` |
+| `data/defects/pond-credit-contrast-below-aaa.json` | defect-record | `74a83f24a7ebe4d016564ed90404eb7392a47d5f9e71e8344b3cbc70938e5eb8` |
 | `data/defects/pond-drag-only.json` | defect-record | `f62412461489efac4be3dfe85dd5894a8c3813c01db014fccde28e5dc0af8fea` |
 | `data/defects/pond-fact-pop-up-interrupts.json` | defect-record | `cb52c8d435a7320a060708b64d7eb14790ea12fd9cd6e2b463feb7d8db29644a` |
 | `data/defects/pond-feed-touch-only.json` | defect-record | `8e28075121172300771545284896b99e64e5b465d0ff2c10d468fce875c8df5a` |
@@ -166,9 +166,11 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/video-radio-speech-over-music.json` | defect-record | `44b99e1cbbe8076e65463a245a5cb9bc286b0374c405249126860563e9638bb9` |
 | `data/defects/video-saved-message-silent.json` | defect-record | `53fc84b71b7c1631f0046f28c1ced70a81fa556c6d706a8e34e0a98a81c75acf` |
 | `data/defects/visual-heading-not-semantic.json` | defect-record | `00008e3c7913186f78abf26ad813c5be479b4c140795fceb36d11c1b6cf2979b` |
+| `data/defects/walk-calendar-not-a-control.json` | defect-record | `7a1b5374436cb1a2d0631a844bbed49206f1c3011d1de001b7f4c79c2a0b6f6f` |
+| `data/defects/walk-date-error-silent.json` | defect-record | `c5929b36f0ed8651b84c06a71c7fb7e22abd64206de554aee822e58a2556923c` |
 | `data/schemas/known-defects.schema.json` | schema | `e662cd64b3db27b0d19fb61622b213732a7128aeb120b418372b188f65d15daf` |
 
-## Service: goose (106)
+## Service: goose (108)
 
 ### `start-two-h1` Two first-level headings
 
@@ -1218,10 +1220,10 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Actual behaviour:** Three identical "Read more" links with different destinations.
 - **User impact:** Screen reader users listing links hear "Read more" three times. Voice control users have to pick by number.
 - **Affected capabilities:** screen-reader; voice-control
-- **Detection:** accessibility-tree-inspection; heuristic-analysis. identical-links-same-purpose is tagged wcag2aaa, which the project scan does not use.
+- **Detection:** accessibility-tree-inspection; heuristic-analysis. identical-links-same-purpose, the AAA rule for 2.4.9, passes the three links. Why it treats them as having the same purpose was not investigated.
 - **Manual test:** List the links on the page with a screen reader.
 - **Assistive technology:** macOS / Safari / VoiceOver: not-run
-- **Engine observations:** axe-core 4.14.1 not-detected (link-name) on 2026-12-12
+- **Engine observations:** axe-core 4.14.1 not-detected (link-name) on 2026-12-12; axe-core 4.14.1 not-detected (identical-links-same-purpose) on 2026-12-13
 - **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
 - **Review note:** The test reads the links. No screen reader was run.
 - **Comparison control:** none recorded
@@ -1962,9 +1964,9 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Actual behaviour:** About 5:1, which passes AA and fails AAA.
 - **User impact:** People with moderately low vision find it harder to read.
 - **Affected capabilities:** low-vision
-- **Detection:** computed-style-analysis. color-contrast-enhanced is in the wcag2aaa tag, which the project scan does not use.
+- **Detection:** computed-style-analysis. The AA scan passes the credit. The AAA scan, added on 2026-12-13, reports it with color-contrast-enhanced.
 - **Manual test:** Measure the contrast of the credit.
-- **Engine observations:** axe-core 4.14.1 not-detected (color-contrast) on 2026-12-12
+- **Engine observations:** axe-core 4.14.1 not-detected (color-contrast) on 2026-12-12; axe-core 4.14.1 detected (color-contrast-enhanced) on 2026-12-13
 - **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
 - **Review note:** The test computes the contrast ratio.
 - **Comparison control:** none recorded
@@ -3163,6 +3165,62 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Evidence:** After selecting the button, the message is visible.; It has no role, no aria-live and no live region ancestor.; Focus stays on the button.; tests/easter-eggs.spec.js: keeps the saved message silent
 - **Sources:** [WCAG 2.2 Understanding 4.1.3: Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages); [WAI-ARIA 1.2: status role](https://www.w3.org/TR/wai-aria-1.2/#status)
 - **Provenance:** curated from `data/defects/video-saved-message-silent.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `walk-calendar-not-a-control` The calendar button is a picture that only a mouse can open
+
+- **Page:** [steps/goose-walk/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-walk/)
+- **Fingerprint:** `A11Y-OCC-291DA0D34418` (`291da0d344186df7cf5bd80031ca03eb48408daa98256ca352fb30d702b9d1c2`)
+- **Pattern fingerprint:** `A11Y-PAT-16A850ECB49C` (`16a850ecb49c41490e255782f9915b779882c233f595bb2cd7ea69d7ff526b6f`)
+- **Component:** Goose walk booking page
+- **Category:** accessible-name
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 4.1.2 (candidate); 2.1.1 (informational)
+- **ACT rules:** none
+- **Locators:** css `#walk-calendar-open`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** The calendar opens from a button with a name, and its days can be reached and chosen with a keyboard and assistive technology.
+- **Actual behaviour:** Only a pointer can open the calendar or choose a day. Assistive technology is not told that the icon is a control.
+- **User impact:** Keyboard, screen reader, voice control and switch users cannot use the calendar, which is the only part of the page that fills in the date in the required format for them.
+- **Affected capabilities:** keyboard-only; screen-reader; braille; voice-control; switch-control
+- **Detection:** automated-keyboard-interaction; automated-pointer-interaction; manual-keyboard-evaluation. A tool would need to find the click handler, or try the control with a keyboard.
+- **Manual test:** Tab through the date field. Can you reach the calendar? Ask a screen reader what is next to the field.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-13
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test checks the markup, the tab order and the pointer path. No screen reader output was observed.
+- **Comparison control:** none recorded
+- **Evidence:** The calendar icon has no role, no accessible name and no tabindex.; Tab moves from the date field straight to Book a place.; Clicking the icon opens the calendar, and clicking a day fills in the date.; tests/easter-eggs.spec.js: keeps the goose walk calendar out of keyboard reach
+- **Sources:** [F59: Failure of Success Criterion 4.1.2 due to using script to make div or span a user interface control in HTML without providing a role for the control](https://www.w3.org/WAI/WCAG22/Techniques/failures/F59); [WCAG 2.2 Understanding 2.1.1: Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard)
+- **Provenance:** curated from `data/defects/walk-calendar-not-a-control.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `walk-date-error-silent` A date in the wrong format is refused without a message
+
+- **Page:** [steps/goose-walk/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-walk/)
+- **Fingerprint:** `A11Y-OCC-97436D756BE8` (`97436d756be8cc056e729c31e6a77d44283fec32bba9a6fd324089f7bd70940f`)
+- **Pattern fingerprint:** `A11Y-PAT-7CC7B7C43EDE` (`7cc7b7c43ede1061d735833c7868cbb41b4ed8bce1d4f03ce05a64dd997b5bf4`)
+- **Component:** Goose walk booking page
+- **Category:** forms
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.3.1 (candidate); 3.3.3 (candidate); 1.4.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#walk-date`
+- **Preconditions:** none
+- **Interaction:** type `#walk-date`; click `#walk-submit`; assert `#walk-date.app-walk-date--refused`
+- **Expected behaviour:** A date in another format is accepted, or the error is described in text next to the field and in an error summary, with the expected format, and the field is marked as invalid.
+- **Actual behaviour:** The form is not sent and the only sign is a change in the border colour, from near-black to dark red (#8b0000). The two colours differ by about 1.9:1.
+- **User impact:** People who type the date, including keyboard, screen reader, voice control and switch users, cannot tell why nothing happened or how to fix it. People who do not see the colour change, or are zoomed in elsewhere on the page, see nothing at all.
+- **Affected capabilities:** screen-reader; braille; keyboard-only; voice-control; switch-control; low-vision; screen-magnification; cognitive
+- **Detection:** automated-keyboard-interaction; computed-style-analysis; assisted-visual-review. The field is labelled and described, so static checks pass it. The refusal happens only when the form is sent.
+- **Manual test:** Type a date in another format, such as 1/4/2027, and select Book a place. Is anything said or shown in words?
+- **Engine observations:** axe-core 4.14.1 not-detected (label) on 2026-12-13
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test types a wrongly formatted date, sends the form and measures the border. No screen reader output was observed.
+- **Comparison control:** none recorded
+- **Evidence:** A wrongly formatted date leaves the page with no new text, no aria-invalid and focus where it was.; Only the border colour changes, and the border width stays the same.; A date picked from the calendar is in the accepted format.; tests/easter-eggs.spec.js: keeps the goose walk date refusal silent
+- **Sources:** [WCAG 2.2 Understanding 3.3.1: Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification); [WCAG 2.2 Understanding 3.3.3: Error Suggestion](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion); [F81: Failure of Success Criterion 1.4.1 due to identifying required or error fields using color differences only](https://www.w3.org/WAI/WCAG22/Techniques/failures/F81)
+- **Provenance:** curated from `data/defects/walk-date-error-silent.json`
 - **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
 
 ## Service: hedgehog (1)

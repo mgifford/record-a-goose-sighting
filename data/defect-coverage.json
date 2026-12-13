@@ -3,7 +3,7 @@
   "source": "data/known-defects.json",
   "note": "Coverage counts declared defects, not WCAG success criteria achieved. ACT rule coverage is not WCAG coverage, and a clean scan is not a conformance claim.",
   "totals": {
-    "defects": 160,
+    "defects": 162,
     "services": 6,
     "categories": 31,
     "wcagCriteria": 87,
@@ -11,14 +11,14 @@
     "capabilities": 14,
     "detectionMethods": 17,
     "withComparisonControl": 44,
-    "interactionDependent": 40,
+    "interactionDependent": 41,
     "independentlyReviewed": 0,
-    "unreviewed": 160,
+    "unreviewed": 162,
     "assistiveTechnologyTests": 79,
     "defectsWithAssistiveTechnologyTests": 78
   },
   "byService": {
-    "goose": 106,
+    "goose": 108,
     "hedgehog": 1,
     "kestrel": 9,
     "lab": 41,
@@ -26,7 +26,7 @@
     "wombat": 1
   },
   "byCategory": {
-    "accessible-name": 18,
+    "accessible-name": 19,
     "aria-state": 2,
     "aria-validity": 4,
     "authentication": 2,
@@ -36,7 +36,7 @@
     "focus-management": 3,
     "focus-order": 1,
     "focus-visible": 4,
-    "forms": 16,
+    "forms": 17,
     "image-alternative": 11,
     "images": 2,
     "images-of-text": 2,
@@ -61,7 +61,7 @@
   "byClassification": {
     "act-rule-failure": 20,
     "best-practice": 25,
-    "candidate-wcag-failure": 76,
+    "candidate-wcag-failure": 78,
     "disputed": 2,
     "exploratory": 3,
     "interoperability-issue": 4,
@@ -69,37 +69,37 @@
     "wcag-failure": 9
   },
   "byReviewLifecycle": {
-    "reproduced-automatically": 160
+    "reproduced-automatically": 162
   },
   "byCapability": {
-    "braille": 16,
-    "cognitive": 87,
+    "braille": 18,
+    "cognitive": 88,
     "colour-scheme": 6,
     "deaf-or-hard-of-hearing": 4,
     "forced-colours": 1,
     "increased-text-spacing": 4,
-    "keyboard-only": 27,
-    "low-vision": 30,
+    "keyboard-only": 29,
+    "low-vision": 31,
     "pointer-precision": 8,
     "reduced-motion": 6,
-    "screen-magnification": 16,
-    "screen-reader": 103,
-    "switch-control": 32,
-    "voice-control": 40
+    "screen-magnification": 17,
+    "screen-reader": 105,
+    "switch-control": 34,
+    "voice-control": 42
   },
   "byDetectionMethod": {
     "accessibility-tree-inspection": 51,
     "ai-image-evaluation": 7,
     "ai-text-evaluation": 19,
-    "assisted-visual-review": 24,
-    "automated-keyboard-interaction": 15,
-    "automated-pointer-interaction": 23,
+    "assisted-visual-review": 25,
+    "automated-keyboard-interaction": 17,
+    "automated-pointer-interaction": 24,
     "browser-geometry-inspection": 7,
-    "computed-style-analysis": 21,
+    "computed-style-analysis": 22,
     "dom-inspection": 64,
     "environment-emulation": 16,
     "heuristic-analysis": 19,
-    "manual-keyboard-evaluation": 18,
+    "manual-keyboard-evaluation": 19,
     "mutation-observation": 5,
     "screen-reader-evaluation": 24,
     "static-markup-analysis": 16,
@@ -123,7 +123,7 @@
     "1.3.4": 1,
     "1.3.5": 1,
     "1.3.6": 1,
-    "1.4.1": 4,
+    "1.4.1": 5,
     "1.4.10": 2,
     "1.4.11": 1,
     "1.4.12": 1,
@@ -136,7 +136,7 @@
     "1.4.7": 1,
     "1.4.8": 1,
     "1.4.9": 2,
-    "2.1.1": 6,
+    "2.1.1": 7,
     "2.1.2": 1,
     "2.1.3": 1,
     "2.1.4": 1,
@@ -182,9 +182,9 @@
     "3.2.4": 1,
     "3.2.5": 2,
     "3.2.6": 1,
-    "3.3.1": 4,
+    "3.3.1": 5,
     "3.3.2": 4,
-    "3.3.3": 1,
+    "3.3.3": 2,
     "3.3.4": 1,
     "3.3.5": 1,
     "3.3.6": 1,
@@ -192,15 +192,15 @@
     "3.3.8": 3,
     "3.3.9": 1,
     "4.1.1": 1,
-    "4.1.2": 7,
+    "4.1.2": 8,
     "4.1.3": 6
   },
   "byWcagStatus": {
     "best-practice": 1,
-    "candidate": 115,
+    "candidate": 119,
     "claimed": 12,
     "disputed": 4,
-    "informational": 35
+    "informational": 36
   },
   "byActRule": {
     "23a2a8": 3,
@@ -211,31 +211,31 @@
   },
   "byFramework": {
     "html": 50,
-    "nunjucks": 106,
+    "nunjucks": 108,
     "react": 1,
     "vue": 1,
     "web-components": 2
   },
   "byInteraction": {
-    "none": 120,
-    "required": 40
+    "none": 121,
+    "required": 41
   },
   "byControl": {
     "has-comparison-control": 44,
-    "no-comparison-control": 116
+    "no-comparison-control": 118
   },
   "reviewDimensions": {
     "automatedReproduction": {
-      "verified": 160
+      "verified": 162
     },
     "manualReproduction": {
-      "not-run": 160
+      "not-run": 162
     },
     "assistiveTechnology": {
-      "not-run": 160
+      "not-run": 162
     },
     "independentReview": {
-      "not-run": 160
+      "not-run": 162
     }
   },
   "assistiveTechnology": {

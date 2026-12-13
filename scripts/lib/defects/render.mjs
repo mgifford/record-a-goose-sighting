@@ -440,6 +440,138 @@ function optionList (values, label) {
     values.map((value) => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join('')
 }
 
+// What each service is for, shown in the catalogue's "At a glance" table. See
+// "Why the counts are uneven" in docs/DEFECT-DATA.md.
+const SERVICE_INFO = {
+  goose: { icon: 'bird', purpose: 'The training exercise: the original 19 issues and the Easter eggs.' },
+  lab: { icon: 'flask', purpose: 'Controlled fixtures, each with one target and one rule question.' },
+  kestrel: { icon: 'bird', purpose: 'Composite widgets and multi-step journeys.' },
+  paca: { icon: 'paw', purpose: 'The journey in Web Components, kept almost clean for comparison.' },
+  hedgehog: { icon: 'paw', purpose: 'The journey in React, kept almost clean for comparison.' },
+  wombat: { icon: 'paw', purpose: 'The journey in Vue, kept almost clean for comparison.' }
+}
+
+const CAPABILITY_INFO = {
+  'screen-reader': { icon: 'speaker', label: 'Screen reader' },
+  braille: { icon: 'braille', label: 'Braille' },
+  cognitive: { icon: 'bulb', label: 'Cognitive' },
+  'low-vision': { icon: 'eye', label: 'Low vision' },
+  'screen-magnification': { icon: 'magnifier', label: 'Magnification' },
+  'keyboard-only': { icon: 'keyboard', label: 'Keyboard' },
+  'switch-control': { icon: 'switch', label: 'Switch access' },
+  'voice-control': { icon: 'mic', label: 'Voice control' },
+  'pointer-precision': { icon: 'pointer', label: 'Pointer precision' },
+  'reduced-motion': { icon: 'motion', label: 'Motion sensitivity' },
+  'colour-scheme': { icon: 'contrast', label: 'Colour scheme' },
+  'forced-colours': { icon: 'contrast', label: 'Forced colours' },
+  'increased-text-spacing': { icon: 'spacing', label: 'Text spacing' },
+  'deaf-or-hard-of-hearing': { icon: 'captions', label: 'Deaf or hard of hearing' }
+}
+
+// The statuses that claim a failure, as on the answer sheet.
+const FAILING_WCAG_STATUSES = new Set(['claimed', 'candidate', 'confirmed'])
+
+// Decorative icons, defined once per page and drawn in currentColor so they
+// follow forced colours. Each one sits beside visible text.
+const ICONS = {
+  bird: '<path d="M2 13l7-2 3-5 2 5 8-2-5 5c-4 4-9 4-13 1z" fill="currentColor"/>',
+  paw: '<g fill="currentColor"><ellipse cx="12" cy="16" rx="4.5" ry="3.5"/><circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="6" r="2"/><circle cx="14.5" cy="6" r="2"/><circle cx="18.5" cy="10" r="2"/></g>',
+  flask: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',
+  speaker: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',
+  braille: '<g fill="currentColor" stroke="none"><circle cx="8" cy="5" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="8" cy="19" r="2"/><circle cx="16" cy="19" r="2"/></g>',
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c1 1 1.5 2 1.5 3.5h5c0-1.5.5-2.5 1.5-3.5A6 6 0 0 0 12 3z"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  magnifier: '<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',
+  keyboard: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h1M10 10h1M14 10h1M18 10h1M7 14h10"/>',
+  switch: '<rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="3" fill="currentColor"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',
+  pointer: '<path d="M5 3l14 8-6 2-2 6z"/>',
+  motion: '<path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 16c3-3 6 3 9 0s6 3 9 0"/>',
+  contrast: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
+  spacing: '<path d="M3 12h18M6 9l-3 3 3 3M18 9l3 3-3 3"/>',
+  captions: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 11h5M13 11h5M6 15h8"/>',
+  dot: '<circle cx="12" cy="12" r="4" fill="currentColor"/>'
+}
+
+function iconSprite () {
+  const symbols = Object.entries(ICONS)
+    .map(([name, shape]) => `<symbol id="icon-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${shape}</symbol>`)
+    .join('')
+  return `<svg class="icon-sprite" aria-hidden="true" focusable="false" width="0" height="0">${symbols}</svg>`
+}
+
+function icon (name) {
+  return `<svg class="badge-icon" aria-hidden="true" focusable="false"><use href="#icon-${ICONS[name] ? name : 'dot'}"></use></svg>`
+}
+
+function capabilityInfo (capability) {
+  return CAPABILITY_INFO[capability] ||
+    { icon: 'dot', label: capability.charAt(0).toUpperCase() + capability.slice(1).replace(/-/g, ' ') }
+}
+
+function serviceInfo (service) {
+  return SERVICE_INFO[service] || { icon: 'dot', purpose: 'No description recorded.' }
+}
+
+function badges (defect) {
+  const failing = defect.wcag.filter((mapping) => FAILING_WCAG_STATUSES.has(mapping.status))
+  const wcag = failing.length > 0
+    ? `<li class="badge badge--wcag">WCAG ${failing.map((mapping) => escapeHtml(mapping.criterion)).join(', ')}</li>`
+    : `<li class="badge badge--wcag badge--quiet">${defect.wcag.length > 0 ? 'No WCAG failure claimed' : 'No WCAG mapping'}</li>`
+  const people = defect.affectedCapabilities.map((capability) => {
+    const info = capabilityInfo(capability)
+    return `<li class="badge">${icon(info.icon)}${escapeHtml(info.label)}</li>`
+  }).join('')
+  return `<ul class="badges">
+    <li class="badge badge--service">${icon(serviceInfo(defect.service).icon)}${escapeHtml(defect.service)}</li>
+    ${wcag}${people}
+  </ul>`
+}
+
+function bar (count, largest) {
+  const share = largest === 0 ? 0 : Math.round((count / largest) * 100)
+  return `<span class="bar" aria-hidden="true"><span class="bar-fill" style="width: ${share}%"></span></span>`
+}
+
+function glance (registry, services) {
+  const total = registry.defects.length
+  const byService = services
+    .map((service) => [service, registry.defects.filter((defect) => defect.service === service).length])
+    .sort((first, second) => second[1] - first[1] || first[0].localeCompare(second[0]))
+  const largestService = Math.max(...byService.map(([, count]) => count))
+
+  const capabilityCounts = new Map()
+  for (const defect of registry.defects) {
+    for (const capability of defect.affectedCapabilities) {
+      capabilityCounts.set(capability, (capabilityCounts.get(capability) || 0) + 1)
+    }
+  }
+  const byCapability = [...capabilityCounts]
+    .sort((first, second) => second[1] - first[1] || first[0].localeCompare(second[0]))
+  const largestCapability = Math.max(...byCapability.map(([, count]) => count))
+
+  return `<section class="glance" aria-labelledby="glance-heading">
+      <h2 id="glance-heading">At a glance</h2>
+      <p>The ${total} defects are grouped by service below. The services have different jobs, so their counts differ on purpose. The React, Vue and Web Components versions of the journey are kept almost clean, so that a tool can be compared across them.</p>
+      <table class="glance-table" id="glance-services">
+        <caption>Defects by service</caption>
+        <thead><tr><th scope="col">Service</th><th scope="col">Purpose</th><th scope="col" class="numeric">Count</th></tr></thead>
+        <tbody>
+          ${byService.map(([service, count]) => `<tr><th scope="row"><a class="glance-label" href="#service-${escapeHtml(service)}">${icon(serviceInfo(service).icon)}${escapeHtml(service)}</a></th><td class="glance-purpose">${escapeHtml(serviceInfo(service).purpose)}</td><td class="numeric">${count}${bar(count, largestService)}</td></tr>`).join('\n          ')}
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td></td><td class="numeric">${total}</td></tr></tfoot>
+      </table>
+      <table class="glance-table" id="glance-people">
+        <caption>Who is affected</caption>
+        <thead><tr><th scope="col">People who use or have</th><th scope="col" class="numeric">Count</th></tr></thead>
+        <tbody>
+          ${byCapability.map(([capability, count]) => `<tr><th scope="row"><span class="glance-label">${icon(capabilityInfo(capability).icon)}${escapeHtml(capabilityInfo(capability).label)}</span></th><td class="numeric">${count}${bar(count, largestCapability)}</td></tr>`).join('\n          ')}
+        </tbody>
+      </table>
+      <p>A defect can affect several groups of people, so this table adds up to more than ${total}. Each entry below starts with badges for its service, the WCAG success criteria it fails, and the people it affects.</p>
+    </section>`
+}
+
 function card (defect, base) {
   const url = `${base}${defect.url}`
   const answerKey = answerKeyNumber(defect)
@@ -454,7 +586,10 @@ function card (defect, base) {
     : 'None'
 
   return `<article class="catalogue-card" id="defect-${escapeHtml(defect.id)}" data-service="${escapeHtml(defect.service)}" data-category="${escapeHtml(defect.category)}" data-classification="${escapeHtml(defect.classification)}" data-lifecycle="${escapeHtml(defect.reviewStatus.lifecycle)}" data-capability="${escapeHtml(defect.affectedCapabilities.join(' '))}" data-detection="${escapeHtml(defect.detection.expectedMethods.join(' '))}" data-wcag="${escapeHtml(defect.wcag.map((mapping) => mapping.criterion).join(' '))}" data-act="${escapeHtml(defect.actRules.map((mapping) => mapping.ruleId).join(' '))}" data-answer-key="${answerKey ?? ''}" data-fingerprint="${escapeHtml(fingerprint?.displayId || '')}" data-interaction="${defect.interactionSteps.length > 0 ? 'required' : 'none'}">
-  <h3 id="${escapeHtml(defect.id)}">${escapeHtml(defect.title)} <span class="defect-id">${escapeHtml(defect.id)}</span></h3>
+  <div class="card-head">
+    <h3 id="${escapeHtml(defect.id)}">${escapeHtml(defect.title)} <span class="defect-id">${escapeHtml(defect.id)}</span></h3>
+    ${badges(defect)}
+  </div>
   <p class="catalogue-description">${escapeHtml(defect.description)}</p>
   <dl class="catalogue-meta">
     <dt>Page</dt><dd><a href="${escapeHtml(url)}">${escapeHtml(defect.url)}</a></dd>
@@ -516,7 +651,7 @@ export function renderCatalogue (registry, { base = normalizeBase(), siteUrl = n
   const sections = services.map((service) => {
     const group = registry.defects.filter((defect) => defect.service === service).sort(compareDefects)
     return `<section aria-labelledby="service-${escapeHtml(service)}">
-  <h2 id="service-${escapeHtml(service)}">${escapeHtml(service)} <span class="catalogue-count">(${group.length})</span></h2>
+  <h2 id="service-${escapeHtml(service)}">${escapeHtml(service)} <span class="catalogue-count" data-total="${group.length}">(${group.length})</span></h2>
   ${group.map((defect) => card(defect, base)).join('\n  ')}
 </section>`
   }).join('\n')
@@ -538,17 +673,37 @@ export function renderCatalogue (registry, { base = normalizeBase(), siteUrl = n
     .catalogue-filters .filter-actions { align-self: end; }
     .catalogue-card { border: 2px solid #0b0c0c; padding: 1rem; margin: 1rem 0 2rem; background: #fff; }
     .catalogue-card h3 { margin-top: 0; }
-    .defect-id { display: block; font-size: 0.9375rem; font-weight: 400; color: #3f4245; }
+    .defect-id { display: block; font-size: 0.9375rem; font-weight: 400; color: #3f4245; overflow-wrap: anywhere; }
     .catalogue-description { max-width: 48rem; }
-    .catalogue-meta { display: grid; grid-template-columns: max-content 1fr; gap: 0.35rem 1rem; }
+    .catalogue-meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.35rem 1rem; }
     .catalogue-meta dt { font-weight: 600; }
-    .catalogue-meta dd { margin: 0; }
+    .catalogue-meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
     .locators { margin: 0; padding-left: 1.25rem; }
     .catalogue-count { font-weight: 400; }
-    @media (max-width: 40rem) { .catalogue-meta { grid-template-columns: 1fr; } .catalogue-meta dt { margin-top: 0.5rem; } }
+    .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+    .card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.5rem 1rem; margin-bottom: 0.75rem; }
+    .card-head h3 { flex: 1 1 18rem; margin: 0; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.35rem; flex: 0 1 22rem; margin: 0; padding: 0; list-style: none; }
+    .badge { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.15rem 0.55rem; border: 1px solid #0b0c0c; border-radius: 1rem; background: #fff; color: #0b0c0c; font-size: 0.875rem; line-height: 1.4; }
+    .badge--service { background: #f3f2f1; }
+    .badge--wcag { font-weight: 700; }
+    .badge--quiet { font-weight: 400; border-style: dashed; }
+    .badge-icon { flex: none; width: 1rem; height: 1rem; }
+    .glance-table { border-collapse: collapse; margin: 1rem 0 1.5rem; width: 100%; max-width: 48rem; }
+    .glance-table caption { text-align: left; font-weight: 700; font-size: 1.125rem; margin-bottom: 0.5rem; }
+    .glance-table th, .glance-table td { border-bottom: 1px solid #b1b4b6; padding: 0.4rem 0.75rem 0.4rem 0; text-align: left; vertical-align: top; }
+    .glance-label { display: inline-flex; align-items: center; gap: 0.35rem; }
+    .glance-purpose { overflow-wrap: anywhere; }
+    .glance-table th:last-child, .glance-table td:last-child { padding-right: 0; }
+    .glance-table .numeric { text-align: right; white-space: nowrap; }
+    .bar { display: inline-block; width: 6rem; height: 0.75rem; margin-left: 0.5rem; border: 1px solid #0b0c0c; vertical-align: middle; }
+    .bar-fill { display: block; height: 100%; background: #1d70b8; }
+    @media (max-width: 40rem) { .catalogue-meta { grid-template-columns: minmax(0, 1fr); } .catalogue-meta dt { margin-top: 0.5rem; } .badges { justify-content: flex-start; } .glance-table { font-size: 1rem; } .glance-table th, .glance-table td { padding-right: 0.5rem; } .glance-table .numeric { white-space: normal; } .bar { display: block; width: 3rem; margin: 0.25rem 0 0 auto; } }
+    @media (forced-colors: active) { .bar-fill { background: CanvasText; } }
   </style>
 </head>
 <body>
+  ${iconSprite()}
   <header>
     <nav aria-label="Site">
       <a href="${base}">Record a goose sighting</a>
@@ -563,7 +718,10 @@ export function renderCatalogue (registry, { base = normalizeBase(), siteUrl = n
     <p>Every entry is generated from <a href="${base}defects/manifest.json">the published manifest</a>, which is generated from the canonical registry. ${reviewed} of ${registry.defects.length} defects have an independent review recorded; the remainder carry hypotheses, not verified conformance findings.</p>
     <p>Patterns expected to conform, context-dependent candidates and comparison controls are listed separately in the <a href="${base}controls/">conforming controls catalogue</a>. They are not counted as defects.</p>
 
-    <form class="catalogue-filters" id="catalogue-filters">
+    ${glance(registry, services)}
+
+    <h2 id="filters-heading">Find defects</h2>
+    <form class="catalogue-filters" id="catalogue-filters" aria-labelledby="filters-heading">
       <div><label for="filter-service">Service</label><select id="filter-service" name="service">${optionList(services, 'services')}</select></div>
       <div><label for="filter-category">Category</label><select id="filter-category" name="category"><option value="">All categories</option>${categories.map((category) => `<option value="${escapeHtml(category)}">${escapeHtml(CATEGORY_LABELS[category] || category)}</option>`).join('')}</select></div>
       <div><label for="filter-classification">Classification</label><select id="filter-classification" name="classification">${optionList(classifications, 'classifications')}</select></div>
@@ -606,6 +764,8 @@ export function renderCatalogue (registry, { base = normalizeBase(), siteUrl = n
     const result = document.getElementById('catalogue-result')
     const fields = ['service', 'category', 'classification', 'wcag', 'act', 'capability', 'detection', 'lifecycle', 'interaction']
 
+    const sections = Array.from(document.querySelectorAll('section[aria-labelledby^="service-"]'))
+
     function applyFilters () {
       const values = Object.fromEntries(fields.map((field) => [field, form.elements[field].value]))
       let visible = 0
@@ -613,6 +773,13 @@ export function renderCatalogue (registry, { base = normalizeBase(), siteUrl = n
         const show = fields.every((field) => !values[field] || card.dataset[field].split(' ').includes(values[field]))
         card.hidden = !show
         if (show) visible += 1
+      }
+      for (const section of sections) {
+        const shown = section.querySelectorAll('.catalogue-card:not([hidden])').length
+        const count = section.querySelector('.catalogue-count')
+        const total = Number(count.dataset.total)
+        section.hidden = shown === 0
+        count.textContent = shown === total ? '(' + total + ')' : '(' + shown + ' of ' + total + ' shown)'
       }
       result.textContent = visible === cards.length
         ? 'Showing all ' + cards.length + ' defects.'

@@ -22,6 +22,54 @@ GitHub's HTML interface — complete with menus and a code viewer — rather tha
 If a downloaded file opens with `<!DOCTYPE html>` or shows GitHub navigation, it is the wrong
 file. The published URLs above return `application/json` and `text/csv`.
 
+## Reading the catalogue page
+
+The [known defect catalogue](https://mgifford.github.io/record-a-goose-sighting/defects/)
+groups defects by service, in alphabetical order. An "At a glance" section at
+the top lists every service with its count and a link to its section, so the
+counts can be seen to add up to the total.
+
+### Why the counts are uneven
+
+The services have different jobs, so their defect counts differ on purpose:
+
+| Service | What it is for | Why it has this many defects |
+| :--- | :--- | :--- |
+| goose | The training exercise | The original 19 issues and the Easter eggs, spread across the journey and the bonus pages |
+| lab | Controlled fixtures | One target and one rule question per fixture |
+| kestrel | Composite widgets and journeys | Comboboxes, tabs, tables and multi-step journeys |
+| paca | Web Components version of the journey | Two declared targets; the rest is kept clean |
+| hedgehog | React version of the journey | One declared target; the rest is kept clean |
+| wombat | Vue version of the journey | One declared target; the rest is kept clean |
+
+The React, Vue and Web Components services reproduce the goose journey's
+process, not its defects (see [FRAMEWORK-PARITY.md](FRAMEWORK-PARITY.md)).
+They are kept almost clean, so that a tool's results can be compared across
+rendering models without the defects getting in the way.
+
+A defect can affect several groups of people, so the "Who is affected" counts
+add up to more than the number of defects.
+
+### Badges
+
+Each entry starts with a row of badges: the service, the WCAG success criteria
+the defect fails (claimed, candidate or confirmed), and the groups of people it
+affects. Each badge is visible text. Its icon is decorative (`aria-hidden`), so
+nothing depends on the icon alone. The icons are inline SVG symbols defined
+once per page, and they use `currentColor` so they follow forced colours.
+
+The WCAG badge is the text "WCAG". The W3C logo is a trademark, and the WCAG
+conformance logos are for conformance claims, so using either on a list of
+failures could suggest an endorsement or a claim.
+
+The filters hide a service section when none of its entries match, and each
+section heading shows how many of its entries are shown.
+
+The bars beside each count are decorative and hidden from assistive
+technology; the number is the information. On narrow screens the bars move
+under the numbers, and long fingerprints wrap, so the page fits 320 CSS pixels
+without scrolling sideways.
+
 ## What is in the registry
 
 `known-defects.json` is one object:

@@ -83,8 +83,16 @@ Check your answers - Record a goose sighting
     
     <img class="app-text-image app-text-image--send" id="send-note" src="{{ asset_path }}images/check-send-note.svg" alt="Important information" width="490" height="25">
 
+    {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+    {{ govukWarningText({
+      text: "The next page shows an animation of geese that loops and cannot be paused.",
+      iconFallbackText: "Warning",
+      attributes: { id: "animation-warning" }
+    }) }}
+
     <form class="form" action="{{ siteUrl('steps/end/') }}" method="get">
-    
+
       <button class="govuk-button">Continue</button>
     
     </form>

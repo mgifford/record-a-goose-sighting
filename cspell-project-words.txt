@@ -59,3 +59,6 @@ Silktide
 bernache
 autofill
 Karsten
+Flesch
+Kincaid
+phenology

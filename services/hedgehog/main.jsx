@@ -393,9 +393,11 @@ function App () {
         </div>
       )}
 
+      {queryState === null ? (
+        <p className="meta" id="test-cases-note">Automated testing research uses this service too. Its test cases are listed in the <a href="../lab/catalogue/">laboratory catalogue</a>.</p>
+      ) : (
       <section className="fixture" aria-labelledby="experiment-heading">
         <h2 id="experiment-heading">ACT experiment: dynamically supplied button name</h2>
-        <p className="meta">Rule <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">97a4e1: Button has non-empty accessible name</a> (approved). Expected outcome: failed in the initial state, passed in the updated state. Review status: unreviewed hypothesis. This is an experimental example, not a verified ACT verdict.</p>
         <button
           key={nodeKey}
           type="button"
@@ -425,8 +427,13 @@ function App () {
             </button>
           </p>
         )}
-        <p className="meta">Stable states: <code>?state=initial</code>, <code>?state=updated</code>, <code>?state=async</code> and <code>?state=replaced</code>. Journey states use <code>?step=</code>.</p>
+        <details>
+          <summary>About this test case</summary>
+          <p className="meta">Rule <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">97a4e1: Button has non-empty accessible name</a> (approved). Expected outcome: failed in the initial state, passed in the updated state. Review status: unreviewed hypothesis. This is an experimental example, not a verified ACT verdict.</p>
+          <p className="meta">Stable states: <code>?state=initial</code>, <code>?state=updated</code>, <code>?state=async</code> and <code>?state=replaced</code>. Journey states use <code>?step=</code>.</p>
+        </details>
       </section>
+      )}
 
       <p className="meta">React {React.version}. Hedgehog service version {version}.</p>
     </>

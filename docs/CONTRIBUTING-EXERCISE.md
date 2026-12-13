@@ -58,7 +58,7 @@ change the stated total of 19.
    identity to `data/defect-patterns.json`. Do not add the egg to
    `docs/original-goose-issues.json`.
 2. Keep the egg on one of the pages that have eggs: five of the six journey
-   pages and the five bonus pages. Do not add validation to the journey. The date page stays free of issues, and the
+   pages and the six bonus pages. Do not add validation to the journey. The date page stays free of issues, and the
    build fails if an egg names a page the answer sheet does not list.
 3. Add a test to `tests/easter-eggs.spec.js` and cite its exact title in the
    record's `evidence.tests`. A test checks that every cited title exists.

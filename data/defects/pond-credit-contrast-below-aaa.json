@@ -8,7 +8,7 @@
   "actRules": [],
   "controlFixtureId": null,
   "introducedIn": "easter-eggs@2026-12-12",
-  "lastVerified": "2026-12-12",
+  "lastVerified": "2026-12-13",
   "notApplicable": [
     "fixtureId",
     "controlFixtureId",
@@ -60,9 +60,20 @@
         "ruleId": "color-contrast",
         "result": "not-detected",
         "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. color-contrast passed."
+      },
+      {
+        "date": "2026-12-13",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "color-contrast-enhanced",
+        "result": "detected",
+        "note": "axe run scoped to the target, with tags wcag2aaa, wcag21aaa and wcag22aaa, in the default page state. color-contrast-enhanced reported the credit."
       }
     ],
-    "note": "color-contrast-enhanced is in the wcag2aaa tag, which the project scan does not use."
+    "note": "The AA scan passes the credit. The AAA scan, added on 2026-12-13, reports it with color-contrast-enhanced."
   },
   "manualTests": [
     "Measure the contrast of the credit."

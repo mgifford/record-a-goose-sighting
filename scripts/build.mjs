@@ -19,6 +19,7 @@ import nunjucks from 'nunjucks'
 import * as sass from 'sass'
 
 import { loadResources } from './lib/resources.mjs'
+import { measure } from './lib/readability.mjs'
 
 const require = createRequire(import.meta.url)
 
@@ -71,7 +72,8 @@ const EASTER_EGG_PAGES = [
   ['steps/fan-club/', 'Fan club membership form (linked from the end page)'],
   ['steps/goose-video/', 'Hinterland film page (linked from the facts page)'],
   ['steps/goose-pond/', 'Goose pond page (linked from the end page)'],
-  ['steps/sign-in/', 'Fan club sign-in page (linked from the fan club form)']
+  ['steps/sign-in/', 'Fan club sign-in page (linked from the fan club form)'],
+  ['steps/goose-walk/', 'Goose walk booking page (linked from the end page)']
 ]
 
 // The bonus pages are outside the original six-page journey.
@@ -80,7 +82,8 @@ const BONUS_PAGES = new Set([
   'steps/fan-club/',
   'steps/goose-video/',
   'steps/goose-pond/',
-  'steps/sign-in/'
+  'steps/sign-in/',
+  'steps/goose-walk/'
 ])
 
 const CLASSIFICATION_LABELS = {
@@ -156,6 +159,49 @@ function describeCriterionStatus (mapping, defect, criterion) {
  * barriers that fail, or may fail, it, any declared specimen, and the
  * barriers whose mapping is disputed or related but not failed.
  */
+/**
+ * Passages for the reading-levels page, with their measured grades. The build
+ * fails if a passage falls outside its target band, or if the grades do not
+ * rise from one level to the next. See docs/READING-LEVELS.md.
+ */
+function readingLevelsContext () {
+  const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/reading-levels.json'), 'utf8'))
+  const problems = []
+  let previous = -Infinity
+
+  const levels = data.levels.map((level) => {
+    const measures = measure(level.passage)
+    const { min, below } = level.band
+    if (measures.grade < min || (below !== null && measures.grade >= below)) {
+      problems.push(`${level.id} measures grade ${measures.grade}, outside ${min} to ${below === null ? 'any' : `below ${below}`}`)
+    }
+    if (measures.grade <= previous) {
+      problems.push(`${level.id} measures grade ${measures.grade}, not above the level before it`)
+    }
+    previous = measures.grade
+    return {
+      ...level,
+      measures,
+      gradeText: measures.grade.toFixed(1),
+      wordsPerSentenceText: measures.wordsPerSentence.toFixed(1),
+      bandText: below === null ? `${min} or more` : `${min} to below ${below}`
+    }
+  })
+
+  if (problems.length > 0) {
+    throw new Error(`Reading-level passages are out of band:\n- ${problems.join('\n- ')}`)
+  }
+
+  return {
+    readingLevels: {
+      topic: data.topic,
+      points: data.points,
+      levels,
+      glossary: data.glossary
+    }
+  }
+}
+
 function wcagCoverageContext (registry, criteria) {
   const goose = registry.defects.filter((defect) => defect.service === 'goose')
   const covered = criteria.map((criterion) => {
@@ -254,6 +300,7 @@ const PAGES = [
   'index',
   'resources',
   'blind-spots',
+  'reading-levels',
   'steps/start',
   'steps/geese-liked',
   'steps/goose-type',
@@ -267,7 +314,8 @@ const PAGES = [
   'steps/fan-club',
   'steps/goose-video',
   'steps/goose-pond',
-  'steps/sign-in'
+  'steps/sign-in',
+  'steps/goose-walk'
 ]
 
 /**
@@ -423,6 +471,7 @@ function buildPages (env) {
     relatedProjects: resourceCatalogue.relatedProjects,
     ...easterEggContext(registry, controlRegistry, criteria),
     ...wcagCoverageContext(registry, criteria),
+    ...readingLevelsContext(),
     releaseVersion: `v${pkg.version}`,
     useAutoStoreData: false,
     extensionConfig: {
@@ -550,6 +599,7 @@ function validateOutput () {
     'public/javascripts/goose-video.js',
     'public/javascripts/goose-pond.js',
     'public/javascripts/sign-in.js',
+    'public/javascripts/goose-walk.js',
     'public/images/film-poster.svg',
     'public/media/honk.mp3',
     'public/media/honk-chorus.mp3',

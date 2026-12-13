@@ -11,19 +11,26 @@
  * regenerate the registry.
  */
 import fs from 'node:fs'
+import { createRequire } from 'node:module'
 import path from 'node:path'
 
 import { test, expect } from '@playwright/test'
 
 import { performInteractions } from '../scripts/lib/defects/verify.mjs'
 import { contrastRatio } from './support/exercise.js'
-import { WCAG_AND_BEST_PRACTICE_TAGS } from './support/axe-tags.js'
+import { WCAG_AAA_TAGS, WCAG_AND_BEST_PRACTICE_TAGS } from './support/axe-tags.js'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const SPEC_FILE = 'tests/easter-eggs.spec.js'
 const SPEC_SOURCE = fs.readFileSync(path.join(ROOT, SPEC_FILE), 'utf8')
 const AXE_PATH = path.join(ROOT, 'node_modules/axe-core/axe.min.js')
 const AXE_TAGS = WCAG_AND_BEST_PRACTICE_TAGS
+// An observation of an AAA rule is checked with the AAA tags; every other
+// observation with the A, AA and best-practice tags.
+const AAA_RULES = new Set(createRequire(import.meta.url)('axe-core').getRules()
+  .filter((rule) => rule.tags.some((tag) => WCAG_AAA_TAGS.includes(tag)))
+  .map((rule) => rule.ruleId))
+const tagsFor = (observation) => AAA_RULES.has(observation.ruleId) ? WCAG_AAA_TAGS : AXE_TAGS
 
 const readJson = (relative) => JSON.parse(fs.readFileSync(path.join(ROOT, relative), 'utf8'))
 const readAsset = (name) => fs.readFileSync(path.join(ROOT, 'app/assets/images', name), 'utf8')
@@ -44,6 +51,7 @@ const FAN_CLUB = 'steps/fan-club/'
 const FILM = 'steps/goose-video/'
 const POND = 'steps/goose-pond/'
 const SIGN_IN = 'steps/sign-in/'
+const WALK = 'steps/goose-walk/'
 
 const LINK_COLOUR = 'rgb(29, 112, 184)'
 const FOCUS_COLOUR = 'rgb(255, 221, 0)'
@@ -73,7 +81,7 @@ async function expectNotInteractive (locator) {
   return state
 }
 
-async function runAxe (page, selector) {
+async function runAxe (page, selector, tags = AXE_TAGS) {
   await page.evaluate(() => document.fonts.ready)
   await page.addScriptTag({ path: AXE_PATH })
 
@@ -81,7 +89,7 @@ async function runAxe (page, selector) {
     const result = await window.axe.run(selector, { runOnly: { type: 'tag', values: tags } })
     const ids = (list) => list.map((rule) => rule.id).sort()
     return { violations: ids(result.violations), incomplete: ids(result.incomplete), passes: ids(result.passes) }
-  }, { selector, tags: AXE_TAGS })
+  }, { selector, tags })
 }
 
 // Fetches the Markdown alternate that a page links to from its head.
@@ -941,6 +949,9 @@ test.describe('Easter eggs on the Hinterland film page', () => {
     // the jump is brief or not seen and an ordinary click still plays the
     // film there: see the record's detection note.
     if (browserName !== 'webkit') {
+      // The sound warning above the film pushes the button towards the
+      // bottom of the viewport, and a pointer can only press what is on screen.
+      await play.scrollIntoViewIfNeeded()
       const before = await play.boundingBox()
       await page.mouse.move(before.x + before.width / 2, before.y + before.height / 2)
       await page.mouse.down()
@@ -1404,6 +1415,88 @@ test.describe('Easter eggs on the fan club sign-in page', () => {
   })
 })
 
+test.describe('Easter eggs on the goose walk page', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(WALK)
+  })
+
+  test('keeps the goose walk date refusal silent', async ({ page }) => {
+    const field = page.locator('#walk-date')
+    const booked = page.locator('#walk-booked')
+    const before = {
+      text: await page.locator('main').innerText(),
+      width: await computed(field, 'border-top-width'),
+      describedBy: await field.getAttribute('aria-describedby')
+    }
+    expect(await computed(field, 'border-top-color')).toBe('rgb(11, 12, 12)')
+
+    for (const typed of ['1/4/2027', '18-04-2027', '18 4 2027', '2027-04-18', '31/02/2027']) {
+      await field.fill(typed)
+      await page.locator('#walk-submit').click()
+
+      await expect(field, typed).toHaveClass(/app-walk-date--refused/)
+      expect(page.url(), typed).not.toContain('walk-date=')
+      expect(await page.locator('main').innerText(), typed).toBe(before.text)
+      expect(await field.getAttribute('aria-invalid'), typed).toBeNull()
+      expect(await field.getAttribute('aria-describedby'), typed).toBe(before.describedBy)
+      await expect(booked, typed).toHaveText('')
+      await expect(page.locator('main [role="alert"]'), typed).toHaveCount(0)
+
+      // Only the colour changes: the width stays, and the colours differ by
+      // less than 3:1, so the change is in hue rather than lightness.
+      expect(await computed(field, 'border-top-color'), typed).toBe('rgb(139, 0, 0)')
+      expect(await computed(field, 'border-top-width'), typed).toBe(before.width)
+    }
+
+    // Sending the form from the keyboard leaves focus in the field.
+    await field.fill('1/4/2027')
+    await field.press('Enter')
+    await expect(field).toBeFocused()
+    expect(await page.locator('main').innerText()).toBe(before.text)
+
+    // The accepted format books a place, in a status message.
+    await field.fill('18/04/2027')
+    await page.locator('#walk-submit').click()
+    await expect(field).not.toHaveClass(/app-walk-date--refused/)
+    await expect(booked).toHaveAttribute('role', 'status')
+    await expect(booked).toContainText('You have a place on the goose walk on')
+    await expect(booked).toContainText('2027')
+  })
+
+  test('keeps the goose walk calendar out of keyboard reach', async ({ page }) => {
+    const opener = page.locator('#walk-calendar-open')
+    expect(await opener.evaluate((element) => element.tagName)).toBe('SPAN')
+    for (const attribute of ['role', 'tabindex', 'aria-label', 'aria-labelledby', 'title']) {
+      expect(await opener.getAttribute(attribute), attribute).toBeNull()
+    }
+    await expect(opener.locator('svg')).toHaveAttribute('aria-hidden', 'true')
+    await expect(page.locator('#walk-form').getByRole('button')).toHaveCount(1)
+
+    // The calendar is not in the tab order.
+    await page.locator('#walk-date').focus()
+    await page.keyboard.press('Tab')
+    await expect(page.locator('#walk-submit')).toBeFocused()
+
+    // A pointer opens it, and a day fills in the date in the accepted format.
+    await opener.click()
+    await expect(page.locator('#walk-picker')).toBeVisible()
+    const days = page.locator('.app-walk-picker__day')
+    expect(await days.first().evaluate((element) => element.tagName)).toBe('DIV')
+    await expect(page.locator('.app-walk-picker__day[tabindex], .app-walk-picker__day[role]')).toHaveCount(0)
+
+    await days.filter({ hasText: /^18$/ }).click()
+    await expect(page.locator('#walk-picker')).toBeHidden()
+    const expected = await page.evaluate(() => {
+      const today = new Date()
+      return `18/${String(today.getMonth() + 1).padStart(2, '0')}/${today.getFullYear()}`
+    })
+    await expect(page.locator('#walk-date')).toHaveValue(expected)
+
+    await page.locator('#walk-submit').click()
+    await expect(page.locator('#walk-booked')).toContainText('You have a place on the goose walk on')
+  })
+})
+
 test.describe('Fourth-batch Easter eggs on the facts page', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto(FACTS)
@@ -1510,10 +1603,10 @@ test.describe('Easter-egg records', () => {
   })
 
   for (const egg of EGGS) {
-    const observation = egg.detection.observed.find((entry) => entry.engine === 'axe-core')
+    const observations = egg.detection.observed.filter((entry) => entry.engine === 'axe-core')
 
     test(`${egg.id} matches its recorded axe-core observation`, async ({ page }) => {
-      expect(observation, `${egg.id} has no axe-core observation`).toBeTruthy()
+      expect(observations.length, `${egg.id} has no axe-core observation`).toBeGreaterThan(0)
 
       await page.goto(egg.url)
       const selector = egg.locators.find((locator) => locator.type === 'css').value
@@ -1521,21 +1614,26 @@ test.describe('Easter-egg records', () => {
 
       // An egg that only appears after an interaction is scanned in the state
       // its observation records.
-      expect(observation.interactionState === 'default page state', egg.id)
-        .toBe((egg.interactionSteps || []).length === 0)
+      for (const observation of observations) {
+        expect(observation.interactionState === 'default page state', egg.id)
+          .toBe((egg.interactionSteps || []).length === 0)
+      }
       await performInteractions(page, egg)
 
-      const result = await runAxe(page, selector)
-      if (observation.result === 'detected') {
-        expect(result.violations).toContain(observation.ruleId)
-      } else if (observation.result === 'inconclusive') {
-        expect(result.incomplete).toContain(observation.ruleId)
-        expect(result.violations).not.toContain(observation.ruleId)
-      } else if (observation.ruleId) {
-        expect(result.violations).not.toContain(observation.ruleId)
-        expect(result.passes).toContain(observation.ruleId)
-      } else {
-        expect(result.violations).toEqual([])
+      for (const observation of observations) {
+        const label = `${egg.id} ${observation.ruleId ?? 'no rule'}`
+        const result = await runAxe(page, selector, tagsFor(observation))
+        if (observation.result === 'detected') {
+          expect(result.violations, label).toContain(observation.ruleId)
+        } else if (observation.result === 'inconclusive') {
+          expect(result.incomplete, label).toContain(observation.ruleId)
+          expect(result.violations, label).not.toContain(observation.ruleId)
+        } else if (observation.ruleId) {
+          expect(result.violations, label).not.toContain(observation.ruleId)
+          expect(result.passes, label).toContain(observation.ruleId)
+        } else {
+          expect(result.violations, label).toEqual([])
+        }
       }
     })
   }

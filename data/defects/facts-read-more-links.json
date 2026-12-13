@@ -8,7 +8,7 @@
   "actRules": [],
   "controlFixtureId": null,
   "introducedIn": "easter-eggs@2026-12-12",
-  "lastVerified": "2026-12-12",
+  "lastVerified": "2026-12-13",
   "notApplicable": [
     "fixtureId",
     "controlFixtureId",
@@ -62,9 +62,20 @@
         "ruleId": "link-name",
         "result": "not-detected",
         "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. link-name passed."
+      },
+      {
+        "date": "2026-12-13",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "identical-links-same-purpose",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2aaa, wcag21aaa and wcag22aaa, in the default page state. identical-links-same-purpose passed: the three links share a name and point to different sections of the same page, and the rule did not report them. color-contrast-enhanced reported the GOV.UK link colour, which is not this egg."
       }
     ],
-    "note": "identical-links-same-purpose is tagged wcag2aaa, which the project scan does not use."
+    "note": "identical-links-same-purpose, the AAA rule for 2.4.9, passes the three links. Why it treats them as having the same purpose was not investigated."
   },
   "manualTests": [
     "List the links on the page with a screen reader."

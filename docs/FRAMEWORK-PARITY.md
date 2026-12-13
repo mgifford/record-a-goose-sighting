@@ -89,6 +89,28 @@ The existing ACT experiment stays in every framework:
 
 The journey must not accidentally give the target a name or change its state.
 
+### Where the experiment appears
+
+The experiment box appears only at its test-case addresses: `?state=` for
+React and Vue, and `?role=` or `?shadow=` for Web Components. A visit with
+none of those parameters, such as the link from the instructions page, shows
+the journey alone and one line saying where the test cases are.
+
+Before this change the box appeared on every step. The maintainer found it
+distracting, and it put a real failure in front of visitors: with no
+parameters, the React and Vue targets had no accessible name, and the Web
+Components target had the invalid role `goose`.
+
+At a test-case address, the heading, the target and the buttons that change
+its state stay visible. The rule, the expected outcome, the review status and
+the list of states are in a closed `details` element ("About this test case").
+The target itself is never inside the `details`: a hidden target would be
+inapplicable to the rule and would change the expected outcome.
+
+Each service page also shows an illustration of its animal beside the page
+heading. The illustrations are decorative (`alt=""`), because the heading
+already names the animal.
+
 ## Non-goals
 
 - Copying the Goose content verbatim.

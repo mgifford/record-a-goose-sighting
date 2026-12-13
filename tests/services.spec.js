@@ -259,6 +259,49 @@ test.describe('report a wombat (Vue)', () => {
   })
 })
 
+// The ACT experiment appears only at its test-case addresses. See "Where the
+// experiment appears" in docs/FRAMEWORK-PARITY.md.
+test.describe('service pages without a test-case address', () => {
+  for (const service of ['hedgehog', 'wombat', 'paca']) {
+    test(`${service}/ shows the journey, a picture and a pointer to the test cases`, async ({ page }) => {
+      await page.goto(`${service}/`)
+      await expect(page.locator('[data-test-ready="true"]').first()).toBeAttached()
+
+      const picture = page.locator(`img.service-illustration[src$="lab/animals/${service}.svg"]`)
+      await expect(picture).toBeVisible()
+      await expect(picture).toHaveAttribute('alt', '')
+      expect(await picture.evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true)
+
+      await expect(page.getByRole('button', { name: 'Start now' })).toBeVisible()
+      await expect(page.locator('#test-target')).toHaveCount(0)
+      await expect(page.locator('#experiment-heading')).toHaveCount(0)
+      await expect(page.locator('#test-cases-note')).toContainText('laboratory catalogue')
+      await expect(page.locator('#test-cases-note a')).toHaveAttribute('href', '../lab/catalogue/')
+
+      expect(violationIds(await runAxe(page))).toEqual([])
+    })
+  }
+
+  for (const route of ['hedgehog/?state=initial', 'wombat/?state=initial', 'paca/?role=invalid&shadow=open']) {
+    test(`${route} folds the explanation but never the target`, async ({ page }) => {
+      await page.goto(route)
+
+      const about = page.locator('.fixture details')
+      await expect(about).toHaveCount(1)
+      await expect(about.locator('summary')).toHaveText('About this test case')
+      expect(await about.evaluate((details) => details.open)).toBe(false)
+      await expect(about.locator('p').first()).toBeHidden()
+
+      const target = page.locator('#test-target')
+      await expect(target).toBeVisible()
+      expect(await target.evaluate((element) => Boolean(element.closest('details')))).toBe(false)
+
+      await about.locator('summary').click()
+      await expect(about.locator('p').first()).toContainText('Review status: unreviewed hypothesis')
+    })
+  }
+})
+
 test.describe('report a paca (Web Components)', () => {
   test('exposes an open shadow target for the valid role', async ({ page }) => {
     await page.goto('paca/?role=valid&shadow=open')

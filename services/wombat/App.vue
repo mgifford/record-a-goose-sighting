@@ -331,16 +331,20 @@ function reset () {
     </div>
   </template>
 
-  <section class="fixture" aria-labelledby="experiment-heading">
+  <p v-if="queryState === null" class="meta" id="test-cases-note">Automated testing research uses this service too. Its test cases are listed in the <a href="../lab/catalogue/">laboratory catalogue</a>.</p>
+  <section v-else class="fixture" aria-labelledby="experiment-heading">
     <h2 id="experiment-heading">ACT experiment: reactive button name</h2>
-    <p class="meta">Rule <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">97a4e1: Button has non-empty accessible name</a> (approved). Expected outcome: failed in the initial state, passed in the updated state. Review status: unreviewed hypothesis. This is an experimental example, not a verified ACT verdict.</p>
     <button type="button" id="test-target" :aria-label="named ? 'Review wombat sighting' : ''"><span aria-hidden="true">↪</span></button>
     <p>
       <button type="button" @click="named = !named">
         {{ named ? 'Remove the example accessible name' : 'Add the example accessible name' }}
       </button>
     </p>
-    <p class="meta">Stable states: <code>?state=initial</code>, <code>?state=updated</code> and <code>?state=async</code>. Journey states use <code>?step=</code>.</p>
+    <details>
+      <summary>About this test case</summary>
+      <p class="meta">Rule <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">97a4e1: Button has non-empty accessible name</a> (approved). Expected outcome: failed in the initial state, passed in the updated state. Review status: unreviewed hypothesis. This is an experimental example, not a verified ACT verdict.</p>
+      <p class="meta">Stable states: <code>?state=initial</code>, <code>?state=updated</code> and <code>?state=async</code>. Journey states use <code>?step=</code>.</p>
+    </details>
   </section>
 
   <p class="meta">Vue {{ vueVersion }}. Wombat service version {{ appVersion }}.</p>

@@ -23,10 +23,12 @@ export const ROUTES = [
   { path: 'steps/goose-video/', name: 'goose-video' },
   { path: 'steps/goose-pond/', name: 'goose-pond' },
   { path: 'steps/sign-in/', name: 'sign-in' },
+  { path: 'steps/goose-walk/', name: 'goose-walk' },
   { path: 'steps/worksheet/', name: 'worksheet' },
   { path: 'steps/answers/', name: 'answers' },
   { path: 'steps/keyboard-practice/', name: 'keyboard-practice' },
-  { path: 'blind-spots/', name: 'blind-spots' }
+  { path: 'blind-spots/', name: 'blind-spots' },
+  { path: 'reading-levels/', name: 'reading-levels' }
 ]
 
 export const DEFAULT_ANSWERS = {

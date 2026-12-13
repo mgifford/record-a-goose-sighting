@@ -879,9 +879,49 @@ tags add one rule, `target-size`, which detected one more egg and nothing on the
 pages. The baseline capture tool keeps its own list, because it reproduces how the original
 baseline was made.
 
+### 78. Warn before the hazard, and leave the hazard alone
+
+A warning that comes after the hazard in reading order, or one that says how to escape a
+barrier, changes the benchmark. The warnings in the fifth batch sit before each hazard,
+and their tests check that order. Each existing preservation test still passes, and the
+pond warning says the keyboard game can hold focus without saying how to leave it.
+
+### 79. A total that seems not to add up is often a layout problem
+
+The catalogue's counts always added up. Readers saw the large sections and missed the
+small ones. An "At a glance" table that lists every service, with a link to each section
+and a total, answered the question without changing any data.
+
+### 80. A demonstration on a clean comparison page is itself a finding
+
+The React, Vue and Web Components services were meant to be almost clean, but their bare
+addresses showed the ACT experiment box, and that box produced axe-core findings nobody had
+declared. Showing the experiment only at a test-case address removed them, and a test now
+scans each bare address.
+
+### 81. In axe-core, AAA means three rules
+
+In axe-core 4.14.1 the AAA rules are `color-contrast-enhanced`,
+`identical-links-same-purpose` and `meta-refresh-no-exceptions`, all tagged `wcag2aaa`.
+No rule uses `wcag21aaa` or `wcag22aaa`. The scan finds the GOV.UK link colour on every
+page, at about 5.2:1, so the AAA baseline is a ratchet, not a pass.
+
+### 82. Writing to a reading level takes measuring
+
+The first drafts of three reading-level passages were two to five grades above their
+target. Splitting sentences and choosing shorter words fixed them, but only after measuring
+each draft. The build now fails if a passage leaves its band, so an edit cannot quietly
+move one.
+
+### 83. A site-wide submit handler catches bonus forms too
+
+The session script handles every form submission on the page. A new bonus form that
+refuses its input must stop the event, or the page moves on and the refusal is never seen.
+Check for document-level listeners before testing a new form.
+
 ## Next steps, in priority order
 
-1. **Independent review.** All 160 declared defects remain unreviewed. A second person
+1. **Independent review.** All 162 declared defects remain unreviewed. A second person
    reproducing five of them is worth more than twenty more fixtures. Record reviewer,
    method, observation and limitation in the record; do not flip expectations to make a
    test pass.
@@ -938,6 +978,12 @@ baseline was made.
     before `build:lab` regenerates the registry, so after a data change the answer sheet
     shows the previous mappings until a second build. Run `npm run defects:generate` first
     for now, and reorder the scripts once the lab manifest dependency has been checked.
+19. **Decide on the GOV.UK link colour at AAA.** The link colour fails 1.4.6 Contrast
+    (Enhanced) on every page. Changing it would change the original exercise's look, so it
+    is a maintainer decision. Until then, `tests/baseline/axe-aaa.json` records it.
+20. **Test the warnings and the reading levels with people.** Check that screen reader
+    users hear each warning before the hazard, and test the seven reading-level passages
+    with readers. Neither has been done.
 
 ## What not to do next
 

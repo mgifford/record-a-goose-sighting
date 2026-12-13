@@ -13,3 +13,12 @@
 export const WCAG_TAGS = Object.freeze(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22a', 'wcag22aa'])
 
 export const WCAG_AND_BEST_PRACTICE_TAGS = Object.freeze([...WCAG_TAGS, 'best-practice'])
+
+/**
+ * The AAA tags. axe-core 4.14.1 has three AAA rules, all tagged wcag2aaa:
+ * color-contrast-enhanced, identical-links-same-purpose and
+ * meta-refresh-no-exceptions. No rule is tagged wcag21aaa or wcag22aaa; they
+ * are listed for later releases. AAA results are kept apart from the AA
+ * baseline: see "AAA scans" in docs/ACCESSIBILITY-TESTING-BOUNDARIES.md.
+ */
+export const WCAG_AAA_TAGS = Object.freeze(['wcag2aaa', 'wcag21aaa', 'wcag22aaa'])

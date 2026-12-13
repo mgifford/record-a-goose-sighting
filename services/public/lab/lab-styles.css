@@ -71,6 +71,7 @@ a {
 
 a:focus-visible,
 button:focus-visible,
+summary:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
@@ -97,6 +98,27 @@ textarea:focus-visible,
   padding: 1rem;
   margin: 1rem 0 2rem;
   background: var(--wash);
+}
+
+/* The explanation of a test case is folded away; the target never is. */
+.fixture details {
+  margin-top: 1rem;
+}
+
+.fixture summary {
+  cursor: pointer;
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+/* A decorative picture of each service's animal, beside the page heading. */
+.service-illustration {
+  display: block;
+  width: 100%;
+  max-width: 15rem;
+  height: auto;
+  margin: 0 0 1rem;
 }
 
 /* The fixture target must remain visible and usable without implying that the
