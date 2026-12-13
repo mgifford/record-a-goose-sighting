@@ -22,7 +22,7 @@ batches) is described in [EASTER-EGGS.md](EASTER-EGGS.md).
 | Independently reviewed defects | 0 |
 | Recorded AT procedures (all unexecuted) | 79 |
 | Engine observations recorded on new defects | 122 (axe-core 4.14.1) |
-| WCAG 2.2 success criteria with a failing barrier, including 4.1.1 | 83 of 87, plus 4 represented by specimens only |
+| WCAG 2.2 success criteria with a failing barrier, including 4.1.1 | 80 of 87 after the [mapping review](WCAG-MAPPING-REVIEW.md); 4 represented by specimens only; 2.4.1, 2.4.3 and 3.3.2 have only disputed or related barriers |
 
 ## Families
 

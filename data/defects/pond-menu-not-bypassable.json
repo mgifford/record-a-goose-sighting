@@ -19,7 +19,7 @@
   "description": "The goose menu is repeated on the pond, film and sign-in pages. It is a div inside the main content, before the h1, so \"Skip to main content\" lands before it. It is not a nav landmark.",
   "component": "Goose pond page",
   "category": "navigation",
-  "classification": "candidate-wcag-failure",
+  "classification": "best-practice",
   "url": "steps/goose-pond/",
   "locators": [
     {
@@ -38,8 +38,8 @@
   "wcag": [
     {
       "criterion": "2.4.1",
-      "status": "candidate",
-      "note": "The skip link does not bypass the repeated block. Headings may be a sufficient bypass on their own, so this needs review."
+      "status": "disputed",
+      "note": "The skip link lands at the start of the menu, so it does not bypass it. But the h1 follows the menu, and W3C lists headings at the start of each section (technique H69) as sufficient for 2.4.1, so people who move by heading can skip it. Keyboard users without heading navigation cannot. Disputed: the egg would need to change to be a clear failure."
     },
     {
       "criterion": "1.3.6",

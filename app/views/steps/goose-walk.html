@@ -1,0 +1,47 @@
+{% extends "layout_unbranded.html" %}
+
+{% block pageTitle %}
+Book a goose walk - Record a goose sighting
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds app-walk-page">
+
+    <a href="{{ siteUrl('steps/end/') }}" class="govuk-back-link govuk-!-margin-top-0">Back</a>
+
+    <h1 class="govuk-heading-xl">Book a place on a goose walk</h1>
+
+    <p class="govuk-body">Join a park ranger for a one-hour walk around the pond to count the geese. Walks start at 9am.</p>
+
+    <form id="walk-form" action="{{ siteUrl('steps/goose-walk/') }}" method="get" novalidate>
+
+      <div class="govuk-form-group">
+        <label class="govuk-label govuk-label--m" for="walk-date">Date of the walk</label>
+        <div class="govuk-hint" id="walk-date-hint">Enter the date as day/month/year, for example 18/04/2027</div>
+        <div class="app-walk-date">
+          <input class="govuk-input govuk-input--width-10 app-walk-date__input" id="walk-date" name="walk-date" type="text" aria-describedby="walk-date-hint" autocomplete="off" spellcheck="false">
+          <span class="app-walk-calendar" id="walk-calendar-open"><svg class="app-walk-calendar__icon" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10 H21 M8 3 V7 M16 3 V7" stroke="currentColor" stroke-width="2" fill="none"/><rect x="7" y="13" width="3" height="3" fill="currentColor"/><rect x="14" y="13" width="3" height="3" fill="currentColor"/></svg></span>
+        </div>
+        <div class="app-walk-picker" id="walk-picker" hidden>
+          <div class="app-walk-picker__month" id="walk-picker-month"></div>
+          <div class="app-walk-picker__days" id="walk-picker-days"></div>
+        </div>
+      </div>
+
+      <button class="govuk-button" id="walk-submit">Book a place</button>
+
+    </form>
+
+    <div id="walk-booked" role="status"></div>
+
+  </div>
+</div>
+
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  <script src="{{ siteUrl('public/javascripts/goose-walk.js') }}"></script>
+{% endblock %}

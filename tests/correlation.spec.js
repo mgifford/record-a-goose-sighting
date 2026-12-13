@@ -1,6 +1,7 @@
 import path from 'node:path'
 
 import { test, expect } from '@playwright/test'
+import { WCAG_TAGS } from './support/axe-tags.js'
 
 const AXE_PATH = path.resolve(import.meta.dirname, '../node_modules/axe-core/axe.min.js')
 
@@ -14,9 +15,9 @@ const PAGES = {
 async function runAxe (page) {
   await page.addScriptTag({ path: AXE_PATH })
 
-  return page.evaluate(async () => {
+  return page.evaluate(async (tags) => {
     const result = await window.axe.run(document, {
-      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }
+      runOnly: { type: 'tag', values: tags }
     })
 
     return result.violations.map((violation) => ({
@@ -24,7 +25,7 @@ async function runAxe (page) {
       nodes: violation.nodes.length,
       targets: violation.nodes.map((node) => node.target.join(' '))
     }))
-  })
+  }, WCAG_TAGS)
 }
 
 async function manifest (request) {

@@ -39,7 +39,7 @@
   "description": "Selecting Yes to the access-requirements question reveals a follow-up field. The alpha path inserts it silently and leaves focus on the radio; nothing tells assistive-technology users that the page changed.",
   "component": "Access requirements conditional question",
   "category": "journey",
-  "classification": "candidate-wcag-failure",
+  "classification": "usability-concern",
   "url": "kestrel/details.html?path=alpha",
   "locators": [
     {
@@ -68,8 +68,8 @@
   "wcag": [
     {
       "criterion": "4.1.3",
-      "status": "candidate",
-      "note": "A change resulting from user input is not announced."
+      "status": "informational",
+      "note": "Understanding 4.1.3 gives \"a series of new questions are added to the page\" as an example of content that is not a status message. A newly revealed field does not report a result, a waiting state, progress or an error. Related, not failed."
     }
   ],
   "detection": {

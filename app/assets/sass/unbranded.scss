@@ -888,3 +888,97 @@ dd {
 .app-coverage li {
   margin-bottom: govuk-spacing(3);
 }
+
+// Fifth batch: the goose walk.
+.app-walk-page [hidden] {
+  display: none;
+}
+
+.app-walk-date {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: govuk-spacing(2);
+}
+
+// The same width as the usual border; only the colour changes.
+.app-walk-date__input.app-walk-date--refused {
+  border-color: #8b0000;
+}
+
+.app-walk-calendar {
+  display: inline-flex;
+  color: $govuk-text-colour;
+  cursor: pointer;
+}
+
+.app-walk-picker {
+  max-width: 20rem;
+  margin-top: govuk-spacing(2);
+  padding: govuk-spacing(3);
+  border: 2px solid $govuk-border-colour;
+  background: govuk-colour("white");
+}
+
+.app-walk-picker__month {
+  @include govuk-font($size: 19, $weight: bold);
+  margin-bottom: govuk-spacing(2);
+}
+
+.app-walk-picker__days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.app-walk-picker__weekday,
+.app-walk-picker__day {
+  @include govuk-font($size: 16);
+  padding: govuk-spacing(1) 0;
+  text-align: center;
+}
+
+.app-walk-picker__weekday {
+  font-weight: 700;
+}
+
+.app-walk-picker__day {
+  border: 1px solid $govuk-border-colour;
+  cursor: pointer;
+}
+
+.app-walk-picker__day:hover {
+  background: govuk-colour("light-grey");
+}
+
+.app-walk-booked {
+  margin-top: govuk-spacing(6);
+}
+
+// The reading-levels page.
+.app-reading-contents {
+  margin-bottom: govuk-spacing(6);
+}
+
+.app-reading-level {
+  margin-bottom: govuk-spacing(8);
+}
+
+.app-reading-formula {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.app-glossary {
+  @include govuk-font($size: 19);
+  margin: 0 0 govuk-spacing(6);
+
+  dt {
+    font-weight: $govuk-font-weight-bold;
+    margin-top: govuk-spacing(3);
+  }
+
+  dd {
+    margin: 0;
+  }
+}

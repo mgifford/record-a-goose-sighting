@@ -832,11 +832,104 @@ record should say where it was seen.
 
 Adding the `wcag22a` and `wcag22aa` tags at 320 CSS pixels found a `target-size` failure in
 the instructions page's list of other exercises, which predates this work. It is surrounding
-UI, not an egg, so it was fixed. The project's own scan still omits those tags.
+UI, not an egg, so it was fixed. The project's own scan still omits those tags. (It has
+included them since the follow-up; see lesson 77.)
+
+### 72. Recheck the techniques, not only the criteria
+
+The colour-only link egg was written against the older wording of technique G183, which
+asked for a non-colour cue on hover. W3C has since revised G183 and F73: a 3:1 lightness
+difference from the surrounding text is enough on its own. The link has about 3.8:1, so it
+meets 1.4.1. Techniques are informative and they change; a mapping that cites one needs the
+current text, not a memory of it.
+
+### 73. Read what the original says before claiming for it
+
+Every generated mapping for the 19 original issues said "Documented as a failure in the
+original exercise". The exercise's own answers say two of them are not WCAG failures, and
+that pressing Enter on a radio button still gets past the page with the unreachable button.
+That was checked in three engines and the 2.1.1 claim is now disputed. A generated note
+should say only what its source says.
+
+### 74. The Understanding documents settle more than expected
+
+Several disagreements had a direct answer in W3C's informative text: newly added questions
+are not status messages (4.1.3), connecting an error to its field is 1.3.1 rather than 3.3.1,
+text designed to be invisible to everyone is outside 1.4.3, and a form that keeps its values
+after an error is the passing example for 3.3.7. Search them before recording a dispute.
+
+### 75. A coverage goal pulls mappings toward failure
+
+When the goal is a barrier for every criterion, the weakest mappings are the ones that filled
+the last gaps. The review found exactly that for 2.4.1, 2.4.3 and 3.3.2. The answer sheet now
+lists disputed and related barriers separately and says which criteria have no clear failure,
+rather than counting a doubtful mapping as coverage.
+
+### 76. Keep the review beside the claim
+
+The inventory of original issues records what the exercise claimed and is preserved. The
+review results sit next to it, in the curated annotations, and the generator applies them.
+Anyone can still see the original claim, the reviewed status and the reason.
+
+### 77. Share the tag list
+
+Seventeen specs carried three different copies of the axe-core tag list, and two already
+included `wcag22aa`. A shared module now gives one list. In axe-core 4.14.1 the WCAG 2.2
+tags add one rule, `target-size`, which detected one more egg and nothing on the surrounding
+pages. The baseline capture tool keeps its own list, because it reproduces how the original
+baseline was made.
+
+### 78. Warn before the hazard, and leave the hazard alone
+
+A warning that comes after the hazard in reading order, or one that says how to escape a
+barrier, changes the benchmark. The warnings in the fifth batch sit before each hazard,
+and their tests check that order. Each existing preservation test still passes, and the
+pond warning says the keyboard game can hold focus without saying how to leave it.
+
+### 79. A total that seems not to add up is often a layout problem
+
+The catalogue's counts always added up. Readers saw the large sections and missed the
+small ones. An "At a glance" table that lists every service, with a link to each section
+and a total, answered the question without changing any data.
+
+### 80. A demonstration on a clean comparison page is itself a finding
+
+The React, Vue and Web Components services were meant to be almost clean, but their bare
+addresses showed the ACT experiment box, and that box produced axe-core findings nobody had
+declared. Showing the experiment only at a test-case address removed them, and a test now
+scans each bare address.
+
+### 81. In axe-core, AAA means three rules
+
+In axe-core 4.14.1 the AAA rules are `color-contrast-enhanced`,
+`identical-links-same-purpose` and `meta-refresh-no-exceptions`, all tagged `wcag2aaa`.
+No rule uses `wcag21aaa` or `wcag22aaa`. The scan finds the GOV.UK link colour on every
+page, at about 5.2:1, so the AAA baseline is a ratchet, not a pass.
+
+### 82. Writing to a reading level takes measuring
+
+The first drafts of three reading-level passages were two to five grades above their
+target. Splitting sentences and choosing shorter words fixed them, but only after measuring
+each draft. The build now fails if a passage leaves its band, so an edit cannot quietly
+move one.
+
+### 83. A site-wide submit handler catches bonus forms too
+
+The session script handles every form submission on the page. A new bonus form that
+refuses its input must stop the event, or the page moves on and the refusal is never seen.
+Check for document-level listeners before testing a new form.
+
+### 84. An undeclared error is noise, even where errors are wanted
+
+The goose start page has two `h1` elements on purpose, and the registry declares them as
+`start-two-h1`. The React and Vue services also had two, by accident: nothing declared them,
+nothing tested them, and the Web Components service had one. The same error was a teaching
+point in one place and a confound in another. The services now share one `h1`, which each
+step rewrites, and a test counts the `h1` elements on every step of all three.
 
 ## Next steps, in priority order
 
-1. **Independent review.** All 160 declared defects remain unreviewed. A second person
+1. **Independent review.** All 162 declared defects remain unreviewed. A second person
    reproducing five of them is worth more than twenty more fixtures. Record reviewer,
    method, observation and limitation in the record; do not flip expectations to make a
    test pass.
@@ -876,17 +969,29 @@ UI, not an egg, so it was fixed. The project's own scan still omits those tags.
 13. **Watch CI cost.** The final full run measured the quality job at 18 s and the
     three-browser build/test job at 8m52s for 1,326 tests. Revisit browser caching only
     if install time regresses consistently.
-14. **Add the WCAG 2.2 tags to the project scan.** Running axe-core with `wcag22a` and
-    `wcag22aa` would add `target-size` to the pond's expected findings. Decide with the
-    maintainer, then update the baseline and the egg records together.
+14. **Get an independent review of the WCAG mappings.** Start with the open questions in
+    [WCAG-MAPPING-REVIEW.md](WCAG-MAPPING-REVIEW.md), including the film's captions and
+    narration, which need a person watching it in a browser. (The WCAG 2.2 tags this step
+    used to propose are now in every spec.)
 15. **Split page-only styles.** The fourth batch adds about 9.1 KB minified (1.5 KB gzipped)
     to the shared stylesheet, which every page downloads. A per-page stylesheet for the
     bonus pages would keep the journey lighter.
-16. **Consider an official copy of the film.** The suggested YouTube upload appears to be an
-    individual's. Only the `data-video-id` attribute would change.
+16. **Restore clear failures for 2.4.1, 2.4.3 and 3.3.2.** The mapping review left these
+    with only disputed or related barriers. The review proposes eggs; they change the
+    benchmark, so they need maintainer approval. (The film now uses the official upload.)
 17. **Run the controls through Open Scans.** Match observations to control ids and record
     confirmed false positives only when the evaluator's claim is demonstrably incorrect.
     Review the twelve curated controls and the derived ACT examples first.
+18. **Build the goose pages after the registry.** `npm run build` builds the goose pages
+    before `build:lab` regenerates the registry, so after a data change the answer sheet
+    shows the previous mappings until a second build. Run `npm run defects:generate` first
+    for now, and reorder the scripts once the lab manifest dependency has been checked.
+19. **Decide on the GOV.UK link colour at AAA.** The link colour fails 1.4.6 Contrast
+    (Enhanced) on every page. Changing it would change the original exercise's look, so it
+    is a maintainer decision. Until then, `tests/baseline/axe-aaa.json` records it.
+20. **Test the warnings and the reading levels with people.** Check that screen reader
+    users hear each warning before the hazard, and test the seven reading-level passages
+    with readers. Neither has been done.
 
 ## What not to do next
 

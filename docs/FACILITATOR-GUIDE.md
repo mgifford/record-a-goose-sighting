@@ -78,6 +78,9 @@ Do not let the group open the answers during the review. The worksheet is at
 - This page is intentionally clean. Why is it useful to include a page with no
   deliberate issues?
 - What would you check here anyway?
+- Compare it with the goose walk booking page, a bonus page that asks for a
+  date with a calendar and a fixed format. What happens when you type the date
+  your own way?
 
 ### Check your answers
 
@@ -93,12 +96,15 @@ Do not let the group open the answers during the review. The worksheet is at
 ## Optional: the Easter-egg hunt
 
 Fast finishers can hunt for the Easter eggs: extra barriers scattered across
-five of the six pages and five bonus pages reached from the confirmation page
+five of the six pages and six bonus pages reached from the confirmation page
 (Canada goose facts, a Hinterland film, a goose pond, a fan club membership
-form and a fan club sign-in page), plus eight "good eggs" that look similar but
-are built correctly. Together with the original issues they cover every WCAG
+form, a fan club sign-in page and a goose walk booking page), plus eight "good eggs" that look similar but
+are built correctly. Together with the original issues they touch every WCAG
 2.2 success criterion, and the answer key ends with a list of all 87 criteria
-(including 4.1.1) and the barriers that fail each one. The worksheet has
+(including 4.1.1) and the barriers that fail, may fail or relate to each one.
+For 2.4.1, 2.4.3 and 3.3.2 the only barriers are disputed or related, which
+makes a good debrief question: is the
+[mapping review](WCAG-MAPPING-REVIEW.md) right? The worksheet has
 hunting questions, and the answer key lists every egg after the original
 issues. The full list is in [EASTER-EGGS.md](EASTER-EGGS.md).
 

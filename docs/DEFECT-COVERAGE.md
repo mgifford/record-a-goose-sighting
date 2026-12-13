@@ -12,7 +12,7 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 
 | Measure | Value |
 | :--- | ---: |
-| Declared defects | 160 |
+| Declared defects | 162 |
 | Fictional services | 6 |
 | Defect categories | 31 |
 | WCAG criteria represented | 87 |
@@ -20,9 +20,9 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | Affected capabilities | 14 |
 | Expected detection methods | 17 |
 | Defects with a comparison control | 44 |
-| Interaction-dependent defects | 40 |
+| Interaction-dependent defects | 41 |
 | Independently reviewed | 0 |
-| Unreviewed | 160 |
+| Unreviewed | 162 |
 | Recorded AT procedures | 79 |
 | Defects with an AT procedure | 78 |
 
@@ -30,7 +30,7 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 
 | Service | Defects |
 | :--- | ---: |
-| goose | 106 |
+| goose | 108 |
 | hedgehog | 1 |
 | kestrel | 9 |
 | lab | 41 |
@@ -41,7 +41,7 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 
 | Category | Defects |
 | :--- | ---: |
-| accessible-name | 18 |
+| accessible-name | 19 |
 | aria-state | 2 |
 | aria-validity | 4 |
 | authentication | 2 |
@@ -51,7 +51,7 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | focus-management | 3 |
 | focus-order | 1 |
 | focus-visible | 4 |
-| forms | 16 |
+| forms | 17 |
 | image-alternative | 11 |
 | images | 2 |
 | images-of-text | 2 |
@@ -79,36 +79,37 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | :--- | ---: |
 | act-rule-failure | 20 |
 | best-practice | 25 |
-| candidate-wcag-failure | 80 |
+| candidate-wcag-failure | 78 |
+| disputed | 2 |
 | exploratory | 3 |
 | interoperability-issue | 4 |
-| usability-concern | 17 |
-| wcag-failure | 11 |
+| usability-concern | 21 |
+| wcag-failure | 9 |
 
 ## Defects by review lifecycle
 
 | Lifecycle | Defects |
 | :--- | ---: |
-| reproduced-automatically | 160 |
+| reproduced-automatically | 162 |
 
 ## Defects by affected capability
 
 | Capability | Defects |
 | :--- | ---: |
-| braille | 16 |
-| cognitive | 87 |
+| braille | 18 |
+| cognitive | 88 |
 | colour-scheme | 6 |
 | deaf-or-hard-of-hearing | 4 |
 | forced-colours | 1 |
 | increased-text-spacing | 4 |
-| keyboard-only | 27 |
-| low-vision | 30 |
+| keyboard-only | 29 |
+| low-vision | 31 |
 | pointer-precision | 8 |
 | reduced-motion | 6 |
-| screen-magnification | 16 |
-| screen-reader | 103 |
-| switch-control | 32 |
-| voice-control | 40 |
+| screen-magnification | 17 |
+| screen-reader | 105 |
+| switch-control | 34 |
+| voice-control | 42 |
 
 ## Defects by expected detection method
 
@@ -117,15 +118,15 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | accessibility-tree-inspection | 51 |
 | ai-image-evaluation | 7 |
 | ai-text-evaluation | 19 |
-| assisted-visual-review | 24 |
-| automated-keyboard-interaction | 15 |
-| automated-pointer-interaction | 23 |
+| assisted-visual-review | 25 |
+| automated-keyboard-interaction | 17 |
+| automated-pointer-interaction | 24 |
 | browser-geometry-inspection | 7 |
-| computed-style-analysis | 21 |
+| computed-style-analysis | 22 |
 | dom-inspection | 64 |
 | environment-emulation | 16 |
 | heuristic-analysis | 19 |
-| manual-keyboard-evaluation | 18 |
+| manual-keyboard-evaluation | 19 |
 | mutation-observation | 5 |
 | screen-reader-evaluation | 24 |
 | static-markup-analysis | 16 |
@@ -146,13 +147,13 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | 1.2.7 | 1 |
 | 1.2.8 | 1 |
 | 1.2.9 | 1 |
-| 1.3.1 | 8 |
+| 1.3.1 | 10 |
 | 1.3.2 | 1 |
 | 1.3.3 | 1 |
 | 1.3.4 | 1 |
 | 1.3.5 | 1 |
 | 1.3.6 | 1 |
-| 1.4.1 | 4 |
+| 1.4.1 | 5 |
 | 1.4.10 | 2 |
 | 1.4.11 | 1 |
 | 1.4.12 | 1 |
@@ -165,7 +166,7 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | 1.4.7 | 1 |
 | 1.4.8 | 1 |
 | 1.4.9 | 2 |
-| 2.1.1 | 6 |
+| 2.1.1 | 7 |
 | 2.1.2 | 1 |
 | 2.1.3 | 1 |
 | 2.1.4 | 1 |
@@ -190,7 +191,7 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | 2.4.6 | 1 |
 | 2.4.7 | 3 |
 | 2.4.8 | 1 |
-| 2.4.9 | 1 |
+| 2.4.9 | 3 |
 | 2.5.1 | 2 |
 | 2.5.2 | 2 |
 | 2.5.3 | 5 |
@@ -209,11 +210,11 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | 3.2.2 | 1 |
 | 3.2.3 | 1 |
 | 3.2.4 | 1 |
-| 3.2.5 | 1 |
+| 3.2.5 | 2 |
 | 3.2.6 | 1 |
-| 3.3.1 | 4 |
+| 3.3.1 | 5 |
 | 3.3.2 | 4 |
-| 3.3.3 | 1 |
+| 3.3.3 | 2 |
 | 3.3.4 | 1 |
 | 3.3.5 | 1 |
 | 3.3.6 | 1 |
@@ -221,7 +222,7 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | 3.3.8 | 3 |
 | 3.3.9 | 1 |
 | 4.1.1 | 1 |
-| 4.1.2 | 7 |
+| 4.1.2 | 8 |
 | 4.1.3 | 6 |
 
 ## WCAG mapping status
@@ -230,8 +231,9 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | :--- | ---: |
 | best-practice | 1 |
 | candidate | 119 |
-| claimed | 19 |
-| informational | 23 |
+| claimed | 12 |
+| disputed | 4 |
+| informational | 36 |
 
 ## Defects by ACT rule
 
@@ -248,7 +250,7 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | Framework | Defects |
 | :--- | ---: |
 | html | 50 |
-| nunjucks | 106 |
+| nunjucks | 108 |
 | react | 1 |
 | vue | 1 |
 | web-components | 2 |
@@ -257,24 +259,24 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 
 | Interaction | Defects |
 | :--- | ---: |
-| none | 120 |
-| required | 40 |
+| none | 121 |
+| required | 41 |
 
 ## Comparison controls
 
 | Control coverage | Defects |
 | :--- | ---: |
 | has-comparison-control | 44 |
-| no-comparison-control | 116 |
+| no-comparison-control | 118 |
 
 ## Review dimensions
 
 | Dimension | Status | Defects |
 | :--- | :--- | ---: |
-| automatedReproduction | verified | 160 |
-| manualReproduction | not-run | 160 |
-| assistiveTechnology | not-run | 160 |
-| independentReview | not-run | 160 |
+| automatedReproduction | verified | 162 |
+| manualReproduction | not-run | 162 |
+| assistiveTechnology | not-run | 162 |
+| independentReview | not-run | 162 |
 
 ## Assistive-technology coverage
 

@@ -47,9 +47,14 @@ target-scoped scan is stronger:
 ```js
 const result = await axe.run(
   { exclude: [['#delete-a']] },
-  { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } }
+  { runOnly: { type: 'tag', values: WCAG_TAGS } }
 )
 ```
+
+`WCAG_TAGS` comes from [`tests/support/axe-tags.js`](../tests/support/axe-tags.js),
+which every spec shares. It covers WCAG 2.0, 2.1 and 2.2 at Levels A and AA.
+In axe-core 4.14.1 the WCAG 2.2 tags add one rule, `target-size`, so a clean
+scan says very little about the criteria new in WCAG 2.2.
 
 The exclusion must be justified by a declared record. It must be tested by
 injecting a known failure elsewhere in the same region and confirming that the
@@ -149,6 +154,39 @@ what a screen reader says or what a person experiences.
 - Do not require every intentional fixture to produce zero violations.
 - Do not treat the absence of a violation as a pass for a rule that was not
   applicable or not evaluated.
+
+### AAA scans
+
+`tests/support/axe-tags.js` also exports `WCAG_AAA_TAGS`: `wcag2aaa`,
+`wcag21aaa` and `wcag22aaa`. axe-core 4.14.1 has three AAA rules, all tagged
+`wcag2aaa`:
+
+| Rule | Criteria |
+| :--- | :--- |
+| `color-contrast-enhanced` | 1.4.6 Contrast (Enhanced) |
+| `identical-links-same-purpose` | 2.4.9 Link Purpose (Link Only) |
+| `meta-refresh-no-exceptions` | 2.2.4 Interruptions, 3.2.5 Change on Request |
+
+No rule is tagged `wcag21aaa` or `wcag22aaa`. Both are listed so that a later
+release that adds them is picked up.
+
+AAA results are kept apart from the AA baseline:
+
+- **Surrounding and exercise pages.** `tests/baseline/axe-aaa.json` records
+  the AAA rules each page fails. The test is a ratchet, like the AA baseline: a
+  new AAA finding fails, and so does a recorded finding that disappears. It
+  does not require zero, because the project targets AA, with AAA where
+  practical.
+- **Intentional defects.** An axe-core observation whose rule is an AAA rule
+  is checked with the AAA tags. Other observations keep the AA tags.
+
+When the AAA scan was added, `color-contrast-enhanced` failed on every page.
+Most of the nodes are GOV.UK Frontend 3 links (`#1d70b8`, about 5.2:1 on white)
+and buttons. Changing the link colour on exercise pages would change eggs that
+depend on it, such as `goose-type-link-colour-only`. Whether to darken links
+on pages that are only surrounding UI is a maintainer decision. Most AAA
+criteria have no automated rule, so a clean AAA scan is not evidence of AAA
+conformance.
 
 ### When an axe result changes
 

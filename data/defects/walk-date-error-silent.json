@@ -1,0 +1,140 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [
+    {
+      "action": "type",
+      "selector": "#walk-date",
+      "value": "1/4/2027",
+      "note": "A real date, typed without leading zeros."
+    },
+    {
+      "action": "click",
+      "selector": "#walk-submit",
+      "note": "Select \"Book a place\"."
+    },
+    {
+      "action": "assert",
+      "selector": "#walk-date.app-walk-date--refused",
+      "state": "attached"
+    }
+  ],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-13",
+  "lastVerified": "2026-12-13",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "walk-date-error-silent",
+  "title": "A date in the wrong format is refused without a message",
+  "description": "The goose walk booking page accepts a date only as day/month/year with two digits, two digits and four digits, such as 18/04/2027. Any other format, such as 1/4/2027 or 2027-04-18, stops the form from being sent. The only change is that the field's border turns dark red, at the same width. There is no message, the field is not marked as invalid, focus does not move and nothing is announced. The calendar beside the field writes the right format, but only a mouse can open it.",
+  "component": "Goose walk booking page",
+  "category": "forms",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-walk/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#walk-date"
+    }
+  ],
+  "expectedBehaviour": "A date in another format is accepted, or the error is described in text next to the field and in an error summary, with the expected format, and the field is marked as invalid.",
+  "actualBehaviour": "The form is not sent and the only sign is a change in the border colour, from near-black to dark red (#8b0000). The two colours differ by about 1.9:1.",
+  "userImpact": "People who type the date, including keyboard, screen reader, voice control and switch users, cannot tell why nothing happened or how to fix it. People who do not see the colour change, or are zoomed in elsewhere on the page, see nothing at all.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "braille",
+    "keyboard-only",
+    "voice-control",
+    "switch-control",
+    "low-vision",
+    "screen-magnification",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.3.1",
+      "status": "candidate",
+      "note": "An input error is detected automatically, but it is not described in text. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "3.3.3",
+      "status": "candidate",
+      "note": "The required format is known, but no suggestion is offered. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "1.4.1",
+      "status": "candidate",
+      "note": "Failure technique F81: the error is shown by a change of colour only. The border colours differ by about 1.9:1, so the change is in hue, not lightness. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-keyboard-interaction",
+      "computed-style-analysis",
+      "assisted-visual-review"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-13",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "after typing 1/4/2027 and selecting Book a place",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "label",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22a, wcag22aa and best-practice, after typing 1/4/2027 and selecting Book a place. label passed. No rule recognises a colour change as an error."
+      }
+    ],
+    "note": "The field is labelled and described, so static checks pass it. The refusal happens only when the form is sent."
+  },
+  "manualTests": [
+    "Type a date in another format, such as 1/4/2027, and select Book a place. Is anything said or shown in words?"
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "A wrongly formatted date leaves the page with no new text, no aria-invalid and focus where it was.",
+      "Only the border colour changes, and the border width stays the same.",
+      "A date picked from the calendar is in the accepted format."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the goose walk date refusal silent"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.3.1: Error Identification",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 3.3.3: Error Suggestion",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion"
+    },
+    {
+      "title": "F81: Failure of Success Criterion 1.4.1 due to identifying required or error fields using color differences only",
+      "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F81"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test types a wrongly formatted date, sends the form and measures the border. No screen reader output was observed."
+  }
+}

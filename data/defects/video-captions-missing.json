@@ -16,7 +16,7 @@
   ],
   "id": "video-captions-missing",
   "title": "The Hinterland film has no captions",
-  "description": "The film page embeds a Hinterland Who's Who film about the Canada goose. The page provides no captions and does not ask the player to show any. Whether YouTube generates automatic captions for this upload is outside the page and was not checked; unreviewed automatic captions would not be enough.",
+  "description": "The film page embeds the Hinterland Who's Who film about the Canada goose from the series' own YouTube channel. The page provides no captions and does not ask the player to show any. Whether the YouTube player offers captions for this upload is outside the page and was not checked; unreviewed automatic captions would not be enough.",
   "component": "Hinterland film page",
   "category": "media",
   "classification": "candidate-wcag-failure",
@@ -37,7 +37,7 @@
     {
       "criterion": "1.2.2",
       "status": "candidate",
-      "note": "The film has narration and no captions are provided by the page. No independent conformance review is recorded."
+      "note": "The film has narration and the page provides no captions. Whether the YouTube player offers reviewed captions for this upload has not been checked; if it does, this mapping should be withdrawn. No independent conformance review is recorded."
     }
   ],
   "detection": {

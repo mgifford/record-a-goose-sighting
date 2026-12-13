@@ -664,7 +664,7 @@ pop-ups, and the facilitator guide says how to leave the trap.
 | Hinterland film | `video-menu-order-changed` | 3.2.3 |
 | Hinterland film | `video-one-way-in-no-location` | 2.4.5, 2.4.8 |
 | Hinterland film | `video-play-button-moves-when-pressed` | None (2.5.2 related) |
-| Goose pond | `pond-menu-not-bypassable` | 2.4.1, 1.3.6 |
+| Goose pond | `pond-menu-not-bypassable` | 1.3.6 (2.4.1 disputed) |
 | Goose pond | `pond-cards-swipe-only` | 2.5.1, 2.1.1 |
 | Goose pond | `pond-honk-on-press` | 2.5.2 |
 | Goose pond | `pond-shake-to-scatter` | 2.5.4 |
@@ -681,7 +681,7 @@ pop-ups, and the facilitator guide says how to leave the trap.
 | Goose pond | `pond-sound-switch-low-contrast` | 1.4.11 |
 | Goose pond | `pond-banner-hides-focus` | 2.4.11, 2.4.12 |
 | Goose pond | `pond-focus-ring-thin` | 2.4.13 |
-| Goose pond | `pond-fact-pop-up-interrupts` | 2.2.4 |
+| Goose pond | `pond-fact-pop-up-interrupts` | 2.2.4, 3.2.5 |
 | Goose pond | `pond-notices-need-sideways-scrolling` | 1.4.10 |
 | Goose pond | `pond-call-label-mismatch` | 2.5.3 |
 | Goose pond | `pond-credit-contrast-below-aaa` | 1.4.6 |
@@ -704,7 +704,9 @@ pop-ups, and the facilitator guide says how to leave the trap.
 
 - Every one of the 87 criteria has at least one barrier in the exercise that
   is a claimed or candidate failure of it, except the four specimen-only
-  criteria named above. A test enforces this and names the four.
+  criteria named above. A test enforces this and names the four. (The
+  [mapping review](WCAG-MAPPING-REVIEW.md) later left 2.4.1, 2.4.3 and 3.3.2
+  with only disputed or related barriers. The test now names those too.)
 - Every egg has one source record, one pattern identity and a preservation
   test that performs its interaction. Both check-sync commands exit 0.
 - No request goes to YouTube until the play button is pressed. Tests never
@@ -785,13 +787,291 @@ Recorded after implementation and compared with the plan above.
 - **The film is an individual's upload.** The suggested YouTube copy appears
   to have been uploaded by a member of the public, not by the film's rights
   holder. The maintainer may prefer to link an official copy; only the
-  `data-video-id` attribute would change.
+  `data-video-id` attribute would change. (Resolved in the follow-up below:
+  the page now uses the official upload.)
 - **Page weight.** The shared stylesheet grows by about 9.1 KB minified, or
   1.5 KB gzipped, on every page. The three new pages are 5.4 to 10.0 KB of
   HTML and 2.0 to 9.5 KB of script each, uncompressed, loaded only on those
   pages. The audio adds 122 KB in three files. Goose radio and the honk load
   only when played; the 40 KB chorus loads when the film page opens. Nothing
   is fetched from YouTube until the film is played.
+
+## Follow-up: mapping review, official film and WCAG 2.2 scan
+
+### Problem
+
+After the fourth batch, the maintainer asked for three things:
+
+- review the WCAG mappings, as a priority;
+- use the National Film Board's *Modern Goose* or an official copy of the
+  Hinterland film instead of an individual's upload;
+- add the WCAG 2.2 tags to the automated axe-core scans.
+
+### Classification and approval
+
+- The mapping review is a data change to intentional defects. It changes
+  statuses, notes and classifications, never the barriers. The maintainer
+  asked for it. It is recorded in
+  [WCAG-MAPPING-REVIEW.md](WCAG-MAPPING-REVIEW.md).
+- The film swap changes which video an intentional defect embeds. The barrier
+  (no captions, no audio description, no text alternative on the page) stays
+  the same.
+- The scan change is ordinary application work. It can reveal new findings
+  on surrounding pages, which must be fixed, and new detections of
+  intentional defects, which must be recorded and not fixed.
+
+### What stays unchanged
+
+- Every barrier, page layout, identifier and fingerprint.
+- The film page's heading, iframe title, poster and privacy notice. Nothing
+  is fetched from YouTube until the play button is pressed.
+- Scans that already include WCAG 2.2 tags.
+
+### Design decisions
+
+**The official Hinterland upload, not *Modern Goose*.** The film page now
+embeds the Canada goose film from the Hinterland Who's Who channel on
+YouTube (`EUd9vtS9yMI`), the same copy that hww.ca embeds on its Canada goose
+page. *Modern Goose* (Karsten Wall, National Film Board of Canada, 2022, 22
+minutes) was considered. From the build environment, which is outside
+Canada, the NFB player offered only the trailer, with the film to rent or
+buy, and its embed loads Google Tag Manager. Most people doing the exercise
+could not have watched it.
+
+**Captions are still not checked.** YouTube could not be queried for the
+upload's caption tracks from the build environment. Whether the player offers
+reviewed captions is an open question in the mapping review. If it does,
+`video-captions-missing` should be withdrawn or reworded.
+
+**One shared list of axe-core tags.** Each spec had its own copy of the tag
+list. A shared module, `tests/support/axe-tags.js`, now gives the WCAG 2.2 A
+and AA tags (`wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22a`,
+`wcag22aa`), with and without `best-practice`. axe-core 4.14.1 has no rule
+tagged `wcag22a`, and only `target-size` is tagged `wcag22aa`, so the change
+adds one rule. `wcag22a` is listed anyway, because axe-core accepts a tag that
+no rule uses, and a later release that adds Level A rules will then be picked
+up.
+
+**What the new rule is expected to find.** The exploratory scan in the fourth
+batch found `target-size` only on the pond zoom buttons, which are the
+`pond-zoom-targets-tiny` egg. That egg's observation changes from not
+detected to detected. Any finding on a surrounding page is a regression and
+is fixed.
+
+### Acceptance criteria
+
+- Every mapping status, note and classification change is listed in the
+  mapping review, with its reason. No mapping is `confirmed`.
+- The answer sheet's coverage list shows failing, specimen, disputed and
+  related barriers for each criterion, and its count matches the registry.
+- The film page embeds `EUd9vtS9yMI` and still makes no request to YouTube
+  before the play button is pressed.
+- Every axe-core scan in the Playwright specs that used the WCAG 2.1 tags
+  also uses `wcag22aa`.
+- The full suite passes in Chromium, Firefox and WebKit, and both check-sync
+  commands exit 0.
+
+### Limitations
+
+- The mapping review is not independent, and no assistive technology was
+  used.
+- The official upload's captions and audio content were not reviewed.
+- axe-core's WCAG 2.2 coverage is one rule. A clean WCAG 2.2 scan is not
+  evidence of WCAG 2.2 conformance.
+
+### Follow-up differences found during implementation
+
+Recorded after implementation and compared with the plan above.
+
+- **The review changed more than the eggs.** It also corrected original
+  issues, laboratory fixtures and one resources-page defect. Five eggs changed
+  classification: three became usability concerns, `pond-menu-not-bypassable`
+  became best practice with 2.4.1 disputed, and `pond-fact-pop-up-interrupts`
+  gained 3.2.5. Coverage fell from 83 to 80 of the 87 criteria.
+- **Two sentences about the film were reworded.** The about section said what
+  the film shows, which was written for the earlier upload and could not be
+  checked for the official one, because YouTube refused requests from the
+  build environment. It now says only that the film introduces the Canada
+  goose and is on the series' own channel. The section still has five
+  paragraphs with no headings, so its egg is unchanged.
+- **The first build after a data change used the old registry.** `npm run
+  build` builds the goose pages before it regenerates the registry, so the
+  answer sheet showed the previous mappings until a second build. This is
+  older than the follow-up and is recorded as a next step in
+  [LEARNINGS.md](LEARNINGS.md).
+- **The new rule found only the planned egg.** With the shared tag list,
+  `target-size` was reported on the pond page and nowhere else in the
+  Chromium run. The pond's baseline entry and the zoom egg's observation were
+  updated together.
+- **The baseline capture tool keeps its old tags.** `tests/tools/capture.mjs`
+  reproduces how the original baseline was captured, so it was not changed.
+
+## Fifth batch: harm warnings and the goose walk
+
+### Problem
+
+The maintainer asked for:
+
+- a clear warning before any page or action that might cause harm, such as
+  flashing or animation, with the barriers left on the page;
+- a date picker where the date must follow a given format that is easy to get
+  wrong, and where the validation error is never shown.
+
+The date page is the one journey page kept free of issues, and the facilitator
+guide uses it to ask why a clean page is useful. The maintainer chose a new
+bonus page for the date picker, so the date page stays clean.
+
+### Classification and approval
+
+- **Warnings:** surrounding UI added to exercise pages. They change no
+  barrier. The warnings themselves must meet WCAG 2.2 AA.
+- **Goose walk:** intentional defect on a new bonus page. Requested by the
+  maintainer, who chose the new page in this conversation.
+- **Schemas:** unchanged.
+
+### What stays unchanged
+
+- Every barrier. A warning is not a mechanism: it does not pause, stop, hide
+  or turn anything off. The eggs for 1.4.2 (sound), 2.2.2 (moving content),
+  2.2.4 (interruptions), 2.3.3 (animation from interactions) and 3.2.5
+  (change on request) still fail.
+- The pond page does not say how to leave the keyboard game. Stating the exit
+  method would satisfy 2.1.2. The instructions page keeps its existing advice
+  that you may need to reload the page, and the facilitator guide still gives
+  the exit.
+- The clean date page, and the original journey's lack of validation. The
+  goose walk is not part of the journey.
+- Nothing flashes. The pond fireworks stay a specimen.
+- The text of the homoglyph link on the confirmation page. Its hazard note goes
+  after the link, not inside it.
+
+### Design decisions
+
+**One warning pattern.** Every warning uses GOV.UK warning text
+(`govuk-warning-text`) with the visually hidden word "Warning", as the facts
+page already does. Each one says what happens, when, and whether it can be
+stopped. None says how to work around the barrier.
+
+**Warn before the hazard, on the way in.** A warning at the top of a page
+comes too late for sound that starts when the page opens. So the link into
+each page also names the hazard, and the instructions page lists them all.
+
+| Hazard | Page | Warned |
+| :--- | :--- | :--- |
+| Looping goose animation that cannot be paused | Confirmation | Check your answers, above Continue; instructions |
+| Animals move across the page as you scroll | Goose facts | Top of the page (existing); after the link on the confirmation page; instructions |
+| Honking starts when the page opens and cannot be stopped | Hinterland film | Link on the facts page (existing); top of the page; instructions |
+| Honking, pop-ups that take focus, and a keyboard game that holds focus | Goose pond | Link on the confirmation page (existing); top of the page; instructions |
+| A spinner and a list that changes every 3 seconds | Laboratory motion pages | Top of each page; laboratory index |
+
+The fan club time limit is not a safety hazard, but it stays in the
+instructions list so that the list covers everything that might catch someone
+out.
+
+**Flashing.** Nothing on the site flashes, and no flashing egg will be added.
+A warning does not protect someone who is already looking at the screen, and
+in a workshop a projected flash reaches everyone in the room. The confirmation
+page GIF was measured to check that it is motion and not a flash: at most
+2.9% of its 352 × 264 pixels change relative luminance by 0.1 or more between
+frames, far below the area of a 341 × 256 pixel rectangle used by the general
+flash threshold. This is the project's own estimate, not an analysis with a
+photosensitive epilepsy tool.
+
+**The goose walk** (`/steps/goose-walk/`) is linked from the confirmation page.
+It asks one question, the date of the walk, with a hint that gives the format:
+day/month/year, for example 18/04/2027.
+
+- A calendar icon beside the field opens a month grid. Picking a day writes the
+  date in exactly the right format. The icon is a `span` with a click handler:
+  it has no role, no name and no place in the tab order, and the days are
+  `div` elements. Mouse users get the format right without thinking about it;
+  keyboard, screen reader, voice and switch users have to type.
+- A typed date must be two digits, two digits and four digits, separated by
+  slashes. "1/4/2027", "18-04-2027", "18 4 2027" and "2027-04-18" are refused.
+- When a date is refused, the only change is the colour of the field's border,
+  from near-black to dark red (`#8b0000`), at the same width. The two colours
+  differ by about 1.9:1, so the change is in hue, not lightness. There is no
+  message, no `aria-invalid`, no focus movement and no announcement. The form
+  is not sent, and nothing says why.
+- A correct date shows a confirmation in a status message, which conforms.
+- Without JavaScript, the form reloads the page with no check and no barrier.
+
+### The fifth-batch eggs
+
+| Page | Identifier | Criteria |
+| :--- | :--- | :--- |
+| Goose walk | `walk-date-error-silent` | 3.3.1, 3.3.3, 1.4.1 |
+| Goose walk | `walk-calendar-not-a-control` | 4.1.2 (2.1.1 related, not failed) |
+
+- 3.3.1: the error is detected automatically but not described in text.
+- 3.3.3: the required format is known, but no suggestion is made.
+- 1.4.1: the error is shown by a colour change only (failure technique F81).
+- 4.1.2: script turns a `span` into a control without a role or name (F59).
+- 2.1.1 is related, not failed: the date can still be typed, and F54 applies
+  only when pointer events are the only way to perform the function.
+
+### Fifth-batch acceptance criteria
+
+- Each hazardous page has a GOV.UK warning before the hazard in reading order,
+  and each journey link into the film, pond and facts pages names the hazard.
+- The instructions page lists every hazard by page inside a warning.
+- No warning on the pond page names a way out of the keyboard game.
+- Every barrier the warnings describe is still present, and the existing
+  preservation tests pass unchanged.
+- Nothing flashes, and the fireworks test still passes.
+- On the goose walk, a wrongly formatted date leaves no new text, no
+  `aria-invalid`, focus where it was, and only the border colour changed. A
+  correct date shows the confirmation. The calendar icon has no role, name or
+  `tabindex`, and picking a day writes a DD/MM/YYYY date.
+- Both eggs have records, pattern identities, a dated axe-core observation
+  and cited tests. The answer sheet lists the goose walk and its eggs, and
+  "five bonus pages" becomes six wherever it is stated.
+- The warnings and the goose walk add no axe-core findings outside the eggs,
+  and no egg overflows at 320 CSS pixels.
+
+### Fifth-batch limitations
+
+- No assistive technology was used.
+- No photosensitive epilepsy analysis tool was run. The GIF measurement is an
+  estimate.
+- A warning helps only people who read it before the hazard. Someone who
+  follows a direct link to the film page hears the honking before they can
+  read anything.
+
+### Fifth-batch differences found during implementation
+
+- **The goose walk form needed `stopPropagation()`.** The site-wide session
+  script listens for every form submission and moves to the form's action.
+  Without stopping the event, a refused date still left the page. The fan club
+  and sign-in scripts already do the same.
+- **A film test needed to scroll.** The new sound warning pushed the play
+  button below the 720-pixel test viewport, so the test that checks the button
+  moves away from the pointer failed. The test now scrolls the button into
+  view first. The barrier is unchanged.
+- **The sibling services changed too.** The React, Vue and Web Components
+  services (`/hedgehog/`, `/wombat/` and `/paca/`) showed the ACT experiment
+  box at their bare addresses. There it caused unintended findings: an unnamed
+  button on two services and an invalid role on the third. The box now
+  appears only at a test-case address, with its explanation folded into a
+  closed `details` element, and each service has a decorative illustration.
+  See [FRAMEWORK-PARITY.md](FRAMEWORK-PARITY.md#where-the-experiment-appears).
+- **AAA scans found one recorded egg.** With the AAA tags, axe-core reports
+  `color-contrast-enhanced` on the pond credit, which
+  `pond-credit-contrast-below-aaa` already records. Its observation now says
+  so. The `identical-links-same-purpose` rule passes the three "Read more"
+  links that `facts-read-more-links` keeps, and that is recorded too. Every
+  page also has `color-contrast-enhanced` from the GOV.UK link colour; see
+  [ACCESSIBILITY-TESTING-BOUNDARIES.md](ACCESSIBILITY-TESTING-BOUNDARIES.md#aaa-scans).
+- **The catalogue was wider than 320 pixels.** Long fingerprint hashes did not
+  wrap, which was the case before this batch. They now wrap, and the new
+  summary tables fit.
+- **The locator verifier needed a new kind of empty snapshot.** The calendar
+  icon is a `span` with no role, no name and only a hidden picture inside, so
+  its accessibility snapshot is empty, and the locator test reported that as a
+  capture failure. The verifier now records `emptyGeneric: true` for a `span`
+  or `div` with no role, name or exposed content, and the test expects an
+  empty snapshot only then. The absence is the barrier, as it is for
+  `ariaHidden` and `presentational`.
 
 ## Related documents
 

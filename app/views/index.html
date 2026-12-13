@@ -41,9 +41,24 @@
 
       <p>Accessibility issues start on the next page. Good luck!</p>
 
-      <p>Already know the original 19 issues? We have hidden some Easter eggs too: extra barriers scattered through the journey and five bonus pages. Together with the original issues, they cover every WCAG 2.2 success criterion. The worksheet has some tips for hunting them.</p>
+      <p>Already know the original 19 issues? We have hidden some Easter eggs too: extra barriers scattered through the journey and six bonus pages. Together with the original issues, they cover every WCAG 2.2 success criterion. The worksheet has some tips for hunting them.</p>
 
-      <p>Some bonus pages need care. The goose facts page has pictures of animals that move as you scroll, with a warning first. The fan club form clears your answers 2 minutes after it opens. The film page plays honking as soon as it opens, or at your first key press, and you cannot stop it. The goose pond honks, shows pop-ups and has a keyboard game that you may need to reload the page to leave. Nothing on the site flashes.</p>
+      {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+      {{ govukWarningText({
+        text: "Some pages move, make sound or take over your keyboard. Read this list before you start.",
+        iconFallbackText: "Warning",
+        attributes: { id: "hazard-warning" }
+      }) }}
+
+      <ul class="govuk-list govuk-list--bullet" id="hazard-list">
+        <li><strong>Confirmation page:</strong> an animation of geese loops and cannot be paused.</li>
+        <li><strong>Goose facts:</strong> pictures of animals move across the page as you scroll. The page has a warning first.</li>
+        <li><strong>Hinterland film:</strong> honking plays as soon as the page opens, or at your first key press or click, and you cannot stop it.</li>
+        <li><strong>Goose pond:</strong> the geese honk, a pop-up appears after 20 seconds and then every 45 seconds and moves your focus, and a keyboard game can keep your focus inside it. You may need to reload the page to leave the game.</li>
+        <li><strong>Fan club form:</strong> your answers are cleared 2 minutes after the form opens.</li>
+        <li>Nothing on the site flashes.</li>
+      </ul>
 
       <a href="{{ siteUrl('steps/start/') }}" role="button" class="govuk-button govuk-button--start govuk-!-margin-top-2 govuk-!-margin-bottom-8">Continue</a>
 

@@ -19,19 +19,19 @@
       "path": "data/defect-annotations.json",
       "kind": "annotation",
       "description": "Curated locators, expected behaviour and impact for imported records.",
-      "sha256": "7e4606251a6a74cc1fe50cba90068e8ca84abf8959ca1a864c40e6099203fb72"
+      "sha256": "0309ad0ce3c1e5c4818d308fa7a198b779d9e51bdf50f02ef174165a10c9d398"
     },
     {
       "path": "data/defect-patterns.json",
       "kind": "pattern",
       "description": "Stable pattern identities used to compute a11y/pattern/v1 and a11y/occurrence/v1 fingerprints.",
-      "sha256": "7d588a4b4ce1a14c045485f8a2c423103c16a840afdc111891d2007260e52f15"
+      "sha256": "8142312c045e4c65fdbe06398ab4fd0eb0265e3b9beccdd8d933485119fa2dbe"
     },
     {
       "path": "data/defects/busy-state-not-cleared.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "ef87796caf4003d743cb591a779a8fa1675dae4d071e54452c90812102980752"
+      "sha256": "7ed1ac66e4ca1a09fba72daa32cc25914da1a38137bdff69d7b145ac73b2185b"
     },
     {
       "path": "data/defects/check-abbreviation-wrong-expansion.json",
@@ -43,7 +43,7 @@
       "path": "data/defects/check-decorative-image-missing-alt.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "bf13ced6012243938887620d4ff8bd0039ec1f86eb42dc53c9a96a8f6a39e97f"
+      "sha256": "b4206a334d41a518bdbdfd4c219bbd3dfa2be88bc9ab4fa4d5bf2e22e25a1beb"
     },
     {
       "path": "data/defects/check-flag-png-empty-alt.json",
@@ -67,7 +67,7 @@
       "path": "data/defects/combobox-active-descendant-stale.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "c3dc231b7f0882558e6deb7d944cfc7609077d3120bd3117cd9c171846ab3159"
+      "sha256": "a978ca688de651ea719b8b8d52b8a6a4ed4e2cb737d3d26c8a6aa53efc5876fa"
     },
     {
       "path": "data/defects/dark-theme-hint-contrast-in-shadow-root.json",
@@ -85,13 +85,13 @@
       "path": "data/defects/disclosure-expanded-state-stale.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "5b804d2d11289b2cdc3417db78bbb3b3133ee083d82ae625479e3eceadbf43fb"
+      "sha256": "28d1c81f316a7a09a3426c625725e66cc9df7df8003e1468e268179b0d60d6ca"
     },
     {
       "path": "data/defects/end-flag-svg-alt-missing.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "42ddc02da36cacdab359a14b9395d491216c781e4318eba2ee0f63c012736e02"
+      "sha256": "3aa0be55189c946f5b0b3e469ec0beb6f331d5e64f927177da6acd2f81ff06b1"
     },
     {
       "path": "data/defects/end-icon-font-link-unnamed.json",
@@ -115,7 +115,7 @@
       "path": "data/defects/end-text-same-colour-as-background.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "275bde57c33755b622975955e0aa74616d261bd2caebf2df7fa74ce6bd3092d6"
+      "sha256": "e1398a7aa7b6ce0cf6200ce7123a1ad441a6f3e198d9d2e665f6c346d801a0ff"
     },
     {
       "path": "data/defects/end-unicode-styled-text.json",
@@ -133,7 +133,7 @@
       "path": "data/defects/error-not-associated-with-field.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "226ad1880fb4a7f9a64e5a3b69a44d5a7a0971583dddc2a6e40803df27b4068c"
+      "sha256": "e595d879d940220900fcffb35193fa902d4302cd9b61ba9036718d8144e4bf29"
     },
     {
       "path": "data/defects/error-summary-link-broken.json",
@@ -175,7 +175,7 @@
       "path": "data/defects/facts-page-language-wrong.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "b32316d0d621f69f1916bd40a16cd5f3c688f0194105d879d0fb2a99e1116efa"
+      "sha256": "786d24fff6112a4ca3e59cf9456bc6cb4a2e7293e8f6b2e5112404d6c69c237d"
     },
     {
       "path": "data/defects/facts-parallax-ignores-reduced-motion.json",
@@ -187,7 +187,7 @@
       "path": "data/defects/facts-read-more-links.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "016c9031b50e85958d5a3bb071006a11b589691879c6cece648d37447e90f147"
+      "sha256": "78aa8e1018353afbc5a78f65dbd95cbd1b54aa9cd2cc1e0e7347109b25d468a8"
     },
     {
       "path": "data/defects/facts-reading-level.json",
@@ -199,7 +199,7 @@
       "path": "data/defects/facts-tip-clipped-by-spacing.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "fb4b475137a8fab234f40b9717052d123c3bc6d093535e689fd87d88b52fea86"
+      "sha256": "d20e62a48728ab2b6231c41f46fd31a7f4897aef16d7df3fa72eef64626a9f07"
     },
     {
       "path": "data/defects/facts-unusual-words.json",
@@ -211,7 +211,7 @@
       "path": "data/defects/fan-club-answers-cleared-after-error.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "71eeef3208100345d214b45034caeddcd0b4aa9b000949580909c3b02feb7bfc"
+      "sha256": "3172b76088337942f84e69e6528dabdf7eb5dc7aceeec5b54cb54564281e1eb2"
     },
     {
       "path": "data/defects/fan-club-confirm-email-paste-blocked.json",
@@ -223,7 +223,7 @@
       "path": "data/defects/fan-club-confirm-error-removed-on-focus.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "08ab2ef37f2f6bbf896b93de382f812b71a0f0f6757f57ac9f53f25c8b398d80"
+      "sha256": "6c4b2a3512fd24bb0a38bd65da74ef3efbb705bc87f018c4ce314673c24ccf60"
     },
     {
       "path": "data/defects/fan-club-email-error-no-suggestion.json",
@@ -259,7 +259,7 @@
       "path": "data/defects/fan-club-town-error-colour-only.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "72d0f3e07c181b8448049a3c2e7654cefe3f8a2f82bb77e63bff4df81f5335d8"
+      "sha256": "4c7cd9e151c9750b43b70d63d1b22490c888eb67265898876ad19d323467e72f"
     },
     {
       "path": "data/defects/focus-lost-after-item-removal.json",
@@ -271,7 +271,7 @@
       "path": "data/defects/geese-decorative-image-announced.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "10c3ef77232eea419428424b02e17916857f42594653236ceebc98f82676a46e"
+      "sha256": "e8d06c56426a1820f7706bfce18392432a1e518285de3a99d92044f434fb1dbc"
     },
     {
       "path": "data/defects/geese-inline-flag-svg-hidden.json",
@@ -319,13 +319,13 @@
       "path": "data/defects/goose-type-link-colour-only.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "e8e95cbbb721a7ca4166b9e385aed07bbfecf944e5515404abdca5739fa25832"
+      "sha256": "51c00f2b38484972106f42a496131bfad60932d7d93e2ffcdb82fa215c15efda"
     },
     {
       "path": "data/defects/goose-type-viewport-blocks-zoom.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "e090d74757078d207ab12fab851dbe3db10e762dab728537bfcaaa2f409781e9"
+      "sha256": "853273e2ae7c3cbb9c0beb7d807ff788cb8dccb30c7f1d1951dc442b1d68d403"
     },
     {
       "path": "data/defects/grid-row-count-stale.json",
@@ -337,13 +337,13 @@
       "path": "data/defects/hint-hidden-from-accessibility-tree.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "573eec73047d294eff52b2a0fa84e8c79f60693c5f99db7702b4fa04e36836d1"
+      "sha256": "f2db0be3de58b737c17f500972efc1ec470944910223ed0ba548a2c3aa066588"
     },
     {
       "path": "data/defects/journey-conditional-question-unannounced.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "8f8f7aed2195e76729e94d5497f7fe44c6141c8ba916dc6b96ec35d7067ef65b"
+      "sha256": "efdda9825c45d491df6db49ecebc6437622bdc2b191c8b0c79dbb3c209c71c33"
     },
     {
       "path": "data/defects/journey-progress-hidden-from-assistive-technology.json",
@@ -373,31 +373,31 @@
       "path": "data/defects/passage-language-not-identified.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "c41dbcf22113ab66fb11f5814fd8cf8561e03ab91406e684353ff25d7495e4cf"
+      "sha256": "0b61681e46c79efd95dfc0950a82242712f331c00ed65b1b8712eed5a8ac6855"
     },
     {
       "path": "data/defects/pond-banner-hides-focus.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "a868f58176f0ac450dc6dea61de5d1662de41a4d46aca50a558a6bc34914ee23"
+      "sha256": "ac90ccdbc8a24ba650eba8ffdd65cb87ad51b7a345c718a474548e517b9eaae9"
     },
     {
       "path": "data/defects/pond-call-label-mismatch.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "24931650f92d73cd8172345c0fb483017a8c5e6422080ae9c31f7c5feb42eda2"
+      "sha256": "3dff2a5f3f3c069c81bb43a5076176b5badb0e11ef3a2c2457c1a76a02108d40"
     },
     {
       "path": "data/defects/pond-cards-swipe-only.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "831277f4095e9470d5831944683fe43a3021d21f6d9dc4c3297cdb68ff3913f3"
+      "sha256": "81cc7dccdb9e2d0ddb73247c9e44ac7ceded2e535e10c920fc18c0b5fa1408e5"
     },
     {
       "path": "data/defects/pond-credit-contrast-below-aaa.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "9d478e6ae70e339c6d6b7e5a70b73c480db09b2f86d4bf82f80cf5e4467af610"
+      "sha256": "74a83f24a7ebe4d016564ed90404eb7392a47d5f9e71e8344b3cbc70938e5eb8"
     },
     {
       "path": "data/defects/pond-drag-only.json",
@@ -409,7 +409,7 @@
       "path": "data/defects/pond-fact-pop-up-interrupts.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "c67b83a01ab610e4d87e695316a2ffd7adece72787e27151c1dc907011ccd829"
+      "sha256": "cb52c8d435a7320a060708b64d7eb14790ea12fd9cd6e2b463feb7d8db29644a"
     },
     {
       "path": "data/defects/pond-feed-touch-only.json",
@@ -457,7 +457,7 @@
       "path": "data/defects/pond-landscape-only.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "3ae8a5f95a1de1a18bce07c0a7e2f2fbef81e3562dc35920faf0a5fa93559035"
+      "sha256": "0d6a6ed25caf3a8d619cc94712deb0d101cd44e3e2d9d446db9b35b90202ae13"
     },
     {
       "path": "data/defects/pond-markup-errors.json",
@@ -469,7 +469,7 @@
       "path": "data/defects/pond-menu-not-bypassable.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "20c5cb0dace6e3764c3e54d04e6990a471de5037a7d5151bfb8b531902d14be4"
+      "sha256": "28fc18ba28110de3a2822c9d2ceb7f031bc9d96f03f5e66561c0bcd9092852e6"
     },
     {
       "path": "data/defects/pond-notices-need-sideways-scrolling.json",
@@ -481,25 +481,25 @@
       "path": "data/defects/pond-search-focus-jumps.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "014decf5af10bbb261d552c38758a20085cbcc433762137f99999e30d38ded24"
+      "sha256": "920c38bdac9bc3b4651c32379a3703a6e02fdc5cad7181a17529346e3dff712e"
     },
     {
       "path": "data/defects/pond-sensory-instructions.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "405d9eaa5faa5e36e74ee8b2cf7ddf9b8b6c480cd0c9140be8cea7831ad5ba42"
+      "sha256": "027e210b73ff945a68dc41c9ed68ba5df49654014ae039458bbeb3c5c5b5365a"
     },
     {
       "path": "data/defects/pond-shake-to-scatter.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "9cb27152317aec52b3b44727f863f542ad9c4b02c42ffaf0599ff6d0bdcf854b"
+      "sha256": "f6db8e5cb053bad4c891bdd8066984afd2663bb5b9f9cecbe84af7cbc62597ea"
     },
     {
       "path": "data/defects/pond-single-key-shortcuts.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "f3d0e032786decd06c79b8b297053c94e3fafadc872e7d591084a621f7d35022"
+      "sha256": "533d70f8bb9b58e4150c33d924bbad22ca2cad08d60568df12cee8670123518d"
     },
     {
       "path": "data/defects/pond-sound-switch-low-contrast.json",
@@ -511,13 +511,13 @@
       "path": "data/defects/pond-tooltip-not-hoverable.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "ac5916003d2bb817c285be327e411b998b5cb1a427ae18a9ee11084631f5511c"
+      "sha256": "0f16e94cb8c8306e70851f469e92b8c755a56590766d8699e9840aa001eb3649"
     },
     {
       "path": "data/defects/pond-zoom-targets-tiny.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "901701ff2049e5f1320ea71732e35ffcc1fa810f88cdc53f1f04af46b7c272cd"
+      "sha256": "84e4d69866abd6408d558669958c8c4f28e31ca9e98b97f1057b8cf897a3a3ee"
     },
     {
       "path": "data/defects/preference-control-name-contradicts-label.json",
@@ -535,13 +535,13 @@
       "path": "data/defects/required-field-not-identified.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "e4a81abc0a8558d32e243fc0ef97465464110638964a496057bf651c6f5aec6f"
+      "sha256": "6cd8f4dbb980747c6c3ec7abbe02b212d136d2b0f9bc36d3c402a235aaed1002"
     },
     {
       "path": "data/defects/resources-ambiguous-more-link.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "8aefaa05a4e0d9f04c5a33467ef4e1a35d4c2fb4f132d7b0817b6b0f84b32de7"
+      "sha256": "0ac11fa122911dbe1393db134b5e91b2a40543ce07942ee907aa847dbac415e6"
     },
     {
       "path": "data/defects/resources-misleading-illustration-alt.json",
@@ -553,7 +553,7 @@
       "path": "data/defects/responsive-table-column-headers-hidden.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "02b68bfbbc8113d4a81a307c9bd5d109f589d920906eed7b87ad9c7b9fc067ca"
+      "sha256": "08f3aca81692d4f4ba973c0004332c680873cd4764670982040fcbc9f5a05f46"
     },
     {
       "path": "data/defects/sign-in-cancel-without-confirmation.json",
@@ -595,7 +595,7 @@
       "path": "data/defects/spa-route-change-not-announced.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "39a6cd6cf3b5378d7a3cb709791ba188f327c64c553e518d837617b3a8380ab7"
+      "sha256": "28208505dc39e0fd97130c1297e59aa97597499928f2787b3b49da54f413e04b"
     },
     {
       "path": "data/defects/spa-route-title-not-updated.json",
@@ -625,13 +625,13 @@
       "path": "data/defects/status-message-not-announced.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "9616b0506e54441902c834732290cd391aafab0ceb19c5752a80e4964053d496"
+      "sha256": "764a1379209175f39b33922aa05aacdd15274f129aae1e5c7fd3f75ff27f2f1d"
     },
     {
       "path": "data/defects/switch-pointer-only.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "c68e5b41528a7bd7fc8f5a1ed082c10160d7d172ea72050397579f1977929714"
+      "sha256": "87c19580cbab1da79c23dca7d859d199b5bb3290950a20b478818a6ede0cef00"
     },
     {
       "path": "data/defects/system-scheme-resolved-once-in-shadow-root.json",
@@ -643,13 +643,13 @@
       "path": "data/defects/table-column-headers-not-marked-up.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "3f3fa7893911b51cf89c57ce449132238e023eaf628b81628af685ff8e6b479b"
+      "sha256": "77126671eb48195af8d94942c2dd62c881d9c1ef1027f0c4fa85d8e41fe639b6"
     },
     {
       "path": "data/defects/table-sort-state-stale.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "b18269fff304ac74839a2fbae9469b086c5bfb7ccddf15223d84e02202cadda5"
+      "sha256": "b11b0cb235e064fcaa747c95cf1d5d7861539255f57a5e99824a0245179427d4"
     },
     {
       "path": "data/defects/tabs-all-in-tab-order.json",
@@ -691,19 +691,19 @@
       "path": "data/defects/video-captions-missing.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "265bebae894665168fd1e9622eeaac4e6925191c8c57c2f8db55065d75cb7826"
+      "sha256": "8fd849fb91dc76a375a3fb71b1f2a2c7ff27272b2e925a54d146daac8470306f"
     },
     {
       "path": "data/defects/video-chorus-plays-automatically.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "239f07b0fba9bee8a78367d9ca9572295fd10ff81d808da151f1182908f85651"
+      "sha256": "0b72aaea587f70c4c5522b94fed18db812d50a34105593ef6f8dae94562dce31"
     },
     {
       "path": "data/defects/video-help-link-renamed.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "5b390e673c9551471e401d26d8c6790e733d55e94ff5761bedc1a4188e357e97"
+      "sha256": "856b6ac8cf283553457f8743fc2abfcaf2543a9b6747bfa4ff13466f4615e5ee"
     },
     {
       "path": "data/defects/video-live-streams-specimen.json",
@@ -715,7 +715,7 @@
       "path": "data/defects/video-menu-order-changed.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "fe5b6d5f35f9cb14ac7027a1f6005165a5857b2fc13cbc8a02328824dd0586d3"
+      "sha256": "6a131c8e0b53e95e22bfc6a53769b191da1dd5cee05c512c21670910744c0c7d"
     },
     {
       "path": "data/defects/video-one-way-in-no-location.json",
@@ -745,7 +745,19 @@
       "path": "data/defects/visual-heading-not-semantic.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "77e14b011e0e106af81687f3353679713f1ed86d218812a2d1cb822db2a1ebfb"
+      "sha256": "00008e3c7913186f78abf26ad813c5be479b4c140795fceb36d11c1b6cf2979b"
+    },
+    {
+      "path": "data/defects/walk-calendar-not-a-control.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "7a1b5374436cb1a2d0631a844bbed49206f1c3011d1de001b7f4c79c2a0b6f6f"
+    },
+    {
+      "path": "data/defects/walk-date-error-silent.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "c5929b36f0ed8651b84c06a71c7fb7e22abd64206de554aee822e58a2556923c"
     },
     {
       "path": "data/schemas/known-defects.schema.json",
@@ -755,9 +767,9 @@
     }
   ],
   "counts": {
-    "defects": 160,
+    "defects": 162,
     "byService": {
-      "goose": 106,
+      "goose": 108,
       "hedgehog": 1,
       "kestrel": 9,
       "lab": 41,
@@ -765,7 +777,7 @@
       "wombat": 1
     },
     "byCategory": {
-      "accessible-name": 18,
+      "accessible-name": 19,
       "aria-state": 2,
       "aria-validity": 4,
       "authentication": 2,
@@ -775,7 +787,7 @@
       "focus-management": 3,
       "focus-order": 1,
       "focus-visible": 4,
-      "forms": 16,
+      "forms": 17,
       "image-alternative": 11,
       "images": 2,
       "images-of-text": 2,
@@ -800,14 +812,15 @@
     "byClassification": {
       "act-rule-failure": 20,
       "best-practice": 25,
-      "candidate-wcag-failure": 80,
+      "candidate-wcag-failure": 78,
+      "disputed": 2,
       "exploratory": 3,
       "interoperability-issue": 4,
-      "usability-concern": 17,
-      "wcag-failure": 11
+      "usability-concern": 21,
+      "wcag-failure": 9
     },
     "byReviewLifecycle": {
-      "reproduced-automatically": 160
+      "reproduced-automatically": 162
     },
     "wcagCriteria": {
       "1.1.1": 12,
@@ -820,13 +833,13 @@
       "1.2.7": 1,
       "1.2.8": 1,
       "1.2.9": 1,
-      "1.3.1": 8,
+      "1.3.1": 10,
       "1.3.2": 1,
       "1.3.3": 1,
       "1.3.4": 1,
       "1.3.5": 1,
       "1.3.6": 1,
-      "1.4.1": 4,
+      "1.4.1": 5,
       "1.4.10": 2,
       "1.4.11": 1,
       "1.4.12": 1,
@@ -839,7 +852,7 @@
       "1.4.7": 1,
       "1.4.8": 1,
       "1.4.9": 2,
-      "2.1.1": 6,
+      "2.1.1": 7,
       "2.1.2": 1,
       "2.1.3": 1,
       "2.1.4": 1,
@@ -864,7 +877,7 @@
       "2.4.6": 1,
       "2.4.7": 3,
       "2.4.8": 1,
-      "2.4.9": 1,
+      "2.4.9": 3,
       "2.5.1": 2,
       "2.5.2": 2,
       "2.5.3": 5,
@@ -883,11 +896,11 @@
       "3.2.2": 1,
       "3.2.3": 1,
       "3.2.4": 1,
-      "3.2.5": 1,
+      "3.2.5": 2,
       "3.2.6": 1,
-      "3.3.1": 4,
+      "3.3.1": 5,
       "3.3.2": 4,
-      "3.3.3": 1,
+      "3.3.3": 2,
       "3.3.4": 1,
       "3.3.5": 1,
       "3.3.6": 1,
@@ -895,7 +908,7 @@
       "3.3.8": 3,
       "3.3.9": 1,
       "4.1.1": 1,
-      "4.1.2": 7,
+      "4.1.2": 8,
       "4.1.3": 6
     },
     "actRules": {
@@ -1110,7 +1123,7 @@
         {
           "criterion": "1.1.1",
           "status": "candidate",
-          "note": "Matches failure technique F65. No independent conformance review is recorded."
+          "note": "Matches failure technique F65: the img element has no alt attribute. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -1393,7 +1406,7 @@
       "fixtureId": null,
       "component": "Check your answers heading structure",
       "category": "structure",
-      "classification": "wcag-failure",
+      "classification": "disputed",
       "url": "steps/check-your-answers/",
       "fragment": null,
       "locators": [
@@ -1421,8 +1434,8 @@
       "wcag": [
         {
           "criterion": "1.3.1",
-          "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "status": "disputed",
+          "note": "The headings go from h1 to h3, but each is marked up as a heading and the h3 is still below the h1. Technique G141 says headings \"should\" be properly nested, and its test checks only that each section has a heading. axe-core classes heading-order as best practice. Many audits still report skipped levels under 1.3.1, so the claim is disputed rather than withdrawn."
         }
       ],
       "actRules": [],
@@ -1521,7 +1534,7 @@
       "fixtureId": null,
       "component": "Check your answers change links",
       "category": "content",
-      "classification": "best-practice",
+      "classification": "candidate-wcag-failure",
       "url": "steps/check-your-answers/",
       "fragment": null,
       "locators": [
@@ -1546,7 +1559,7 @@
         {
           "criterion": "2.4.4",
           "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "note": "The visually hidden text makes the accessible names \"Change biscuits\" and \"Change cake\", which name the wrong item. The author's review treats a name that states the wrong purpose as a likely failure. The row heading is programmatically related, so a reviewer could argue that the purpose can still be worked out. No independent conformance review is recorded."
         }
       ],
       "actRules": [],
@@ -1998,7 +2011,7 @@
         {
           "criterion": "2.2.2",
           "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "note": "The animated GIF starts automatically, loops for more than five seconds alongside other content, and has no pause, stop or hide control. No independent conformance review is recorded."
         }
       ],
       "actRules": [],
@@ -2132,7 +2145,7 @@
         {
           "criterion": "1.1.1",
           "status": "candidate",
-          "note": "Matches failure technique F65. No independent conformance review is recorded."
+          "note": "Matches failure technique F65: the img element has no alt attribute, and the title inside the SVG file is not used. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -2278,7 +2291,7 @@
         {
           "criterion": "1.1.1",
           "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "note": "Matches failure technique F65: the img element has no alt attribute. No independent conformance review is recorded."
         }
       ],
       "actRules": [],
@@ -2558,7 +2571,7 @@
         {
           "criterion": "1.4.8",
           "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "note": "Matches failure technique F88: the paragraph is justified. Level AAA, so outside the AA target. No independent conformance review is recorded."
         }
       ],
       "actRules": [],
@@ -2972,7 +2985,7 @@
       "description": "At the bottom of the confirmation page, a paragraph has text and background colours that are both #f3f2f1. It looks like an empty grey box. Selecting the text, or using forced colours, reveals a message that a screen reader reads normally.",
       "component": "Confirmation page footer",
       "category": "colour",
-      "classification": "candidate-wcag-failure",
+      "classification": "usability-concern",
       "url": "steps/end/",
       "locators": [
         {
@@ -2991,8 +3004,8 @@
       "wcag": [
         {
           "criterion": "1.4.3",
-          "status": "candidate",
-          "note": "The 1.4.3 exception for text that is not visible to anyone is meant for incidental text. This text carries a message and is exposed to assistive technology, so the exception is arguable. No independent conformance review is recorded."
+          "status": "informational",
+          "note": "Understanding 1.4.3 excludes text that \"is designed to be invisible or hard to discern to all viewers\", which this text is. No WCAG 2.2 success criterion requires a message that assistive technology exposes to be visible as well. Recorded as a usability concern, not a WCAG failure."
         }
       ],
       "detection": {
@@ -3055,7 +3068,7 @@
           "assistiveTechnology": "not-run",
           "independentReview": "not-run"
         },
-        "note": "The test preserves the 1:1 contrast. It does not decide whether the 1.4.3 exception applies."
+        "note": "The test preserves the 1:1 contrast. The 2026-12-13 mapping review, which is not independent, treats the text as covered by the 1.4.3 exception for text designed to be invisible to all viewers."
       },
       "fragment": null,
       "provenance": {
@@ -4179,7 +4192,7 @@
         {
           "criterion": "3.1.1",
           "status": "candidate",
-          "note": "The default human language of the page can be programmatically determined, but it is wrong. No independent conformance review is recorded."
+          "note": "The default human language can be programmatically determined, but it is wrong. The proposed ACT rule ucwvc8 (HTML page language subtag matches default language) fails. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -4471,7 +4484,7 @@
       "actRules": [],
       "controlFixtureId": null,
       "introducedIn": "easter-eggs@2026-12-12",
-      "lastVerified": "2026-12-12",
+      "lastVerified": "2026-12-13",
       "notApplicable": [
         "fixtureId",
         "controlFixtureId",
@@ -4501,7 +4514,7 @@
         {
           "criterion": "2.4.9",
           "status": "candidate",
-          "note": "AAA only."
+          "note": "Three links say only \"Read more\". Matches failure technique F84. Level AAA."
         },
         {
           "criterion": "2.4.4",
@@ -4525,9 +4538,20 @@
             "ruleId": "link-name",
             "result": "not-detected",
             "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. link-name passed."
+          },
+          {
+            "date": "2026-12-13",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "evidence": "tests/easter-eggs.spec.js",
+            "ruleId": "identical-links-same-purpose",
+            "result": "not-detected",
+            "note": "axe run scoped to the target, with tags wcag2aaa, wcag21aaa and wcag22aaa, in the default page state. identical-links-same-purpose passed: the three links share a name and point to different sections of the same page, and the rule did not report them. color-contrast-enhanced reported the GOV.UK link colour, which is not this egg."
           }
         ],
-        "note": "identical-links-same-purpose is tagged wcag2aaa, which the project scan does not use."
+        "note": "identical-links-same-purpose, the AAA rule for 2.4.9, passes the three links. Why it treats them as having the same purpose was not investigated."
       },
       "manualTests": [
         "List the links on the page with a screen reader."
@@ -4797,7 +4821,7 @@
         {
           "criterion": "1.4.12",
           "status": "candidate",
-          "note": "Content is lost with the specified spacing. No independent conformance review is recorded."
+          "note": "Content is lost with the specified spacing. Matches failure technique F104. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -5104,7 +5128,7 @@
         {
           "criterion": "3.3.7",
           "status": "candidate",
-          "note": "Information the user already entered must be entered again to finish the same task. Whether a failed submission on one page is part of \"the same process\" has not been independently reviewed."
+          "note": "Every answer has to be entered again after a failed submission. Understanding 3.3.7 gives a passing example in which a form with an error keeps the submitted information, which supports treating the resubmission as part of the same process. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -5415,7 +5439,7 @@
       "description": "When the two email addresses do not match, the form shows \"The email addresses do not match\" above the confirmation field and in the error summary. As soon as the confirmation field receives focus, by tabbing, clicking or following the error summary link, the message is removed and disconnected from the field.",
       "component": "Fan club membership form",
       "category": "forms",
-      "classification": "candidate-wcag-failure",
+      "classification": "usability-concern",
       "url": "steps/fan-club/",
       "locators": [
         {
@@ -5442,8 +5466,8 @@
       "wcag": [
         {
           "criterion": "3.3.1",
-          "status": "candidate",
-          "note": "The error is identified in text, but only until the user moves to the field to correct it. No independent conformance review is recorded."
+          "status": "informational",
+          "note": "The error summary at the top of the form keeps \"The email addresses do not match\" and links to the field, so the error is still identified and described in text. Removing the message beside the field while the user corrects it is a usability problem, not a 3.3.1 failure. Related, not failed."
         }
       ],
       "detection": {
@@ -6447,7 +6471,7 @@
         {
           "criterion": "1.4.1",
           "status": "candidate",
-          "note": "Colour is the only visual means of showing the error."
+          "note": "Colour is the only visual means of showing the error. Matches failure technique F81. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -6615,7 +6639,7 @@
         {
           "criterion": "1.1.1",
           "status": "candidate",
-          "note": "Matches the pattern described by failure technique F39. No independent conformance review is recorded."
+          "note": "Matches failure technique F39: a decorative image has a non-empty text alternative. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -6767,7 +6791,7 @@
         {
           "criterion": "2.4.2",
           "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "note": "The title element is empty, so the page has no title that describes its topic or purpose. ACT rule 2779a5 (HTML page has non-empty title) fails. No independent conformance review is recorded."
         }
       ],
       "actRules": [],
@@ -7189,7 +7213,7 @@
         {
           "criterion": "1.4.3",
           "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "note": "The hint is rgb(157, 157, 161) on white, about 2.7:1, below the 4.5:1 required for body text. No independent conformance review is recorded."
         }
       ],
       "actRules": [],
@@ -7474,12 +7498,12 @@
         {
           "criterion": "1.3.1",
           "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "note": "The question that names the radio group is outside the fieldset and the fieldset has no legend, so the relationship is only visual. Sufficient technique H71 is not used. No independent conformance review is recorded."
         },
         {
           "criterion": "4.1.2",
-          "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "status": "disputed",
+          "note": "Each radio button has a name, role and state, so 4.1.2 is met for every control. Whether the group is itself a user interface component that 4.1.2 requires to be named is arguable. The missing group name is covered by 1.3.1. Disputed."
         }
       ],
       "actRules": [],
@@ -7583,7 +7607,7 @@
       "fixtureId": null,
       "component": "Do you like geese continue button",
       "category": "keyboard",
-      "classification": "wcag-failure",
+      "classification": "disputed",
       "url": "steps/geese-liked/",
       "fragment": null,
       "locators": [
@@ -7607,8 +7631,8 @@
       "wcag": [
         {
           "criterion": "2.1.1",
-          "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "status": "disputed",
+          "note": "The Continue button has tabindex=\"-1\" and cannot be reached with Tab. But pressing Enter on a radio button submits the form, as the original answer text says, and as was observed in Playwright's Chromium 158, Firefox 159 and WebKit 27.2 builds on 2026-12-13. The function is therefore operable from the keyboard, although people may not know to press Enter. Disputed."
         }
       ],
       "actRules": [],
@@ -7871,7 +7895,7 @@
         {
           "criterion": "2.4.2",
           "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "note": "Matches failure technique F25: the title \"Boop - Record a goose sighting\" does not identify the contents of the page. No independent conformance review is recorded."
         }
       ],
       "actRules": [],
@@ -8315,7 +8339,7 @@
         {
           "criterion": "2.4.7",
           "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "note": "Focus moves to text that is visually hidden, so no focus indicator can be seen while it has focus. No independent conformance review is recorded."
         }
       ],
       "actRules": [],
@@ -8578,10 +8602,10 @@
       ],
       "id": "goose-type-link-colour-only",
       "title": "A link is distinguished from its sentence only by colour",
-      "description": "In the identification tip, \"see how it differs from a cackling goose\" is a link in the standard link blue with no underline, even on hover. The blue has a contrast of about 3.8:1 with the surrounding text, so engines that test only that contrast pass it.",
+      "description": "In the identification tip, \"see how it differs from a cackling goose\" is a link in the standard link blue with no underline, even on hover. The blue has a contrast of about 3.8:1 with the surrounding text. Technique G183, as revised for WCAG 2.2, accepts that without an underline or hover cue, so the link meets 1.4.1, but it is still harder to spot than an underlined link.",
       "component": "Goose type identification tips",
       "category": "visual-affordance",
-      "classification": "candidate-wcag-failure",
+      "classification": "usability-concern",
       "url": "steps/goose-type/",
       "locators": [
         {
@@ -8596,7 +8620,7 @@
           "note": "The link below is underlined. It is not a comparison control because its accessible name carries the icon-ligature defect. This defect has no conforming comparison on the page."
         }
       ],
-      "expectedBehaviour": "A link in a block of text has a non-colour cue, such as an underline, or meets 3:1 contrast with the text and gains a non-colour cue on hover and focus.",
+      "expectedBehaviour": "A link in a block of text is easy to tell apart from the words around it, for example by an underline.",
       "actualBehaviour": "The link is blue and not underlined. On hover only the colour changes. On focus the standard yellow focus style appears.",
       "userImpact": "People who cannot distinguish the blue from the black text, including some people with colour vision deficiencies or low vision, may not find the link.",
       "affectedCapabilities": [
@@ -8606,8 +8630,8 @@
       "wcag": [
         {
           "criterion": "1.4.1",
-          "status": "candidate",
-          "note": "The 3:1 contrast with surrounding text is met, but technique G183 also needs a non-colour cue on hover. Whether this fails 1.4.1 is a judgement. No independent conformance review is recorded."
+          "status": "informational",
+          "note": "The link differs from the surrounding text by about 3.8:1 in lightness. Technique G183, as revised for WCAG 2.2, treats a 3:1 difference as sufficient without an underline or a hover cue, and failure technique F73 says a lightness difference of 3:1 is not colour alone. Related, not failed. Without an underline the link is still harder to spot."
         }
       ],
       "detection": {
@@ -8629,7 +8653,7 @@
             "evidence": "tests/easter-eggs.spec.js"
           }
         ],
-        "note": "An engine would have to hover over the link and compare the styles to apply the full G183 technique."
+        "note": "Engines that measure the 3:1 contrast with the surrounding text pass it, which matches the revised technique G183."
       },
       "manualTests": [
         "View the tip in greyscale and look for the link. Then hover over it and check for a non-colour change."
@@ -8757,8 +8781,8 @@
       "wcag": [
         {
           "criterion": "3.3.2",
-          "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "status": "informational",
+          "note": "The field has a visible label, \"Tell us what type of goose it was\", and accepts any answer. The placeholder \"Black spur-winged goose\" is an example, not an instruction the user needs, so 3.3.2 is met. The original exercise's point is that placeholder text disappears as soon as typing starts. Related, not failed."
         }
       ],
       "actRules": [],
@@ -8893,7 +8917,7 @@
         {
           "criterion": "1.4.4",
           "status": "candidate",
-          "note": "Text cannot be resized to 200% with browser zoom on affected mobile browsers. Some mobile browsers override the restriction. No independent conformance review is recorded."
+          "note": "Text cannot be resized to 200% with pinch zoom on mobile browsers that honour user-scalable=no and maximum-scale=1. ACT rule b4f0c3 (Meta viewport allows for zoom) fails, and axe-core maps its meta-viewport rule to 1.4.4. Some mobile browsers override the restriction. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -9037,7 +9061,7 @@
         {
           "criterion": "2.4.11",
           "status": "candidate",
-          "note": "The focused element can be entirely hidden. No independent conformance review is recorded."
+          "note": "The focused element can be entirely hidden. Matches failure technique F110. No independent conformance review is recorded."
         },
         {
           "criterion": "2.4.12",
@@ -9186,7 +9210,7 @@
         {
           "criterion": "2.5.3",
           "status": "candidate",
-          "note": "The visible label is not part of the name. No independent conformance review is recorded."
+          "note": "The visible label is not part of the name. Matches failure technique F96. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -9336,7 +9360,7 @@
         {
           "criterion": "2.5.1",
           "status": "candidate",
-          "note": "A path-based gesture with no single-pointer alternative. No independent conformance review is recorded."
+          "note": "A path-based gesture with no single-pointer alternative. Matches failure technique F105. No independent conformance review is recorded."
         },
         {
           "criterion": "2.1.1",
@@ -9456,7 +9480,7 @@
       "actRules": [],
       "controlFixtureId": null,
       "introducedIn": "easter-eggs@2026-12-12",
-      "lastVerified": "2026-12-12",
+      "lastVerified": "2026-12-13",
       "notApplicable": [
         "fixtureId",
         "controlFixtureId",
@@ -9508,9 +9532,20 @@
             "ruleId": "color-contrast",
             "result": "not-detected",
             "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. color-contrast passed."
+          },
+          {
+            "date": "2026-12-13",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "evidence": "tests/easter-eggs.spec.js",
+            "ruleId": "color-contrast-enhanced",
+            "result": "detected",
+            "note": "axe run scoped to the target, with tags wcag2aaa, wcag21aaa and wcag22aaa, in the default page state. color-contrast-enhanced reported the credit."
           }
         ],
-        "note": "color-contrast-enhanced is in the wcag2aaa tag, which the project scan does not use."
+        "note": "The AA scan passes the credit. The AAA scan, added on 2026-12-13, reports it with color-contrast-enhanced."
       },
       "manualTests": [
         "Measure the contrast of the credit."
@@ -9794,6 +9829,11 @@
           "criterion": "2.2.4",
           "status": "candidate",
           "note": "AAA only. No independent conformance review is recorded."
+        },
+        {
+          "criterion": "3.2.5",
+          "status": "candidate",
+          "note": "Moving focus to the pop-up is a change of context the user did not request, and there is no way to turn it off. Level AAA. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -10989,7 +11029,7 @@
         {
           "criterion": "1.3.4",
           "status": "candidate",
-          "note": "Landscape is not essential to the game. No independent conformance review is recorded."
+          "note": "Landscape is not essential to the game. Matches failure technique F97. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -11253,7 +11293,7 @@
       "description": "The goose menu is repeated on the pond, film and sign-in pages. It is a div inside the main content, before the h1, so \"Skip to main content\" lands before it. It is not a nav landmark.",
       "component": "Goose pond page",
       "category": "navigation",
-      "classification": "candidate-wcag-failure",
+      "classification": "best-practice",
       "url": "steps/goose-pond/",
       "locators": [
         {
@@ -11272,8 +11312,8 @@
       "wcag": [
         {
           "criterion": "2.4.1",
-          "status": "candidate",
-          "note": "The skip link does not bypass the repeated block. Headings may be a sufficient bypass on their own, so this needs review."
+          "status": "disputed",
+          "note": "The skip link lands at the start of the menu, so it does not bypass it. But the h1 follows the menu, and W3C lists headings at the start of each section (technique H69) as sufficient for 2.4.1, so people who move by heading can skip it. Keyboard users without heading navigation cannot. Disputed: the egg would need to change to be a clear failure."
         },
         {
           "criterion": "1.3.6",
@@ -11576,7 +11616,7 @@
         {
           "criterion": "3.2.1",
           "status": "candidate",
-          "note": "Focus on a component causes a change of focus. No independent conformance review is recorded."
+          "note": "Receiving focus moves focus somewhere else, a change of context. Comparable to failure technique F55, which covers script that removes focus when it is received. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -11731,7 +11771,7 @@
         {
           "criterion": "1.3.3",
           "status": "candidate",
-          "note": "Instructions rely solely on sensory characteristics. No independent conformance review is recorded."
+          "note": "Instructions rely solely on shape, colour and position. Matches failure technique F14. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -11870,7 +11910,7 @@
         {
           "criterion": "2.5.4",
           "status": "candidate",
-          "note": "Motion actuation with no user interface alternative and no way to disable it. Pressing S also scatters the geese, but that shortcut is undocumented and is itself a defect. No independent conformance review is recorded."
+          "note": "Device motion scatters the geese and there is no way to turn off the response to motion, which fails 2.5.4 whatever the S key counts as. The S shortcut is undocumented and is not perceived as a user interface component, so it is not an alternative either. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -12012,7 +12052,7 @@
         {
           "criterion": "2.1.4",
           "status": "candidate",
-          "note": "Letter-only shortcuts with no way to turn off or remap them. No independent conformance review is recorded."
+          "note": "Letter-only shortcuts with no way to turn off or remap them. Matches failure technique F99. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -12305,7 +12345,7 @@
         {
           "criterion": "1.4.13",
           "status": "candidate",
-          "note": "Not hoverable and not dismissible. No independent conformance review is recorded."
+          "note": "Not hoverable and not dismissible. Matches failure technique F95 for the hover part. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -12417,7 +12457,7 @@
       "actRules": [],
       "controlFixtureId": null,
       "introducedIn": "easter-eggs@2026-12-12",
-      "lastVerified": "2026-12-12",
+      "lastVerified": "2026-12-13",
       "notApplicable": [
         "fixtureId",
         "controlFixtureId",
@@ -12468,6 +12508,17 @@
         ],
         "observed": [
           {
+            "date": "2026-12-13",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "evidence": "tests/easter-eggs.spec.js",
+            "ruleId": "target-size",
+            "result": "detected",
+            "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22a, wcag22aa and best-practice, in the default page state. target-size reported the zoom-in button. The page scan reports both zoom buttons."
+          },
+          {
             "date": "2026-12-12",
             "engine": "axe-core",
             "engineVersion": "4.14.1",
@@ -12479,7 +12530,7 @@
             "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. button-name passed."
           }
         ],
-        "note": "The target-size rule is in the wcag22aa tag, which the project scan does not use. An exploratory page scan that added the wcag22a and wcag22aa tags (axe-core 4.14.1, 2026-12-13) reported target-size on both zoom buttons."
+        "note": "The target-size rule is in the wcag22aa tag, which the project scans have used since 2026-12-13. Before then the scans used only the WCAG 2.0 and 2.1 tags, and the egg was not detected."
       },
       "manualTests": [
         "Measure the buttons and the gap between them."
@@ -12582,7 +12633,7 @@
       "description": "A link labelled 'More' opens the Deque University demo sites. The preceding sentence names the destination, but the link text alone does not.",
       "component": "Featured community collection",
       "category": "content",
-      "classification": "usability-concern",
+      "classification": "candidate-wcag-failure",
       "url": "resources/",
       "locators": [
         {
@@ -12609,7 +12660,12 @@
         {
           "criterion": "2.4.4",
           "status": "candidate",
-          "note": "In context, the preceding sentence may satisfy Link Purpose (In Context). Out of context the text is ambiguous. This is a context-dependent candidate, not a confirmed failure."
+          "note": "The sentence that names the destination is in a separate paragraph, so it is not part of the programmatically determined link context, which covers the same sentence, paragraph, list item or table cell. The preceding heading, \"Start with Selfthinker's collection\", names a different resource. No independent conformance review is recorded."
+        },
+        {
+          "criterion": "2.4.9",
+          "status": "candidate",
+          "note": "The link text \"More\" does not identify the purpose on its own. Matches failure technique F84. Level AAA."
         }
       ],
       "detection": {
@@ -14029,8 +14085,13 @@
       "wcag": [
         {
           "criterion": "2.4.4",
-          "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "status": "informational",
+          "note": "The preceding heading \"Information about Geese\" gives the link its context (technique H80), and the original exercise says this is not a failure at Level AA. Related, not failed."
+        },
+        {
+          "criterion": "2.4.9",
+          "status": "candidate",
+          "note": "The link text \"More\" does not identify the purpose on its own. Matches failure technique F84. Level AAA. No independent conformance review is recorded."
         }
       ],
       "actRules": [],
@@ -14154,8 +14215,8 @@
       "wcag": [
         {
           "criterion": "2.4.3",
-          "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "status": "informational",
+          "note": "Understanding 2.4.3 allows the focus order to differ from the reading order as long as the page can still be understood and operated. The three related links are independent destinations, so visiting them in a different order does not change meaning or operation. The original exercise calls it disorienting, not a failure. Related, not failed."
         }
       ],
       "actRules": [],
@@ -14282,7 +14343,7 @@
         {
           "criterion": "2.4.7",
           "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "note": "Matches failure technique F78: the focused link has outline: none and no other visible change, so the focus indicator is removed. No independent conformance review is recorded."
         }
       ],
       "actRules": [],
@@ -14405,7 +14466,7 @@
         {
           "criterion": "1.1.1",
           "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "note": "Matches failure technique F30: the text alternative is a file name, not an alternative. No independent conformance review is recorded."
         }
       ],
       "actRules": [],
@@ -14864,7 +14925,7 @@
         {
           "criterion": "3.2.5",
           "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "note": "Matches failure technique F22: the link opens a new window and nothing says so in advance. Level AAA, so outside the AA target. No independent conformance review is recorded."
         }
       ],
       "actRules": [],
@@ -14993,8 +15054,8 @@
       "wcag": [
         {
           "criterion": "1.3.1",
-          "status": "claimed",
-          "note": "Documented as a failure in the original exercise. No independent conformance review is recorded."
+          "status": "informational",
+          "note": "The original exercise says this is not a WCAG failure. HTML allows more than one h1, 1.3.1 does not limit the number of top-level headings, and both headings are marked up as headings. Related, not failed."
         }
       ],
       "actRules": [],
@@ -15436,7 +15497,7 @@
       ],
       "id": "video-captions-missing",
       "title": "The Hinterland film has no captions",
-      "description": "The film page embeds a Hinterland Who's Who film about the Canada goose. The page provides no captions and does not ask the player to show any. Whether YouTube generates automatic captions for this upload is outside the page and was not checked; unreviewed automatic captions would not be enough.",
+      "description": "The film page embeds the Hinterland Who's Who film about the Canada goose from the series' own YouTube channel. The page provides no captions and does not ask the player to show any. Whether the YouTube player offers captions for this upload is outside the page and was not checked; unreviewed automatic captions would not be enough.",
       "component": "Hinterland film page",
       "category": "media",
       "classification": "candidate-wcag-failure",
@@ -15457,7 +15518,7 @@
         {
           "criterion": "1.2.2",
           "status": "candidate",
-          "note": "The film has narration and no captions are provided by the page. No independent conformance review is recorded."
+          "note": "The film has narration and the page provides no captions. Whether the YouTube player offers reviewed captions for this upload has not been checked; if it does, this mapping should be withdrawn. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -15603,7 +15664,7 @@
         {
           "criterion": "1.4.2",
           "status": "candidate",
-          "note": "The audio lasts ten seconds and has no mechanism to pause, stop or change its volume. Starting it at the first unrelated key press is treated as automatic. No independent conformance review is recorded."
+          "note": "The audio lasts ten seconds and has no mechanism to pause, stop or change its volume. Matches failure technique F23. Starting it at the first unrelated key press is treated as automatic. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -15764,7 +15825,7 @@
         {
           "criterion": "3.2.4",
           "status": "candidate",
-          "note": "Same function and destination, different label, within a set of pages that share a menu. No independent conformance review is recorded."
+          "note": "Same function and destination, different label, within a set of pages that share a menu. Matches failure technique F31. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -16062,7 +16123,7 @@
         {
           "criterion": "3.2.3",
           "status": "candidate",
-          "note": "The same repeated menu, in a different relative order. No independent conformance review is recorded."
+          "note": "The same repeated menu, in a different relative order. Matches failure technique F66. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -16782,6 +16843,343 @@
       }
     },
     {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-13",
+      "lastVerified": "2026-12-13",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "walk-calendar-not-a-control",
+      "title": "The calendar button is a picture that only a mouse can open",
+      "description": "The calendar icon beside the goose walk date field is a span with a click handler. It has no role, no accessible name and no place in the tab order, and the days in the calendar are div elements that respond only to clicks.",
+      "component": "Goose walk booking page",
+      "category": "accessible-name",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/goose-walk/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#walk-calendar-open"
+        }
+      ],
+      "expectedBehaviour": "The calendar opens from a button with a name, and its days can be reached and chosen with a keyboard and assistive technology.",
+      "actualBehaviour": "Only a pointer can open the calendar or choose a day. Assistive technology is not told that the icon is a control.",
+      "userImpact": "Keyboard, screen reader, voice control and switch users cannot use the calendar, which is the only part of the page that fills in the date in the required format for them.",
+      "affectedCapabilities": [
+        "keyboard-only",
+        "screen-reader",
+        "braille",
+        "voice-control",
+        "switch-control"
+      ],
+      "wcag": [
+        {
+          "criterion": "4.1.2",
+          "status": "candidate",
+          "note": "Failure technique F59: script makes a span a control without a role or name. No independent conformance review is recorded."
+        },
+        {
+          "criterion": "2.1.1",
+          "status": "informational",
+          "note": "Related, not failed: the date can still be typed, and F54 applies only when pointer events are the only way to perform the function."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "automated-keyboard-interaction",
+          "automated-pointer-interaction",
+          "manual-keyboard-evaluation"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-13",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "evidence": "tests/easter-eggs.spec.js",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22a, wcag22aa and best-practice, in the default page state. No rule reported the span. A click handler added by script is not visible to static checks."
+          }
+        ],
+        "note": "A tool would need to find the click handler, or try the control with a keyboard."
+      },
+      "manualTests": [
+        "Tab through the date field. Can you reach the calendar? Ask a screen reader what is next to the field."
+      ],
+      "assistiveTechnologyTests": [],
+      "evidence": {
+        "assertions": [
+          "The calendar icon has no role, no accessible name and no tabindex.",
+          "Tab moves from the date field straight to Book a place.",
+          "Clicking the icon opens the calendar, and clicking a day fills in the date."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the goose walk calendar out of keyboard reach"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "F59: Failure of Success Criterion 4.1.2 due to using script to make div or span a user interface control in HTML without providing a role for the control",
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F59"
+        },
+        {
+          "title": "WCAG 2.2 Understanding 2.1.1: Keyboard",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test checks the markup, the tab order and the pointer path. No screen reader output was observed."
+      },
+      "fragment": null,
+      "relatedElements": [],
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/walk-calendar-not-a-control.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "291da0d344186df7cf5bd80031ca03eb48408daa98256ca352fb30d702b9d1c2",
+        "displayId": "A11Y-OCC-291DA0D34418",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "16a850ecb49c41490e255782f9915b779882c233f595bb2cd7ea69d7ff526b6f",
+          "displayId": "A11Y-PAT-16A850ECB49C",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "scripted-span-control-without-role"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#walk-calendar-open"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/goose-walk/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [
+        {
+          "action": "type",
+          "selector": "#walk-date",
+          "value": "1/4/2027",
+          "note": "A real date, typed without leading zeros."
+        },
+        {
+          "action": "click",
+          "selector": "#walk-submit",
+          "note": "Select \"Book a place\"."
+        },
+        {
+          "action": "assert",
+          "selector": "#walk-date.app-walk-date--refused",
+          "state": "attached"
+        }
+      ],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-13",
+      "lastVerified": "2026-12-13",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "walk-date-error-silent",
+      "title": "A date in the wrong format is refused without a message",
+      "description": "The goose walk booking page accepts a date only as day/month/year with two digits, two digits and four digits, such as 18/04/2027. Any other format, such as 1/4/2027 or 2027-04-18, stops the form from being sent. The only change is that the field's border turns dark red, at the same width. There is no message, the field is not marked as invalid, focus does not move and nothing is announced. The calendar beside the field writes the right format, but only a mouse can open it.",
+      "component": "Goose walk booking page",
+      "category": "forms",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/goose-walk/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#walk-date"
+        }
+      ],
+      "expectedBehaviour": "A date in another format is accepted, or the error is described in text next to the field and in an error summary, with the expected format, and the field is marked as invalid.",
+      "actualBehaviour": "The form is not sent and the only sign is a change in the border colour, from near-black to dark red (#8b0000). The two colours differ by about 1.9:1.",
+      "userImpact": "People who type the date, including keyboard, screen reader, voice control and switch users, cannot tell why nothing happened or how to fix it. People who do not see the colour change, or are zoomed in elsewhere on the page, see nothing at all.",
+      "affectedCapabilities": [
+        "screen-reader",
+        "braille",
+        "keyboard-only",
+        "voice-control",
+        "switch-control",
+        "low-vision",
+        "screen-magnification",
+        "cognitive"
+      ],
+      "wcag": [
+        {
+          "criterion": "3.3.1",
+          "status": "candidate",
+          "note": "An input error is detected automatically, but it is not described in text. No independent conformance review is recorded."
+        },
+        {
+          "criterion": "3.3.3",
+          "status": "candidate",
+          "note": "The required format is known, but no suggestion is offered. No independent conformance review is recorded."
+        },
+        {
+          "criterion": "1.4.1",
+          "status": "candidate",
+          "note": "Failure technique F81: the error is shown by a change of colour only. The border colours differ by about 1.9:1, so the change is in hue, not lightness. No independent conformance review is recorded."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "automated-keyboard-interaction",
+          "computed-style-analysis",
+          "assisted-visual-review"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-13",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "after typing 1/4/2027 and selecting Book a place",
+            "evidence": "tests/easter-eggs.spec.js",
+            "ruleId": "label",
+            "result": "not-detected",
+            "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22a, wcag22aa and best-practice, after typing 1/4/2027 and selecting Book a place. label passed. No rule recognises a colour change as an error."
+          }
+        ],
+        "note": "The field is labelled and described, so static checks pass it. The refusal happens only when the form is sent."
+      },
+      "manualTests": [
+        "Type a date in another format, such as 1/4/2027, and select Book a place. Is anything said or shown in words?"
+      ],
+      "assistiveTechnologyTests": [],
+      "evidence": {
+        "assertions": [
+          "A wrongly formatted date leaves the page with no new text, no aria-invalid and focus where it was.",
+          "Only the border colour changes, and the border width stays the same.",
+          "A date picked from the calendar is in the accepted format."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the goose walk date refusal silent"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 3.3.1: Error Identification",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification"
+        },
+        {
+          "title": "WCAG 2.2 Understanding 3.3.3: Error Suggestion",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion"
+        },
+        {
+          "title": "F81: Failure of Success Criterion 1.4.1 due to identifying required or error fields using color differences only",
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F81"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test types a wrongly formatted date, sends the form and measures the border. No screen reader output was observed."
+      },
+      "fragment": null,
+      "relatedElements": [],
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/walk-date-error-silent.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "97436d756be8cc056e729c31e6a77d44283fec32bba9a6fd324089f7bd70940f",
+        "displayId": "A11Y-OCC-97436D756BE8",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "7cc7b7c43ede1061d735833c7868cbb41b4ed8bce1d4f03ce05a64dd997b5bf4",
+          "displayId": "A11Y-PAT-7CC7B7C43EDE",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "form-submission-refused-silently"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#walk-date"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/goose-walk/"
+        },
+        "test_profile": null
+      }
+    },
+    {
       "id": "react-button-initial",
       "aliases": [],
       "title": "React: name absent initially",
@@ -16969,7 +17367,8 @@
       "wcag": [
         {
           "criterion": "4.1.2",
-          "status": "candidate"
+          "status": "candidate",
+          "note": "aria-activedescendant still points at an option that has been filtered out, so the exposed state does not match what is shown. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -17102,7 +17501,7 @@
       "description": "Selecting Yes to the access-requirements question reveals a follow-up field. The alpha path inserts it silently and leaves focus on the radio; nothing tells assistive-technology users that the page changed.",
       "component": "Access requirements conditional question",
       "category": "journey",
-      "classification": "candidate-wcag-failure",
+      "classification": "usability-concern",
       "url": "kestrel/details.html?path=alpha",
       "locators": [
         {
@@ -17131,8 +17530,8 @@
       "wcag": [
         {
           "criterion": "4.1.3",
-          "status": "candidate",
-          "note": "A change resulting from user input is not announced."
+          "status": "informational",
+          "note": "Understanding 4.1.3 gives \"a series of new questions are added to the page\" as an example of content that is not a status message. A newly revealed field does not report a result, a waiting state, progress or an error. Related, not failed."
         }
       ],
       "detection": {
@@ -17754,7 +18153,8 @@
       "wcag": [
         {
           "criterion": "1.3.1",
-          "status": "candidate"
+          "status": "candidate",
+          "note": "The heading row is styled to look like headers but uses td elements. Matches failure technique F91. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -17914,7 +18314,8 @@
       "wcag": [
         {
           "criterion": "4.1.2",
-          "status": "candidate"
+          "status": "candidate",
+          "note": "The rows are re-sorted but aria-sort stays \"none\", so the exposed state of the column does not match what is shown. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -18378,7 +18779,7 @@
         {
           "criterion": "4.1.3",
           "status": "candidate",
-          "note": "A status update may be withheld because the region is marked busy indefinitely."
+          "note": "The status region keeps aria-busy=\"true\", which tells assistive technology to hold back updates, so the status may not be presented. Whether screen readers honour aria-busy here has not been observed. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -19897,7 +20298,8 @@
       "wcag": [
         {
           "criterion": "4.1.2",
-          "status": "candidate"
+          "status": "candidate",
+          "note": "aria-expanded stays \"false\" while the panel is open, so the state of the control is not exposed correctly. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -20231,8 +20633,13 @@
       "wcag": [
         {
           "criterion": "3.3.1",
+          "status": "informational",
+          "note": "The error is shown in text under the field. Understanding 3.3.1 says a programmatic connection between the field and its message is not required by 3.3.1 and is covered by 1.3.1. Related, not failed."
+        },
+        {
+          "criterion": "1.3.1",
           "status": "candidate",
-          "note": "The error is identified in text but is not associated with the field programmatically."
+          "note": "The relationship between the message and the field is shown only by position: the input has no aria-describedby and no aria-invalid. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -21514,7 +21921,13 @@
       "wcag": [
         {
           "criterion": "3.3.2",
-          "status": "candidate"
+          "status": "informational",
+          "note": "The instruction is shown on screen, so labels or instructions are provided and 3.3.2 is met. Removing the visible hint from the accessibility tree is covered by 1.3.1. Related, not failed."
+        },
+        {
+          "criterion": "1.3.1",
+          "status": "candidate",
+          "note": "Visible instruction text carries aria-hidden=\"true\", so information shown on screen cannot be programmatically determined. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -22340,7 +22753,8 @@
       "wcag": [
         {
           "criterion": "3.1.2",
-          "status": "candidate"
+          "status": "candidate",
+          "note": "A French sentence inherits lang=\"en\". Sufficient technique H58 is not used. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -22841,7 +23255,8 @@
       "wcag": [
         {
           "criterion": "3.3.2",
-          "status": "candidate"
+          "status": "candidate",
+          "note": "Nothing in the label, the page or the markup says the field must be completed. Sufficient technique H90 is not used. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -23014,8 +23429,8 @@
         },
         {
           "criterion": "1.4.10",
-          "status": "candidate",
-          "note": "Information is lost when the content is presented at 320 CSS pixels."
+          "status": "informational",
+          "note": "The comparison control also hides the header row visually below 640 pixels, so any visual loss at 320 CSS pixels is shared and is not what separates the defect from the control. The difference is that the alpha table removes the headers from the accessibility tree, which is 1.3.1. Related, not failed."
         }
       ],
       "detection": {
@@ -23147,7 +23562,7 @@
       "description": "The records browser replaces the view content in place. The alpha variant has an empty status region and never fills it, so nothing tells assistive-technology users that the content changed.",
       "component": "Records view navigation (variant A)",
       "category": "dynamic-content",
-      "classification": "candidate-wcag-failure",
+      "classification": "usability-concern",
       "url": "lab/subtle/spa/",
       "locators": [
         {
@@ -23182,7 +23597,8 @@
       "wcag": [
         {
           "criterion": "4.1.3",
-          "status": "candidate"
+          "status": "informational",
+          "note": "The new view is content, not a status message: Understanding 4.1.3 says a list of search results is not one, and the criterion does not require authors to create new messages. The alpha path shows no status text that could be exposed. Related, not failed."
         }
       ],
       "detection": {
@@ -23496,7 +23912,8 @@
       "wcag": [
         {
           "criterion": "4.1.3",
-          "status": "candidate"
+          "status": "candidate",
+          "note": "A confirmation of the result of an action is shown without a status role or live region and without focus, so it cannot be presented by assistive technology without receiving focus. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -23659,7 +24076,8 @@
       "wcag": [
         {
           "criterion": "2.1.1",
-          "status": "candidate"
+          "status": "candidate",
+          "note": "The switch has a click handler and no key handling. Matches failure technique F54. No independent conformance review is recorded."
         }
       ],
       "detection": {
@@ -24316,7 +24734,8 @@
       "wcag": [
         {
           "criterion": "1.3.1",
-          "status": "candidate"
+          "status": "candidate",
+          "note": "Text styled as a heading is a paragraph. Matches failure technique F2. No independent conformance review is recorded."
         }
       ],
       "detection": {

@@ -65,8 +65,8 @@
     },
     {
       "criterion": "1.4.10",
-      "status": "candidate",
-      "note": "Information is lost when the content is presented at 320 CSS pixels."
+      "status": "informational",
+      "note": "The comparison control also hides the header row visually below 640 pixels, so any visual loss at 320 CSS pixels is shared and is not what separates the defect from the control. The difference is that the alpha table removes the headers from the accessibility tree, which is 1.3.1. Related, not failed."
     }
   ],
   "detection": {

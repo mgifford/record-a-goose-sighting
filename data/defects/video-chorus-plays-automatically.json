@@ -39,7 +39,7 @@
     {
       "criterion": "1.4.2",
       "status": "candidate",
-      "note": "The audio lasts ten seconds and has no mechanism to pause, stop or change its volume. Starting it at the first unrelated key press is treated as automatic. No independent conformance review is recorded."
+      "note": "The audio lasts ten seconds and has no mechanism to pause, stop or change its volume. Matches failure technique F23. Starting it at the first unrelated key press is treated as automatic. No independent conformance review is recorded."
     }
   ],
   "detection": {

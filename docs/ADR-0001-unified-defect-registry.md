@@ -32,7 +32,7 @@ records:
 | :--- | :--- | :--- |
 | `docs/original-goose-issues.json` | The 19 preserved original defects | imported |
 | `services/lab/fixtures.json` | Failed and unsupported ACT cases (21 records) | derived |
-| `data/defect-annotations.json` | Curated locators, expected behaviour and impact for imported records; comparison-control links | curated |
+| `data/defect-annotations.json` | Curated locators, expected behaviour and impact for imported records; comparison-control links; the WCAG mapping review of the original issues (`wcagReview`, `classification`) | curated |
 | `data/defect-patterns.json` | Stable pattern identities used to compute `a11y/pattern/v1` and `a11y/occurrence/v1` fingerprints | curated |
 | `data/defects/*.json` | Defects that are not ACT cases (journey, table, widget and comparison fixtures) | curated |
 

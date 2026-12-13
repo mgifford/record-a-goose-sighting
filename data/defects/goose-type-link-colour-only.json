@@ -16,10 +16,10 @@
   ],
   "id": "goose-type-link-colour-only",
   "title": "A link is distinguished from its sentence only by colour",
-  "description": "In the identification tip, \"see how it differs from a cackling goose\" is a link in the standard link blue with no underline, even on hover. The blue has a contrast of about 3.8:1 with the surrounding text, so engines that test only that contrast pass it.",
+  "description": "In the identification tip, \"see how it differs from a cackling goose\" is a link in the standard link blue with no underline, even on hover. The blue has a contrast of about 3.8:1 with the surrounding text. Technique G183, as revised for WCAG 2.2, accepts that without an underline or hover cue, so the link meets 1.4.1, but it is still harder to spot than an underlined link.",
   "component": "Goose type identification tips",
   "category": "visual-affordance",
-  "classification": "candidate-wcag-failure",
+  "classification": "usability-concern",
   "url": "steps/goose-type/",
   "locators": [
     {
@@ -34,7 +34,7 @@
       "note": "The link below is underlined. It is not a comparison control because its accessible name carries the icon-ligature defect. This defect has no conforming comparison on the page."
     }
   ],
-  "expectedBehaviour": "A link in a block of text has a non-colour cue, such as an underline, or meets 3:1 contrast with the text and gains a non-colour cue on hover and focus.",
+  "expectedBehaviour": "A link in a block of text is easy to tell apart from the words around it, for example by an underline.",
   "actualBehaviour": "The link is blue and not underlined. On hover only the colour changes. On focus the standard yellow focus style appears.",
   "userImpact": "People who cannot distinguish the blue from the black text, including some people with colour vision deficiencies or low vision, may not find the link.",
   "affectedCapabilities": [
@@ -44,8 +44,8 @@
   "wcag": [
     {
       "criterion": "1.4.1",
-      "status": "candidate",
-      "note": "The 3:1 contrast with surrounding text is met, but technique G183 also needs a non-colour cue on hover. Whether this fails 1.4.1 is a judgement. No independent conformance review is recorded."
+      "status": "informational",
+      "note": "The link differs from the surrounding text by about 3.8:1 in lightness. Technique G183, as revised for WCAG 2.2, treats a 3:1 difference as sufficient without an underline or a hover cue, and failure technique F73 says a lightness difference of 3:1 is not colour alone. Related, not failed. Without an underline the link is still harder to spot."
     }
   ],
   "detection": {
@@ -67,7 +67,7 @@
         "evidence": "tests/easter-eggs.spec.js"
       }
     ],
-    "note": "An engine would have to hover over the link and compare the styles to apply the full G183 technique."
+    "note": "Engines that measure the 3:1 contrast with the surrounding text pass it, which matches the revised technique G183."
   },
   "manualTests": [
     "View the tip in greyscale and look for the link. Then hover over it and check for a non-colour change."

@@ -125,6 +125,15 @@ async function elementEvidence (locator) {
     const presentational = explicitRole === 'none' || explicitRole === 'presentation' ||
       (element.tagName === 'IMG' && element.getAttribute('alt') === '' && !explicitRole && !namedOtherwise)
 
+    // A span or div with no role, no name and nothing exposed inside it is a
+    // generic container with nothing to put in the accessibility tree. When
+    // script makes one act as a control, that absence is the barrier.
+    const exposed = element.cloneNode(true)
+    exposed.querySelectorAll('[aria-hidden="true"]').forEach((node) => node.remove())
+    const emptyGeneric = (element.tagName === 'SPAN' || element.tagName === 'DIV') && !explicitRole &&
+      !namedOtherwise && exposed.textContent.trim() === '' &&
+      !exposed.querySelector('img, svg, input, button, select, textarea, a[href], [role], [tabindex]')
+
     return {
       html: element.outerHTML.length > 2000 ? `${element.outerHTML.slice(0, 2000)}…` : element.outerHTML,
       absoluteXPath: walk(element),
@@ -145,6 +154,7 @@ async function elementEvidence (locator) {
       connected: element.isConnected,
       ariaHidden: Boolean(element.closest('[aria-hidden="true"]')),
       presentational,
+      emptyGeneric,
       // Elements in the document head (meta, link, script) are metadata. They
       // are never rendered and have no place in the accessibility tree.
       metadata: Boolean(element.closest('head')),

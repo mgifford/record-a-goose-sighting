@@ -23,9 +23,12 @@
   "steps-fan-club": [],
   "steps-goose-video": [],
   "steps-goose-pond": [
-    "label-content-name-mismatch"
+    "label-content-name-mismatch",
+    "target-size"
   ],
   "steps-sign-in": [],
+  "steps-goose-walk": [],
   "steps-worksheet": [],
-  "steps-answers": []
+  "steps-answers": [],
+  "reading-levels": []
 }

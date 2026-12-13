@@ -40,7 +40,7 @@
     {
       "criterion": "2.5.1",
       "status": "candidate",
-      "note": "A path-based gesture with no single-pointer alternative. No independent conformance review is recorded."
+      "note": "A path-based gesture with no single-pointer alternative. Matches failure technique F105. No independent conformance review is recorded."
     },
     {
       "criterion": "2.1.1",

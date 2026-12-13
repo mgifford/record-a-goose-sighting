@@ -27,6 +27,13 @@
           "title": "WCAG 2.2 technique H42: Using h1-h6 to identify headings",
           "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H42"
         }
+      ],
+      "wcagReview": [
+        {
+          "criterion": "1.3.1",
+          "status": "informational",
+          "note": "The original exercise says this is not a WCAG failure. HTML allows more than one h1, 1.3.1 does not limit the number of top-level headings, and both headings are marked up as headings. Related, not failed."
+        }
       ]
     },
     "start-dom-visual-order": {
@@ -44,6 +51,13 @@
         "keyboard-only",
         "screen-magnification",
         "screen-reader"
+      ],
+      "wcagReview": [
+        {
+          "criterion": "2.4.3",
+          "status": "informational",
+          "note": "Understanding 2.4.3 allows the focus order to differ from the reading order as long as the page can still be understood and operated. The three related links are independent destinations, so visiting them in a different order does not change meaning or operation. The original exercise calls it disorienting, not a failure. Related, not failed."
+        }
       ]
     },
     "start-new-tab": {
@@ -65,6 +79,13 @@
         "screen-reader",
         "keyboard-only",
         "cognitive"
+      ],
+      "wcagReview": [
+        {
+          "criterion": "3.2.5",
+          "status": "claimed",
+          "note": "Matches failure technique F22: the link opens a new window and nothing says so in advance. Level AAA, so outside the AA target. No independent conformance review is recorded."
+        }
       ]
     },
     "start-ambiguous-link": {
@@ -85,6 +106,18 @@
       "affectedCapabilities": [
         "screen-reader",
         "cognitive"
+      ],
+      "wcagReview": [
+        {
+          "criterion": "2.4.4",
+          "status": "informational",
+          "note": "The preceding heading \"Information about Geese\" gives the link its context (technique H80), and the original exercise says this is not a failure at Level AA. Related, not failed."
+        },
+        {
+          "criterion": "2.4.9",
+          "status": "candidate",
+          "note": "The link text \"More\" does not identify the purpose on its own. Matches failure technique F84. Level AAA. No independent conformance review is recorded."
+        }
       ]
     },
     "start-focus-style": {
@@ -103,6 +136,13 @@
         "low-vision",
         "screen-magnification",
         "switch-control"
+      ],
+      "wcagReview": [
+        {
+          "criterion": "2.4.7",
+          "status": "claimed",
+          "note": "Matches failure technique F78: the focused link has outline: none and no other visible change, so the focus indicator is removed. No independent conformance review is recorded."
+        }
       ]
     },
     "geese-empty-title": {
@@ -119,6 +159,13 @@
       "affectedCapabilities": [
         "screen-reader",
         "cognitive"
+      ],
+      "wcagReview": [
+        {
+          "criterion": "2.4.2",
+          "status": "claimed",
+          "note": "The title element is empty, so the page has no title that describes its topic or purpose. ACT rule 2779a5 (HTML page has non-empty title) fails. No independent conformance review is recorded."
+        }
       ]
     },
     "geese-missing-legend": {
@@ -152,6 +199,18 @@
           "title": "WCAG 2.2 technique H71: Providing a description for groups of form controls using fieldset and legend",
           "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H71"
         }
+      ],
+      "wcagReview": [
+        {
+          "criterion": "1.3.1",
+          "status": "claimed",
+          "note": "The question that names the radio group is outside the fieldset and the fieldset has no legend, so the relationship is only visual. Sufficient technique H71 is not used. No independent conformance review is recorded."
+        },
+        {
+          "criterion": "4.1.2",
+          "status": "disputed",
+          "note": "Each radio button has a name, role and state, so 4.1.2 is met for every control. Whether the group is itself a user interface component that 4.1.2 requires to be named is arguable. The missing group name is covered by 1.3.1. Disputed."
+        }
       ]
     },
     "geese-tabindex": {
@@ -168,7 +227,15 @@
         "keyboard-only",
         "switch-control",
         "screen-reader"
-      ]
+      ],
+      "wcagReview": [
+        {
+          "criterion": "2.1.1",
+          "status": "disputed",
+          "note": "The Continue button has tabindex=\"-1\" and cannot be reached with Tab. But pressing Enter on a radio button submits the form, as the original answer text says, and as was observed in Playwright's Chromium 158, Firefox 159 and WebKit 27.2 builds on 2026-12-13. The function is therefore operable from the keyboard, although people may not know to press Enter. Disputed."
+        }
+      ],
+      "classification": "disputed"
     },
     "geese-low-contrast": {
       "component": "Do you like geese hint text",
@@ -182,6 +249,13 @@
       "userImpact": "Low-vision users may not be able to read the hint, which carries information needed to answer the question.",
       "affectedCapabilities": [
         "low-vision"
+      ],
+      "wcagReview": [
+        {
+          "criterion": "1.4.3",
+          "status": "claimed",
+          "note": "The hint is rgb(157, 157, 161) on white, about 2.7:1, below the 4.5:1 required for body text. No independent conformance review is recorded."
+        }
       ]
     },
     "goose-type-boop-title": {
@@ -198,6 +272,13 @@
       "affectedCapabilities": [
         "screen-reader",
         "cognitive"
+      ],
+      "wcagReview": [
+        {
+          "criterion": "2.4.2",
+          "status": "claimed",
+          "note": "Matches failure technique F25: the title \"Boop - Record a goose sighting\" does not identify the contents of the page. No independent conformance review is recorded."
+        }
       ]
     },
     "goose-type-ghost-goose": {
@@ -214,6 +295,13 @@
         "keyboard-only",
         "low-vision",
         "screen-magnification"
+      ],
+      "wcagReview": [
+        {
+          "criterion": "2.4.7",
+          "status": "claimed",
+          "note": "Focus moves to text that is visually hidden, so no focus indicator can be seen while it has focus. No independent conformance review is recorded."
+        }
       ]
     },
     "goose-type-placeholder": {
@@ -229,6 +317,13 @@
       "affectedCapabilities": [
         "cognitive",
         "screen-reader"
+      ],
+      "wcagReview": [
+        {
+          "criterion": "3.3.2",
+          "status": "informational",
+          "note": "The field has a visible label, \"Tell us what type of goose it was\", and accepts any answer. The placeholder \"Black spur-winged goose\" is an example, not an instruction the user needs, so 3.3.2 is met. The original exercise's point is that placeholder text disappears as soon as typing starts. Related, not failed."
+        }
       ]
     },
     "check-hidden-change-text": {
@@ -245,7 +340,15 @@
       "affectedCapabilities": [
         "screen-reader",
         "cognitive"
-      ]
+      ],
+      "wcagReview": [
+        {
+          "criterion": "2.4.4",
+          "status": "claimed",
+          "note": "The visually hidden text makes the accessible names \"Change biscuits\" and \"Change cake\", which name the wrong item. The author's review treats a name that states the wrong purpose as a likely failure. The row heading is programmatically related, so a reviewer could argue that the purpose can still be worked out. No independent conformance review is recorded."
+        }
+      ],
+      "classification": "candidate-wcag-failure"
     },
     "check-heading-order": {
       "component": "Check your answers heading structure",
@@ -265,7 +368,15 @@
       "affectedCapabilities": [
         "screen-reader",
         "cognitive"
-      ]
+      ],
+      "wcagReview": [
+        {
+          "criterion": "1.3.1",
+          "status": "disputed",
+          "note": "The headings go from h1 to h3, but each is marked up as a heading and the h3 is still below the h1. Technique G141 says headings \"should\" be properly nested, and its test checks only that each section has a heading. axe-core classes heading-order as best practice. Many audits still report skipped levels under 1.3.1, so the claim is disputed rather than withdrawn."
+        }
+      ],
+      "classification": "disputed"
     },
     "end-uppercase-heading": {
       "component": "Confirmation panel title",
@@ -293,6 +404,13 @@
       "userImpact": "Justified spacing creates uneven gaps that make text harder to track for people with dyslexia.",
       "affectedCapabilities": [
         "cognitive"
+      ],
+      "wcagReview": [
+        {
+          "criterion": "1.4.8",
+          "status": "claimed",
+          "note": "Matches failure technique F88: the paragraph is justified. Level AAA, so outside the AA target. No independent conformance review is recorded."
+        }
       ]
     },
     "end-gif-alt": {
@@ -307,6 +425,13 @@
       "userImpact": "Screen reader users lose the confirmation message carried only by the animated image.",
       "affectedCapabilities": [
         "screen-reader"
+      ],
+      "wcagReview": [
+        {
+          "criterion": "1.1.1",
+          "status": "claimed",
+          "note": "Matches failure technique F65: the img element has no alt attribute. No independent conformance review is recorded."
+        }
       ]
     },
     "end-animation-control": {
@@ -328,6 +453,13 @@
       "affectedCapabilities": [
         "cognitive",
         "reduced-motion"
+      ],
+      "wcagReview": [
+        {
+          "criterion": "2.2.2",
+          "status": "claimed",
+          "note": "The animated GIF starts automatically, loops for more than five seconds alongside other content, and has no pause, stop or hide control. No independent conformance review is recorded."
+        }
       ]
     },
     "start-image-filename-alt": {
@@ -342,6 +474,13 @@
       "userImpact": "Screen reader users hear a file name instead of a description of the goose beside the pond.",
       "affectedCapabilities": [
         "screen-reader"
+      ],
+      "wcagReview": [
+        {
+          "criterion": "1.1.1",
+          "status": "claimed",
+          "note": "Matches failure technique F30: the text alternative is a file name, not an alternative. No independent conformance review is recorded."
+        }
       ]
     }
   },

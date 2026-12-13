@@ -33,6 +33,9 @@ const shadowStyles = `
   .fixture { border: 2px solid #0b0c0c; padding: 1rem; margin: 1rem 0 2rem; background: #f3f2f1; }
   .fixture button { min-width: 3rem; min-height: 2.75rem; font: inherit; padding: 0.5rem; cursor: pointer; }
   .meta { color: #3f4245; font-size: 0.9375rem; }
+  .fixture details { margin-top: 1rem; }
+  .fixture summary { cursor: pointer; color: #1d70b8; text-decoration: underline; }
+  summary:focus-visible { outline: 3px solid #0b0c0c; outline-offset: 2px; background: #ffdd00; color: #0b0c0c; }
   form { margin: 1rem 0 2rem; }
   .form-row { margin-bottom: 1.25rem; }
   label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
@@ -158,7 +161,10 @@ class PacaSighting extends HTMLElement {
 
     shadow.append(this.status, this.progress, this.errorSummary, this.content)
 
-    this.experiment = this.buildExperiment()
+    // The experiment appears only at its test-case addresses. See "Where the
+    // experiment appears" in docs/FRAMEWORK-PARITY.md.
+    const isTestCase = params.has('role') || params.has('shadow')
+    this.experiment = isTestCase ? this.buildExperiment() : this.buildTestCasesNote()
     if (nested) {
       const innerHost = element('div', { id: 'nested-host' })
       const inner = innerHost.attachShadow({ mode: 'open' })
@@ -342,13 +348,26 @@ class PacaSighting extends HTMLElement {
 
   buildExperiment () {
     const experiment = element('section', { class: 'fixture', 'aria-labelledby': 'experiment-heading' })
-    experiment.append(
-      element('h2', { id: 'experiment-heading' }, 'ACT experiment: ARIA role inside a shadow root'),
-      element('p', { class: 'meta' }, 'Rule 674b10: role attribute has valid value (approved). Expected outcome: passed for role=valid, failed for role=invalid. Review status: unreviewed hypothesis. This is an experimental example, not a verified ACT verdict.')
-    )
+    experiment.append(element('h2', { id: 'experiment-heading' }, 'ACT experiment: ARIA role inside a shadow root'))
     const target = element('div', { id: 'test-target', role: this.roleValue, tabindex: '0' }, 'Review paca sighting')
     experiment.append(target)
+
+    // The explanation is folded away. The target is never inside the details:
+    // a hidden target would be inapplicable to the rule.
+    const about = element('details')
+    about.append(
+      element('summary', {}, 'About this test case'),
+      element('p', { class: 'meta' }, 'Rule 674b10: role attribute has valid value (approved). Expected outcome: passed for role=valid, failed for role=invalid. Review status: unreviewed hypothesis. This is an experimental example, not a verified ACT verdict.'),
+      element('p', { class: 'meta' }, 'Compare ?role=valid and ?role=invalid, and ?shadow=open and ?shadow=closed. Closed shadow-root inspection is limited by design; an engine that cannot see the root must not report a passing outcome.')
+    )
+    experiment.append(about)
     return experiment
+  }
+
+  buildTestCasesNote () {
+    const note = element('p', { class: 'meta', id: 'test-cases-note' }, 'Automated testing research uses this service too. Its test cases are listed in the ')
+    note.append(element('a', { href: '../lab/catalogue/' }, 'laboratory catalogue'), document.createTextNode('.'))
+    return note
   }
 
   labelWrap (input, text) {

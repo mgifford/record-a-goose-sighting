@@ -40,7 +40,7 @@
     {
       "criterion": "3.2.3",
       "status": "candidate",
-      "note": "The same repeated menu, in a different relative order. No independent conformance review is recorded."
+      "note": "The same repeated menu, in a different relative order. Matches failure technique F66. No independent conformance review is recorded."
     }
   ],
   "detection": {

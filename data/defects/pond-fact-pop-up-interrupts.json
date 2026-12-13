@@ -48,6 +48,11 @@
       "criterion": "2.2.4",
       "status": "candidate",
       "note": "AAA only. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "3.2.5",
+      "status": "candidate",
+      "note": "Moving focus to the pop-up is a change of context the user did not request, and there is no way to turn it off. Level AAA. No independent conformance review is recorded."
     }
   ],
   "detection": {

@@ -47,7 +47,8 @@
   "wcag": [
     {
       "criterion": "3.3.2",
-      "status": "candidate"
+      "status": "candidate",
+      "note": "Nothing in the label, the page or the markup says the field must be completed. Sufficient technique H90 is not used. No independent conformance review is recorded."
     }
   ],
   "detection": {

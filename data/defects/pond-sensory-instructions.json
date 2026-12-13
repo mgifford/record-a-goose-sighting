@@ -46,7 +46,7 @@
     {
       "criterion": "1.3.3",
       "status": "candidate",
-      "note": "Instructions rely solely on sensory characteristics. No independent conformance review is recorded."
+      "note": "Instructions rely solely on shape, colour and position. Matches failure technique F14. No independent conformance review is recorded."
     }
   ],
   "detection": {

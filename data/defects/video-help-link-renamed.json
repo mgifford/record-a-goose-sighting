@@ -45,7 +45,7 @@
     {
       "criterion": "3.2.4",
       "status": "candidate",
-      "note": "Same function and destination, different label, within a set of pages that share a menu. No independent conformance review is recorded."
+      "note": "Same function and destination, different label, within a set of pages that share a menu. Matches failure technique F31. No independent conformance review is recorded."
     }
   ],
   "detection": {

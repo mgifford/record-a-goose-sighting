@@ -12,6 +12,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import { test, expect } from '@playwright/test'
+import { WCAG_AND_BEST_PRACTICE_TAGS } from './support/axe-tags.js'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const AXE_SOURCE = fs.readFileSync(path.join(ROOT, 'node_modules/axe-core/axe.min.js'), 'utf8')
@@ -19,7 +20,7 @@ const AXE_VERSION = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'node_modules/axe-core/package.json'), 'utf8')
 ).version
 
-const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']
+const AXE_TAGS = WCAG_AND_BEST_PRACTICE_TAGS
 
 async function scan (page, route) {
   await page.goto(route)

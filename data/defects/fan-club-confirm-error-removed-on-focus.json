@@ -49,7 +49,7 @@
   "description": "When the two email addresses do not match, the form shows \"The email addresses do not match\" above the confirmation field and in the error summary. As soon as the confirmation field receives focus, by tabbing, clicking or following the error summary link, the message is removed and disconnected from the field.",
   "component": "Fan club membership form",
   "category": "forms",
-  "classification": "candidate-wcag-failure",
+  "classification": "usability-concern",
   "url": "steps/fan-club/",
   "locators": [
     {
@@ -76,8 +76,8 @@
   "wcag": [
     {
       "criterion": "3.3.1",
-      "status": "candidate",
-      "note": "The error is identified in text, but only until the user moves to the field to correct it. No independent conformance review is recorded."
+      "status": "informational",
+      "note": "The error summary at the top of the form keeps \"The email addresses do not match\" and links to the field, so the error is still identified and described in text. Removing the message beside the field while the user corrects it is a usability problem, not a 3.3.1 failure. Related, not failed."
     }
   ],
   "detection": {

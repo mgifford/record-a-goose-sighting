@@ -58,7 +58,8 @@
   "wcag": [
     {
       "criterion": "4.1.3",
-      "status": "candidate"
+      "status": "candidate",
+      "note": "A confirmation of the result of an action is shown without a status role or live region and without focus, so it cannot be presented by assistive technology without receiving focus. No independent conformance review is recorded."
     }
   ],
   "detection": {

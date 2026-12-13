@@ -641,6 +641,14 @@
     "facts-tip-clipped-by-spacing": {
       "namespace": "project",
       "id": "text-clipped-by-spacing"
+    },
+    "walk-date-error-silent": {
+      "namespace": "project",
+      "id": "form-submission-refused-silently"
+    },
+    "walk-calendar-not-a-control": {
+      "namespace": "project",
+      "id": "scripted-span-control-without-role"
     }
   }
 }

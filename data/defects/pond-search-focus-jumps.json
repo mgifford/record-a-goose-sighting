@@ -39,7 +39,7 @@
     {
       "criterion": "3.2.1",
       "status": "candidate",
-      "note": "Focus on a component causes a change of focus. No independent conformance review is recorded."
+      "note": "Receiving focus moves focus somewhere else, a change of context. Comparable to failure technique F55, which covers script that removes focus when it is received. No independent conformance review is recorded."
     }
   ],
   "detection": {

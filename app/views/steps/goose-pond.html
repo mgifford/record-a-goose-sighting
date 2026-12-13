@@ -25,6 +25,14 @@ The goose pond - Record a goose sighting
 
     <h1 class="govuk-heading-xl">The goose pond</h1>
 
+    {% from "govuk/components/warning-text/macro.njk" import govukWarningText %}
+
+    {{ govukWarningText({
+      text: "This page makes sound. A pop-up appears after 20 seconds, and then every 45 seconds, and moves your focus. A keyboard game on this page can keep your focus inside it.",
+      iconFallbackText: "Warning",
+      attributes: { id: "pond-warning" }
+    }) }}
+
     <p class="govuk-body">Play with the geese on the pond. The geese honk, so you may want to turn your sound down.</p>
 
     <div class="app-pond-start">

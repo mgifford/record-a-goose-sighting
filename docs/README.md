@@ -25,10 +25,12 @@ document to contribute.
 | Document | Purpose |
 | :--- | :--- |
 | [README.md](../README.md) | What the playground is, how to explore it, and how to run it locally |
+| [ACCESSIBILITY.md](../ACCESSIBILITY.md) | Why the site is a demonstration that will never be made accessible, where every intentional barrier is declared, and how fingerprints identify them |
 | [FACILITATOR-GUIDE.md](FACILITATOR-GUIDE.md) | Running the exercise as a workshop, debrief prompts, and common traps |
 | [MANUAL-TEST-SCRIPTS.md](MANUAL-TEST-SCRIPTS.md) | Keyboard, screen reader, zoom, forced-colours, motion, and content scripts |
 | [KEYBOARD-PRACTICE.md](KEYBOARD-PRACTICE.md) | Optional keyboard-only practice for focus failures a fast pass does not report |
-| [EASTER-EGGS.md](EASTER-EGGS.md) | The hidden extra barriers and "good egg" controls in the goose journey and its five bonus pages, with the WCAG 2.2 success criteria each one fails (part of the answer key) |
+| [EASTER-EGGS.md](EASTER-EGGS.md) | The hidden extra barriers and "good egg" controls in the goose journey and its six bonus pages, with the WCAG 2.2 success criteria each one fails (part of the answer key), and the warnings before hazards |
+| [READING-LEVELS.md](READING-LEVELS.md) | The same message written at seven reading levels, from grade 6 to post-doctoral, and how the levels are measured |
 | [EVIDENCE-LOG-TEMPLATE.md](EVIDENCE-LOG-TEMPLATE.md) | A consistent way to record observations |
 | [original-goose-baseline.md](original-goose-baseline.md) | Provenance, artifacts, and method for the pre-migration baseline |
 
@@ -58,6 +60,7 @@ document to contribute.
 | [KNOWN-CONTROLS.md](KNOWN-CONTROLS.md) | Generated answer key for conforming controls and comparison controls |
 | [ACCESSIBILITY-TESTING-BOUNDARIES.md](ACCESSIBILITY-TESTING-BOUNDARIES.md) | Intentional defects, surrounding UI, unverified findings, and evidence requirements |
 | [KNOWN-DEFECTS.md](KNOWN-DEFECTS.md) | Generated answer key for every declared defect |
+| [WCAG-MAPPING-REVIEW.md](WCAG-MAPPING-REVIEW.md) | The author's (not independent) review of every WCAG mapping: what changed, why, and the open questions |
 | [DEFECT-DATA.md](DEFECT-DATA.md) | JSON structure, CSV columns, and direct download URLs |
 | [DEFECT-COVERAGE.md](DEFECT-COVERAGE.md) | Generated WCAG, ACT, capability, detection, and AT coverage matrices |
 | [DETECTION-MATRIX.md](DETECTION-MATRIX.md) | How automation coverage is assessed and maintained |

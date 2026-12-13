@@ -39,7 +39,7 @@
     {
       "criterion": "2.4.11",
       "status": "candidate",
-      "note": "The focused element can be entirely hidden. No independent conformance review is recorded."
+      "note": "The focused element can be entirely hidden. Matches failure technique F110. No independent conformance review is recorded."
     },
     {
       "criterion": "2.4.12",

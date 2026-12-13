@@ -39,7 +39,7 @@
     {
       "criterion": "1.4.13",
       "status": "candidate",
-      "note": "Not hoverable and not dismissible. No independent conformance review is recorded."
+      "note": "Not hoverable and not dismissible. Matches failure technique F95 for the hover part. No independent conformance review is recorded."
     }
   ],
   "detection": {

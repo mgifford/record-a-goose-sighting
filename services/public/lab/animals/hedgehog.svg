@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240" role="img" aria-labelledby="t">
+  <title id="t">A hedgehog on the grass</title>
+  <rect width="480" height="240" fill="#eef3e6"/>
+  <circle cx="420" cy="48" r="26" fill="#ffdd00"/>
+  <path d="M0 176 Q120 160 240 176 T480 176 V240 H0 Z" fill="#b7cf8f"/>
+  <path d="M114 184 L94.9 170.5 L117.4 161 L102.9 144.2 L127.5 139.4 L118.4 120.2 L143.7 120.3 L140.4 99.9 L165 105 L167.8 84.5 L190.2 94.2 L199 74.9 L217.8 88.7 L232 71.7 L246.2 88.7 L265 74.9 L273.8 94.2 L296.2 84.5 L299 105 L323.6 99.9 L320.3 120.3 L345.6 120.2 L336.5 139.4 L361.1 144.2 L346.6 161 L369.1 170.5 L350 184 Z" fill="#6b4f3a" stroke="#0b0c0c" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M150 140 L170 120 M190 116 L204 96 M236 104 L242 82 M280 112 L292 92 M318 132 L334 116" stroke="#d9c3a5" stroke-width="4" stroke-linecap="round"/>
+  <path d="M318 128 C350 126 384 146 410 168 C388 184 350 188 318 184 Z" fill="#d9b48f" stroke="#0b0c0c" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="412" cy="168" r="8" fill="#0b0c0c"/>
+  <circle cx="352" cy="150" r="6" fill="#0b0c0c"/>
+  <circle cx="354" cy="148" r="2" fill="#ffffff"/>
+  <circle cx="332" cy="130" r="9" fill="#c79f78" stroke="#0b0c0c" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M170 184 L164 198 M210 184 L206 198 M300 184 L304 198 M340 184 L346 198" stroke="#0b0c0c" stroke-width="6" stroke-linecap="round"/>
+  <path d="M60 214 C80 196 110 198 118 214 C100 226 76 226 60 214 Z" fill="#d98c2b" stroke="#0b0c0c" stroke-width="4" stroke-linejoin="round"/>
+</svg>
