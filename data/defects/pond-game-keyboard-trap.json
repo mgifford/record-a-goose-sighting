@@ -1,0 +1,117 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [
+    {
+      "action": "click",
+      "selector": "#pond-chase-start"
+    },
+    {
+      "action": "assert",
+      "selector": "#pond-chase-goose",
+      "state": "visible"
+    }
+  ],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-game-keyboard-trap",
+  "title": "The goose chase traps keyboard focus",
+  "description": "\"Start the goose chase\" moves focus to a \"Goose\" button. From then on, Tab and Shift+Tab keep focus on it and Escape does nothing. The only way out is to press H three times, which the page never mentions.",
+  "component": "Goose pond page",
+  "category": "keyboard",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-chase-goose"
+    }
+  ],
+  "expectedBehaviour": "Focus can always be moved away with Tab, Shift+Tab or Escape, or the page explains how to leave.",
+  "actualBehaviour": "Tab is cancelled while the chase runs. The unexplained way out is to press H three times.",
+  "userImpact": "Keyboard, switch and screen reader users are stuck and may have to reload the page or give up.",
+  "affectedCapabilities": [
+    "keyboard-only",
+    "switch-control",
+    "screen-reader"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.1.2",
+      "status": "candidate",
+      "note": "Focus cannot be moved away with standard keys and the method is not explained. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-keyboard-interaction",
+      "manual-keyboard-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "after starting the goose chase",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "button-name",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, after starting the goose chase. button-name passed."
+      }
+    ],
+    "note": "Only appears after starting the chase and pressing Tab."
+  },
+  "manualTests": [
+    "Start the goose chase with the keyboard, then try to Tab away."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Firefox",
+      "assistiveTechnology": "NVDA",
+      "procedure": "Start the goose chase and try to leave it with Tab, Shift+Tab, Escape and the NVDA browse mode keys.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "After starting the chase, Tab and Shift+Tab leave focus on the goose.",
+      "Escape does nothing.",
+      "Pressing H three times ends the chase and returns focus to the start button."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the goose chase trapping Tab"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.1.2: No Keyboard Trap",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test presses the keys. No screen reader was run."
+  }
+}

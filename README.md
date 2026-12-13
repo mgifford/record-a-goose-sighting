@@ -18,7 +18,7 @@ Everything can be explored directly in your browser, without installing anything
 - **[Accessibility learning resources](https://mgifford.github.io/record-a-goose-sighting/resources/)**: Explore other educational projects, tool audits and formal accessibility rules.
 - **[Testing worksheet](https://mgifford.github.io/record-a-goose-sighting/steps/worksheet/)**: Record your observations before consulting the [answer key](https://mgifford.github.io/record-a-goose-sighting/steps/answers/).
 
-The original exercise takes approximately 20 minutes. Learners who find all 19 original issues can hunt for the Easter eggs: extra barriers hidden across the journey and two bonus pages, listed after the original issues in the answer key and described in [EASTER-EGGS.md](docs/EASTER-EGGS.md). The laboratory supports more detailed experimentation and research.
+The original exercise takes approximately 20 minutes. Learners who find all 19 original issues can hunt for the Easter eggs: extra barriers hidden across the journey and five bonus pages that, together with the original issues, cover every WCAG 2.2 success criterion, listed after the original issues in the answer key and described in [EASTER-EGGS.md](docs/EASTER-EGGS.md). The laboratory supports more detailed experimentation and research.
 
 ## Defect registry and answer key
 

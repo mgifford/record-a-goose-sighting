@@ -147,7 +147,12 @@ async function elementEvidence (locator) {
       presentational,
       // Elements in the document head (meta, link, script) are metadata. They
       // are never rendered and have no place in the accessibility tree.
-      metadata: Boolean(element.closest('head'))
+      metadata: Boolean(element.closest('head')),
+      // An audio element without controls plays sound but is never drawn.
+      unrenderedMedia: element.tagName === 'AUDIO' && !element.controls,
+      // Playwright's ARIA snapshot does not represent audio or video
+      // elements, so their snapshot is empty even when they show controls.
+      media: element.tagName === 'AUDIO' || element.tagName === 'VIDEO'
     }
   })
 }
@@ -200,10 +205,12 @@ async function resolveLocator (page, defect, locator, { screenshots, artifactDir
       entry.status = MULTIPLE_MATCHES
       return entry
     }
-    // Metadata in the document head (meta, link, script) is never rendered,
-    // so visibility is not evidence of anything there.
-    const metadata = await handle.first().evaluate((element) => Boolean(element.closest('head')))
-    if (!metadata && !(await handle.first().isVisible())) {
+    // Metadata in the document head (meta, link, script) and audio without
+    // controls are never rendered, so visibility is not evidence of anything
+    // there.
+    const unrendered = await handle.first().evaluate((element) =>
+      Boolean(element.closest('head')) || (element.tagName === 'AUDIO' && !element.controls))
+    if (!unrendered && !(await handle.first().isVisible())) {
       entry.status = HIDDEN
       return entry
     }
@@ -213,7 +220,7 @@ async function resolveLocator (page, defect, locator, { screenshots, artifactDir
     entry.evidence = await elementEvidence(handle.first())
     if (entry.evidence && !entry.evidence.connected) entry.status = DETACHED
 
-    if (screenshots && artifactDirectory && !metadata) {
+    if (screenshots && artifactDirectory && !unrendered) {
       fs.mkdirSync(artifactDirectory, { recursive: true })
       const file = path.join(artifactDirectory, `${defect.id}-${pass}-${locator.type}.png`)
       await handle.first().screenshot({ path: file }).catch(() => {})
@@ -483,16 +490,20 @@ export async function runVerification (options = {}) {
     }
 
     const browser = await chromium.launch()
-    const context = await browser.newContext()
-    const page = await context.newPage()
     const results = []
 
+    // Each record gets a fresh context, so a viewport, media emulation or
+    // stored answer from one record never leaks into the next. A record that
+    // declares no environment then really runs in the default one.
     for (const defect of defects) {
+      const context = await browser.newContext()
+      const page = await context.newPage()
       results.push(await verifyDefect(page, defect, {
         baseUrl,
         screenshots: Boolean(options.screenshots),
         artifactDirectory: path.join(ROOT, 'test-results/defect-screenshots')
       }))
+      await context.close()
     }
 
     await browser.close()

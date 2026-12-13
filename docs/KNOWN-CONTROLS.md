@@ -4,7 +4,7 @@
 
 This is a companion to the [known defect catalogue](KNOWN-DEFECTS.md). It records patterns that are expected to conform, context-dependent candidates and false-positive candidates. **A conforming control is not a defect, and an empty observation list is not a pass.**
 
-- Curated controls: **12**
+- Curated controls: **14**
 - Derived ACT conforming examples: **16**
 - Comparison controls derived from defect records: **44**
 
@@ -123,6 +123,29 @@ Observations: none recorded. This is not an explicit pass and not a confirmed fa
 
 Evidence: `tests/kestrel-controls.spec.js: keeps the receipt genuinely inactive`
 
+### Pond messages are status messages
+
+- ID: `pond-status-announced`
+- Kind: conforming-control
+- Service: goose
+- Page: `steps/goose-pond/`
+- Component: Goose pond page
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+Messages on the pond page, such as "The geese are coming over to see you.", appear in a paragraph with role="status". Screen readers announce them without focus moving. Compare the silent "Saved" message on the film page.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 4.1.3 | AA | passed | The message region has role="status", so its updates can be presented without receiving focus. |
+
+Locators: `css: #pond-status`
+
+Interaction: Select "Call the geese". The message appears in the status region.
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/easter-eggs.spec.js: keeps the pond messages in a status region`
+
 ### Decorative goose illustration on the resources page
 
 - ID: `resources-decorative-goose`
@@ -237,6 +260,27 @@ Interaction: Open and close the details element with the keyboard.
 Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
 
 Evidence: `tests/resources.spec.js: keeps the native disclosure keyboard operable`
+
+### Picture challenge that AA allows
+
+- ID: `sign-in-picture-challenge-minimum`
+- Kind: context-dependent
+- Service: goose
+- Page: `steps/sign-in/`
+- Component: Fan club sign-in page
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+"Select every Canada goose" asks people to recognise objects. WCAG 2.2 AA allows that as an exception to Accessible Authentication (Minimum), so the challenge does not fail 3.3.8. It does fail 3.3.9 at AAA and 1.1.1, which the egg sign-in-picture-challenge records.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 3.3.8 | AA | context-dependent | Object recognition is an exception in 3.3.8. The same challenge fails 3.3.9, which has no such exception, and 1.1.1. |
+
+Locators: `css: #sign-in-challenge`
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/easter-eggs.spec.js: keeps the picture challenge an object recognition test`
 
 ### Decorative goose footprints with an empty alternative
 

@@ -12,25 +12,25 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 
 | Measure | Value |
 | :--- | ---: |
-| Declared defects | 114 |
+| Declared defects | 160 |
 | Fictional services | 6 |
-| Defect categories | 26 |
-| WCAG criteria represented | 31 |
+| Defect categories | 31 |
+| WCAG criteria represented | 87 |
 | ACT rules represented | 5 |
-| Affected capabilities | 12 |
+| Affected capabilities | 14 |
 | Expected detection methods | 17 |
 | Defects with a comparison control | 44 |
-| Interaction-dependent defects | 35 |
+| Interaction-dependent defects | 40 |
 | Independently reviewed | 0 |
-| Unreviewed | 114 |
-| Recorded AT procedures | 65 |
-| Defects with an AT procedure | 64 |
+| Unreviewed | 160 |
+| Recorded AT procedures | 79 |
+| Defects with an AT procedure | 78 |
 
 ## Defects by service
 
 | Service | Defects |
 | :--- | ---: |
-| goose | 60 |
+| goose | 106 |
 | hedgehog | 1 |
 | kestrel | 9 |
 | lab | 41 |
@@ -41,134 +41,197 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 
 | Category | Defects |
 | :--- | ---: |
-| accessible-name | 16 |
+| accessible-name | 18 |
 | aria-state | 2 |
 | aria-validity | 4 |
-| colour | 3 |
-| content | 4 |
-| dynamic-content | 4 |
-| focus-management | 2 |
+| authentication | 2 |
+| colour | 5 |
+| content | 8 |
+| dynamic-content | 7 |
+| focus-management | 3 |
 | focus-order | 1 |
-| focus-visible | 2 |
-| forms | 14 |
+| focus-visible | 4 |
+| forms | 16 |
 | image-alternative | 11 |
 | images | 2 |
 | images-of-text | 2 |
 | journey | 3 |
-| keyboard | 4 |
+| keyboard | 7 |
 | language | 5 |
+| markup | 1 |
+| media | 5 |
 | metadata | 5 |
-| motion | 2 |
-| navigation | 1 |
+| motion | 3 |
+| navigation | 6 |
 | page-title | 3 |
+| pointer | 6 |
 | preferences | 7 |
-| responsive | 1 |
-| structure | 4 |
+| responsive | 3 |
+| structure | 6 |
 | tables | 3 |
-| typography | 4 |
-| visual-affordance | 5 |
+| timing | 1 |
+| typography | 5 |
+| visual-affordance | 6 |
 
 ## Defects by classification
 
 | Classification | Defects |
 | :--- | ---: |
 | act-rule-failure | 20 |
-| best-practice | 14 |
-| candidate-wcag-failure | 49 |
-| exploratory | 1 |
-| interoperability-issue | 3 |
-| usability-concern | 16 |
+| best-practice | 25 |
+| candidate-wcag-failure | 80 |
+| exploratory | 3 |
+| interoperability-issue | 4 |
+| usability-concern | 17 |
 | wcag-failure | 11 |
 
 ## Defects by review lifecycle
 
 | Lifecycle | Defects |
 | :--- | ---: |
-| reproduced-automatically | 114 |
+| reproduced-automatically | 160 |
 
 ## Defects by affected capability
 
 | Capability | Defects |
 | :--- | ---: |
-| braille | 15 |
-| cognitive | 65 |
-| colour-scheme | 5 |
+| braille | 16 |
+| cognitive | 87 |
+| colour-scheme | 6 |
+| deaf-or-hard-of-hearing | 4 |
 | forced-colours | 1 |
-| increased-text-spacing | 3 |
-| keyboard-only | 15 |
-| low-vision | 19 |
-| reduced-motion | 5 |
-| screen-magnification | 10 |
-| screen-reader | 85 |
-| switch-control | 22 |
-| voice-control | 29 |
+| increased-text-spacing | 4 |
+| keyboard-only | 27 |
+| low-vision | 30 |
+| pointer-precision | 8 |
+| reduced-motion | 6 |
+| screen-magnification | 16 |
+| screen-reader | 103 |
+| switch-control | 32 |
+| voice-control | 40 |
 
 ## Defects by expected detection method
 
 | Detection method | Defects |
 | :--- | ---: |
-| accessibility-tree-inspection | 47 |
+| accessibility-tree-inspection | 51 |
 | ai-image-evaluation | 7 |
-| ai-text-evaluation | 11 |
-| assisted-visual-review | 22 |
-| automated-keyboard-interaction | 8 |
-| automated-pointer-interaction | 14 |
-| browser-geometry-inspection | 2 |
-| computed-style-analysis | 16 |
-| dom-inspection | 55 |
-| environment-emulation | 10 |
-| heuristic-analysis | 12 |
-| manual-keyboard-evaluation | 13 |
-| mutation-observation | 3 |
-| screen-reader-evaluation | 19 |
-| static-markup-analysis | 14 |
-| user-testing | 2 |
-| voice-control-evaluation | 2 |
+| ai-text-evaluation | 19 |
+| assisted-visual-review | 24 |
+| automated-keyboard-interaction | 15 |
+| automated-pointer-interaction | 23 |
+| browser-geometry-inspection | 7 |
+| computed-style-analysis | 21 |
+| dom-inspection | 64 |
+| environment-emulation | 16 |
+| heuristic-analysis | 19 |
+| manual-keyboard-evaluation | 18 |
+| mutation-observation | 5 |
+| screen-reader-evaluation | 24 |
+| static-markup-analysis | 16 |
+| user-testing | 11 |
+| voice-control-evaluation | 3 |
 
 ## Defects by WCAG criterion
 
 | Criterion | Defects |
 | :--- | ---: |
-| 1.1.1 | 11 |
+| 1.1.1 | 12 |
+| 1.2.1 | 1 |
+| 1.2.2 | 1 |
+| 1.2.3 | 1 |
+| 1.2.4 | 1 |
+| 1.2.5 | 1 |
+| 1.2.6 | 1 |
+| 1.2.7 | 1 |
+| 1.2.8 | 1 |
+| 1.2.9 | 1 |
 | 1.3.1 | 8 |
+| 1.3.2 | 1 |
+| 1.3.3 | 1 |
+| 1.3.4 | 1 |
 | 1.3.5 | 1 |
+| 1.3.6 | 1 |
 | 1.4.1 | 4 |
-| 1.4.10 | 1 |
-| 1.4.3 | 4 |
+| 1.4.10 | 2 |
+| 1.4.11 | 1 |
+| 1.4.12 | 1 |
+| 1.4.13 | 1 |
+| 1.4.2 | 1 |
+| 1.4.3 | 5 |
 | 1.4.4 | 2 |
 | 1.4.5 | 2 |
+| 1.4.6 | 1 |
+| 1.4.7 | 1 |
 | 1.4.8 | 1 |
-| 2.1.1 | 3 |
-| 2.2.1 | 1 |
+| 1.4.9 | 2 |
+| 2.1.1 | 6 |
+| 2.1.2 | 1 |
+| 2.1.3 | 1 |
+| 2.1.4 | 1 |
+| 2.2.1 | 2 |
 | 2.2.2 | 2 |
+| 2.2.3 | 1 |
+| 2.2.4 | 1 |
+| 2.2.5 | 1 |
+| 2.2.6 | 1 |
+| 2.3.1 | 1 |
+| 2.3.2 | 1 |
 | 2.3.3 | 2 |
+| 2.4.1 | 1 |
+| 2.4.10 | 1 |
+| 2.4.11 | 1 |
+| 2.4.12 | 1 |
+| 2.4.13 | 1 |
 | 2.4.2 | 4 |
 | 2.4.3 | 3 |
-| 2.4.4 | 4 |
+| 2.4.4 | 5 |
+| 2.4.5 | 1 |
 | 2.4.6 | 1 |
-| 2.4.7 | 2 |
-| 2.5.3 | 4 |
+| 2.4.7 | 3 |
+| 2.4.8 | 1 |
+| 2.4.9 | 1 |
+| 2.5.1 | 2 |
+| 2.5.2 | 2 |
+| 2.5.3 | 5 |
+| 2.5.4 | 1 |
+| 2.5.5 | 1 |
+| 2.5.6 | 1 |
+| 2.5.7 | 1 |
+| 2.5.8 | 1 |
 | 3.1.1 | 1 |
 | 3.1.2 | 2 |
+| 3.1.3 | 1 |
 | 3.1.4 | 2 |
+| 3.1.5 | 1 |
+| 3.1.6 | 1 |
+| 3.2.1 | 1 |
 | 3.2.2 | 1 |
+| 3.2.3 | 1 |
+| 3.2.4 | 1 |
 | 3.2.5 | 1 |
+| 3.2.6 | 1 |
 | 3.3.1 | 4 |
-| 3.3.2 | 3 |
+| 3.3.2 | 4 |
 | 3.3.3 | 1 |
+| 3.3.4 | 1 |
+| 3.3.5 | 1 |
+| 3.3.6 | 1 |
 | 3.3.7 | 1 |
-| 3.3.8 | 1 |
+| 3.3.8 | 3 |
+| 3.3.9 | 1 |
+| 4.1.1 | 1 |
 | 4.1.2 | 7 |
-| 4.1.3 | 5 |
+| 4.1.3 | 6 |
 
 ## WCAG mapping status
 
 | Status | Defects |
 | :--- | ---: |
 | best-practice | 1 |
-| candidate | 58 |
+| candidate | 119 |
 | claimed | 19 |
-| informational | 11 |
+| informational | 23 |
 
 ## Defects by ACT rule
 
@@ -185,7 +248,7 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | Framework | Defects |
 | :--- | ---: |
 | html | 50 |
-| nunjucks | 60 |
+| nunjucks | 106 |
 | react | 1 |
 | vue | 1 |
 | web-components | 2 |
@@ -194,41 +257,41 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 
 | Interaction | Defects |
 | :--- | ---: |
-| none | 79 |
-| required | 35 |
+| none | 120 |
+| required | 40 |
 
 ## Comparison controls
 
 | Control coverage | Defects |
 | :--- | ---: |
 | has-comparison-control | 44 |
-| no-comparison-control | 70 |
+| no-comparison-control | 116 |
 
 ## Review dimensions
 
 | Dimension | Status | Defects |
 | :--- | :--- | ---: |
-| automatedReproduction | verified | 114 |
-| manualReproduction | not-run | 114 |
-| assistiveTechnology | not-run | 114 |
-| independentReview | not-run | 114 |
+| automatedReproduction | verified | 160 |
+| manualReproduction | not-run | 160 |
+| assistiveTechnology | not-run | 160 |
+| independentReview | not-run | 160 |
 
 ## Assistive-technology coverage
 
-Recorded procedures: **65** across **64** defects.
+Recorded procedures: **79** across **78** defects.
 
 | Status | Count |
 | :--- | ---: |
-| not-run | 65 |
+| not-run | 79 |
 
 | Environment | Procedures |
 | :--- | ---: |
-| macOS / Safari / Voice Control | 3 |
-| macOS / Safari / VoiceOver | 44 |
-| Windows / Chrome / Dragon NaturallySpeaking | 2 |
+| macOS / Safari / Voice Control | 5 |
+| macOS / Safari / VoiceOver | 51 |
+| Windows / Chrome / Dragon NaturallySpeaking | 3 |
 | Windows / Chrome / NVDA | 3 |
 | Windows / Edge / Windows colour filters (greyscale) | 1 |
 | Windows / Edge / Windows Magnifier | 2 |
-| Windows / Firefox / NVDA | 10 |
+| Windows / Firefox / NVDA | 14 |
 
 No screen-reader output is recorded as observed until a person has run the procedure.

@@ -34,6 +34,12 @@
       "sha256": "3f35cc18261d74eff90ac4c77a128548647e483d377509cf5c39a04ae824ccb2"
     },
     {
+      "path": "data/controls/pond-status-announced.json",
+      "kind": "control-record",
+      "description": "Hand-authored conforming control or false-positive candidate.",
+      "sha256": "02834d8db6fcd50703f12c064414a67ee0fac6a1b656a7794873059adf7ef0b4"
+    },
+    {
       "path": "data/controls/resources-decorative-goose.json",
       "kind": "control-record",
       "description": "Hand-authored conforming control or false-positive candidate.",
@@ -64,6 +70,12 @@
       "sha256": "8d974b4186d52ce82c281d2c73e1cd2dfba6031a509ea6e7853d8383bda47244"
     },
     {
+      "path": "data/controls/sign-in-picture-challenge-minimum.json",
+      "kind": "control-record",
+      "description": "Hand-authored conforming control or false-positive candidate.",
+      "sha256": "602b0537faf8a1a14eb7ac317f6dddd8564ac623a982e6e92ef42d1763417eda"
+    },
+    {
       "path": "data/controls/start-decorative-footprints-empty-alt.json",
       "kind": "control-record",
       "description": "Hand-authored conforming control or false-positive candidate.",
@@ -91,7 +103,7 @@
       "path": "data/known-defects.json",
       "kind": "defect-registry",
       "description": "Generated defect registry; comparison-control relationships are derived from it, not re-entered.",
-      "sha256": "c36d3d970b9e070b681c3d80303316ac440284bf896e974fc653c14cb64da009"
+      "sha256": "9d85d7b030ae72679d148c47feb929ec96fed4d01774da037a5a930c521783d9"
     },
     {
       "path": "data/schemas/known-controls.schema.json",
@@ -101,15 +113,15 @@
     }
   ],
   "counts": {
-    "curated": 12,
+    "curated": 14,
     "actExamples": 16,
     "comparisonControls": 44,
     "byKind": {
-      "conforming-control": 11,
-      "context-dependent": 1
+      "conforming-control": 12,
+      "context-dependent": 2
     },
     "byService": {
-      "goose": 11,
+      "goose": 13,
       "hedgehog": 1,
       "kestrel": 1,
       "lab": 13,
@@ -117,8 +129,9 @@
       "wombat": 1
     },
     "byOutcome": {
+      "context-dependent": 1,
       "inapplicable": 3,
-      "passed": 29
+      "passed": 30
     }
   },
   "controls": [
@@ -517,6 +530,81 @@
       }
     },
     {
+      "id": "pond-status-announced",
+      "title": "Pond messages are status messages",
+      "kind": "conforming-control",
+      "service": "goose",
+      "url": "steps/goose-pond/",
+      "component": "Goose pond page",
+      "description": "Messages on the pond page, such as \"The geese are coming over to see you.\", appear in a paragraph with role=\"status\". Screen readers announce them without focus moving. Compare the silent \"Saved\" message on the film page.",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#pond-status",
+          "note": "Empty until something happens."
+        }
+      ],
+      "expectations": [
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "4.1.3",
+          "level": "AA",
+          "outcome": "passed",
+          "rationale": "The message region has role=\"status\", so its updates can be presented without receiving focus."
+        }
+      ],
+      "actRules": [],
+      "reviewStatus": {
+        "lifecycle": "implemented",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright test selects \"Call the geese\" and checks the message and its role."
+      },
+      "observations": [],
+      "evidence": {
+        "assertions": [
+          "The status paragraph has role=\"status\".",
+          "Selecting \"Call the geese\" puts the message in it and focus stays on the button."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the pond messages in a status region"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 4.1.3: Status Messages",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+        },
+        {
+          "title": "WAI-ARIA 1.2: status role",
+          "url": "https://www.w3.org/TR/wai-aria-1.2/#status"
+        }
+      ],
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [],
+      "interactionSteps": [
+        "Select \"Call the geese\".",
+        "The message appears in the status region."
+      ],
+      "environment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/controls/pond-status-announced.json"
+        ],
+        "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
+      }
+    },
+    {
       "id": "resources-decorative-goose",
       "title": "Decorative goose illustration on the resources page",
       "kind": "conforming-control",
@@ -879,6 +967,77 @@
         "origin": "curated",
         "derivedFrom": [
           "data/controls/resources-native-disclosure.json"
+        ],
+        "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
+      }
+    },
+    {
+      "id": "sign-in-picture-challenge-minimum",
+      "title": "Picture challenge that AA allows",
+      "kind": "context-dependent",
+      "service": "goose",
+      "url": "steps/sign-in/",
+      "component": "Fan club sign-in page",
+      "description": "\"Select every Canada goose\" asks people to recognise objects. WCAG 2.2 AA allows that as an exception to Accessible Authentication (Minimum), so the challenge does not fail 3.3.8. It does fail 3.3.9 at AAA and 1.1.1, which the egg sign-in-picture-challenge records.",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#sign-in-challenge"
+        }
+      ],
+      "expectations": [
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "3.3.8",
+          "level": "AA",
+          "outcome": "context-dependent",
+          "rationale": "Object recognition is an exception in 3.3.8. The same challenge fails 3.3.9, which has no such exception, and 1.1.1."
+        }
+      ],
+      "actRules": [],
+      "reviewStatus": {
+        "lifecycle": "implemented",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright test checks the challenge asks for object recognition. Whether it is a fair test of recognition is a judgement."
+      },
+      "observations": [],
+      "evidence": {
+        "assertions": [
+          "The legend asks for every Canada goose.",
+          "Each tile is a toggle button with an image."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the picture challenge an object recognition test"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 3.3.8: Accessible Authentication (Minimum)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum"
+        },
+        {
+          "title": "WCAG 2.2 Understanding 3.3.9: Accessible Authentication (Enhanced)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-enhanced"
+        }
+      ],
+      "introducedIn": "easter-eggs@2026-12-12",
+      "lastVerified": "2026-12-12",
+      "notApplicable": [],
+      "interactionSteps": [],
+      "environment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/controls/sign-in-picture-challenge-minimum.json"
         ],
         "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
       }

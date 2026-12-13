@@ -1,0 +1,105 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "video-play-button-moves-when-pressed",
+  "title": "The play button jumps away when you press it",
+  "description": "The \"Play the Hinterland film\" button sits in the middle of the poster. While it is pressed with a mouse or finger it moves to the top of the frame, so the release lands on the poster and the click never happens. Keyboard users can start the film with Enter or Space.",
+  "component": "Hinterland film page",
+  "category": "visual-affordance",
+  "classification": "usability-concern",
+  "url": "steps/goose-video/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#film-play"
+    }
+  ],
+  "expectedBehaviour": "A button stays under the pointer while it is pressed, so a click completes.",
+  "actualBehaviour": "Pressing moves the button out from under the pointer. Mouse and touch users cannot play the film.",
+  "userImpact": "Everyone who uses a mouse, trackpad or touch screen is blocked, and the page gives no reason. People with tremor or limited dexterity may assume they missed and keep trying.",
+  "affectedCapabilities": [
+    "pointer-precision",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.5.2",
+      "status": "informational",
+      "note": "Related, not failed: Pointer Cancellation is about completing actions on the down-event. Here the action never completes for a pointer, which no WCAG 2.2 success criterion covers. Keyboard operation works, so 2.1.1 passes."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-pointer-interaction",
+      "browser-geometry-inspection",
+      "user-testing"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "button-name",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. button-name passed."
+      }
+    ],
+    "note": "The button only moves while pressed. A static check sees an ordinary, well-named button."
+  },
+  "manualTests": [
+    "Click the play button with a mouse.",
+    "Tab to it and press Enter.",
+    "Tap it on a touch screen."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "Pressing the mouse button moves the play button out from under the pointer.",
+      "Releasing it does not load the player.",
+      "Pressing Enter loads the player."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the play button moving away from the pointer"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.5.2: Pointer Cancellation",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation"
+    },
+    {
+      "title": "Selectors Level 4: the :active pseudo-class",
+      "url": "https://www.w3.org/TR/selectors-4/#active-pseudo"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test presses and releases the mouse and checks that the player is not created. Touch was not tested on a device."
+  }
+}

@@ -21,6 +21,11 @@
   ],
   "steps-goose-facts": [],
   "steps-fan-club": [],
+  "steps-goose-video": [],
+  "steps-goose-pond": [
+    "label-content-name-mismatch"
+  ],
+  "steps-sign-in": [],
   "steps-worksheet": [],
   "steps-answers": []
 }

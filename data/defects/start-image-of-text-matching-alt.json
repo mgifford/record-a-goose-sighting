@@ -47,6 +47,11 @@
       "criterion": "1.4.5",
       "status": "candidate",
       "note": "The image is not essential and the text could be presented as text. 1.1.1 is satisfied because the alternative is equivalent. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "1.4.9",
+      "status": "candidate",
+      "note": "AAA allows no images of text except decoration or where essential."
     }
   ],
   "detection": {

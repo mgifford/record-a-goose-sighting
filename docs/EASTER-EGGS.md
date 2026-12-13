@@ -6,12 +6,14 @@ so that a tester who has learned the original 19 issues still has something to
 find. Each one is a declared, reproducible defect or a conforming "good egg"
 control, recorded in the same registries as every other target.
 
-The eggs were added in three batches on the same day. The
+The eggs were added in four batches on the same day. The
 [second batch](#second-batch-language-metadata-motion-and-unicode) adds
 language, metadata, motion and Unicode eggs, and a bonus page linked from the
 confirmation page. The
 [third batch](#third-batch-form-errors-that-appear-when-you-interact) adds a
-bonus form whose errors only appear when someone interacts with it.
+bonus form whose errors only appear when someone interacts with it. The
+[fourth batch](#fourth-batch-every-wcag-22-success-criterion) adds three
+more bonus pages, so that every WCAG 2.2 success criterion is represented.
 
 > **This page is part of the answer key.** Do not give it to someone who is about
 > to do the exercise or to an evaluator during a blind comparison.
@@ -540,6 +542,247 @@ Recorded after implementation and compared with the plan above.
   stylesheet and 156 bytes to the confirmation page. The fan club page is
   7.3 KB of HTML and a 5.4 KB script, uncompressed and loaded only on that
   page.
+
+## Fourth batch: every WCAG 2.2 success criterion
+
+### Problem
+
+The maintainer asked for enough eggs that every WCAG 2.2 success criterion is
+represented, including the obsolete 4.1.1 Parsing. The maintainer also asked
+for the answer sheet to say which success criteria, if any, apply to each
+egg, and suggested using the classic *Hinterland Who's Who* film about the
+Canada goose.
+
+Before this batch, barriers in the goose exercise failed 27 of the 87
+criteria: the 86 in WCAG 2.2 and 4.1.1. Most of the gaps were time-based
+media, pointer input, authentication, consistency across pages and the AAA
+criteria.
+
+### Classification and approval
+
+- **Category:** intentional defect, plus specimens for criteria that cannot
+  safely or honestly be failed.
+- **Approval:** requested by the repository maintainer in the same
+  conversation as the first three batches.
+- **Schemas:** unchanged. A new source file,
+  `data/wcag-22-success-criteria.json`, lists each criterion's number, name,
+  level and Understanding document, so the answer sheet can name them. It is
+  build input, not a published contract.
+- **Non-goal changed:** [BACKLOG.md](BACKLOG.md) listed third-party embeds as a
+  non-goal. The maintainer asked for a YouTube film, so the page loads the
+  player only when someone asks for it (see below).
+
+### What stays unchanged
+
+- The original journey, its lack of validation and the clean date page.
+- Every earlier egg and identifier. Three earlier eggs gain an extra
+  criterion where it genuinely applies: both images of text also fail 1.4.9
+  Images of Text (No Exception), and the fan club time limit also fails 2.2.3
+  No Timing.
+- Hazardous flashing is still a non-goal. Nothing in the site flashes.
+
+### Design decisions
+
+**Three more bonus pages.** Each groups related criteria, so a tester can
+practise one kind of check at a time:
+
+- **The Hinterland film** (`/steps/goose-video/`), linked only from the facts
+  page: time-based media, consistency and status messages.
+- **The goose pond** (`/steps/goose-pond/`), linked from the confirmation
+  page: pointer, keyboard, motion, focus, reflow and timing.
+- **Sign in to the fan club** (`/steps/sign-in/`), linked from the fan club
+  form: authentication, help and error prevention.
+
+A short "goose menu" is repeated on all three, so that Bypass Blocks,
+Consistent Navigation and Consistent Help can be tested across pages.
+
+**The film loads only when asked.** The page shows a local poster and a
+button. YouTube's privacy-enhanced player (`youtube-nocookie.com`) is inserted
+only when the button is pressed, and the page says that playing loads
+YouTube. No request goes to YouTube on page load, which protects privacy and
+saves the player's download for people who do not play the film. The play
+button is itself an egg: it jumps to the top of the frame while it is pressed,
+so a mouse or touch release lands on the poster and the click never happens.
+Only keyboard users can start the film. No success criterion covers a control
+that moves away from the pointer, so it is recorded as a usability concern. The film is
+embedded, not copied. The page provides no captions, transcript, audio
+description or sign language. Whether YouTube offers automatic captions for
+this upload is outside the page's control and was not checked; unreviewed
+automatic captions are not sufficient.
+
+**Generated audio, not recordings.** The audio clips are made with ffmpeg from
+synthesized speech and tones, so they have no licence questions and stay
+small. "Goose radio" is speech over music that is almost as loud as the
+voice, with no transcript. A short chorus of honks starts by itself when the
+film page opens; browsers that block sound until the user interacts start it
+at the first key press or click.
+
+**Specimens where a real failure would be unsafe or untrue.** Four criteria
+are represented by declared specimens, not by barriers:
+
+- 2.3.1 and 2.3.2 (flashes). The pond page says its celebration fireworks
+  are switched off and describes how they flashed. No flashing code is
+  included at all, because a real flashing egg could cause seizures.
+- 1.2.4 and 1.2.9 (live media). The film page announces live streams that
+  would have no captions or transcript. A static site has no live media, so
+  the criteria cannot really be failed.
+
+Specimens are recorded as `exploratory`, with an `informational` WCAG status,
+and the answer sheet calls them specimens.
+
+**4.1.1 Parsing is recorded as obsolete.** The pond page has duplicate `id`
+values, a duplicated attribute and mis-nested elements. These fail 4.1.1 as
+written in WCAG 2.0 and 2.1. WCAG 2.2 removed the criterion because browsers
+repair such markup consistently, which the egg demonstrates.
+
+**AAA failures are best practice.** The project targets AA, so an egg that
+fails only AAA criteria is classified `best-practice` with a `candidate`
+status, as the parallax egg already is.
+
+**The answer sheet names the criteria.** Each egg now lists every criterion it
+maps to, with its name and level, and says whether it is a candidate failure,
+related but not failed, or a specimen. An egg with no mapping says that no
+WCAG 2.2 success criterion applies. A new coverage table lists all 87
+criteria and the barriers that fail each one, including the original issues.
+
+**Warnings first.** The film page plays sound, and the pond page has a
+keyboard trap and pop-ups. The instructions page warns about sound and
+pop-ups, and the facilitator guide says how to leave the trap.
+
+### The fourth-batch eggs
+
+| Page | Identifier | Criteria |
+| :--- | :--- | :--- |
+| Hinterland film | `video-captions-missing` | 1.2.2 |
+| Hinterland film | `video-alternatives-missing` | 1.2.3, 1.2.5, 1.2.6, 1.2.7, 1.2.8 |
+| Hinterland film | `video-radio-speech-over-music` | 1.2.1, 1.4.7 |
+| Hinterland film | `video-chorus-plays-automatically` | 1.4.2 |
+| Hinterland film | `video-live-streams-specimen` | 1.2.4, 1.2.9 (specimen) |
+| Hinterland film | `video-about-without-headings` | 2.4.10 |
+| Hinterland film | `video-help-link-renamed` | 3.2.4 |
+| Hinterland film | `video-saved-message-silent` | 4.1.3 |
+| Hinterland film | `video-menu-order-changed` | 3.2.3 |
+| Hinterland film | `video-one-way-in-no-location` | 2.4.5, 2.4.8 |
+| Hinterland film | `video-play-button-moves-when-pressed` | None (2.5.2 related) |
+| Goose pond | `pond-menu-not-bypassable` | 2.4.1, 1.3.6 |
+| Goose pond | `pond-cards-swipe-only` | 2.5.1, 2.1.1 |
+| Goose pond | `pond-honk-on-press` | 2.5.2 |
+| Goose pond | `pond-shake-to-scatter` | 2.5.4 |
+| Goose pond | `pond-feed-touch-only` | 2.5.6, 2.1.1 |
+| Goose pond | `pond-drag-only` | 2.5.7, 2.1.1 |
+| Goose pond | `pond-zoom-targets-tiny` | 2.5.8, 2.5.5 |
+| Goose pond | `pond-game-keyboard-trap` | 2.1.2 |
+| Goose pond | `pond-single-key-shortcuts` | 2.1.4 |
+| Goose pond | `pond-flight-path-drawing` | 2.1.3 |
+| Goose pond | `pond-landscape-only` | 1.3.4 |
+| Goose pond | `pond-tooltip-not-hoverable` | 1.4.13 |
+| Goose pond | `pond-search-focus-jumps` | 3.2.1 |
+| Goose pond | `pond-sensory-instructions` | 1.3.3 |
+| Goose pond | `pond-sound-switch-low-contrast` | 1.4.11 |
+| Goose pond | `pond-banner-hides-focus` | 2.4.11, 2.4.12 |
+| Goose pond | `pond-focus-ring-thin` | 2.4.13 |
+| Goose pond | `pond-fact-pop-up-interrupts` | 2.2.4 |
+| Goose pond | `pond-notices-need-sideways-scrolling` | 1.4.10 |
+| Goose pond | `pond-call-label-mismatch` | 2.5.3 |
+| Goose pond | `pond-credit-contrast-below-aaa` | 1.4.6 |
+| Goose pond | `pond-markup-errors` | 4.1.1 (obsolete) |
+| Goose pond | `pond-feeding-steps-reversed` | 1.3.2 |
+| Goose pond | `pond-fireworks-specimen` | 2.3.1, 2.3.2 (specimen) |
+| Sign in | `sign-in-password-paste-blocked` | 3.3.8 |
+| Sign in | `sign-in-picture-challenge` | 3.3.9, 1.1.1 |
+| Sign in | `sign-in-membership-number-unexplained` | 3.3.5 |
+| Sign in | `sign-in-note-lost-after-time-out` | 2.2.5, 2.2.6 |
+| Sign in | `sign-in-cancel-without-confirmation` | 3.3.4, 3.3.6 |
+| Sign in | `sign-in-help-moved` | 3.2.6 |
+| Canada goose facts | `facts-unusual-words` | 3.1.3 |
+| Canada goose facts | `facts-reading-level` | 3.1.5 |
+| Canada goose facts | `facts-heteronym-lead` | 3.1.6 |
+| Canada goose facts | `facts-read-more-links` | 2.4.9 |
+| Canada goose facts | `facts-tip-clipped-by-spacing` | 1.4.12 |
+
+### Fourth-batch acceptance criteria
+
+- Every one of the 87 criteria has at least one barrier in the exercise that
+  is a claimed or candidate failure of it, except the four specimen-only
+  criteria named above. A test enforces this and names the four.
+- Every egg has one source record, one pattern identity and a preservation
+  test that performs its interaction. Both check-sync commands exit 0.
+- No request goes to YouTube until the play button is pressed. Tests never
+  contact YouTube.
+- Nothing flashes. The firework specimen's animation is never applied.
+- The answer sheet names every mapped criterion with its level, and its
+  coverage table lists all 87.
+- The instructions page, worksheet and answer sheet stay free of automated
+  WCAG 2.2 AA violations, at 320 CSS pixels too.
+
+### Fourth-batch limitations
+
+- No assistive-technology procedure has been run.
+- Several mappings are judgements that need review, for example 2.4.1 when
+  headings are present, 2.4.5 for a small set of pages and 1.2.7 without
+  measuring the film's pauses.
+- Touch, device motion and orientation are emulated in Chromium, not tested
+  on a phone.
+- The film itself, its captions and YouTube's player are third-party content
+  and were not evaluated.
+
+### Fourth-batch differences found during implementation
+
+Recorded after implementation and compared with the plan above.
+
+- **The play button first missed clicks by accident.** GOV.UK buttons move
+  down 2 pixels while pressed. On a button positioned over the poster, that
+  rule moved the whole button, so mouse clicks were lost. The first fix
+  wrapped the button so that it stayed put. The maintainer then pointed out
+  that a control the mouse cannot use is a barrier worth keeping, so the
+  wrapper was removed and the jump is now declared in the page's own styles
+  and recorded as `video-play-button-moves-when-pressed`.
+- **Two eggs changed shape before they were recorded.** The reflow egg is a
+  fixed-width box of pond notices, not a map, because a map would have needed
+  a third-party tile service. The 3.3.5 egg is a membership number with no
+  explanation, not unexplained password rules, because the password field
+  already carries the paste egg. Both identifiers were chosen before the
+  records were first generated, so no published identifier changed.
+- **The first pop-up appears after 20 seconds**, then every 45 seconds. The
+  verifier waits up to 30 seconds for an interaction step, so a later first
+  pop-up could not be verified.
+- **The fireworks specimen has no animation at all.** The hidden element
+  carries its flash rate as data attributes for the record. A test checks
+  that the stylesheet has no firework keyframes and that the page runs no
+  animations.
+- **Audio needed two verifier changes.** An `audio` element without controls
+  is never drawn, so the verifier no longer reports it as hidden, and records
+  that as evidence. Playwright's ARIA snapshot leaves out `audio` and `video`
+  elements even when their controls show, so the locator test accepts an
+  empty snapshot for media, but still requires the snapshot to be captured.
+- **The verifier leaked environments between records.** `npm run
+  defects:verify` reused one browser page, so a record with no declared
+  environment inherited the viewport of the record before it. Two pond eggs
+  were reported as hidden because the previous record set a portrait viewport.
+  Each record now gets a fresh browser context. The Playwright specs were
+  never affected, because each test has its own page.
+- **Playwright's `focus()` calls `focus()` twice.** The search field moves
+  focus away only on the first focus, so the test reaches it with a real
+  click and with Tab.
+- **Automated results.** With the project's tags, axe-core 4.14.1 reports
+  `label-content-name-mismatch` on "Call the geese" and needs review on the
+  self-starting chorus (`no-autoplay-audio`). Every other fourth-batch egg is
+  not detected. An exploratory scan that added the `wcag22a` and `wcag22aa`
+  tags also reported `target-size` on the zoom buttons.
+- **A surrounding-page finding was fixed.** That WCAG 2.2 scan, at 320 CSS
+  pixels, reported `target-size` on two links in the instructions page's list
+  of other exercises. The list predates this batch and is not an egg, so it
+  now uses GOV.UK's spaced list, and the scan is clean.
+- **The film is an individual's upload.** The suggested YouTube copy appears
+  to have been uploaded by a member of the public, not by the film's rights
+  holder. The maintainer may prefer to link an official copy; only the
+  `data-video-id` attribute would change.
+- **Page weight.** The shared stylesheet grows by about 9.1 KB minified, or
+  1.5 KB gzipped, on every page. The three new pages are 5.4 to 10.0 KB of
+  HTML and 2.0 to 9.5 KB of script each, uncompressed, loaded only on those
+  pages. The audio adds 122 KB in three files. Goose radio and the honk load
+  only when played; the 40 KB chorus loads when the film page opens. Nothing
+  is fetched from YouTube until the film is played.
 
 ## Related documents
 

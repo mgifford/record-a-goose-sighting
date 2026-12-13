@@ -1,0 +1,107 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-feed-touch-only",
+  "title": "\"Feed the geese\" only works with touch",
+  "description": "The \"Feed the geese\" button listens only for touchend. A mouse click, Enter or Space does nothing.",
+  "component": "Goose pond page",
+  "category": "pointer",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-feed"
+    }
+  ],
+  "expectedBehaviour": "Controls work with whichever input people use: mouse, keyboard, touch, stylus or voice.",
+  "actualBehaviour": "Only a touch screen can operate the button.",
+  "userImpact": "Keyboard, mouse, switch and voice users cannot feed the geese, though the button looks ready to use.",
+  "affectedCapabilities": [
+    "keyboard-only",
+    "switch-control",
+    "voice-control"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.5.6",
+      "status": "candidate",
+      "note": "The content restricts input to touch."
+    },
+    {
+      "criterion": "2.1.1",
+      "status": "candidate",
+      "note": "The button does nothing with the keyboard."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-keyboard-interaction",
+      "automated-pointer-interaction"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "button-name",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. button-name passed."
+      }
+    ],
+    "note": "The button is focusable and named, so static checks pass it."
+  },
+  "manualTests": [
+    "Click the button with a mouse, then press Enter on it, then tap it on a touch screen."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "A click and Enter do not change the status.",
+      "A touch tap says \"The geese ate the grain.\""
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps feeding touch-only"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.5.6: Concurrent Input Mechanisms",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/concurrent-input-mechanisms"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 2.1.1: Keyboard",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test taps in a touch-enabled context."
+  }
+}

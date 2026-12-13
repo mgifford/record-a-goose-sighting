@@ -53,6 +53,11 @@
       "criterion": "2.2.1",
       "status": "candidate",
       "note": "The time limit cannot be turned off, adjusted or extended, and none of the exceptions applies. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "2.2.3",
+      "status": "candidate",
+      "note": "AAA: timing is not essential to joining a fan club."
     }
   ],
   "detection": {

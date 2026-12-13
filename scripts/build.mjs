@@ -68,11 +68,20 @@ const EASTER_EGG_PAGES = [
   ['steps/check-your-answers/', 'Check your answers'],
   ['steps/end/', 'End page'],
   ['steps/goose-facts/', 'Canada goose facts page (linked from the end page)'],
-  ['steps/fan-club/', 'Fan club membership form (linked from the end page)']
+  ['steps/fan-club/', 'Fan club membership form (linked from the end page)'],
+  ['steps/goose-video/', 'Hinterland film page (linked from the facts page)'],
+  ['steps/goose-pond/', 'Goose pond page (linked from the end page)'],
+  ['steps/sign-in/', 'Fan club sign-in page (linked from the fan club form)']
 ]
 
 // The bonus pages are outside the original six-page journey.
-const BONUS_PAGES = new Set(['steps/goose-facts/', 'steps/fan-club/'])
+const BONUS_PAGES = new Set([
+  'steps/goose-facts/',
+  'steps/fan-club/',
+  'steps/goose-video/',
+  'steps/goose-pond/',
+  'steps/sign-in/'
+])
 
 const CLASSIFICATION_LABELS = {
   'wcag-failure': 'WCAG failure',
@@ -125,7 +134,57 @@ function describeAutomatedCheck (defect) {
   return `Not reported by ${engine}.`
 }
 
-function easterEggContext (registry, controlRegistry) {
+// WCAG mapping statuses that say a barrier fails, or may fail, a criterion.
+const FAILING_WCAG_STATUSES = new Set(['claimed', 'candidate', 'confirmed'])
+
+function describeCriterionStatus (mapping, defect, criterion) {
+  if (criterion?.removedIn) {
+    return FAILING_WCAG_STATUSES.has(mapping.status)
+      ? 'fails the WCAG 2.0 and 2.1 wording; removed from WCAG 2.2'
+      : 'related, not failed; removed from WCAG 2.2'
+  }
+  if (mapping.status === 'confirmed') return 'failure'
+  if (FAILING_WCAG_STATUSES.has(mapping.status)) return 'candidate failure'
+  if (mapping.status === 'informational' && defect.classification === 'exploratory') return 'specimen, not a real failure'
+  if (mapping.status === 'best-practice') return 'best practice, not a failure'
+  if (mapping.status === 'disputed') return 'disputed'
+  return 'related, not failed'
+}
+
+/**
+ * Lists every WCAG 2.2 success criterion (plus 4.1.1) with the goose
+ * barriers that fail, or may fail, it and any declared specimen.
+ */
+function wcagCoverageContext (registry, criteria) {
+  const goose = registry.defects.filter((defect) => defect.service === 'goose')
+  const covered = criteria.map((criterion) => {
+    const mapped = (predicate) => goose
+      .filter((defect) => defect.wcag.some((mapping) => mapping.criterion === criterion.id && predicate(mapping, defect)))
+      .map((defect) => ({ id: defect.id, title: defect.title }))
+      .sort((first, second) => first.title.localeCompare(second.title))
+
+    return {
+      ...criterion,
+      failures: mapped((mapping) => FAILING_WCAG_STATUSES.has(mapping.status)),
+      specimens: mapped((mapping, defect) => mapping.status === 'informational' && defect.classification === 'exploratory')
+    }
+  })
+
+  const principles = [...new Set(criteria.map((criterion) => criterion.principle))]
+  return {
+    wcagCriterionCount: criteria.length,
+    wcagFailedCount: covered.filter((criterion) => criterion.failures.length > 0).length,
+    wcagSpecimenOnly: covered.filter((criterion) => criterion.failures.length === 0 && criterion.specimens.length > 0),
+    wcagUncovered: covered.filter((criterion) => criterion.failures.length === 0 && criterion.specimens.length === 0),
+    wcagCoverage: principles.map((name, index) => ({
+      name: `Principle ${index + 1}: ${name}`,
+      criteria: covered.filter((criterion) => criterion.principle === name)
+    }))
+  }
+}
+
+function easterEggContext (registry, controlRegistry, criteria) {
+  const criteriaById = Object.fromEntries(criteria.map((criterion) => [criterion.id, criterion]))
   const inTranche = (record) => String(record.introducedIn || '').startsWith(EASTER_EGG_TRANCHE)
   const pageLabels = Object.fromEntries(EASTER_EGG_PAGES)
 
@@ -137,9 +196,17 @@ function easterEggContext (registry, controlRegistry) {
     whatHappens: defect.actualBehaviour,
     whyItMatters: defect.userImpact,
     classification: CLASSIFICATION_LABELS[defect.classification] || defect.classification,
-    wcag: defect.wcag.length > 0
-      ? defect.wcag.map((mapping) => `${mapping.criterion} (${mapping.status})`).join(', ')
-      : 'none claimed',
+    criteria: defect.wcag.map((mapping) => {
+      const criterion = criteriaById[mapping.criterion]
+      if (!criterion) throw new Error(`Easter egg ${defect.id} maps to an unknown success criterion: ${mapping.criterion}`)
+      return {
+        id: criterion.id,
+        name: criterion.name,
+        level: criterion.level,
+        status: describeCriterionStatus(mapping, defect, criterion)
+      }
+    }),
+    failsCriterion: defect.wcag.some((mapping) => FAILING_WCAG_STATUSES.has(mapping.status)),
     automated: describeAutomatedCheck(defect),
     affects: describeAffectedPeople(defect.affectedCapabilities),
     claimsWcagFailure: WCAG_FAILURE_CLASSIFICATIONS.has(defect.classification)
@@ -194,7 +261,10 @@ const PAGES = [
   'steps/answers',
   'steps/keyboard-practice',
   'steps/goose-facts',
-  'steps/fan-club'
+  'steps/fan-club',
+  'steps/goose-video',
+  'steps/goose-pond',
+  'steps/sign-in'
 ]
 
 /**
@@ -236,7 +306,13 @@ function buildStyles () {
     '.app-whisper',
     '.app-parade',
     '.app-parade__geese',
-    '.app-club-field.is-invalid'
+    '.app-club-field.is-invalid',
+    '.app-goose-menu',
+    '.app-film__frame',
+    '.app-pond-banner',
+    '.app-pond-notices',
+    '.app-challenge__tile',
+    '.app-fact-tip'
   ]
 
   for (const selector of expectedSelectors) {
@@ -283,6 +359,7 @@ function copyAssets () {
     [path.join(GOVUK_ROOT, 'govuk/assets/fonts'), path.join(DIST, 'public/fonts')],
     [path.join(ROOT, 'app/assets/fonts'), path.join(DIST, 'public/fonts')],
     [path.join(ROOT, 'app/assets/javascripts'), path.join(DIST, 'public/javascripts')],
+    [path.join(ROOT, 'app/assets/media'), path.join(DIST, 'public/media')],
     // Markdown versions of some pages, served next to each page's index.html.
     [path.join(ROOT, 'app/alternates'), DIST]
   ]
@@ -324,6 +401,7 @@ function buildPages (env) {
   const inventory = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/original-goose-issues.json'), 'utf8'))
   const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/known-defects.json'), 'utf8'))
   const controlRegistry = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/known-controls.json'), 'utf8'))
+  const { criteria } = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/wcag-22-success-criteria.json'), 'utf8'))
   const fingerprints = Object.fromEntries(
     registry.defects.map((defect) => [defect.id, defect.fingerprint])
   )
@@ -340,7 +418,8 @@ function buildPages (env) {
     resources: resourceCatalogue.resources,
     resourcesByCategory: resourceCatalogue.resourcesByCategory,
     relatedProjects: resourceCatalogue.relatedProjects,
-    ...easterEggContext(registry, controlRegistry),
+    ...easterEggContext(registry, controlRegistry, criteria),
+    ...wcagCoverageContext(registry, criteria),
     releaseVersion: `v${pkg.version}`,
     useAutoStoreData: false,
     extensionConfig: {
@@ -465,6 +544,13 @@ function validateOutput () {
     'public/images/parade-fox.svg',
     'public/images/parade-goose.svg',
     'public/javascripts/fan-club.js',
+    'public/javascripts/goose-video.js',
+    'public/javascripts/goose-pond.js',
+    'public/javascripts/sign-in.js',
+    'public/images/film-poster.svg',
+    'public/media/honk.mp3',
+    'public/media/honk-chorus.mp3',
+    'public/media/goose-radio.mp3',
     'steps/start/index.md',
     'steps/check-your-answers/index.md',
     'steps/goose-facts/index.md',

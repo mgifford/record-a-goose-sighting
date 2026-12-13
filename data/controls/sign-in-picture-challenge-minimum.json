@@ -1,0 +1,64 @@
+{
+  "id": "sign-in-picture-challenge-minimum",
+  "title": "Picture challenge that AA allows",
+  "kind": "context-dependent",
+  "service": "goose",
+  "url": "steps/sign-in/",
+  "component": "Fan club sign-in page",
+  "description": "\"Select every Canada goose\" asks people to recognise objects. WCAG 2.2 AA allows that as an exception to Accessible Authentication (Minimum), so the challenge does not fail 3.3.8. It does fail 3.3.9 at AAA and 1.1.1, which the egg sign-in-picture-challenge records.",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#sign-in-challenge"
+    }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "3.3.8",
+      "level": "AA",
+      "outcome": "context-dependent",
+      "rationale": "Object recognition is an exception in 3.3.8. The same challenge fails 3.3.9, which has no such exception, and 1.1.1."
+    }
+  ],
+  "actRules": [],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright test checks the challenge asks for object recognition. Whether it is a fair test of recognition is a judgement."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "The legend asks for every Canada goose.",
+      "Each tile is a toggle button with an image."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the picture challenge an object recognition test"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.3.8: Accessible Authentication (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 3.3.9: Accessible Authentication (Enhanced)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-enhanced"
+    }
+  ],
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [],
+  "interactionSteps": [],
+  "environment": null
+}

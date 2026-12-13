@@ -1,0 +1,150 @@
+{% extends "layout_unbranded.html" %}
+
+{% block pageTitle %}
+The goose pond - Record a goose sighting
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds app-pond-page">
+
+    <a href="{{ siteUrl('steps/end/') }}" class="govuk-back-link govuk-!-margin-top-0">Back</a>
+
+    <div class="app-goose-menu" id="goose-menu">
+      <p class="app-goose-menu__title">Goose menu</p>
+      <ul class="app-goose-menu__list">
+        <li><a class="govuk-link" href="{{ siteUrl('') }}">Instructions</a></li>
+        <li><a class="govuk-link" href="{{ siteUrl('steps/goose-facts/') }}">Goose facts</a></li>
+        <li><a class="govuk-link" href="{{ siteUrl('steps/goose-pond/') }}" aria-current="page">Goose pond</a></li>
+        <li><a class="govuk-link" href="{{ siteUrl('steps/fan-club/') }}">Fan club</a></li>
+        <li><a class="govuk-link" href="{{ siteUrl('steps/sign-in/') }}">Sign in</a></li>
+        <li><a class="govuk-link" id="goose-menu-help" href="tel:+16135550142">Honk for help (613-555-0142)</a></li>
+      </ul>
+    </div>
+
+    <h1 class="govuk-heading-xl">The goose pond</h1>
+
+    <p class="govuk-body">Play with the geese on the pond. The geese honk, so you may want to turn your sound down.</p>
+
+    <div class="app-pond-start">
+      <button type="button" class="app-pond-go" id="pond-go"><span class="govuk-visually-hidden">Wake up the pond</span></button>
+      <p class="govuk-body" id="pond-start-instructions">To start, press the round green button on the right.</p>
+    </div>
+
+    <div class="app-pond-switch-row">
+      <button type="button" class="app-pond-switch" id="pond-sound" role="switch" aria-checked="true">Sound</button>
+    </div>
+
+    <p class="govuk-body app-pond-status" id="pond-status" role="status"></p>
+
+    <h2 class="govuk-heading-m">How to feed the geese</h2>
+
+    <div class="app-pond-steps" id="pond-feeding-steps">
+      <p class="govuk-body app-pond-steps__step">Wash your hands.</p>
+      <p class="govuk-body app-pond-steps__step">Scatter the grain on the grass, away from the water.</p>
+      <p class="govuk-body app-pond-steps__step">Fill a bag with grain from the shed.</p>
+    </div>
+
+    <p class="govuk-body">Every spring, the <span class="app-pond-term-wrap"><button type="button" class="app-pond-term" id="pond-gander-term" aria-describedby="pond-gander-tip">gander</button><span class="app-pond-tooltip" id="pond-gander-tip" role="tooltip" hidden>A gander is a male goose.</span></span> guards the nest while the goose sits on the eggs.</p>
+
+    <form class="app-pond-search" id="pond-search-form" role="search" action="{{ siteUrl('steps/goose-pond/') }}" method="get">
+      <div class="govuk-form-group">
+        <label class="govuk-label govuk-label--s" for="pond-search">Search the pond</label>
+        <input class="govuk-input govuk-!-width-two-thirds" id="pond-search" name="pond-search" type="search">
+        <button type="submit" class="govuk-button govuk-button--secondary app-pond-search__button" id="pond-search-button">Search</button>
+      </div>
+      <div class="app-pond-search-tips" id="pond-search-tips" tabindex="-1" hidden>
+        <p class="govuk-body">Search tips: try "gosling", "gander" or "nest".</p>
+      </div>
+      <p class="govuk-body" id="pond-search-result" role="status"></p>
+    </form>
+
+    <section class="app-pond-game" id="pond-game" aria-labelledby="pond-game-heading">
+      <h2 class="govuk-heading-m" id="pond-game-heading">Pond game</h2>
+
+      <p class="govuk-body app-pond-game__portrait" id="pond-portrait-message">Turn your device sideways to play the pond game.</p>
+
+      <div class="app-pond-game__inner" id="pond-game-inner">
+
+        <div class="app-pond-buttons">
+          <button type="button" class="app-pond-control" id="pond-honk">Honk</button>
+          <button type="button" class="app-pond-control" id="pond-call" aria-label="Summon the waterfowl">Call the geese</button>
+          <button type="button" class="app-pond-control" id="pond-feed">Feed the geese</button>
+        </div>
+
+        <p class="govuk-body" id="pond-shake">Shake your phone to scatter the geese.</p>
+
+        <h3 class="govuk-heading-s">Goose cards</h3>
+        <p class="govuk-body">Swipe the card to see the next goose fact.</p>
+        <div class="app-pond-cards" id="pond-cards">
+          <p class="app-pond-cards__card" id="pond-card-text">A group of geese on the ground is a gaggle.</p>
+        </div>
+
+        <h3 class="govuk-heading-s">Lost gosling</h3>
+        <p class="govuk-body">Drag the gosling back to its mother.</p>
+        <div class="app-pond-drag" id="pond-drag-area">
+          <img class="app-pond-drag__mother" id="pond-mother" src="{{ asset_path }}images/parade-goose.svg" alt="Mother goose" width="96" height="80" draggable="false">
+          <img class="app-pond-drag__gosling" id="pond-gosling" src="{{ asset_path }}images/parade-goose.svg" alt="Gosling" width="42" height="35" draggable="false">
+        </div>
+
+        <h3 class="govuk-heading-s">Pond view</h3>
+        <div class="app-pond-view" id="pond-view">
+          <img class="app-pond-view__picture" id="pond-view-picture" src="{{ asset_path }}images/parade-hills.svg" alt="Hills behind the pond" width="1600" height="120">
+          <div class="app-pond-view__zoom">
+            <button type="button" class="app-pond-zoom" id="pond-zoom-in" aria-label="Zoom in">+</button><button type="button" class="app-pond-zoom" id="pond-zoom-out" aria-label="Zoom out">&minus;</button>
+          </div>
+        </div>
+
+        <h3 class="govuk-heading-s">Flight path</h3>
+        <p class="govuk-body">Draw the path the skein will fly, with your finger or a mouse.</p>
+        <canvas class="app-pond-canvas" id="pond-flight-canvas" width="300" height="150">Drawing area for the flight path.</canvas>
+
+        <h3 class="govuk-heading-s">Goose chase</h3>
+        <button type="button" class="app-pond-control" id="pond-chase-start">Start the goose chase</button>
+        <div class="app-pond-chase" id="pond-chase" hidden>
+          <p class="govuk-body">Catch the goose!</p>
+          <button type="button" class="app-pond-control app-pond-chase__goose" id="pond-chase-goose">Goose</button>
+        </div>
+
+      </div>
+    </section>
+
+    <h2 class="govuk-heading-m">Pond notices</h2>
+
+    <div class="app-pond-notices" id="pond-notices">
+      <p class="govuk-body">The pond is open from dawn to dusk every day. Please keep to the paths in spring, when the geese are nesting in the long grass.</p>
+      <p class="govuk-body">Geese protect their nests by hissing and spreading their wings. If a goose hisses at you, back away slowly and give it plenty of room.</p>
+    </div>
+
+    <div class="app-pond-count" id="pond-count">
+      <p class="govuk-body" class="app-pond-count__today" id="pond-gaggle-count">There are <b><i>twelve</b></i> geese on the pond today.</p>
+      <p class="govuk-body" id="pond-gaggle-count">Yesterday there were nine.</p>
+    </div>
+
+    <p class="govuk-body" id="pond-fireworks-note">The celebration fireworks are switched off. They used to flash red five times a second across the whole screen.</p>
+    <div class="app-pond-fireworks" id="pond-fireworks" hidden data-flashes-per-second="5" data-flash-colour="red" data-flash-area="whole screen"></div>
+
+    <p class="app-pond-credit" id="pond-credit">Pond pictures by the Goose Club art group.</p>
+
+    <p class="govuk-body"><a class="govuk-link" href="{{ siteUrl('steps/end/') }}">Back to the confirmation page</a></p>
+
+  </div>
+</div>
+
+<div class="app-pond-popup" id="pond-popup" role="alertdialog" aria-labelledby="pond-popup-title" aria-describedby="pond-popup-text" hidden>
+  <h2 class="govuk-heading-s" id="pond-popup-title">Goose fact of the minute</h2>
+  <p class="govuk-body" id="pond-popup-text"></p>
+  <button type="button" class="govuk-button govuk-!-margin-bottom-0" id="pond-popup-ok">OK</button>
+</div>
+
+<div class="app-pond-banner" id="pond-banner">
+  <p class="govuk-body govuk-!-margin-bottom-0">Pond rules: keep dogs on a lead and take your litter home.</p>
+</div>
+
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  <script src="{{ siteUrl('public/javascripts/goose-pond.js') }}"></script>
+{% endblock %}

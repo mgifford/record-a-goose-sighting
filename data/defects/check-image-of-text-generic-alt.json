@@ -52,6 +52,11 @@
       "criterion": "1.4.5",
       "status": "candidate",
       "note": "The text is not essential as an image. Vector rendering keeps it sharp but does not make it customisable."
+    },
+    {
+      "criterion": "1.4.9",
+      "status": "candidate",
+      "note": "AAA allows no images of text except decoration or where essential."
     }
   ],
   "detection": {

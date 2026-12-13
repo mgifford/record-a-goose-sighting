@@ -1,0 +1,124 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "sign-in-picture-challenge",
+  "title": "\"Select every Canada goose\" with pictures called \"Picture 1\" to \"Picture 6\"",
+  "description": "Signing in needs a picture challenge. Each tile's image is named \"Picture 1\" to \"Picture 6\", and there is no other way to pass.",
+  "component": "Fan club sign-in page",
+  "category": "authentication",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/sign-in/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#sign-in-challenge"
+    }
+  ],
+  "expectedBehaviour": "A CAPTCHA has a text alternative that says what it is for and an alternative in another modality. At AAA, authentication needs no object recognition.",
+  "actualBehaviour": "The images say nothing about what they show, and there is no alternative.",
+  "userImpact": "Blind people cannot sign in. People with cognitive disabilities may struggle to decide what counts as a Canada goose.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "low-vision",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.1.1",
+      "status": "candidate",
+      "note": "A CAPTCHA whose text alternatives neither identify its purpose nor offer another modality."
+    },
+    {
+      "criterion": "3.3.9",
+      "status": "candidate",
+      "note": "AAA allows no object recognition test."
+    },
+    {
+      "criterion": "3.3.8",
+      "status": "informational",
+      "note": "Related, not failed: AA has an exception for recognising objects. See the good egg sign-in-picture-challenge-minimum."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "accessibility-tree-inspection",
+      "screen-reader-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "image-alt",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. image-alt passed."
+      }
+    ],
+    "note": "The images have alt text, so presence checks pass."
+  },
+  "manualTests": [
+    "Try to sign in with a screen reader."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Navigate the picture challenge and record what each tile is called.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "Six tiles with images named \"Picture 1\" to \"Picture 6\".",
+      "Signing in without selecting a picture fails."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the picture challenge without alternatives"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 3.3.9: Accessible Authentication (Enhanced)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-enhanced"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 3.3.8: Accessible Authentication (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test reads the names. No screen reader was run."
+  }
+}

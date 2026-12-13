@@ -93,20 +93,40 @@ Do not let the group open the answers during the review. The worksheet is at
 ## Optional: the Easter-egg hunt
 
 Fast finishers can hunt for the Easter eggs: extra barriers scattered across
-five of the six pages and two bonus pages linked from the confirmation page (a
-page of Canada goose facts and a fan club membership form), plus six "good
-eggs" that look similar but are built correctly. The worksheet has hunting questions, and the answer key lists every
-egg after the original issues. The full list is in [EASTER-EGGS.md](EASTER-EGGS.md).
+five of the six pages and five bonus pages reached from the confirmation page
+(Canada goose facts, a Hinterland film, a goose pond, a fan club membership
+form and a fan club sign-in page), plus eight "good eggs" that look similar but
+are built correctly. Together with the original issues they cover every WCAG
+2.2 success criterion, and the answer key ends with a list of all 87 criteria
+(including 4.1.1) and the barriers that fail each one. The worksheet has
+hunting questions, and the answer key lists every egg after the original
+issues. The full list is in [EASTER-EGGS.md](EASTER-EGGS.md).
 
-The bonus page has pictures of animals that move sideways as the page scrolls.
-A warning comes first, but tell participants before they open it, and invite
-anyone who is affected by motion to skip it. The answer key describes
+The Canada goose facts page has pictures of animals that move sideways as the
+page scrolls. A warning comes first, but tell participants before they open it,
+and invite anyone who is affected by motion to skip it. The answer key describes
 everything on the page, so nobody needs to look at the motion to discuss it.
 
 The fan club form clears every answer 2 minutes after it opens, without a
 warning. That is one of the eggs. Tell participants before they start, so it is
 a finding rather than a frustration. Its other eggs only appear when you type,
 paste, use the arrow keys or submit with mistakes.
+
+The film page plays ten seconds of honking when it opens, or at the first key
+press if the browser blocks sound, and has no control to stop it. That is one
+of the eggs. Warn participants, and suggest that screen reader users turn their
+speech volume up or open the page last. The film itself loads from YouTube only
+when someone presses play, and the play button only works from the keyboard:
+press Enter or Space on it. That is another egg.
+
+The goose pond honks, shows a pop-up 20 seconds after it opens and then every
+45 seconds, and has a "goose chase" that traps keyboard focus. To leave the
+chase, press H three times, or reload the page. Tell participants the way out
+once they have found the trap. Nothing on the site flashes: the fireworks on
+the pond page are a description only.
+
+The sign-in page signs people out after a minute without activity, with a
+warning 20 seconds before. Any membership number and password work.
 
 Debrief prompts:
 
@@ -116,8 +136,12 @@ Debrief prompts:
 - Which pictures stood in for a word? What did each one say to a screen reader?
 - Which sentences were really images? What happened when you zoomed in or
   changed the text spacing?
-- What did the automated check report? axe-core reports four of the eggs as
-  violations, and lists one more as needing review.
+- What did the automated check report? axe-core reports five of the eggs as
+  violations, and lists two more as needing review.
+- Which WCAG 2.2 success criteria could not be failed safely or honestly on a
+  static site? How would you test them on a real service?
+- Which barriers did you meet with a mouse but not with the keyboard, or the
+  other way round?
 - Did you find the paragraph you cannot see?
 - Which page was declared in the wrong language? Which words were marked as
   the wrong language?

@@ -189,6 +189,24 @@ The same scratch Chromium configuration was used. Firefox and WebKit were not ru
 
 The same scratch Chromium configuration was used. Firefox and WebKit were not run locally.
 
+### After the fourth Easter-egg batch (2026-12-13)
+
+| Measure | Value |
+| :--- | ---: |
+| Declared defects | 160 |
+| Easter-egg defects | 85, including 46 in the fourth batch |
+| WCAG 2.2 criteria, plus 4.1.1, with a failing barrier | 83 of 87 (27 before); 4 represented by specimens only |
+| Fourth-batch eggs with recorded steps or a declared environment | 7 of 46 |
+| Easter eggs not classified as candidate WCAG failures | 32 of 85 |
+| Curated conforming controls | 14, including 8 "good eggs" |
+| Fourth-batch eggs reported as axe-core violations | 1 of 46 (`label-content-name-mismatch`), plus 1 needing review |
+| Assistive-technology procedures run for the eggs | 0 of 44 |
+| Playwright tests (Chromium) | 729 (582 before) |
+| Locator verification | 159 resolved, 1 documented closed-shadow limitation |
+
+The same scratch Chromium configuration was used. Firefox and WebKit were not run locally.
+Touch, device motion and orientation were emulated, not tested on a device.
+
 ## What we learned
 
 ### 1. A registry must be generated, not curated twice
@@ -758,19 +776,69 @@ The original journey has no validation, and a test preserves that. Adding valida
 would have changed the original exercise and its answer key. The form eggs went on a separate
 bonus page, and a test checks that its script is not loaded in the journey.
 
+### 64. Some criteria can only be represented, not failed
+
+A static site has no live media, and a real flashing egg could cause a seizure. Claiming
+those four criteria as failed would be untrue or unsafe, so they are specimens: described,
+labelled `exploratory` with an `informational` status, and counted apart on the answer
+sheet. "Every criterion is represented" and "every criterion is failed" are different
+claims; the coverage list says which one applies to each criterion.
+
+### 65. A verifier can leak its own state
+
+`defects:verify` reused one browser page, so a record without a declared environment
+inherited the previous record's viewport. Two eggs were reported as hidden for that reason
+alone. "Default environment" must be produced, not assumed: each record now gets a fresh
+context.
+
+### 66. An empty snapshot is not always evidence
+
+Playwright's ARIA snapshot leaves out `audio` and `video` elements even when their controls
+show. The locator test had treated every empty snapshot as either a capture failure or a
+deliberately hidden target. Media is a third case: a tooling gap, recorded as such, not a
+claim about what assistive technology exposes.
+
+### 67. Test the barrier with the input it is about
+
+Playwright's `focus()` calls `focus()` twice, which defeated an egg that only misbehaves on
+the first focus. The test now uses a click and the Tab key. A pointer egg needs real
+pointer events at real coordinates, scrolled into view, not a synthetic `click()`.
+
+### 68. A control the mouse cannot use is a barrier too
+
+The film's play button jumps away while it is pressed, so a mouse or touch release misses
+it and only keyboard users can play the film. It was first fixed as an accident; the
+maintainer pointed out that it is exactly the kind of barrier the exercise should keep. No
+success criterion covers it, so it is a usability concern related to 2.5.2, with its own
+test.
+
+### 69. Third-party media can wait for consent
+
+The film page shows a local poster and loads YouTube's privacy-enhanced player only when
+the button is pressed. Nothing goes to YouTube on page load, which protects privacy and
+saves the player's download for everyone who does not watch. Tests abort any YouTube
+request, so the suite never depends on the network.
+
+### 70. Scan the surrounding pages again with newer rules
+
+Adding the `wcag22a` and `wcag22aa` tags at 320 CSS pixels found a `target-size` failure in
+the instructions page's list of other exercises, which predates this work. It is surrounding
+UI, not an egg, so it was fixed. The project's own scan still omits those tags.
+
 ## Next steps, in priority order
 
-1. **Independent review.** All 114 declared defects remain unreviewed. A second person
+1. **Independent review.** All 160 declared defects remain unreviewed. A second person
    reproducing five of them is worth more than twenty more fixtures. Record reviewer,
    method, observation and limitation in the record; do not flip expectations to make a
    test pass.
 2. **Assistive-technology evidence.** Run the recorded VoiceOver and NVDA procedures and
    capture actual output. Every procedure is currently `not-run`; that is honest but it
-   means no claim about speech has been verified. The Easter eggs add 30 procedures. The
+   means no claim about speech has been verified. The Easter eggs add 44 procedures. The
    icon-font link, the ligature keyword, the Unicode script letters, the blank-character
    heading, the wrongly declared languages, the assertive character count and the error
    that vanishes on focus are where screen reader output is most likely to differ between
-   products.
+   products. In the fourth batch, the recurring pop-up, the sound switch, the picture
+   challenge and "Call the geese" (named "Summon the waterfowl") come first.
 3. **Journey depth.** Add a conditional keyboard trap and a correction loop that cannot be
    completed, then test the journey as a process rather than page by page.
 4. **Tables and virtualisation.** Grouped headers with `colspan`/`rowspan`, a grid that
@@ -799,7 +867,15 @@ bonus page, and a test checks that its script is not loaded in the journey.
 13. **Watch CI cost.** The final full run measured the quality job at 18 s and the
     three-browser build/test job at 8m52s for 1,326 tests. Revisit browser caching only
     if install time regresses consistently.
-14. **Run the controls through Open Scans.** Match observations to control ids and record
+14. **Add the WCAG 2.2 tags to the project scan.** Running axe-core with `wcag22a` and
+    `wcag22aa` would add `target-size` to the pond's expected findings. Decide with the
+    maintainer, then update the baseline and the egg records together.
+15. **Split page-only styles.** The fourth batch adds about 9.1 KB minified (1.5 KB gzipped)
+    to the shared stylesheet, which every page downloads. A per-page stylesheet for the
+    bonus pages would keep the journey lighter.
+16. **Consider an official copy of the film.** The suggested YouTube upload appears to be an
+    individual's. Only the `data-video-id` attribute would change.
+17. **Run the controls through Open Scans.** Match observations to control ids and record
     confirmed false positives only when the evaluator's claim is demonstrably incorrect.
     Review the twelve curated controls and the derived ACT examples first.
 
@@ -828,6 +904,8 @@ bonus page, and a test checks that its script is not loaded in the journey.
 - Do not count a barrier only when it fails WCAG. Record who it affects and say that it is
   outside WCAG.
 - Do not hand-edit generated Markdown to satisfy a linter; fix the generator or template.
+- Do not count a specimen as a failure, and do not add flashing code to make a specimen real.
+- Do not load third-party media before someone asks for it.
 - Do not convert historical or imported UK wording to Canadian spelling for consistency.
 - Do not treat a warning about a transient external link as permission to delete the
   reference.

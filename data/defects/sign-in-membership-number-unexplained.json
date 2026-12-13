@@ -1,0 +1,104 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "sign-in-membership-number-unexplained",
+  "title": "Nothing says where to find your membership number",
+  "description": "Sign-in asks for a \"Membership number\" with no hint and no help about where it is.",
+  "component": "Fan club sign-in page",
+  "category": "forms",
+  "classification": "best-practice",
+  "url": "steps/sign-in/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#sign-in-number"
+    }
+  ],
+  "expectedBehaviour": "At AAA, context-sensitive help is available, for example \"It is on your membership card\".",
+  "actualBehaviour": "Only the label.",
+  "userImpact": "People who do not know where the number is, including people with memory difficulties, cannot sign in.",
+  "affectedCapabilities": [
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.3.5",
+      "status": "candidate",
+      "note": "AAA only. Any number is accepted, so 3.3.2 is not failed."
+    },
+    {
+      "criterion": "3.3.2",
+      "status": "informational",
+      "note": "Related, not failed: the field is labelled."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "ai-text-evaluation",
+      "user-testing"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "label",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. label passed."
+      }
+    ],
+    "note": "Deciding that help is needed is a judgement."
+  },
+  "manualTests": [
+    "Ask someone new to the fan club where they would find their number."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The field has a label and no hint."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the membership number without help"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.3.5: Help",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/help"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 3.3.2: Labels or Instructions",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the markup."
+  }
+}

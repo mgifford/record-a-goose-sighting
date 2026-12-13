@@ -1,0 +1,107 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "video-radio-speech-over-music",
+  "title": "Goose radio talks over loud music and has no transcript",
+  "description": "The \"Goose radio\" clip on the film page is synthesized speech over a looping tune. The music is only about 6 dB quieter than the voice, and there is no transcript.",
+  "component": "Hinterland film page",
+  "category": "media",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-video/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#goose-radio"
+    }
+  ],
+  "expectedBehaviour": "Prerecorded audio has a transcript. Speech is at least 20 dB louder than background sound, or the background can be turned off.",
+  "actualBehaviour": "The clip has no transcript, and the background music is about 6 dB below the speech for its whole length.",
+  "userImpact": "Deaf people cannot get the news at all. Hard of hearing people and people with auditory processing difficulties struggle to pick the words out of the music.",
+  "affectedCapabilities": [
+    "deaf-or-hard-of-hearing",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.2.1",
+      "status": "candidate",
+      "note": "Prerecorded audio-only content has no text alternative. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "1.4.7",
+      "status": "candidate",
+      "note": "The background is measured at about 6 dB below the speech when the clip was generated, well short of 20 dB."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "dom-inspection",
+      "user-testing"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target. No rule inspects audio content."
+      }
+    ],
+    "note": "The level difference was measured when the clip was made. Page checks cannot hear the audio."
+  },
+  "manualTests": [
+    "Play the clip and try to follow the words.",
+    "Look for a transcript near the player."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The radio player has native controls and loads no audio until it is played.",
+      "No transcript follows the player."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps goose radio without a transcript"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.2.1: Audio-only and Video-only (Prerecorded)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-only-and-video-only-prerecorded"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 1.4.7: Low or No Background Audio",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/low-or-no-background-audio"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the player and the missing transcript. Loudness was measured once with the generator, not in the browser."
+  }
+}

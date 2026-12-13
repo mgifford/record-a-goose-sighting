@@ -1,0 +1,116 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-menu-not-bypassable",
+  "title": "The goose menu cannot be skipped, and is not marked as navigation",
+  "description": "The goose menu is repeated on the pond, film and sign-in pages. It is a div inside the main content, before the h1, so \"Skip to main content\" lands before it. It is not a nav landmark.",
+  "component": "Goose pond page",
+  "category": "navigation",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#goose-menu"
+    }
+  ],
+  "expectedBehaviour": "Repeated navigation can be skipped, and its purpose is exposed, for example as a nav landmark outside main.",
+  "actualBehaviour": "The skip link's target is the start of main, which is the start of the menu. The menu is a plain div.",
+  "userImpact": "Keyboard users tab through six menu links on every page before reaching the content. Screen reader users cannot identify or skip the menu as navigation.",
+  "affectedCapabilities": [
+    "keyboard-only",
+    "switch-control",
+    "screen-reader"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.4.1",
+      "status": "candidate",
+      "note": "The skip link does not bypass the repeated block. Headings may be a sufficient bypass on their own, so this needs review."
+    },
+    {
+      "criterion": "1.3.6",
+      "status": "candidate",
+      "note": "The region's purpose is not programmatically determined."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-keyboard-interaction",
+      "accessibility-tree-inspection"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "Checks that look for a skip link find one that works."
+  },
+  "manualTests": [
+    "Tab to \"Skip to main content\", activate it and press Tab again."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "List landmarks on the pond page and look for the goose menu.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The menu is inside main, before the h1.",
+      "It is not a nav element and has no navigation role.",
+      "After the skip link, the next Tab stop is the first menu link."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the goose menu inside main without a landmark"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.4.1: Bypass Blocks",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 1.3.6: Identify Purpose",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-purpose"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test follows the skip link with the keyboard."
+  }
+}

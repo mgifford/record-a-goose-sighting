@@ -452,3 +452,439 @@ dd {
 .app-club-field.is-invalid .govuk-input {
   border-color: $govuk-error-colour;
 }
+
+// Fourth batch: the Hinterland film, the goose pond and the fan club sign-in.
+// GOV.UK components set their own display value, which would otherwise
+// override the hidden attribute.
+.app-film-page [hidden],
+.app-pond-page [hidden],
+.app-sign-in-page [hidden],
+.app-pond-popup[hidden],
+.app-members-warning[hidden] {
+  display: none;
+}
+
+// The menu repeated on the three pages. It is inside the main content, after
+// the skip link's target.
+.app-goose-menu {
+  margin-bottom: govuk-spacing(6);
+  padding: govuk-spacing(3);
+  border: 1px solid $govuk-border-colour;
+}
+
+.app-goose-menu__title {
+  @include govuk-font($size: 16, $weight: bold);
+  margin: 0 0 govuk-spacing(2);
+}
+
+.app-goose-menu__list {
+  @include govuk-font($size: 16);
+  display: flex;
+  flex-wrap: wrap;
+  gap: govuk-spacing(1) govuk-spacing(4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-goose-menu__list li {
+  max-width: 100%;
+}
+
+// The film is a local poster until someone asks to play it.
+.app-film {
+  margin-bottom: govuk-spacing(4);
+}
+
+.app-film__frame {
+  position: relative;
+  margin-bottom: govuk-spacing(2);
+  background: govuk-colour("black");
+  aspect-ratio: 16 / 9;
+}
+
+.app-film__poster,
+.app-film__player {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.app-film__poster {
+  object-fit: cover;
+}
+
+// Centred on the poster. While it is pressed it moves to the top of the
+// frame, so a mouse or touch release lands on the poster instead.
+.app-film__play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  margin: 0;
+  transform: translate(-50%, -50%);
+}
+
+.app-film__play:active {
+  top: 2px;
+}
+
+.app-radio {
+  display: block;
+  width: 100%;
+  margin-bottom: govuk-spacing(6);
+}
+
+// Room for the fixed banner at the bottom of the pond page.
+.app-pond-page {
+  padding-bottom: 9rem;
+}
+
+.app-pond-banner {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  min-height: 7rem;
+  padding: govuk-spacing(4);
+  border-top: 2px solid $govuk-border-colour;
+  background: govuk-colour("light-grey");
+}
+
+.app-pond-start {
+  margin-bottom: govuk-spacing(4);
+  overflow: hidden;
+}
+
+.app-pond-go {
+  float: right;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0 0 govuk-spacing(2) govuk-spacing(3);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: govuk-colour("green");
+  cursor: pointer;
+}
+
+.app-pond-go::before {
+  content: "";
+  display: block;
+  width: 0;
+  height: 0;
+  margin-left: 1.3rem;
+  border-width: .75rem 0 .75rem 1.2rem;
+  border-style: solid;
+  border-color: transparent transparent transparent govuk-colour("white");
+}
+
+.app-pond-go:focus,
+.app-pond-switch:focus,
+.app-pond-term:focus,
+.app-pond-zoom:focus,
+.app-pond-search-tips:focus,
+.app-challenge__tile:focus {
+  outline: 3px solid govuk-colour("black");
+  outline-offset: 2px;
+}
+
+.app-pond-switch-row {
+  margin-bottom: govuk-spacing(4);
+}
+
+// The switch track and knob are very pale against the page.
+.app-pond-switch {
+  @include govuk-font($size: 19);
+  display: inline-flex;
+  align-items: center;
+  padding: govuk-spacing(1) 0;
+  border: 0;
+  background: none;
+  color: $govuk-text-colour;
+  cursor: pointer;
+  gap: govuk-spacing(2);
+}
+
+.app-pond-switch::after {
+  content: "";
+  width: 2.75rem;
+  height: 1.5rem;
+  border: 1px solid #dcdcdc;
+  border-radius: .75rem;
+  background: govuk-colour("white") radial-gradient(circle at 30% 50%, #e8e8e8 .55rem, transparent .6rem);
+}
+
+.app-pond-switch[aria-checked="true"]::after {
+  background: #f4fbf6 radial-gradient(circle at 70% 50%, #cfe8d6 .55rem, transparent .6rem);
+}
+
+.app-pond-status {
+  min-height: 1.5em;
+  font-weight: bold;
+}
+
+// The steps are shown bottom to top.
+.app-pond-steps {
+  display: flex;
+  flex-direction: column-reverse;
+  margin-bottom: govuk-spacing(4);
+}
+
+.app-pond-steps__step {
+  margin: 0 0 govuk-spacing(2);
+  padding: govuk-spacing(2) govuk-spacing(3);
+  border-left: 4px solid $govuk-border-colour;
+  background: govuk-colour("light-grey");
+}
+
+.app-pond-term-wrap {
+  position: relative;
+}
+
+.app-pond-term {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+.app-pond-tooltip {
+  @include govuk-font($size: 16);
+  position: absolute;
+  top: calc(100% + .75rem);
+  left: 0;
+  z-index: 5;
+  width: max-content;
+  max-width: 14rem;
+  padding: govuk-spacing(2);
+  background: govuk-colour("black");
+  color: govuk-colour("white");
+}
+
+.app-pond-search__button {
+  margin-bottom: 0;
+  vertical-align: top;
+}
+
+.app-pond-search-tips {
+  margin-bottom: govuk-spacing(4);
+  padding: govuk-spacing(2) govuk-spacing(3);
+  border-left: 4px solid $govuk-brand-colour;
+}
+
+// The game only shows in landscape.
+.app-pond-game__portrait {
+  display: none;
+}
+
+@media (orientation: portrait) {
+  .app-pond-game__inner {
+    display: none;
+  }
+
+  .app-pond-game__portrait {
+    display: block;
+  }
+}
+
+.app-pond-game {
+  margin-bottom: govuk-spacing(6);
+}
+
+.app-pond-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: govuk-spacing(4);
+  gap: govuk-spacing(2);
+}
+
+.app-pond-control {
+  @include govuk-font($size: 19, $weight: bold);
+  padding: govuk-spacing(2) govuk-spacing(3);
+  border: 2px solid $govuk-link-colour;
+  border-radius: 4px;
+  background: govuk-colour("white");
+  color: $govuk-link-colour;
+  cursor: pointer;
+}
+
+// A one-pixel outline is the only change when a game button has focus.
+.app-pond-control:focus {
+  outline: 1px solid #505a5f;
+  outline-offset: 0;
+}
+
+.app-pond-cards {
+  max-width: 20rem;
+  margin-bottom: govuk-spacing(4);
+  padding: govuk-spacing(4);
+  border: 2px solid $govuk-border-colour;
+  border-radius: 8px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.app-pond-cards__card {
+  @include govuk-font($size: 19);
+  margin: 0;
+}
+
+.app-pond-drag {
+  position: relative;
+  max-width: 24rem;
+  height: 8rem;
+  margin-bottom: govuk-spacing(4);
+  border-radius: 8px;
+  background: #d2e2ec;
+  touch-action: none;
+}
+
+.app-pond-drag__mother {
+  position: absolute;
+  top: 1.5rem;
+  right: 1rem;
+}
+
+.app-pond-drag__gosling {
+  position: absolute;
+  top: 3rem;
+  left: 1rem;
+  cursor: grab;
+  touch-action: none;
+}
+
+.app-pond-view {
+  position: relative;
+  max-width: 24rem;
+  height: 6rem;
+  margin-bottom: govuk-spacing(4);
+  overflow: hidden;
+  border: 1px solid $govuk-border-colour;
+}
+
+.app-pond-view__picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.app-pond-view__zoom {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+}
+
+// Small zoom buttons with no space between them.
+.app-pond-zoom {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid govuk-colour("black");
+  background: govuk-colour("white");
+  color: govuk-colour("black");
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.app-pond-canvas {
+  display: block;
+  max-width: 100%;
+  margin-bottom: govuk-spacing(4);
+  border: 2px dashed $govuk-border-colour;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.app-pond-chase {
+  margin: govuk-spacing(3) 0 govuk-spacing(4);
+  padding: govuk-spacing(3);
+  border: 2px solid $govuk-border-colour;
+}
+
+// A fixed width in pixels.
+.app-pond-notices {
+  box-sizing: border-box;
+  width: 600px;
+  margin-bottom: govuk-spacing(4);
+  padding: govuk-spacing(3);
+  border: 2px solid govuk-colour("black");
+}
+
+// About 5:1 against white.
+.app-pond-credit {
+  @include govuk-font($size: 16);
+  color: #6f6f6f;
+}
+
+.app-pond-popup,
+.app-members-warning {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  z-index: 20;
+  box-sizing: border-box;
+  width: min(90vw, 24rem);
+  padding: govuk-spacing(4);
+  transform: translateX(-50%);
+  border: 3px solid govuk-colour("black");
+  background: govuk-colour("white");
+}
+
+.app-challenge {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+  max-width: 21rem;
+  gap: govuk-spacing(2);
+}
+
+.app-challenge__tile {
+  padding: govuk-spacing(1);
+  border: 2px solid $govuk-border-colour;
+  background: govuk-colour("white");
+  cursor: pointer;
+  aspect-ratio: 1;
+}
+
+.app-challenge__tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.app-challenge__tile[aria-pressed="true"] {
+  border: 4px solid $govuk-link-colour;
+  background: #e8f1f8;
+}
+
+// A fixed width in em, just wide enough for the tip at the default spacing.
+.app-fact-tip {
+  @include govuk-font($size: 19);
+  width: 15em;
+  margin: 0 0 govuk-spacing(6);
+  padding: govuk-spacing(2) govuk-spacing(3);
+  overflow: hidden;
+  border-left: 5px solid $govuk-brand-colour;
+  background: govuk-colour("light-grey");
+  white-space: nowrap;
+}
+
+// Answer sheet: success criteria for each egg and the coverage list.
+.app-egg-criteria {
+  margin-bottom: govuk-spacing(4);
+}
+
+.app-coverage li {
+  margin-bottom: govuk-spacing(3);
+}

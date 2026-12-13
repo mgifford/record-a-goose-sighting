@@ -187,7 +187,8 @@ test.describe('exercise journey', () => {
               .filter((element) => element.getBoundingClientRect().right > clientWidth + 1)
               .map((element) => ({
                 tag: element.tagName,
-                src: element.getAttribute('src')
+                src: element.getAttribute('src'),
+                inPondNotices: Boolean(element.closest('#pond-notices'))
               }))
 
             return {
@@ -197,7 +198,14 @@ test.describe('exercise journey', () => {
             }
           })
 
-          if (overflow.scrollWidth > overflow.clientWidth + 1) {
+          if (overflow.scrollWidth > overflow.clientWidth + 1 && route.path === 'steps/goose-pond/') {
+            // The pond notices are wider than a narrow screen on purpose: see
+            // the pond-notices-need-sideways-scrolling record in data/defects/.
+            expect(
+              overflow.offenders.every((element) => element.inPondNotices),
+              `${route.path} overflows because of ${JSON.stringify(overflow.offenders)}`
+            ).toBe(true)
+          } else if (overflow.scrollWidth > overflow.clientWidth + 1) {
             // The confirmation page hotlinks an animated GIF that is wider than
             // a 320px viewport. That was true of the original Express app too,
             // and changing it would be a remediation outside this migration.

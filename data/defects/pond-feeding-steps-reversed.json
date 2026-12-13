@@ -1,0 +1,105 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-feeding-steps-reversed",
+  "title": "The feeding steps are in reverse order in the code",
+  "description": "\"How to feed the geese\" shows three steps top to bottom: fill a bag, scatter the grain, wash your hands. The HTML has them the other way round, and CSS reverses them.",
+  "component": "Goose pond page",
+  "category": "structure",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-feeding-steps"
+    }
+  ],
+  "expectedBehaviour": "The reading order in the code matches the meaningful visual order.",
+  "actualBehaviour": "flex-direction: column-reverse shows the steps in the opposite order to the DOM.",
+  "userImpact": "Screen reader users hear \"Wash your hands\" first, and may do the steps backwards.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "braille"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.3.2",
+      "status": "candidate",
+      "note": "The sequence matters and the programmatic order is reversed. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "computed-style-analysis",
+      "screen-reader-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "Needs a comparison of visual and DOM order."
+  },
+  "manualTests": [
+    "Read the steps with a screen reader and compare with the screen."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Read the feeding steps line by line and record the order.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The first step in the DOM is \"Wash your hands.\"",
+      "It is displayed last."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the feeding steps reversed"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.3.2: Meaningful Sequence",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test compares DOM and visual order. No screen reader was run."
+  }
+}

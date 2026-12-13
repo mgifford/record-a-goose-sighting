@@ -40,6 +40,9 @@ const CHECK = 'steps/check-your-answers/'
 const END = 'steps/end/'
 const FACTS = 'steps/goose-facts/'
 const FAN_CLUB = 'steps/fan-club/'
+const FILM = 'steps/goose-video/'
+const POND = 'steps/goose-pond/'
+const SIGN_IN = 'steps/sign-in/'
 
 const LINK_COLOUR = 'rgb(29, 112, 184)'
 const FOCUS_COLOUR = 'rgb(255, 221, 0)'
@@ -804,6 +807,618 @@ test.describe('Easter eggs on the fan club form', () => {
   })
 })
 
+test.describe('Easter eggs on the Hinterland film page', () => {
+  test.beforeEach(async ({ page }) => {
+    // The tests never contact YouTube.
+    await page.route(/youtube/, (route) => route.abort())
+    await page.goto(FILM)
+  })
+
+  test('loads nothing from YouTube until the film is played', async ({ page }) => {
+    const requests = []
+    page.on('request', (request) => requests.push(request.url()))
+    await page.goto(FILM)
+    const origin = new URL(page.url()).origin
+    expect(requests.filter((url) => !url.startsWith(origin))).toEqual([])
+
+    await page.locator('#film-play').focus()
+    await page.keyboard.press('Enter')
+    const player = page.locator('#film-frame iframe')
+    await expect(player).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/1AlYm_dPJtI?autoplay=1')
+    expect(requests.filter((url) => !url.startsWith(origin))).toEqual([
+      'https://www.youtube-nocookie.com/embed/1AlYm_dPJtI?autoplay=1'
+    ])
+  })
+
+  test('keeps the film without captions or a transcript', async ({ page }) => {
+    await expect(page.locator('track')).toHaveCount(0)
+    await expect(page.locator('main a', { hasText: /transcript|caption|described|description|sign language/i })).toHaveCount(0)
+
+    await page.locator('#film-play').focus()
+    await page.keyboard.press('Enter')
+    const src = await page.locator('#film-frame iframe').getAttribute('src')
+    expect(src).not.toMatch(/cc_|caption/)
+  })
+
+  test('keeps goose radio without a transcript', async ({ page }) => {
+    const radio = page.locator('#goose-radio')
+    await expect(radio).toHaveAttribute('controls', '')
+    await expect(radio).toHaveAttribute('preload', 'none')
+    expect(await radio.evaluate((element) => element.nextElementSibling.tagName)).toBe('H2')
+
+    const response = await page.request.get('public/media/goose-radio.mp3')
+    expect(response.status()).toBe(200)
+    expect(response.headers()['content-type']).toBe('audio/mpeg')
+  })
+
+  test('keeps the honk chorus starting by itself without controls', async ({ page }) => {
+    const chorus = page.locator('#film-chorus')
+    await expect(chorus).toHaveAttribute('autoplay', '')
+    expect(await chorus.evaluate((element) => element.controls)).toBe(false)
+    await expect(page.locator('main').getByRole('button', { name: /sound|mute|stop|pause|honk/i })).toHaveCount(0)
+
+    // Browsers that block autoplay start it at the first key press.
+    await page.keyboard.press('Shift')
+    await expect.poll(() => chorus.evaluate((element) => !element.paused)).toBe(true)
+    await expect.poll(() => chorus.evaluate((element) => element.duration)).toBeGreaterThan(3)
+  })
+
+  test('keeps the live stream specimen as text only', async ({ page }) => {
+    await expect(page.locator('#film-live')).toContainText('live every spring morning')
+    await expect(page.locator('#film-live')).toContainText('no captions and no transcript')
+    await expect(page.locator('video')).toHaveCount(0)
+    await expect(page.locator('audio')).toHaveCount(2)
+  })
+
+  test('keeps "About this film" without section headings', async ({ page }) => {
+    await expect(page.locator('#film-about > p')).toHaveCount(5)
+    await expect(page.locator('#film-about :is(h1, h2, h3, h4, h5, h6, [role="heading"])')).toHaveCount(0)
+  })
+
+  test('keeps the help link renamed on the film page', async ({ page }) => {
+    const help = page.locator('#goose-menu-help')
+    await expect(help).toHaveText('Contact the goose helpline (613-555-0142)')
+    const href = await help.getAttribute('href')
+    expect(href).toBe('tel:+16135550142')
+
+    await page.goto(POND)
+    await expect(help).toHaveText('Honk for help (613-555-0142)')
+    await expect(help).toHaveAttribute('href', href)
+  })
+
+  test('keeps the saved message silent', async ({ page }) => {
+    await page.locator('#film-save').click()
+    const message = page.locator('#film-saved')
+    await expect(message).toHaveText(/^Saved\./)
+    expect(await message.evaluate((element) => ({
+      role: element.getAttribute('role'),
+      live: Boolean(element.closest('[aria-live], [role="status"], [role="alert"], [role="log"]'))
+    }))).toEqual({ role: null, live: false })
+    await expect(page.locator('#film-save')).toBeFocused()
+  })
+
+  test('keeps the goose menu reordered on the film page', async ({ page }) => {
+    const menu = () => page.locator('#goose-menu a').evaluateAll((links) => links.map((link) => link.textContent.trim()))
+    const film = (await menu()).slice(0, 5)
+    await page.goto(POND)
+    const pond = (await menu()).slice(0, 5)
+
+    expect(film).toEqual(['Goose pond', 'Instructions', 'Sign in', 'Goose facts', 'Fan club'])
+    expect(pond).toEqual(['Instructions', 'Goose facts', 'Goose pond', 'Fan club', 'Sign in'])
+  })
+
+  test('keeps the film page out of the goose menu', async ({ page }) => {
+    for (const url of [FILM, POND, SIGN_IN]) {
+      await page.goto(url)
+      await expect(page.locator('#goose-menu a[href$="steps/goose-video/"]'), url).toHaveCount(0)
+    }
+    await page.goto(FACTS)
+    await expect(page.locator('a[href$="steps/goose-video/"]')).toHaveCount(1)
+    await expect(page.locator('#goose-video-link')).toContainText('plays sound')
+
+    await page.goto(FILM)
+    expect(await page.title()).not.toContain('Record a goose sighting')
+    await expect(page.locator('[aria-current], .govuk-breadcrumbs')).toHaveCount(0)
+  })
+
+  test('keeps the play button moving away from the pointer', async ({ page }) => {
+    const play = page.locator('#film-play')
+    const before = await play.boundingBox()
+    await page.mouse.move(before.x + before.width / 2, before.y + before.height / 2)
+    await page.mouse.down()
+    const pressed = await play.boundingBox()
+    expect(pressed.y + pressed.height).toBeLessThan(before.y)
+    await page.mouse.up()
+    await expect(page.locator('#film-frame iframe')).toHaveCount(0)
+
+    await play.focus()
+    await page.keyboard.press('Enter')
+    const player = page.locator('#film-frame iframe')
+    await expect(player).toHaveCount(1)
+    await expect(player).toHaveAttribute('title', "Hinterland Who's Who: the Canada goose (YouTube video)")
+    await expect(player).toBeFocused()
+  })
+})
+
+test.describe('Easter eggs on the goose pond', () => {
+  const status = (page) => page.locator('#pond-status')
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto(POND)
+  })
+
+  test('keeps the goose menu inside main without a landmark', async ({ page }) => {
+    expect(await page.locator('#goose-menu').evaluate((element) => ({
+      inMain: Boolean(element.closest('main')),
+      beforeHeading: Boolean(element.compareDocumentPosition(document.querySelector('h1')) & Node.DOCUMENT_POSITION_FOLLOWING),
+      tag: element.tagName,
+      role: element.getAttribute('role')
+    }))).toEqual({ inMain: true, beforeHeading: true, tag: 'DIV', role: null })
+    await expect(page.getByRole('navigation')).toHaveCount(0)
+
+    await page.keyboard.press('Tab')
+    await expect(page.locator('.govuk-skip-link')).toBeFocused()
+    await page.keyboard.press('Enter')
+    await page.keyboard.press('Tab')
+    await expect(page.locator('.govuk-back-link')).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(page.locator('#goose-menu a').first()).toBeFocused()
+  })
+
+  test('keeps the goose cards swipe-only', async ({ page }) => {
+    const cards = page.locator('#pond-cards')
+    const card = page.locator('#pond-card-text')
+    await expect(card).toHaveText('A group of geese on the ground is a gaggle.')
+
+    await cards.click()
+    await expect(card).toHaveText('A group of geese on the ground is a gaggle.')
+
+    const box = await cards.boundingBox()
+    await page.mouse.move(box.x + box.width - 20, box.y + box.height / 2)
+    await page.mouse.down()
+    await page.mouse.move(box.x + 20, box.y + box.height / 2, { steps: 5 })
+    await page.mouse.up()
+    await expect(card).toHaveText('A group of geese in the air is a skein.')
+
+    expect(await cards.evaluate((element) =>
+      element.tabIndex >= 0 || element.querySelectorAll('a, button, input, [tabindex]').length > 0)).toBe(false)
+  })
+
+  test('keeps the honk on pointer down', async ({ page }) => {
+    await page.locator('#pond-honk').evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    const box = await page.locator('#pond-honk').boundingBox()
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await page.mouse.down()
+    await expect(status(page)).toHaveText('Honk!')
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height + 200)
+    await page.mouse.up()
+    await expect(status(page)).toHaveText('Honk!')
+  })
+
+  test('keeps scattering on device motion', async ({ page }) => {
+    await expect(page.locator('main').getByRole('button', { name: /scatter/i })).toHaveCount(0)
+    await page.evaluate(() => window.dispatchEvent(new DeviceMotionEvent('devicemotion', {
+      accelerationIncludingGravity: { x: 20, y: 5, z: 9.8 }
+    })))
+    await expect(status(page)).toHaveText('The geese scattered across the pond.')
+  })
+
+  test('keeps feeding touch-only', async ({ page, browser }) => {
+    const feed = page.locator('#pond-feed')
+    await feed.click()
+    await feed.focus()
+    await page.keyboard.press('Enter')
+    await page.keyboard.press('Space')
+    await expect(status(page)).toHaveText('')
+
+    const context = await browser.newContext({ hasTouch: true })
+    const touchPage = await context.newPage()
+    await touchPage.goto(POND)
+    await touchPage.locator('#pond-feed').tap()
+    await expect(touchPage.locator('#pond-status')).toHaveText('The geese ate the grain.')
+    await context.close()
+  })
+
+  test('keeps the gosling drag-only', async ({ page }) => {
+    const gosling = page.locator('#pond-gosling')
+    const mother = page.locator('#pond-mother')
+    expect(await gosling.evaluate((element) => {
+      element.focus()
+      return document.activeElement === element
+    })).toBe(false)
+
+    await gosling.click()
+    await mother.click()
+    await expect(status(page)).toHaveText('')
+
+    await gosling.dragTo(mother)
+    await expect(status(page)).toHaveText('The gosling is back with its mother.')
+  })
+
+  test('keeps the zoom buttons tiny and adjacent', async ({ page }) => {
+    const zoomIn = await page.locator('#pond-zoom-in').boundingBox()
+    const zoomOut = await page.locator('#pond-zoom-out').boundingBox()
+    for (const box of [zoomIn, zoomOut]) {
+      expect(Math.round(box.width)).toBe(16)
+      expect(Math.round(box.height)).toBe(16)
+    }
+    expect(Math.abs(zoomOut.x - (zoomIn.x + zoomIn.width))).toBeLessThan(1)
+  })
+
+  test('keeps the goose chase trapping Tab', async ({ page }) => {
+    await page.locator('#pond-chase-start').click()
+    const goose = page.locator('#pond-chase-goose')
+    await expect(goose).toBeFocused()
+
+    for (const key of ['Tab', 'Shift+Tab', 'Escape', 'Tab']) {
+      await page.keyboard.press(key)
+      await expect(goose, key).toBeFocused()
+    }
+    await expect(page.locator('#pond-chase')).toBeVisible()
+    await expect(page.locator('main')).not.toContainText(/press h|three times/i)
+
+    for (let honk = 0; honk < 3; honk += 1) await page.keyboard.press('h')
+    await expect(page.locator('#pond-chase')).toBeHidden()
+    await expect(page.locator('#pond-chase-start')).toBeFocused()
+  })
+
+  test('keeps the H and S shortcuts active everywhere', async ({ page }) => {
+    await page.locator('.govuk-back-link').focus()
+    await page.keyboard.press('h')
+    await expect(status(page)).toHaveText('Honk!')
+    await page.keyboard.press('s')
+    await expect(status(page)).toHaveText('The geese scattered across the pond.')
+
+    // The first focus on the search field moves to the tips, so click it twice.
+    const search = page.locator('#pond-search')
+    await search.click()
+    await search.click()
+    await page.keyboard.type('hs')
+    await expect(search).toHaveValue('hs')
+    await expect(status(page)).toHaveText('The geese scattered across the pond.')
+  })
+
+  test('keeps the flight path pointer-only', async ({ page }) => {
+    const canvas = page.locator('#pond-flight-canvas')
+    expect(await canvas.evaluate((element) => {
+      element.focus()
+      return document.activeElement === element
+    })).toBe(false)
+
+    await canvas.evaluate((element) => element.scrollIntoView({ block: 'center' }))
+    const box = await canvas.boundingBox()
+    await page.mouse.move(box.x + 20, box.y + 20)
+    await page.mouse.down()
+    await page.mouse.move(box.x + 120, box.y + 70, { steps: 6 })
+    await page.mouse.move(box.x + 220, box.y + 30, { steps: 6 })
+    await page.mouse.up()
+    await expect(status(page)).toHaveText('Flight path saved.')
+  })
+
+  test('keeps the pond game landscape-only', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await expect(page.locator('#pond-game-inner')).toBeHidden()
+    await expect(page.locator('#pond-portrait-message')).toBeVisible()
+
+    await page.setViewportSize({ width: 844, height: 390 })
+    await expect(page.locator('#pond-game-inner')).toBeVisible()
+    await expect(page.locator('#pond-portrait-message')).toBeHidden()
+  })
+
+  test('keeps the gander tooltip unhoverable and undismissable', async ({ page }) => {
+    const term = page.locator('#pond-gander-term')
+    const tip = page.locator('#pond-gander-tip')
+
+    await term.hover()
+    await expect(tip).toBeVisible()
+    const box = await tip.boundingBox()
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await expect(tip).toBeHidden()
+
+    await term.focus()
+    await expect(tip).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(tip).toBeVisible()
+  })
+
+  test('keeps the search field throwing focus away', async ({ page }) => {
+    // Playwright's focus() calls focus() twice, so these use real clicks and Tab.
+    const search = page.locator('#pond-search')
+    await search.click()
+    await expect(page.locator('#pond-search-tips')).toBeVisible()
+    await expect(page.locator('#pond-search-tips')).toBeFocused()
+    await search.click()
+    await expect(search).toBeFocused()
+
+    await page.goto(POND)
+    await page.locator('#pond-gander-term').focus()
+    await page.keyboard.press('Tab')
+    await expect(page.locator('#pond-search-tips')).toBeFocused()
+  })
+
+  test('keeps the sensory-only start instruction', async ({ page }) => {
+    const instruction = page.locator('#pond-start-instructions')
+    await expect(instruction).toHaveText('To start, press the round green button on the right.')
+    await expect(page.locator('#pond-go')).toHaveAccessibleName('Wake up the pond')
+    await expect(page.locator('#pond-go')).toHaveCSS('border-radius', '50%')
+    await expect(page.locator('#pond-go')).toHaveCSS('float', 'right')
+  })
+
+  test('keeps the sound switch low contrast', async ({ page }) => {
+    const control = page.locator('#pond-sound')
+    await expect(control).toHaveAttribute('role', 'switch')
+    await expect(control).toHaveAttribute('aria-checked', 'true')
+
+    const border = await computed(control, 'border-top-color', '::after')
+    expect(await contrastRatio(page, border, 'rgb(255, 255, 255)')).toBeLessThan(1.5)
+
+    await control.click()
+    await expect(control).toHaveAttribute('aria-checked', 'false')
+  })
+
+  test('keeps the banner covering focused controls', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 })
+    await expect(page.locator('#pond-banner')).toHaveCSS('position', 'fixed')
+
+    let covered = null
+    for (let press = 0; press < 30 && !covered; press += 1) {
+      await page.keyboard.press('Tab')
+      covered = await page.evaluate(() => {
+        const focused = document.activeElement.getBoundingClientRect()
+        const banner = document.getElementById('pond-banner').getBoundingClientRect()
+        return focused.height > 0 && focused.top >= banner.top && focused.bottom <= banner.bottom
+          ? document.activeElement.id
+          : null
+      })
+    }
+    expect(covered).toBe('pond-honk')
+  })
+
+  test('keeps the thin focus outline on the game buttons', async ({ page }) => {
+    const start = page.locator('#pond-chase-start')
+    await start.focus()
+    await expect(start).toHaveCSS('outline-width', '1px')
+    await expect(start).toHaveCSS('outline-style', 'solid')
+    await expect(start).toHaveCSS('outline-color', 'rgb(80, 90, 95)')
+  })
+
+  test('keeps the recurring pop-up taking focus', async ({ page }) => {
+    await page.clock.install()
+    await page.goto(POND)
+    const popup = page.locator('#pond-popup')
+    await page.locator('#pond-sound').focus()
+
+    await page.clock.fastForward('00:19')
+    await expect(popup).toBeHidden()
+    await page.clock.fastForward('00:02')
+    await expect(popup).toBeVisible()
+    await expect(page.locator('#pond-popup-ok')).toBeFocused()
+
+    await page.keyboard.press('Enter')
+    await expect(popup).toBeHidden()
+    await expect(page.locator('#pond-sound')).toBeFocused()
+
+    await page.clock.fastForward('00:46')
+    await expect(popup).toBeVisible()
+    await expect(page.locator('main')).not.toContainText(/turn off|stop showing/i)
+  })
+
+  test('keeps the pond notices wider than a narrow screen', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 })
+    const box = await page.locator('#pond-notices').boundingBox()
+    expect(Math.round(box.width)).toBe(600)
+    const { scroll, client } = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      client: document.documentElement.clientWidth
+    }))
+    expect(scroll).toBeGreaterThan(client)
+  })
+
+  test('keeps "Call the geese" named "Summon the waterfowl"', async ({ page }) => {
+    await expect(page.locator('#pond-call')).toHaveText('Call the geese')
+    await expect(page.locator('#pond-call')).toHaveAccessibleName('Summon the waterfowl')
+  })
+
+  test('keeps the credit between AA and AAA contrast', async ({ page }) => {
+    const credit = page.locator('#pond-credit')
+    const ratio = await contrastRatio(page, await computed(credit, 'color'), 'rgb(255, 255, 255)')
+    expect(ratio).toBeGreaterThanOrEqual(4.5)
+    expect(ratio).toBeLessThan(7)
+  })
+
+  test('keeps the markup errors in the served HTML', async ({ page }) => {
+    const html = await (await page.request.get(POND)).text()
+    expect(html.match(/id="pond-gaggle-count"/g)).toHaveLength(2)
+    expect(html).toContain('<p class="govuk-body" class="app-pond-count__today" id="pond-gaggle-count">')
+    expect(html).toContain('<b><i>twelve</b></i>')
+
+    // The browser repairs all three.
+    await expect(page.locator('[id="pond-gaggle-count"]')).toHaveCount(2)
+    await expect(page.locator('#pond-count p').first()).toHaveAttribute('class', 'govuk-body')
+    await expect(page.locator('#pond-count b > i')).toHaveText('twelve')
+  })
+
+  test('keeps the feeding steps reversed', async ({ page }) => {
+    const steps = page.locator('#pond-feeding-steps p')
+    await expect(steps).toHaveText(['Wash your hands.', 'Scatter the grain on the grass, away from the water.', 'Fill a bag with grain from the shed.'])
+    const tops = await steps.evaluateAll((elements) => elements.map((element) => element.getBoundingClientRect().top))
+    expect(tops[0]).toBeGreaterThan(tops[1])
+    expect(tops[1]).toBeGreaterThan(tops[2])
+  })
+
+  test('keeps the fireworks as a description only', async ({ page }) => {
+    await expect(page.locator('#pond-fireworks-note')).toContainText('switched off')
+    await expect(page.locator('#pond-fireworks')).toBeHidden()
+    expect(await page.evaluate(() => document.getAnimations().length)).toBe(0)
+
+    const css = await (await page.request.get('public/stylesheets/unbranded.css')).text()
+    expect(css).not.toContain('app-pond-fireworks')
+    expect(css).not.toMatch(/@keyframes[^{]*(flash|firework)/i)
+  })
+
+  test('keeps the pond messages in a status region', async ({ page }) => {
+    await expect(status(page)).toHaveAttribute('role', 'status')
+    await page.locator('#pond-call').click()
+    await expect(status(page)).toHaveText('The geese are coming over to see you.')
+    await expect(page.locator('#pond-call')).toBeFocused()
+  })
+})
+
+test.describe('Easter eggs on the fan club sign-in page', () => {
+  async function signIn (page) {
+    await page.fill('#sign-in-number', '1957')
+    await page.fill('#sign-in-password', 'honk-honk-honk')
+    await page.locator('.app-challenge__tile').nth(2).click()
+    await page.locator('#sign-in-submit').click()
+    await expect(page.locator('#members-area')).toBeVisible()
+  }
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto(SIGN_IN)
+  })
+
+  test('keeps paste blocked in the password field', async ({ page, context, browserName }) => {
+    test.skip(browserName !== 'chromium', 'Clipboard permissions are granted only in Chromium.')
+    await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+    await page.evaluate(() => navigator.clipboard.writeText('honk-honk-honk'))
+
+    await page.locator('#sign-in-number').focus()
+    await page.keyboard.press('ControlOrMeta+V')
+    await expect(page.locator('#sign-in-number')).toHaveValue('honk-honk-honk')
+
+    const password = page.locator('#sign-in-password')
+    await password.focus()
+    await page.keyboard.press('ControlOrMeta+V')
+    await expect(password).toHaveValue('')
+    await expect(password).toHaveAttribute('autocomplete', 'off')
+  })
+
+  test('keeps the picture challenge without alternatives', async ({ page }) => {
+    const images = page.locator('#sign-in-challenge img')
+    await expect(images).toHaveCount(6)
+    for (let index = 0; index < 6; index += 1) {
+      await expect(images.nth(index)).toHaveAttribute('alt', `Picture ${index + 1}`)
+    }
+    await expect(page.locator('main')).not.toContainText(/audio challenge|another way|cannot see/i)
+
+    await page.fill('#sign-in-number', '1957')
+    await page.fill('#sign-in-password', 'honk-honk-honk')
+    await page.locator('#sign-in-submit').click()
+    await expect(page.locator('#sign-in-error')).toContainText('Select every Canada goose')
+    await expect(page.locator('#members-area')).toBeHidden()
+  })
+
+  test('keeps the membership number without help', async ({ page }) => {
+    const number = page.locator('#sign-in-number')
+    await expect(number).toHaveAccessibleName('Membership number')
+    await expect(number).not.toHaveAttribute('aria-describedby', /.+/)
+    await expect(page.locator('main .govuk-hint')).toHaveCount(0)
+  })
+
+  test('keeps the note cleared after the inactivity sign-out', async ({ page }) => {
+    await page.clock.install()
+    await page.goto(SIGN_IN)
+    expect(await page.locator('main').innerText()).not.toMatch(/minute|inactiv/i)
+    await signIn(page)
+
+    const warning = page.locator('#members-timeout-warning')
+    await page.fill('#members-note', 'Geese on the canal today.')
+    await page.clock.fastForward('00:39')
+    await expect(warning).toBeHidden()
+    await page.clock.fastForward('00:02')
+    await expect(warning).toBeVisible()
+    await expect(page.locator('#members-stay')).toBeFocused()
+
+    await page.clock.fastForward('00:20')
+    await expect(page.locator('#members-area')).toBeHidden()
+    await expect(page.locator('#sign-in-signed-out')).toBeVisible()
+
+    await signIn(page)
+    await expect(page.locator('#members-note')).toHaveValue('')
+  })
+
+  test('keeps membership cancellation immediate', async ({ page }) => {
+    await signIn(page)
+    await page.locator('#members-cancel').click()
+    await expect(page.locator('#members-cancelled')).toBeVisible()
+    await expect(page.locator('#members-cancelled')).toHaveText('Your membership has been cancelled.')
+    await expect(page.locator('main').getByRole('button', { name: /undo|keep|confirm/i })).toHaveCount(0)
+  })
+
+  test('keeps help at the bottom of the sign-in page', async ({ page }) => {
+    await expect(page.locator('#goose-menu a[href^="tel:"]')).toHaveCount(0)
+    expect(await page.evaluate(() => Boolean(
+      document.getElementById('sign-in-form').compareDocumentPosition(document.getElementById('sign-in-help')) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ))).toBe(true)
+
+    await page.goto(POND)
+    expect(await page.evaluate(() => Boolean(
+      document.getElementById('goose-menu-help').compareDocumentPosition(document.querySelector('h1')) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ))).toBe(true)
+  })
+
+  test('keeps the picture challenge an object recognition test', async ({ page }) => {
+    await expect(page.locator('#sign-in-challenge legend')).toHaveText('Select every Canada goose')
+    const tiles = page.locator('.app-challenge__tile')
+    await expect(tiles).toHaveCount(6)
+    for (let index = 0; index < 6; index += 1) {
+      await expect(tiles.nth(index)).toHaveAttribute('aria-pressed', 'false')
+      await expect(tiles.nth(index).locator('img')).toHaveCount(1)
+    }
+    await tiles.first().click()
+    await expect(tiles.first()).toHaveAttribute('aria-pressed', 'true')
+  })
+})
+
+test.describe('Fourth-batch Easter eggs on the facts page', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto(FACTS)
+  })
+
+  test('keeps the unusual words undefined', async ({ page }) => {
+    const text = await page.locator('#facts-year').textContent()
+    for (const word of ['skein', 'gaggle', 'moult', 'philopatry']) expect(text).toContain(word)
+    await expect(page.locator('#facts-year :is(abbr, dfn, a)')).toHaveCount(0)
+    await expect(page.locator('main dl')).toHaveCount(0)
+  })
+
+  test('keeps the formation paragraph hard to read', async ({ page }) => {
+    const text = (await page.locator('#facts-formation-science').textContent()).trim()
+    expect(text.split(/\s+/).length).toBeGreaterThan(40)
+    expect(text.match(/[.!?](\s|$)/g)).toHaveLength(1)
+    expect(text).toContain('Anseriformes')
+    expect(text).toContain('conspecifics')
+  })
+
+  test('keeps "Lead geese" ambiguous', async ({ page }) => {
+    await expect(page.locator('#facts-lead-heading')).toHaveText('Lead geese')
+    await expect(page.locator('#facts-lead')).toHaveText('Lead geese tire quickly and drop back into the flock.')
+    await expect(page.locator('main :is(ruby, abbr[title*="leed" i])')).toHaveCount(0)
+  })
+
+  test('keeps the three "Read more" links', async ({ page }) => {
+    const links = page.locator('#facts-at-a-glance a')
+    await expect(links).toHaveText(['Read more', 'Read more', 'Read more'])
+    const targets = await links.evaluateAll((elements) => elements.map((element) => element.getAttribute('href')))
+    expect(new Set(targets).size).toBe(3)
+    for (const target of targets) await expect(page.locator(target)).toHaveCount(1)
+  })
+
+  test('keeps the bread tip clipped under text spacing', async ({ page }) => {
+    const tip = page.locator('#facts-tip')
+    await page.evaluate(() => document.fonts.ready)
+    const fits = () => tip.evaluate((element) => element.scrollWidth <= element.clientWidth)
+    expect(await fits()).toBe(true)
+
+    await page.addStyleTag({
+      content: '* { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important; } p { margin-bottom: 2em !important; }'
+    })
+    expect(await fits()).toBe(false)
+  })
+})
+
 test.describe('Easter-egg records', () => {
   test('cite only tests that exist in this file', () => {
     const records = [...EGGS, ...GOOD_EGGS]
@@ -832,9 +1447,10 @@ test.describe('Easter-egg records', () => {
 
     // Whole-page overflow is not asserted on the confirmation page: the
     // original celebration GIF is wider than 320 pixels, and that is outside
-    // this tranche.
+    // this tranche. The pond notices are the egg that overflows on purpose.
+    const OVERFLOWS_ON_PURPOSE = new Set(['pond-notices-need-sideways-scrolling'])
     const byPage = new Map()
-    for (const record of [...EGGS, ...GOOD_EGGS]) {
+    for (const record of [...EGGS, ...GOOD_EGGS].filter((entry) => !OVERFLOWS_ON_PURPOSE.has(entry.id))) {
       const selector = record.locators.find((locator) => locator.type === 'css').value
       byPage.set(record.url, [...(byPage.get(record.url) || []), selector])
     }
@@ -896,7 +1512,8 @@ test.describe('Easter-egg records', () => {
   // one say how to reach the state here.
   const CONTROL_SETUP = {
     'fan-club-error-summary-moves-focus': (page) => page.locator('#club-submit').click(),
-    'fan-club-name-error-associated': (page) => page.locator('#club-submit').click()
+    'fan-club-name-error-associated': (page) => page.locator('#club-submit').click(),
+    'pond-status-announced': (page) => page.locator('#pond-call').click()
   }
 
   for (const control of GOOD_EGGS) {
@@ -960,6 +1577,51 @@ test.describe('Easter eggs on the answer sheet', () => {
       links.map((link) => link.dataset.defectId)
     )
     expect(originalIds.filter((id) => EGGS.some((egg) => egg.id === id))).toEqual([])
+  })
+
+  test('covers every WCAG 2.2 success criterion', async ({ page }) => {
+    const criteria = readJson('data/wcag-22-success-criteria.json').criteria
+    const items = page.locator('#wcag-coverage li[id^="sc-"]')
+    await expect(items).toHaveCount(criteria.length)
+    expect(criteria).toHaveLength(87)
+
+    const coverage = await items.evaluateAll((elements) => elements.map((element) => ({
+      id: element.id,
+      failures: /Fails or may fail:/.test(element.textContent),
+      specimen: /Specimen:/.test(element.textContent),
+      links: element.querySelectorAll('a[data-coverage-id]').length
+    })))
+    for (const item of coverage) expect(item.links, item.id).toBeGreaterThan(0)
+
+    const specimenOnly = coverage.filter((item) => !item.failures).map((item) => item.id)
+    expect(specimenOnly).toEqual(['sc-1-2-4', 'sc-1-2-9', 'sc-2-3-1', 'sc-2-3-2'])
+    for (const id of specimenOnly) expect(coverage.find((item) => item.id === id).specimen, id).toBe(true)
+
+    await expect(page.locator('#sc-4-1-1')).toContainText('removed in WCAG 2.2')
+    await expect(page.locator('#sc-4-1-1 a[data-coverage-id="pond-markup-errors"]')).toHaveCount(1)
+    await expect(page.locator('#wcag-coverage')).toContainText('83 of the 87 criteria')
+
+    const known = new Set(readJson('data/known-defects.json').defects.map((defect) => defect.id))
+    const linked = await page.locator('#wcag-coverage a[data-coverage-id]').evaluateAll((links) =>
+      links.map((link) => link.dataset.coverageId))
+    expect(linked.filter((id) => !known.has(id))).toEqual([])
+  })
+
+  test('shows the WCAG 2.2 success criteria for each Easter egg', async ({ page }) => {
+    for (const egg of EGGS) {
+      const details = page.locator(`[id="egg-${egg.id}"] + dd .app-egg-criteria`)
+      const text = (await details.allInnerTexts()).join(' ')
+      if (!egg.wcag || egg.wcag.length === 0) {
+        expect(text, egg.id).toContain('No WCAG 2.2 success criterion applies.')
+        continue
+      }
+      for (const mapping of egg.wcag) expect(text, egg.id).toContain(`${mapping.criterion} `)
+    }
+
+    const playButton = page.locator('[id="egg-video-play-button-moves-when-pressed"] + dd')
+    await expect(playButton).toContainText('related, not failed')
+    await expect(playButton).toContainText('It does not fail any WCAG 2.2 success criterion.')
+    await expect(page.locator('[id="egg-pond-markup-errors"] + dd')).toContainText('removed from WCAG 2.2')
   })
 
   test('adds an Easter-egg hunt to the worksheet', async ({ page }) => {

@@ -1,0 +1,128 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [
+    {
+      "action": "click",
+      "selector": "#film-save"
+    },
+    {
+      "action": "assert",
+      "selector": "#film-saved",
+      "state": "visible"
+    }
+  ],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "video-saved-message-silent",
+  "title": "\"Saved\" appears but is not announced",
+  "description": "Selecting \"Save to watch later\" puts a message under the button. The message is plain text with no status role or live region, and focus does not move, so screen readers say nothing.",
+  "component": "Hinterland film page",
+  "category": "dynamic-content",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-video/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#film-saved",
+      "note": "Empty until the button is selected."
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "css": "#pond-status",
+      "note": "The pond page status messages use role=\"status\". It is the good egg pond-status-announced."
+    }
+  ],
+  "expectedBehaviour": "A status message is announced without moving focus, for example with role=\"status\".",
+  "actualBehaviour": "The message is added as plain text.",
+  "userImpact": "Screen reader users do not know whether the film was saved, and may select the button again.",
+  "affectedCapabilities": [
+    "screen-reader"
+  ],
+  "wcag": [
+    {
+      "criterion": "4.1.3",
+      "status": "candidate",
+      "note": "A status message without a role or property that lets it be presented without focus. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-pointer-interaction",
+      "mutation-observation",
+      "screen-reader-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "after selecting \"Save to watch later\"",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, after selecting \"Save to watch later\". No rule reported the target."
+      }
+    ],
+    "note": "The message only exists after an interaction."
+  },
+  "manualTests": [
+    "Turn on a screen reader and select \"Save to watch later\"."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Firefox",
+      "assistiveTechnology": "NVDA",
+      "procedure": "Select \"Save to watch later\" and record whether anything is announced.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "After selecting the button, the message is visible.",
+      "It has no role, no aria-live and no live region ancestor.",
+      "Focus stays on the button."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the saved message silent"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 4.1.3: Status Messages",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+    },
+    {
+      "title": "WAI-ARIA 1.2: status role",
+      "url": "https://www.w3.org/TR/wai-aria-1.2/#status"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the missing role. No screen reader output was observed."
+  }
+}
