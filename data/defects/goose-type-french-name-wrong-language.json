@@ -1,0 +1,117 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "goose-type-french-name-wrong-language",
+  "title": "The French name of the goose is marked as Spanish",
+  "description": "The identification tips say: \"In French, the Canada goose is called la bernache du Canada.\" The French words are wrapped in a span with lang=\"es\", so software is told they are Spanish.",
+  "component": "Goose type identification tips",
+  "category": "language",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-type/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#french-name [lang]"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "note": "The laboratory French passage without a lang attribute (language-of-parts-missing) is the omission version of this pattern. Here the attribute is present but wrong."
+    }
+  ],
+  "expectedBehaviour": "A passage in another language is marked with the language it is written in, here lang=\"fr\".",
+  "actualBehaviour": "The French passage is marked lang=\"es\". The code is valid, so a check that only validates codes passes.",
+  "userImpact": "Screen readers that switch voice by language may read the French with Spanish pronunciation. Braille translation, hyphenation, spell checking and translation tools are also told the wrong language.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "braille",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.1.2",
+      "status": "candidate",
+      "note": "The human language of the passage can be programmatically determined, but it is determined wrongly. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "static-markup-analysis",
+      "ai-text-evaluation",
+      "screen-reader-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": "valid-lang",
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. valid-lang passed: \"es\" is a valid language code. axe-core does not compare the declared language with the text.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Detecting the mismatch needs language identification of the text, which validity checks do not do."
+  },
+  "manualTests": [
+    "Find the French name in the tips and inspect its lang attribute. Compare it with the language of the words."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Firefox",
+      "assistiveTechnology": "NVDA",
+      "procedure": "Read the tips with automatic language switching on and record how the French name is pronounced.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The French name is in an element with lang=\"es\".",
+      "The words are \"la bernache du Canada\"."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the French name marked as Spanish"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.1.2: Language of Parts",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts"
+    },
+    {
+      "title": "HTML Living Standard: the lang and xml:lang attributes",
+      "url": "https://html.spec.whatwg.org/multipage/dom.html#attr-lang"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the wrong language code. No screen reader pronunciation was observed."
+  }
+}

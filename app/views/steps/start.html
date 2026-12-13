@@ -4,6 +4,11 @@
 Start page - Record a goose sighting
 {% endblock %}
 
+{% block head %}
+  {{ super() }}
+  <link rel="alternate" type="text/markdown" href="{{ siteUrl('steps/start/index.md') }}" title="Record a goose sighting (Markdown)">
+{% endblock %}
+
 
 {% block beforeContent %}
 <div class="app-banner app-banner--warning" data-module="app-banner">
@@ -42,6 +47,8 @@ Start page - Record a goose sighting
 
     <img class="app-start-illustration" src="{{ asset_path }}images/goose-illustration.svg" alt="goose-illustration.svg" width="480" height="240">
 
+    <p id="common-species">Most of the geese reported to us are <img class="app-inline-flag" src="{{ asset_path }}images/canada-flag.svg" alt="Canada" width="38" height="19"> geese, but we welcome sightings of every kind of goose.</p>
+
     <p>Use this service to:</p>
 
     <ul class="govuk-list govuk-list--bullet">
@@ -49,6 +56,10 @@ Start page - Record a goose sighting
       <li>tell us what type of goose you saw</li>
       <li>the date on which you saw the goose</li>
     </ul>
+
+    <img class="app-text-image app-text-image--time" id="time-to-complete" src="{{ asset_path }}images/start-time-note.png" alt="It takes about 3 minutes to record a sighting." width="374" height="25">
+
+    <img class="app-footprints" id="start-footprints" src="{{ asset_path }}images/goose-footprints.svg" alt="" width="320" height="32">
 
     <a href="{{ siteUrl('steps/geese-liked/') }}" role="button"
       class="govuk-button govuk-button--start govuk-!-margin-top-2 govuk-!-margin-bottom-8">Start now</a>
@@ -80,6 +91,7 @@ Start page - Record a goose sighting
           </li>
         </ul>
       </nav>
+      <p class="govuk-body-s" id="goose-census">Every sighting is added to the CDN goose census. Honk if you love <a class="app-quiet-link" href="https://en.wikipedia.org/wiki/Canada_goose">Canada geese</a>.</p>
     </aside>
 
   </div>

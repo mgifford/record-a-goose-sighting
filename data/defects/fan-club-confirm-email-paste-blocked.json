@@ -1,0 +1,118 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [
+    "The fan club form is open.",
+    "An email address is on the clipboard.",
+    "The confirmation field has focus. The interaction vocabulary has no paste action, so the test pastes with the real clipboard."
+  ],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "fan-club-confirm-email-paste-blocked",
+  "title": "Pasting into the confirmation email field does nothing",
+  "description": "The \"Confirm email address\" field on the fan club form cancels every paste. There is no message: the paste simply does not happen. Pasting works in the email field above it.",
+  "component": "Fan club membership form",
+  "category": "forms",
+  "classification": "usability-concern",
+  "url": "steps/fan-club/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#club-email-confirm"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "css": "#club-email",
+      "note": "Pasting into the email field works, which shows that the clipboard is available."
+    }
+  ],
+  "expectedBehaviour": "People can paste into any field, including a confirmation field.",
+  "actualBehaviour": "The paste event is cancelled, so the field stays empty and nothing explains why.",
+  "userImpact": "People who paste to avoid typing, including people with motor disabilities, people who use voice control, switch users and people with dyslexia or memory difficulties, must type the address again character by character. Some will give up, or type it wrongly and fail the confirmation check.",
+  "affectedCapabilities": [
+    "cognitive",
+    "switch-control",
+    "voice-control"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.3.8",
+      "status": "informational",
+      "note": "Accessible Authentication applies to authentication steps, and this form is not one. No WCAG 2.2 success criterion clearly covers blocking paste in a confirmation field. Recorded as a usability concern, not a WCAG failure."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "manual-keyboard-evaluation",
+      "static-markup-analysis"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule observes paste behaviour.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "The behaviour is in a script event handler and only shows when someone pastes."
+  },
+  "manualTests": [
+    "Copy an email address, then paste it into the email field and into the confirmation field."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Chrome",
+      "assistiveTechnology": "Dragon NaturallySpeaking",
+      "procedure": "Copy an email address, move to the confirmation field and say \"paste that\". Record what happens.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "Pasting the clipboard into the email field fills it.",
+      "Pasting the same text into the confirmation field leaves it empty.",
+      "No message about pasting appears."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps paste blocked in the confirmation email field"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.3.8: Accessible Authentication (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test pastes with the real clipboard and preserves the block. No voice control software was run."
+  }
+}

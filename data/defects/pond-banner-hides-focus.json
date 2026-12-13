@@ -1,0 +1,107 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-banner-hides-focus",
+  "title": "A fixed banner hides focused controls near the bottom of the screen",
+  "description": "\"Pond rules\" is fixed to the bottom of the window and at least 7rem tall. When Tab moves focus to a control below the visible area, the browser scrolls it just into view, which is behind the banner.",
+  "component": "Goose pond page",
+  "category": "focus-visible",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-banner"
+    }
+  ],
+  "expectedBehaviour": "A focused element is never entirely hidden by author content, for example by scroll-padding that matches the banner.",
+  "actualBehaviour": "Focused controls can be completely covered.",
+  "userImpact": "Keyboard users lose track of where they are on the page.",
+  "affectedCapabilities": [
+    "keyboard-only",
+    "switch-control",
+    "screen-magnification"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.4.11",
+      "status": "candidate",
+      "note": "The focused element can be entirely hidden. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "2.4.12",
+      "status": "candidate",
+      "note": "AAA forbids any part being hidden."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-keyboard-interaction",
+      "browser-geometry-inspection"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "Depends on viewport height and scroll position."
+  },
+  "manualTests": [
+    "Tab down the page and watch for focus disappearing behind the banner."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "Tabbing to a control below the window scrolls it under the banner.",
+      "The banner is fixed and opaque."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the banner covering focused controls"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.4.11: Focus Not Obscured (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 2.4.12: Focus Not Obscured (Enhanced)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-enhanced"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test tabs and compares rectangles."
+  }
+}

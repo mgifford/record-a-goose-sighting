@@ -1,0 +1,105 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-sensory-instructions",
+  "title": "\"Press the round green button on the right\"",
+  "description": "The instruction to start the pond refers only to the button's shape, colour and position. The button shows a play triangle and is named \"Wake up the pond\" only for assistive technology.",
+  "component": "Goose pond page",
+  "category": "content",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-start-instructions"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "css": "#pond-go",
+      "note": "The round green button."
+    }
+  ],
+  "expectedBehaviour": "Instructions name the control, for example \"Select Wake up the pond\".",
+  "actualBehaviour": "The instruction depends on seeing shape, colour and position.",
+  "userImpact": "Screen reader users and people who cannot tell green from other colours cannot match the instruction to a button. At high zoom or on a narrow screen, \"on the right\" may not be true.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "low-vision",
+    "screen-magnification"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.3.3",
+      "status": "candidate",
+      "note": "Instructions rely solely on sensory characteristics. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "ai-text-evaluation",
+      "heuristic-analysis"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "A language check of the instruction text."
+  },
+  "manualTests": [
+    "Read the instruction with the screen hidden and try to follow it."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The instruction mentions round, green and right.",
+      "It does not mention the button's name."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the sensory-only start instruction"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.3.3: Sensory Characteristics",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the wording."
+  }
+}

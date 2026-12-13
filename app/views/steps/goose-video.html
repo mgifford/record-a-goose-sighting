@@ -1,0 +1,73 @@
+{% extends "layout_unbranded.html" %}
+
+{% block pageTitle %}
+Hinterland Who's Who: the Canada goose
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds app-film-page">
+
+    <a href="{{ siteUrl('steps/goose-facts/') }}" class="govuk-back-link govuk-!-margin-top-0">Back</a>
+
+    <div class="app-goose-menu" id="goose-menu">
+      <p class="app-goose-menu__title">Goose menu</p>
+      <ul class="app-goose-menu__list">
+        <li><a class="govuk-link" href="{{ siteUrl('steps/goose-pond/') }}">Goose pond</a></li>
+        <li><a class="govuk-link" href="{{ siteUrl('') }}">Instructions</a></li>
+        <li><a class="govuk-link" href="{{ siteUrl('steps/sign-in/') }}">Sign in</a></li>
+        <li><a class="govuk-link" href="{{ siteUrl('steps/goose-facts/') }}">Goose facts</a></li>
+        <li><a class="govuk-link" href="{{ siteUrl('steps/fan-club/') }}">Fan club</a></li>
+        <li><a class="govuk-link" id="goose-menu-help" href="tel:+16135550142">Contact the goose helpline (613-555-0142)</a></li>
+      </ul>
+    </div>
+
+    <h1 class="govuk-heading-xl" id="film-title">Hinterland Who's Who: the Canada goose</h1>
+
+    <p class="govuk-body-l">A classic Canadian wildlife film about the Canada goose.</p>
+
+    <div class="app-film" id="film">
+      <div class="app-film__frame" id="film-frame">
+        <img class="app-film__poster" src="{{ asset_path }}images/film-poster.svg" alt="" width="640" height="360">
+        <button type="button" class="govuk-button app-film__play" id="film-play" data-video-id="1AlYm_dPJtI">Play the Hinterland film</button>
+      </div>
+      <p class="govuk-body-s" id="film-privacy">Playing the film loads it from YouTube.</p>
+    </div>
+
+    <button type="button" class="govuk-button govuk-button--secondary" id="film-save">Save to watch later</button>
+    <div class="govuk-body" id="film-saved"></div>
+
+    <h2 class="govuk-heading-m">Goose radio</h2>
+
+    <p class="govuk-body">Listen to the goose news.</p>
+
+    <audio class="app-radio" id="goose-radio" controls preload="none" src="{{ asset_path }}media/goose-radio.mp3"></audio>
+
+    <h2 class="govuk-heading-m">Live from the pond</h2>
+
+    <p class="govuk-body" id="film-live">We stream the goose pond live every spring morning, and goose radio is live every Saturday. Our live streams have no captions and no transcript.</p>
+
+    <h2 class="govuk-heading-m">About this film</h2>
+
+    <div id="film-about">
+      <p class="govuk-body">Hinterland Who's Who is a series of short Canadian films about wildlife, made since the 1960s and known for its flute music. Each film introduces one animal and how it lives.</p>
+      <p class="govuk-body">This film follows Canada geese through the year: pairing up, nesting, raising goslings and flying south in long, noisy lines.</p>
+      <p class="govuk-body">This copy of the film is on YouTube. The film does not start until you choose to play it, and you can pause it or make it full screen with the player's buttons.</p>
+      <p class="govuk-body">You can share the film with a friend by copying the address of this page. Please do not download the film and post it somewhere else.</p>
+      <p class="govuk-body">Thank you to everyone who has kept these films in people's memories for so long.</p>
+    </div>
+
+    <p class="govuk-body"><a class="govuk-link" href="{{ siteUrl('steps/goose-facts/') }}">Back to Canada goose facts</a></p>
+
+  </div>
+</div>
+
+<audio id="film-chorus" src="{{ asset_path }}media/honk-chorus.mp3" autoplay></audio>
+
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  <script src="{{ siteUrl('public/javascripts/goose-video.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,101 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-sound-switch-low-contrast",
+  "title": "The sound switch is almost invisible",
+  "description": "The \"Sound\" switch track has a pale grey border, about 1.4 to 1 against white, and its knob is a pale green or grey circle. Its on and off states differ only by the knob position and a faint tint.",
+  "component": "Goose pond page",
+  "category": "colour",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-sound"
+    }
+  ],
+  "expectedBehaviour": "Visual parts of controls and their states have at least 3:1 contrast with adjacent colours.",
+  "actualBehaviour": "The track border is about 1.4:1 and the knob is lower still.",
+  "userImpact": "People with low vision cannot see the switch or tell whether sound is on.",
+  "affectedCapabilities": [
+    "low-vision",
+    "colour-scheme"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.4.11",
+      "status": "candidate",
+      "note": "The track and knob are below 3:1. The text label passes. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "computed-style-analysis",
+      "assisted-visual-review"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "aria-allowed-role",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. aria-allowed-role passed."
+      }
+    ],
+    "note": "axe-core does not check non-text contrast."
+  },
+  "manualTests": [
+    "Measure the contrast of the switch track and knob."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The switch track border is below 1.5:1 against white.",
+      "It is a switch with aria-checked."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the sound switch low contrast"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.4.11: Non-text Contrast",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast"
+    },
+    {
+      "title": "WAI-ARIA 1.2: switch role",
+      "url": "https://www.w3.org/TR/wai-aria-1.2/#switch"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test measures the border colour."
+  }
+}

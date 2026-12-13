@@ -133,6 +133,81 @@ accessibility boundaries, static build and journey changes. Firefox used the loc
 8m52s. The published homepage, `/resources/` and `/lab/catalogue/` were verified live after
 deployment.
 
+### After the Easter-egg tranche (2026-12-12)
+
+| Measure | Value |
+| :--- | ---: |
+| Declared defects | 94 |
+| Easter-egg defects on the goose pages | 19 |
+| Curated conforming controls | 9, including 3 "good eggs" |
+| Comparison controls derived from defect records | 42 |
+| Easter eggs reported as axe-core violations | 3 of 19 |
+| Easter eggs listed by axe-core as needing review | 1 |
+| Easter eggs that pass the axe-core rule aimed at them | 2 (`link-in-text-block`) |
+| Assistive-technology procedures run for the eggs | 0 of 19 |
+| Playwright tests (Chromium) | 512 (442 before) |
+| Locator verification | 93 resolved, 1 documented closed-shadow limitation |
+| Hand-authored Markdown checked | 38 |
+| Added page weight | 3.1 KB CSS (uncompressed), 880 B font, 6.8 KB images |
+
+Local verification for this tranche used Chromium 158.0.8127.88 through a scratch
+configuration, because the pinned Playwright expects a headless shell build that was not
+installed in the working container. The dated axe-core observations name that browser.
+Firefox and WebKit were not run locally; CI remains the authoritative cross-browser run.
+
+### After the second Easter-egg batch (2026-12-12)
+
+| Measure | Value |
+| :--- | ---: |
+| Declared defects | 105 |
+| Easter-egg defects | 30, including 11 on the bonus page and in metadata |
+| Easter eggs not claimed as WCAG failures | 15 of 30 |
+| Curated conforming controls | 10, including 4 "good eggs" (1 context-dependent) |
+| Comparison controls derived from defect records | 44 |
+| Easter eggs reported as axe-core violations | 4 of 30 |
+| Easter eggs listed by axe-core as needing review | 1 |
+| Easter eggs that pass the axe-core rule aimed at them | 7 |
+| Assistive-technology procedures run for the eggs | 0 of 24 |
+| Playwright tests (Chromium) | 549 (512 before) |
+| Locator verification | 104 resolved, 1 documented closed-shadow limitation |
+
+The same scratch Chromium configuration was used. Firefox and WebKit were not run locally.
+
+### After the third Easter-egg batch (2026-12-12)
+
+| Measure | Value |
+| :--- | ---: |
+| Declared defects | 114 |
+| Easter-egg defects | 39, including 9 on the fan club form |
+| Easter-egg defects that need an interaction or time to appear | 8 of the 9 form eggs |
+| Easter eggs not claimed as WCAG failures | 17 of 39 |
+| Curated conforming controls | 12, including 6 "good eggs" |
+| Easter eggs reported as axe-core violations | 4 of 39 (none of the form eggs) |
+| Assistive-technology procedures run for the eggs | 0 of 30 |
+| Playwright tests (Chromium) | 582 (549 before) |
+| Locator verification | 113 resolved, 1 documented closed-shadow limitation |
+
+The same scratch Chromium configuration was used. Firefox and WebKit were not run locally.
+
+### After the fourth Easter-egg batch (2026-12-13)
+
+| Measure | Value |
+| :--- | ---: |
+| Declared defects | 160 |
+| Easter-egg defects | 85, including 46 in the fourth batch |
+| WCAG 2.2 criteria, plus 4.1.1, with a failing barrier | 83 of 87 (27 before); 4 represented by specimens only |
+| Fourth-batch eggs with recorded steps or a declared environment | 7 of 46 |
+| Easter eggs not classified as candidate WCAG failures | 32 of 85 |
+| Curated conforming controls | 14, including 8 "good eggs" |
+| Fourth-batch eggs reported as axe-core violations | 1 of 46 (`label-content-name-mismatch`), plus 1 needing review |
+| Assistive-technology procedures run for the eggs | 0 of 44 |
+| Playwright tests (Chromium) | 729 (582 before) |
+| Locator verification | 159 resolved, 1 documented closed-shadow limitation |
+
+The Easter-egg spec was also run locally in Firefox and WebKit after CI found a WebKit
+failure; the rest of the suite relies on CI for those two engines. Touch, device motion and
+orientation were emulated, not tested on a device.
+
 ## What we learned
 
 ### 1. A registry must be generated, not curated twice
@@ -545,23 +620,242 @@ local branch can therefore be fully merged by content and still fail a simple `g
 Delete branches only after confirming the corresponding PR is merged, and verify the content is on
 `master` rather than relying on ancestry alone.
 
+### 44. A tool's pass can be the defect
+
+Two Easter eggs pass the axe-core rule written for them. `link-in-text-block` passes a link
+that has exactly the same colour as its sentence, because the rule's `allowSameColor` option
+treats an identical colour as a pass rather than a question. It also passes a link that differs
+from its text by colour alone at about 3.8:1, because it checks contrast between link and text
+but not whether a non-colour cue appears on hover or focus. The records state the pass and the
+tests assert it, so an engine change in either direction is visible.
+
+### 45. "Needs review" is a result, not a pass
+
+The paragraph with identical text and background colours is not an axe-core violation: it is
+listed as `incomplete` for `color-contrast`. A pipeline that reads only `violations` reports
+the page as clean. The registry has an `inconclusive` result for exactly this, and the
+per-target test checks the `incomplete` list.
+
+### 46. A non-empty name is not a meaningful name
+
+The icon-font link was planned as "unnamed". In practice, Chromium's accessibility tree and
+Playwright both give it the name U+E000, a Private Use Area character from the CSS generated
+content. axe-core discards such characters and reports `link-name`. A check that only looks for
+a non-empty name passes the link. The first inspection also printed the name as blank, because
+the character is invisible in a terminal. When an accessible name matters, print its code
+points.
+
+### 47. An image's semantics stop at the `img` element
+
+The same `canada-flag.svg` file has `role="img"` and `<title>Canada</title>`. It is a
+conforming control on the start page, where the `img` has `alt="Canada"`, and a defect on the
+confirmation page, where the `img` has no `alt`: nothing inside the SVG document is exposed
+through an `img` element. Whether an asset is accessible depends on the markup that uses it, so
+the registry records the occurrence, not the file.
+
+### 48. Absence is evidence, including `alt=""`
+
+Lesson 4 taught the verifier to accept an empty accessibility snapshot for `aria-hidden`
+targets. The first defect target removed from the tree by `alt=""` failed the same check. The
+verifier now records `presentational: true` for an image with an empty alternative or an
+explicit `none` or `presentation` role, and accepts an empty snapshot only then. Any rule that
+treats a missing node as a capture failure has to know every way a node can be removed on
+purpose.
+
+### 49. Derived registries have an order
+
+Correcting a defect title made `controls:check-sync` report drift, because comparison controls
+are derived from defect records. `npm run build` regenerates both in the right order, but
+running `defects:generate` on its own does not. A `relatedElements` entry is labelled
+`comparison-control` only when it points at a conforming pattern. Entries that pointed at
+other defects were relabelled `context`, so they are not counted as controls.
+
+### 50. Scatter barriers; do not randomize them
+
+The request was for errors added "randomly". A barrier that appears only on some visits cannot
+be located, reproduced or compared between evaluators. The eggs are spread unevenly across five
+pages and use different image formats on different pages, which gives the surprise without
+losing reproducibility.
+
+### 51. Font tricks are small but fragile
+
+The icon font is 880 bytes and the images of text are a few kilobytes, but each depends on
+rendering details. Ligature icons draw nothing if letter-spacing breaks the ligature, because
+the component letters are blank. An image of text drawn in the page's font stack is hard to
+spot at default size and only gives itself away when text is zoomed, restyled or selected. At
+320 CSS pixels it shrinks instead of wrapping onto new lines. Tests for these eggs measure
+rendered width and check that no live-text copy exists. They do not compare pixels, which vary
+by platform.
+
+### 52. A blank-looking character is not empty to a checker
+
+axe-core's `empty-heading` rule treats a heading as empty when its text is white space.
+U+3164 HANGUL FILLER, U+2800 BRAILLE PATTERN BLANK and U+200B ZERO WIDTH SPACE are not white
+space, so a heading made of one passes `empty-heading`, and an `h2` made of one also
+satisfies `heading-order` between an `h1` and an `h3`. A no-break space was reported. Checks
+that look for emptiness need a list of invisible and blank-looking characters, and a person
+listing the headings sees the gap at once.
+
+### 53. A valid language code can be the wrong one
+
+`html-lang-valid` and `valid-lang` check that a code is well formed, not that it matches the
+text. An English page declared `fr-CA` and a French passage marked `es` both pass. Finding them
+needs language identification of the text, which is a job for a person or a language model,
+and should be recorded as such.
+
+### 54. Metadata is now an accessibility surface
+
+People increasingly reach a page through a summary: a search snippet, a browser preview or an
+AI assistant reading a Markdown alternate or structured data. When that metadata is wrong,
+the person relying on it gets a different page from everyone else. No WCAG criterion covers
+a meta description, a Markdown alternate or `accessibilitySummary`, so these eggs are
+classified as usability concerns or interoperability issues, not WCAG failures. They are still
+recorded, with the people affected.
+
+### 55. Head elements need their own evidence
+
+A `meta`, `link` or `script` element is never visible and has no accessibility snapshot. The
+verifier first reported all five metadata eggs as `hidden`. It now records `metadata: true`
+and skips the visibility check for anything inside `head`. axe-core can still be scoped to a
+head element, which is how the viewport tag's `meta-viewport` result is tied to the element
+itself.
+
+### 56. Context decides whether `alt=""` is right
+
+The same V-formation diagram appears twice. Beside a paragraph that describes it, `alt=""` is
+correct, because the text already carries the information; that case is a context-dependent
+control, not a defect. On the facts page it has a 781-character alternative that passes
+`image-alt` and buries the point. Neither is visible to a rule that only checks whether an
+alternative exists.
+
+### 57. A warning is not a way out
+
+The parallax section has a GOV.UK warning before it, which helps people decide. Its only
+advice is to stop scrolling, which means not reading the rest of the page. The test emulates
+`prefers-reduced-motion: reduce`, scrolls, and measures that the fox and geese still move in
+opposite directions. Animation from Interactions is Level AAA, so the record is classified as
+best practice and still lists the people affected.
+
+### 58. Served files must not carry the answers
+
+The first draft of the parallax script named the missing reduced-motion check in a comment.
+Comments in served JavaScript, CSS and markup are visible to every tester who opens the
+developer tools. Keep defect names in the registry and in silent Sass comments only.
+
+### 59. Scan after the right interaction, not just after one
+
+A scan after submitting the fan club form sees a correct error message for the email
+mismatch. The defect appears only after the next interaction, when the field gets focus and
+the message is removed. Each record now says which state its axe-core observation was taken
+in, and the test runs the record's interaction steps before scanning. A record with
+interaction steps that claims a default-state observation fails the test.
+
+### 60. Record what the vocabulary cannot express, do not stretch it
+
+The interaction actions have no paste and no wait. Rather than adding actions without a
+schema review, the paste and time-limit records describe those steps as preconditions, and
+the tests use the real clipboard and Playwright's clock. The verifier still resolves their
+targets. A schema change can come later, with approval.
+
+### 61. Barriers compound
+
+The town error is colour-only and the error summary leaves it out. Separately, every failed
+submission clears the form. Together, a person whose only mistake is the town sees no text
+at all and loses every answer. Each egg is recorded once; the combination is described in
+EASTER-EGGS.md rather than counted as another defect.
+
+### 62. Component styles can defeat the `hidden` attribute
+
+GOV.UK Frontend sets `display: block` on error messages, which overrides the browser's rule
+for `hidden`. Every error on the new form was visible before submission until a page-scoped
+rule restored `display: none`. When a script shows and hides components, test the hidden
+state as well as the shown one.
+
+### 63. Keep the original contract when adding to it
+
+The original journey has no validation, and a test preserves that. Adding validation there
+would have changed the original exercise and its answer key. The form eggs went on a separate
+bonus page, and a test checks that its script is not loaded in the journey.
+
+### 64. Some criteria can only be represented, not failed
+
+A static site has no live media, and a real flashing egg could cause a seizure. Claiming
+those four criteria as failed would be untrue or unsafe, so they are specimens: described,
+labelled `exploratory` with an `informational` status, and counted apart on the answer
+sheet. "Every criterion is represented" and "every criterion is failed" are different
+claims; the coverage list says which one applies to each criterion.
+
+### 65. A verifier can leak its own state
+
+`defects:verify` reused one browser page, so a record without a declared environment
+inherited the previous record's viewport. Two eggs were reported as hidden for that reason
+alone. "Default environment" must be produced, not assumed: each record now gets a fresh
+context.
+
+### 66. An empty snapshot is not always evidence
+
+Playwright's ARIA snapshot leaves out `audio` and `video` elements even when their controls
+show. The locator test had treated every empty snapshot as either a capture failure or a
+deliberately hidden target. Media is a third case: a tooling gap, recorded as such, not a
+claim about what assistive technology exposes.
+
+### 67. Test the barrier with the input it is about
+
+Playwright's `focus()` calls `focus()` twice, which defeated an egg that only misbehaves on
+the first focus. The test now uses a click and the Tab key. A pointer egg needs real
+pointer events at real coordinates, scrolled into view, not a synthetic `click()`.
+
+### 68. A control the mouse cannot use is a barrier too
+
+The film's play button jumps away while it is pressed, so a mouse or touch release misses
+it and only keyboard users can play the film. It was first fixed as an accident; the
+maintainer pointed out that it is exactly the kind of barrier the exercise should keep. No
+success criterion covers it, so it is a usability concern related to 2.5.2, with its own
+test.
+
+### 69. Third-party media can wait for consent
+
+The film page shows a local poster and loads YouTube's privacy-enhanced player only when
+the button is pressed. Nothing goes to YouTube on page load, which protects privacy and
+saves the player's download for everyone who does not watch. Tests abort any YouTube
+request, so the suite never depends on the network.
+
+### 70. A pointer barrier can belong to one engine
+
+The moving play button blocked every held mouse press in Chromium and Firefox and none in
+WebKit, which appears to drop the pressed state once the button leaves the pointer. The
+Chromium-only local run could not show this; CI's WebKit run did. A barrier built from
+ordinary CSS states needs checking in each engine before anyone calls it universal, and the
+record should say where it was seen.
+
+### 71. Scan the surrounding pages again with newer rules
+
+Adding the `wcag22a` and `wcag22aa` tags at 320 CSS pixels found a `target-size` failure in
+the instructions page's list of other exercises, which predates this work. It is surrounding
+UI, not an egg, so it was fixed. The project's own scan still omits those tags.
+
 ## Next steps, in priority order
 
-1. **Independent review.** All 75 declared defects remain unreviewed. A second person
+1. **Independent review.** All 160 declared defects remain unreviewed. A second person
    reproducing five of them is worth more than twenty more fixtures. Record reviewer,
    method, observation and limitation in the record; do not flip expectations to make a
    test pass.
 2. **Assistive-technology evidence.** Run the recorded VoiceOver and NVDA procedures and
    capture actual output. Every procedure is currently `not-run`; that is honest but it
-   means no claim about speech has been verified.
+   means no claim about speech has been verified. The Easter eggs add 44 procedures. The
+   icon-font link, the ligature keyword, the Unicode script letters, the blank-character
+   heading, the wrongly declared languages, the assertive character count and the error
+   that vanishes on focus are where screen reader output is most likely to differ between
+   products. In the fourth batch, the recurring pop-up, the sound switch, the picture
+   challenge and "Call the geese" (named "Summon the waterfowl") come first.
 3. **Journey depth.** Add a conditional keyboard trap and a correction loop that cannot be
    completed, then test the journey as a process rather than page by page.
 4. **Tables and virtualisation.** Grouped headers with `colspan`/`rowspan`, a grid that
    recycles rows, and a layout table exposed as data.
 5. **Responsive and zoom.** A dialog whose close button falls outside a 320px viewport,
    sticky overlap, and a measured 200% zoom check kept separate from viewport emulation.
-6. **Language and RTL.** Wrong document `lang`, an untranslated accessible name, and a
-   right-to-left reading-order case.
+6. **Language and RTL.** An untranslated accessible name and a right-to-left
+   reading-order case. A wrong document `lang` now exists on the facts page.
 7. **JavaScript lifecycle.** Hydration that drops an accessible name, duplicate ids from a
    repeated component, and Back-navigation state mismatch.
 8. **Blind runner.** Publish the rule that an evaluator receives URLs and task instructions
@@ -582,9 +876,17 @@ Delete branches only after confirming the corresponding PR is merged, and verify
 13. **Watch CI cost.** The final full run measured the quality job at 18 s and the
     three-browser build/test job at 8m52s for 1,326 tests. Revisit browser caching only
     if install time regresses consistently.
-14. **Run the controls through Open Scans.** Match observations to control ids and record
+14. **Add the WCAG 2.2 tags to the project scan.** Running axe-core with `wcag22a` and
+    `wcag22aa` would add `target-size` to the pond's expected findings. Decide with the
+    maintainer, then update the baseline and the egg records together.
+15. **Split page-only styles.** The fourth batch adds about 9.1 KB minified (1.5 KB gzipped)
+    to the shared stylesheet, which every page downloads. A per-page stylesheet for the
+    bonus pages would keep the journey lighter.
+16. **Consider an official copy of the film.** The suggested YouTube upload appears to be an
+    individual's. Only the `data-video-id` attribute would change.
+17. **Run the controls through Open Scans.** Match observations to control ids and record
     confirmed false positives only when the evaluator's claim is demonstrably incorrect.
-    Review the six curated controls and the derived ACT examples first.
+    Review the twelve curated controls and the derived ACT examples first.
 
 ## What not to do next
 
@@ -602,9 +904,17 @@ Delete branches only after confirming the corresponding PR is merged, and verify
 - Do not treat an `A11Y-OCC-…` or `A11Y-PAT-…` display alias as the authoritative identity;
   confirm the full digest before merging two findings.
 - Do not state a defect count without its scope: 19 exercise answer-key issues is not the
-  same population as 75 declared defects.
+  same population as 114 declared defects, and neither includes the Easter eggs unless
+  the scope says so.
 - Do not suppress every axe violation on a route because one declared target is defective.
+- Do not make an intentional barrier appear at random. Scatter it deterministically.
+- Do not treat a non-empty accessible name as a meaningful one.
+- Do not add validation to the original journey; it has none on purpose.
+- Do not count a barrier only when it fails WCAG. Record who it affects and say that it is
+  outside WCAG.
 - Do not hand-edit generated Markdown to satisfy a linter; fix the generator or template.
+- Do not count a specimen as a failure, and do not add flashing code to make a specimen real.
+- Do not load third-party media before someone asks for it.
 - Do not convert historical or imported UK wording to Canadian spelling for consistency.
 - Do not treat a warning about a transient external link as permission to delete the
   reference.

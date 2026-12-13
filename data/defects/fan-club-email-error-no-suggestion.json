@@ -1,0 +1,136 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [
+    {
+      "action": "type",
+      "selector": "#club-email",
+      "value": "goose.example.com",
+      "note": "An address without an @ sign."
+    },
+    {
+      "action": "click",
+      "selector": "#club-submit",
+      "note": "Select \"Set up membership\"."
+    },
+    {
+      "action": "assert",
+      "selector": "#club-email-error",
+      "state": "visible"
+    }
+  ],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "fan-club-email-error-no-suggestion",
+  "title": "The email error says only \"Invalid input.\"",
+  "description": "When the fan club form is submitted with an email address that is missing or badly formed, the email field and the error summary say only \"Invalid input.\" The message is shown in text and connected to the field, but it does not say what is wrong or how to fix it.",
+  "component": "Fan club membership form",
+  "category": "forms",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/fan-club/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#club-email-error",
+      "note": "The message is hidden until the form is submitted."
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "css": "#club-name-error",
+      "note": "The name field's error, \"Enter your name\", says what to do. It is the good egg fan-club-name-error-associated."
+    }
+  ],
+  "expectedBehaviour": "The message says what is wrong and how to fix it, for example \"Enter an email address in the correct format, like name@example.com\".",
+  "actualBehaviour": "The message is \"Invalid input.\" for an empty address and for a badly formed one.",
+  "userImpact": "People have to guess what is wrong. People with cognitive or learning disabilities, and screen reader users who cannot easily compare what they typed with an example, may not be able to correct the address, so they cannot finish the form.",
+  "affectedCapabilities": [
+    "cognitive",
+    "screen-reader",
+    "low-vision"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.3.3",
+      "status": "candidate",
+      "note": "The error is detected and a correction is known, but no suggestion is given. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-pointer-interaction",
+      "ai-text-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "after typing an address without an @ sign and submitting the form",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, after typing an address without an @ sign and submitting the form, scoped to the target. No rule judges the wording of an error message.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "The message only exists after a failed submission, and judging it is a language task."
+  },
+  "manualTests": [
+    "Submit the form with an email address that has no @ sign and read the error."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Firefox",
+      "assistiveTechnology": "NVDA",
+      "procedure": "Submit the form with a badly formed email address and record what is announced for the email field.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "After a failed submission the email error is visible.",
+      "Its text is \"Error: Invalid input.\"",
+      "The error summary link for it also says \"Invalid input.\""
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps \"Invalid input.\" as the only email error"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.3.3: Error Suggestion",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion"
+    },
+    {
+      "title": "GOV.UK Design System: Error message",
+      "url": "https://design-system.service.gov.uk/components/error-message/"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test submits the form and preserves the wording. No screen reader output was observed."
+  }
+}

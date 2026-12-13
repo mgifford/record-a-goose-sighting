@@ -1,0 +1,147 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "video-alternatives-missing",
+  "title": "The Hinterland film has no audio description, sign language or text alternative",
+  "description": "Nothing on the film page describes what happens on screen. There is no audio-described version, no extended audio description, no sign language version and no full text alternative.",
+  "component": "Hinterland film page",
+  "category": "media",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-video/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#film"
+    }
+  ],
+  "expectedBehaviour": "Visual information that the narration does not cover is described in audio, or a full text alternative is provided. At AAA, sign language and a media alternative are also provided.",
+  "actualBehaviour": "The page offers the film and nothing else.",
+  "userImpact": "Blind people and people with low vision miss anything that is only shown, not said. Deaf people who use sign language, and people who prefer to read, have no alternative.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "low-vision",
+    "deaf-or-hard-of-hearing",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.2.3",
+      "status": "candidate",
+      "note": "Neither audio description nor a media alternative is provided. Whether the narration already covers the visual information has not been reviewed."
+    },
+    {
+      "criterion": "1.2.5",
+      "status": "candidate",
+      "note": "No audio description is provided. Whether it is needed depends on a review of the film."
+    },
+    {
+      "criterion": "1.2.6",
+      "status": "candidate",
+      "note": "No sign language interpretation is provided."
+    },
+    {
+      "criterion": "1.2.7",
+      "status": "candidate",
+      "note": "No extended audio description is provided. Whether the pauses are too short for standard description has not been measured."
+    },
+    {
+      "criterion": "1.2.8",
+      "status": "candidate",
+      "note": "No full text alternative is provided."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "dom-inspection",
+      "user-testing"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target. No rule judges media alternatives."
+      }
+    ],
+    "note": "Judging whether description is needed means watching the film."
+  },
+  "manualTests": [
+    "Watch the film with the screen covered and note what you miss.",
+    "Look for a described version, a sign language version or a transcript."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Navigate the film page and record what is available besides the film itself.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The page has no transcript, described version or sign language version."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the film without captions or a transcript"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.2.3: Audio Description or Media Alternative (Prerecorded)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-description-or-media-alternative-prerecorded"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 1.2.5: Audio Description (Prerecorded)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 1.2.6: Sign Language (Prerecorded)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/sign-language-prerecorded"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 1.2.7: Extended Audio Description (Prerecorded)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/extended-audio-description-prerecorded"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 1.2.8: Media Alternative (Prerecorded)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/media-alternative-prerecorded"
+    },
+    {
+      "title": "W3C WAI: Making Audio and Video Media Accessible",
+      "url": "https://www.w3.org/WAI/media/av/"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the absence of alternatives. The film itself has not been reviewed for visual-only information."
+  }
+}

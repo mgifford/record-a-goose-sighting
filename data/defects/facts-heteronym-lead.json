@@ -1,0 +1,105 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "facts-heteronym-lead",
+  "title": "\"Lead geese\" could mean the leaders or lead poisoning",
+  "description": "A heading \"Lead geese\" and the sentence \"Lead geese tire quickly and drop back into the flock.\" can be read as \"leed\" (the geese at the front) or \"led\" (geese poisoned by lead shot). Nothing says which.",
+  "component": "Canada goose facts page",
+  "category": "content",
+  "classification": "best-practice",
+  "url": "steps/goose-facts/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#facts-lead"
+    }
+  ],
+  "expectedBehaviour": "At AAA, where meaning depends on pronunciation, the pronunciation is given.",
+  "actualBehaviour": "No pronunciation or clarification.",
+  "userImpact": "Screen readers may say \"led\", changing the meaning. People with reading difficulties may pick the wrong meaning.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.1.6",
+      "status": "candidate",
+      "note": "AAA only."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "ai-text-evaluation",
+      "screen-reader-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "A language task."
+  },
+  "manualTests": [
+    "Listen to the heading and sentence with a screen reader."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Read the \"Lead geese\" heading and sentence and record how \"lead\" is pronounced.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The heading and sentence say \"Lead geese\".",
+      "No ruby, abbr or pronunciation note is present."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps \"Lead geese\" ambiguous"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.1.6: Pronunciation",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/pronunciation"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the wording. No screen reader was run."
+  }
+}

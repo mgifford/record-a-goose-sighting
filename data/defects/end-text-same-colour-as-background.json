@@ -1,0 +1,107 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "end-text-same-colour-as-background",
+  "title": "The last paragraph is the same colour as its background",
+  "description": "At the bottom of the confirmation page, a paragraph has text and background colours that are both #f3f2f1. It looks like an empty grey box. Selecting the text, or using forced colours, reveals a message that a screen reader reads normally.",
+  "component": "Confirmation page footer",
+  "category": "colour",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/end/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#goose-whisper"
+    }
+  ],
+  "relatedElements": [],
+  "expectedBehaviour": "Text meant to be read has at least 4.5:1 contrast with its background.",
+  "actualBehaviour": "The contrast ratio is 1:1.",
+  "userImpact": "Sighted users cannot read content that screen reader users hear, so people using the same page get different information.",
+  "affectedCapabilities": [
+    "low-vision",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.4.3",
+      "status": "candidate",
+      "note": "The 1.4.3 exception for text that is not visible to anyone is meant for incidental text. This text carries a message and is exposed to assistive technology, so the exception is arguable. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "computed-style-analysis",
+      "assisted-visual-review"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": "color-contrast",
+        "result": "inconclusive",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. color-contrast listed #goose-whisper as needing review, not as a violation, because the foreground and background colours are identical.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Accessibility Insights FastPass reports failures, not items that need review, so this paragraph is likely to be missed there."
+  },
+  "manualTests": [
+    "Select all the text on the page and look for text that appears.",
+    "Turn on forced colours or a high-contrast theme and look at the bottom of the page."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Firefox",
+      "assistiveTechnology": "NVDA",
+      "procedure": "Read to the end of the confirmation page and record whether the last paragraph is announced.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The paragraph's computed colour equals its computed background colour.",
+      "It is the last paragraph in the main content."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the last paragraph the same colour as its background"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.4.3: Contrast (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the 1:1 contrast. It does not decide whether the 1.4.3 exception applies."
+  }
+}

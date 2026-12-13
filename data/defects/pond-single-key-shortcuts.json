@@ -1,0 +1,107 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-single-key-shortcuts",
+  "title": "Pressing H or S does something anywhere on the pond page",
+  "description": "Outside text fields, pressing H honks and pressing S scatters the geese. The shortcuts cannot be turned off or changed, and they work wherever focus is.",
+  "component": "Goose pond page",
+  "category": "keyboard",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-game-heading",
+      "note": "The shortcuts belong to the pond game but work anywhere on the page."
+    }
+  ],
+  "expectedBehaviour": "Single-character shortcuts can be turned off or remapped, or only work when their component has focus.",
+  "actualBehaviour": "H and S work anywhere on the page, with no setting.",
+  "userImpact": "Speech input users who say words set off honks and scatters. Keyboard users who mistype trigger them by accident.",
+  "affectedCapabilities": [
+    "voice-control",
+    "keyboard-only",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.1.4",
+      "status": "candidate",
+      "note": "Letter-only shortcuts with no way to turn off or remap them. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-keyboard-interaction"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "Shortcuts live in a document key handler."
+  },
+  "manualTests": [
+    "Focus the \"Back\" link and press H, then S."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Chrome",
+      "assistiveTechnology": "Dragon NaturallySpeaking",
+      "procedure": "With focus on a link, dictate a sentence with the letters h and s in it. Record what happens.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "With focus on a link, pressing H says \"Honk!\".",
+      "Pressing S says the geese scattered.",
+      "In the search field the keys type normally."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the H and S shortcuts active everywhere"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.1.4: Character Key Shortcuts",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test presses the keys. No speech input was used."
+  }
+}

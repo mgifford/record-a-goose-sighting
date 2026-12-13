@@ -27,7 +27,10 @@ test.describe('static build', () => {
       expect(response.headers()['content-type']).toContain('text/html')
 
       const html = await response.text()
-      expect(html, route.path).toContain('<html lang="en"')
+      // The facts page declares the wrong language on purpose: see the
+      // facts-page-language-wrong record in data/defects/.
+      const lang = route.path === 'steps/goose-facts/' ? 'fr-CA' : 'en'
+      expect(html, route.path).toContain(`<html lang="${lang}"`)
     }
   })
 
@@ -123,7 +126,17 @@ test.describe('static build', () => {
     const files = fs.readdirSync(DIST, { recursive: true })
       .filter((file) => fs.statSync(path.join(DIST, file)).isFile())
 
+    // The Markdown alternates are published on purpose: each page links to
+    // its own from the document head (see docs/EASTER-EGGS.md). No other
+    // Markdown file may be published.
+    const markdownAlternates = new Set([
+      'steps/start/index.md',
+      'steps/check-your-answers/index.md',
+      'steps/goose-facts/index.md'
+    ])
+
     for (const file of files) {
+      if (markdownAlternates.has(file.split(path.sep).join('/'))) continue
       expect(file).not.toMatch(/\.(mjs|md|tpl)$/)
       expect(file).not.toMatch(/package-lock\.json$/)
     }

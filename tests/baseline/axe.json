@@ -7,14 +7,25 @@
     "color-contrast",
     "document-title"
   ],
-  "steps-goose-type": [],
+  "steps-goose-type": [
+    "meta-viewport"
+  ],
   "steps-date-saw-goose": [],
   "steps-check-your-answers": [
-    "heading-order"
-  ],
-  "steps-end": [
+    "heading-order",
     "image-alt"
   ],
+  "steps-end": [
+    "image-alt",
+    "link-name"
+  ],
+  "steps-goose-facts": [],
+  "steps-fan-club": [],
+  "steps-goose-video": [],
+  "steps-goose-pond": [
+    "label-content-name-mismatch"
+  ],
+  "steps-sign-in": [],
   "steps-worksheet": [],
   "steps-answers": []
 }

@@ -1,0 +1,112 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-zoom-targets-tiny",
+  "title": "The zoom buttons are 16 pixels square and touch each other",
+  "description": "The pond view has \"+\" and \"-\" zoom buttons, each 16 by 16 CSS pixels, side by side with no gap.",
+  "component": "Goose pond page",
+  "category": "pointer",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-zoom-in"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "css": "#pond-zoom-out",
+      "note": "The zoom out button, directly next to it."
+    }
+  ],
+  "expectedBehaviour": "Targets are at least 24 by 24 CSS pixels, or spaced so that a 24-pixel circle on each does not overlap another. At AAA, 44 by 44.",
+  "actualBehaviour": "Both targets are 16 pixels and adjacent.",
+  "userImpact": "People with tremor, limited dexterity or large fingers hit the wrong button or miss.",
+  "affectedCapabilities": [
+    "pointer-precision",
+    "low-vision"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.5.8",
+      "status": "candidate",
+      "note": "Undersized and unspaced targets. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "2.5.5",
+      "status": "candidate",
+      "note": "Far below 44 by 44."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "browser-geometry-inspection"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "button-name",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. button-name passed."
+      }
+    ],
+    "note": "The target-size rule is in the wcag22aa tag, which the project scan does not use. An exploratory page scan that added the wcag22a and wcag22aa tags (axe-core 4.14.1, 2026-12-13) reported target-size on both zoom buttons."
+  },
+  "manualTests": [
+    "Measure the buttons and the gap between them."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "Each zoom button is 16 by 16 pixels.",
+      "The two buttons touch."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the zoom buttons tiny and adjacent"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.5.8: Target Size (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 2.5.5: Target Size (Enhanced)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test measures the buttons."
+  }
+}

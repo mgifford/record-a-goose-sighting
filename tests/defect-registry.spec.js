@@ -241,7 +241,10 @@ test.describe('published outputs', () => {
   test('links each learner answer to its stable identifier', async ({ page }) => {
     await page.goto('steps/answers/')
 
-    const links = page.locator('a[data-defect-id]')
+    // The Easter eggs have their own section and are checked in
+    // tests/easter-eggs.spec.js.
+    const original = page.locator('#original-issues')
+    const links = original.locator('a[data-defect-id]')
     await expect(links).toHaveCount(19)
 
     const ids = await links.evaluateAll((elements) =>
@@ -253,7 +256,7 @@ test.describe('published outputs', () => {
 
     expect([...ids].sort()).toEqual([...expected].sort())
 
-    const answerText = await page.locator('main').innerText()
+    const answerText = await original.innerText()
     expect((answerText.match(/A11Y-OCC-[0-9A-F]{12}/g) || [])).toHaveLength(19)
 
     const catalogue = await page.request.get('defects/')

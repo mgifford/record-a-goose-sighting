@@ -1,0 +1,108 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "goose-type-viewport-blocks-zoom",
+  "title": "A second viewport tag stops people zooming on mobile",
+  "description": "The goose type page adds a second viewport meta element with maximum-scale=1 and user-scalable=no, after the one the page template already provides, as a theme or plugin might.",
+  "component": "Goose type page metadata",
+  "category": "metadata",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-type/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "meta[name=\"viewport\"][content*=\"user-scalable\"]",
+      "note": "The element is in the document head and is not rendered."
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "note": "The first viewport element, from the GOV.UK template, allows zooming. Only the second one restricts it."
+    }
+  ],
+  "expectedBehaviour": "The page lets people pinch to zoom on mobile devices.",
+  "actualBehaviour": "A viewport element sets maximum-scale=1 and user-scalable=no. Browsers that honour it block pinch zoom. Desktop browsers ignore it.",
+  "userImpact": "People with low vision on phones and tablets cannot enlarge the question, the input or the tips. The page has a text input, so the restriction matters while typing.",
+  "affectedCapabilities": [
+    "low-vision",
+    "screen-magnification"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.4.4",
+      "status": "candidate",
+      "note": "Text cannot be resized to 200% with browser zoom on affected mobile browsers. Some mobile browsers override the restriction. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "static-markup-analysis",
+      "environment-emulation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": "meta-viewport",
+        "result": "detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. meta-viewport reported the second viewport element.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "This is one of the few metadata defects that automated checks find reliably."
+  },
+  "manualTests": [
+    "Open the page on a phone and try to pinch to zoom on the question."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The page has two viewport meta elements.",
+      "One sets maximum-scale=1 and user-scalable=no."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps a second viewport tag that blocks zoom"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.4.4: Resize Text",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text"
+    },
+    {
+      "title": "CSS Viewport Module Level 1: the viewport meta element",
+      "url": "https://www.w3.org/TR/css-viewport-1/#viewport-meta"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the restrictive viewport element and asserts the axe observation. No mobile device was tested."
+  }
+}

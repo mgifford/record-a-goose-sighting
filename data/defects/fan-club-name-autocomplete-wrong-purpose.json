@@ -1,0 +1,111 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "fan-club-name-autocomplete-wrong-purpose",
+  "title": "The name field tells browsers it wants an email address",
+  "description": "The \"Your name\" field on the fan club form has autocomplete=\"email\". The token is valid, so checks that only validate tokens pass, but it declares the wrong purpose. Browsers and assistive tools that fill in or label fields by purpose offer an email address for the name.",
+  "component": "Fan club membership form",
+  "category": "forms",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/fan-club/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#club-name"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "css": "#club-email",
+      "note": "The email field on the same form correctly has autocomplete=\"email\"."
+    }
+  ],
+  "expectedBehaviour": "A field that collects the user's name declares autocomplete=\"name\", so that autofill and personalisation tools can identify it.",
+  "actualBehaviour": "The name field declares autocomplete=\"email\".",
+  "userImpact": "People who rely on autofill to avoid typing, including people with motor disabilities and people who use voice control or switches, are offered their email address for their name and must correct it. Tools that add familiar icons to fields by purpose, which some people with cognitive disabilities use, mark the field as an email field.",
+  "affectedCapabilities": [
+    "cognitive",
+    "switch-control",
+    "voice-control"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.3.5",
+      "status": "candidate",
+      "note": "The purpose of the field is programmatically declared, but it is declared wrongly. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "static-markup-analysis",
+      "heuristic-analysis"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": "autocomplete-valid",
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. autocomplete-valid passed: \"email\" is a valid token for a text input. axe-core does not compare the token with the label.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Finding the mismatch means comparing the token with the field's label or purpose."
+  },
+  "manualTests": [
+    "Inspect the autocomplete attribute of each field and compare it with the label.",
+    "Let the browser autofill the form and check what it puts in the name field."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The name field is labelled \"Your name\".",
+      "It has autocomplete=\"email\".",
+      "The email field also has autocomplete=\"email\"."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps autocomplete=\"email\" on the name field"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.3.5: Identify Input Purpose",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose"
+    },
+    {
+      "title": "HTML Living Standard: autofill",
+      "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the wrong token. Browser autofill was not exercised."
+  }
+}

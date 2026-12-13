@@ -1,0 +1,97 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "video-about-without-headings",
+  "title": "\"About this film\" covers five topics with no headings",
+  "description": "The \"About this film\" section has five paragraphs on different topics: the series, the film, how to watch, sharing and thanks. None has a heading.",
+  "component": "Hinterland film page",
+  "category": "structure",
+  "classification": "best-practice",
+  "url": "steps/goose-video/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#film-about"
+    }
+  ],
+  "expectedBehaviour": "Content that covers several topics has a heading for each section.",
+  "actualBehaviour": "Five topics run together under one heading.",
+  "userImpact": "People who scan by headings, including screen reader users and people with cognitive disabilities, cannot jump to the part they want.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.4.10",
+      "status": "candidate",
+      "note": "AAA only. Whether five short paragraphs need headings is a judgement. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "ai-text-evaluation",
+      "heuristic-analysis"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "Deciding where sections begin is a language task."
+  },
+  "manualTests": [
+    "Read the section and decide where headings would help."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The section has five paragraphs.",
+      "It contains no headings."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps \"About this film\" without section headings"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.4.10: Section Headings",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/section-headings"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the structure."
+  }
+}

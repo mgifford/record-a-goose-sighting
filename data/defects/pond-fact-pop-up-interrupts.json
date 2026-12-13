@@ -1,0 +1,115 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [
+    {
+      "action": "waitFor",
+      "selector": "#pond-popup",
+      "state": "visible",
+      "note": "The first pop-up appears after 20 seconds."
+    }
+  ],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-fact-pop-up-interrupts",
+  "title": "A \"goose fact of the minute\" pops up and takes focus",
+  "description": "Twenty seconds after the pond page opens, and every 45 seconds after that, a pop-up appears and moves focus to its OK button. It cannot be postponed or turned off.",
+  "component": "Goose pond page",
+  "category": "dynamic-content",
+  "classification": "best-practice",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-popup",
+      "note": "Appears 20 seconds after the page opens."
+    }
+  ],
+  "expectedBehaviour": "At AAA, interruptions can be postponed or suppressed, except in an emergency.",
+  "actualBehaviour": "A recurring pop-up takes focus and has no setting.",
+  "userImpact": "People with attention or memory difficulties lose their place. Screen reader and keyboard users are pulled away from what they were doing.",
+  "affectedCapabilities": [
+    "cognitive",
+    "screen-reader",
+    "keyboard-only"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.2.4",
+      "status": "candidate",
+      "note": "AAA only. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "environment-emulation",
+      "mutation-observation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "after the first pop-up appears",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "aria-dialog-name",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, after the first pop-up appears. aria-dialog-name passed."
+      }
+    ],
+    "note": "Needs time to pass. Tests control the clock."
+  },
+  "manualTests": [
+    "Stay on the pond page for a minute."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Firefox",
+      "assistiveTechnology": "NVDA",
+      "procedure": "Wait for the pop-up and record what is announced.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "At 20 seconds the pop-up appears and OK has focus.",
+      "OK returns focus to where it was.",
+      "It appears again 45 seconds later."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the recurring pop-up taking focus"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.2.4: Interruptions",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/interruptions"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test controls the clock."
+  }
+}

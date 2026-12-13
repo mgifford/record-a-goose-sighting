@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 32" width="320" height="32">
+  <defs>
+    <g id="foot">
+      <path d="M0 8 L-10 -7 Q-5 -4 0 -11 Q5 -4 10 -7 Z" fill="#d8cfc4"/>
+      <path d="M0 8 L-10 -7 M0 8 L0 -11 M0 8 L10 -7" fill="none" stroke="#6f5f4f" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <use href="#foot" transform="translate(20 15) rotate(-12)"/>
+  <use href="#foot" transform="translate(60 18) rotate(12)"/>
+  <use href="#foot" transform="translate(100 15) rotate(-12)"/>
+  <use href="#foot" transform="translate(140 18) rotate(12)"/>
+  <use href="#foot" transform="translate(180 15) rotate(-12)"/>
+  <use href="#foot" transform="translate(220 18) rotate(12)"/>
+  <use href="#foot" transform="translate(260 15) rotate(-12)"/>
+  <use href="#foot" transform="translate(300 18) rotate(12)"/>
+</svg>

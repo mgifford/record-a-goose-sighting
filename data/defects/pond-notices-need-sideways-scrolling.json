@@ -1,0 +1,101 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": {
+    "viewport": {
+      "width": 320,
+      "height": 640
+    }
+  },
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-notices-need-sideways-scrolling",
+  "title": "The pond notices need sideways scrolling on a narrow screen",
+  "description": "The pond notices are in a box fixed at 600 CSS pixels wide. At 320 pixels, which is 1280 pixels at 400% zoom, every line runs off the side.",
+  "component": "Goose pond page",
+  "category": "responsive",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-notices"
+    }
+  ],
+  "expectedBehaviour": "Text reflows to fit a 320 CSS pixel width without scrolling in two directions.",
+  "actualBehaviour": "The box keeps its width and the page scrolls sideways.",
+  "userImpact": "People who zoom in have to scroll back and forth to read each line.",
+  "affectedCapabilities": [
+    "low-vision",
+    "screen-magnification"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.4.10",
+      "status": "candidate",
+      "note": "Ordinary text, not content that needs two-dimensional layout. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "environment-emulation",
+      "browser-geometry-inspection"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "Needs a narrow viewport."
+  },
+  "manualTests": [
+    "Zoom to 400% at 1280 pixels wide and read the notices."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "At 320 pixels the notices are 600 pixels wide and the page scrolls sideways."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the pond notices wider than a narrow screen"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.4.10: Reflow",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test sets a 320 pixel viewport."
+  }
+}

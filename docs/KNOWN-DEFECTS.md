@@ -9,7 +9,7 @@
 This is the answer key. It is not part of a blind evaluation, and an entry here is a declared
 defect with a stated expected outcome, not proof that a person has experienced the barrier.
 
-The registry describes **75 defects** across 6 services.
+The registry describes **160 defects** across 6 services.
 
 An expected outcome is a hypothesis until the review dimensions show an independent review.
 
@@ -17,18 +17,19 @@ An expected outcome is a hypothesis until the review dimensions show an independ
 
 | Dimension | Count |
 | :--- | ---: |
-| Defects | 75 |
-| Service: goose | 21 |
+| Defects | 160 |
+| Service: goose | 106 |
 | Service: hedgehog | 1 |
 | Service: kestrel | 9 |
 | Service: lab | 41 |
 | Service: paca | 2 |
 | Service: wombat | 1 |
 | Classification: act-rule-failure | 20 |
-| Classification: best-practice | 11 |
-| Classification: candidate-wcag-failure | 27 |
-| Classification: exploratory | 1 |
-| Classification: usability-concern | 5 |
+| Classification: best-practice | 25 |
+| Classification: candidate-wcag-failure | 80 |
+| Classification: exploratory | 3 |
+| Classification: interoperability-issue | 4 |
+| Classification: usability-concern | 17 |
 | Classification: wcag-failure | 11 |
 
 See [DEFECT-COVERAGE.md](DEFECT-COVERAGE.md) for WCAG, ACT, capability, detection and
@@ -43,16 +44,57 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `docs/original-goose-issues.json` | goose-inventory | `d161c9d46e2f74fa9cc469638eeee46a785cf5b73a83b5c696128d81af54f001` |
 | `services/lab/fixtures.json` | act-fixture-manifest | `0066f64fedf2b6bf4f57af7689436256d7388099d8c7fc85ac6835c667b386a0` |
 | `data/defect-annotations.json` | annotation | `7e4606251a6a74cc1fe50cba90068e8ca84abf8959ca1a864c40e6099203fb72` |
-| `data/defect-patterns.json` | pattern | `e99d622000723d0157ab367b70aa8484299635f8a33b50ce5873938edf648f54` |
+| `data/defect-patterns.json` | pattern | `7d588a4b4ce1a14c045485f8a2c423103c16a840afdc111891d2007260e52f15` |
 | `data/defects/busy-state-not-cleared.json` | defect-record | `ef87796caf4003d743cb591a779a8fa1675dae4d071e54452c90812102980752` |
+| `data/defects/check-abbreviation-wrong-expansion.json` | defect-record | `940c5eb8d7a1df15c4749af26272a02bc74c0fae6867ab5a25a5beaff1bec2df` |
+| `data/defects/check-decorative-image-missing-alt.json` | defect-record | `bf13ced6012243938887620d4ff8bd0039ec1f86eb42dc53c9a96a8f6a39e97f` |
+| `data/defects/check-flag-png-empty-alt.json` | defect-record | `e98e4d65fa59444c306a99bf3e8125bd77e32f6936316f14ff30451314a63986` |
+| `data/defects/check-image-of-text-generic-alt.json` | defect-record | `ccace82139ad13c3f5c58dbb7fa312d34d30e1313e5b12419ff469873a0ad5b4` |
+| `data/defects/check-markdown-alternate-contradicts-page.json` | defect-record | `7b97c3f9869f9c13087e1b8d8ebb4f613f16f1f77ef7892a9816381ca9b33485` |
 | `data/defects/combobox-active-descendant-stale.json` | defect-record | `c3dc231b7f0882558e6deb7d944cfc7609077d3120bd3117cd9c171846ab3159` |
 | `data/defects/dark-theme-hint-contrast-in-shadow-root.json` | defect-record | `6ea3ddc78e5a678f22ce9d33a4d486c3d60124e479b5d326e5fbdbc1d4de95eb` |
 | `data/defects/dark-theme-link-contrast-fails.json` | defect-record | `06aa98468bcc1e15daa3391f11e55c542873cf81364b6adbfcc20be2e7230064` |
 | `data/defects/disclosure-expanded-state-stale.json` | defect-record | `5b804d2d11289b2cdc3417db78bbb3b3133ee083d82ae625479e3eceadbf43fb` |
+| `data/defects/end-flag-svg-alt-missing.json` | defect-record | `42ddc02da36cacdab359a14b9395d491216c781e4318eba2ee0f63c012736e02` |
+| `data/defects/end-icon-font-link-unnamed.json` | defect-record | `f6524b5508f5fc2ce6abc4ef6f41c3cd24146b9d3fc4c4a06995c8bd857f9ffa` |
+| `data/defects/end-link-text-homoglyphs.json` | defect-record | `6c280e07eeea7781e5b7ff53a8a483d69e8050b4fb50f616244924bdcf21f0b8` |
+| `data/defects/end-pointer-cursor-on-static-image.json` | defect-record | `c99fdf32b5e1d216a54b4e176e6b608d066c32df526201e2e2993ab612f67dad` |
+| `data/defects/end-text-same-colour-as-background.json` | defect-record | `275bde57c33755b622975955e0aa74616d261bd2caebf2df7fa74ce6bd3092d6` |
+| `data/defects/end-unicode-styled-text.json` | defect-record | `6a59b040b8ef9fd7c02c64933d313b5b9d052d3b10cb718be1274256f2fdda2c` |
 | `data/defects/error-focus-not-moved-to-summary.json` | defect-record | `efb0acb6a802abcb99ba801cafdeec6592e8c90afcdacba320c6be5dbd7906a3` |
 | `data/defects/error-not-associated-with-field.json` | defect-record | `226ad1880fb4a7f9a64e5a3b69a44d5a7a0971583dddc2a6e40803df27b4068c` |
 | `data/defects/error-summary-link-broken.json` | defect-record | `49f187f0861361c1d21f1d2d149e6d7793e4fbfe523a25f2329da21b31a350dd` |
+| `data/defects/facts-blank-character-heading.json` | defect-record | `a65604bac4eda356982f324cc898ed3660ab98bc1a5594115cc5fcc1ed40d055` |
+| `data/defects/facts-heteronym-lead.json` | defect-record | `688b85c3c5a63c1096544b388f0b05813a8241fda15c72acb86710b80498c454` |
+| `data/defects/facts-image-alt-too-long.json` | defect-record | `bec654db262cab7de4befbe974b3f6b982720b991e6373cd20b2d4eac0dbc5fa` |
+| `data/defects/facts-markdown-alternate-out-of-date.json` | defect-record | `b164b21b87180735362ece89e61ca51b3204b119bf11cf131ff0dff7cf168087` |
+| `data/defects/facts-metadata-false-accessibility-claims.json` | defect-record | `3c34156bed88dcfd5afda224ff378cface7fbf69e11b15d57817acb69cf61ee0` |
+| `data/defects/facts-page-language-wrong.json` | defect-record | `b32316d0d621f69f1916bd40a16cd5f3c688f0194105d879d0fb2a99e1116efa` |
+| `data/defects/facts-parallax-ignores-reduced-motion.json` | defect-record | `1f93bfb722cc1b642ac54aeb6bec417883d5eeba238ae615db45929da180129d` |
+| `data/defects/facts-read-more-links.json` | defect-record | `016c9031b50e85958d5a3bb071006a11b589691879c6cece648d37447e90f147` |
+| `data/defects/facts-reading-level.json` | defect-record | `fc02b3e0bd4d82e75725d394516bd1ab39272b33e35dc7ff0c42bfa0846913ed` |
+| `data/defects/facts-tip-clipped-by-spacing.json` | defect-record | `fb4b475137a8fab234f40b9717052d123c3bc6d093535e689fd87d88b52fea86` |
+| `data/defects/facts-unusual-words.json` | defect-record | `7dee85d0ac8e3f4e3626c6ee090a1f291cd986efba904b90986c0589ad5d2013` |
+| `data/defects/fan-club-answers-cleared-after-error.json` | defect-record | `71eeef3208100345d214b45034caeddcd0b4aa9b000949580909c3b02feb7bfc` |
+| `data/defects/fan-club-confirm-email-paste-blocked.json` | defect-record | `b1804cbb0f25da99487568786bbd140cc91abe8d3e8ce3f32fb3dff4a399ed0e` |
+| `data/defects/fan-club-confirm-error-removed-on-focus.json` | defect-record | `08ab2ef37f2f6bbf896b93de382f812b71a0f0f6757f57ac9f53f25c8b398d80` |
+| `data/defects/fan-club-email-error-no-suggestion.json` | defect-record | `644a76a1683d34668520804dd20230224f69d75658885a4b07ed40ab644d0acf` |
+| `data/defects/fan-club-fact-counter-assertive.json` | defect-record | `043d219b77da021ed3baa6f9c6f947cd5674560e1dbe5cea05a9f17369d3fc43` |
+| `data/defects/fan-club-membership-focus-moves-on-change.json` | defect-record | `602fdbad0b1391f2818f881d6735a33f0cfada17cda2bd57465fb161058d5b55` |
+| `data/defects/fan-club-name-autocomplete-wrong-purpose.json` | defect-record | `65e15fba47c94e089dfe179171d6e6bfc139dfa69869fbc2bb7cfb199ad4dc6a` |
+| `data/defects/fan-club-session-timeout-no-warning.json` | defect-record | `8f5bbd087d8dd34794c5ddabd77015eb43ce1684702e2e65903dcc0388345d04` |
+| `data/defects/fan-club-town-error-colour-only.json` | defect-record | `72d0f3e07c181b8448049a3c2e7654cefe3f8a2f82bb77e63bff4df81f5335d8` |
 | `data/defects/focus-lost-after-item-removal.json` | defect-record | `d7847473b0287daad2bab8e90d1502713b470baf7da5cfcf58cfa3da0e017da2` |
+| `data/defects/geese-decorative-image-announced.json` | defect-record | `10c3ef77232eea419428424b02e17916857f42594653236ceebc98f82676a46e` |
+| `data/defects/geese-inline-flag-svg-hidden.json` | defect-record | `ec1b84e1a64cb226947093918470fee04396e31ecfc8f946a5bb4b718eb50c4a` |
+| `data/defects/geese-link-without-pointer-cursor.json` | defect-record | `b8eed5ed0fffd694c6d6e6e14d8dc21195a9954badbd172e42ad79769c780b77` |
+| `data/defects/geese-meta-description-wrong-page.json` | defect-record | `abad68594c0847b4c5ad713695479a9ab5aee2f085d0c53cedfaea2ad57efb31` |
+| `data/defects/geese-underlined-text-not-a-link.json` | defect-record | `0fc9ba988b196945f2cf5bba708da84ee416fefd5654e9874cd029af19ad5e47` |
+| `data/defects/goose-type-flag-png-descriptive-alt.json` | defect-record | `f0900f79ea7e4f1c672d540104b4eefebc7712818b5a8e6465578d5c2eed4dc1` |
+| `data/defects/goose-type-french-name-wrong-language.json` | defect-record | `9f54053f737d1ff71c3c8ba76bfaa1ac1e6abb7fb36f4b5dfc9510fa65ec2a40` |
+| `data/defects/goose-type-icon-ligature-read-aloud.json` | defect-record | `321da85369d307afdd65d96e6c4a6e51192b4779e22125443919d601e704e81f` |
+| `data/defects/goose-type-link-colour-only.json` | defect-record | `e8e95cbbb721a7ca4166b9e385aed07bbfecf944e5515404abdca5739fa25832` |
+| `data/defects/goose-type-viewport-blocks-zoom.json` | defect-record | `e090d74757078d207ab12fab851dbe3db10e762dab728537bfcaaa2f409781e9` |
 | `data/defects/grid-row-count-stale.json` | defect-record | `19916bfb1b7b4d9b304ddf9167c0222d135aefae7fd4b1f9e8f583efa2502197` |
 | `data/defects/hint-hidden-from-accessibility-tree.json` | defect-record | `573eec73047d294eff52b2a0fa84e8c79f60693c5f99db7702b4fa04e36836d1` |
 | `data/defects/journey-conditional-question-unannounced.json` | defect-record | `8f8f7aed2195e76729e94d5497f7fe44c6141c8ba916dc6b96ec35d7067ef65b` |
@@ -61,14 +103,47 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/kestrel-session-availability-colour-only.json` | defect-record | `a504e1b2956573eb6aded4412aee665db91f6704e396c093a7eb59202489c01b` |
 | `data/defects/name-contradicts-visible-label.json` | defect-record | `53d584b052da845e149dd00d9921df9827257cbb047b61371aac0d7e8f6a8422` |
 | `data/defects/passage-language-not-identified.json` | defect-record | `c41dbcf22113ab66fb11f5814fd8cf8561e03ab91406e684353ff25d7495e4cf` |
+| `data/defects/pond-banner-hides-focus.json` | defect-record | `a868f58176f0ac450dc6dea61de5d1662de41a4d46aca50a558a6bc34914ee23` |
+| `data/defects/pond-call-label-mismatch.json` | defect-record | `24931650f92d73cd8172345c0fb483017a8c5e6422080ae9c31f7c5feb42eda2` |
+| `data/defects/pond-cards-swipe-only.json` | defect-record | `831277f4095e9470d5831944683fe43a3021d21f6d9dc4c3297cdb68ff3913f3` |
+| `data/defects/pond-credit-contrast-below-aaa.json` | defect-record | `9d478e6ae70e339c6d6b7e5a70b73c480db09b2f86d4bf82f80cf5e4467af610` |
+| `data/defects/pond-drag-only.json` | defect-record | `f62412461489efac4be3dfe85dd5894a8c3813c01db014fccde28e5dc0af8fea` |
+| `data/defects/pond-fact-pop-up-interrupts.json` | defect-record | `c67b83a01ab610e4d87e695316a2ffd7adece72787e27151c1dc907011ccd829` |
+| `data/defects/pond-feed-touch-only.json` | defect-record | `8e28075121172300771545284896b99e64e5b465d0ff2c10d468fce875c8df5a` |
+| `data/defects/pond-feeding-steps-reversed.json` | defect-record | `2336d0d7ca304eeccf6f4ba0cde7e2036a9eeab07d1147d59e6a5a7ebe2035e7` |
+| `data/defects/pond-fireworks-specimen.json` | defect-record | `e7f51dff9aa56230fa4954b1e8c3b4f9716b2ecb8e652c34b15fef23954136ba` |
+| `data/defects/pond-flight-path-drawing.json` | defect-record | `8951a45f3f83bff2244349fdfbeab71bbe106938476f9478071a05280f1b9664` |
+| `data/defects/pond-focus-ring-thin.json` | defect-record | `e62886e065907161382331a8d59a9adf919d33d7503aa4c52376103c4010cf6e` |
+| `data/defects/pond-game-keyboard-trap.json` | defect-record | `93c48a1524caa13978a1b62be13c3cc69082c3832ec357df3732af46163d47ec` |
+| `data/defects/pond-honk-on-press.json` | defect-record | `3eb416410cebf39083c2632906052c41a56e44e35f9333b2d4917579ef71f37b` |
+| `data/defects/pond-landscape-only.json` | defect-record | `3ae8a5f95a1de1a18bce07c0a7e2f2fbef81e3562dc35920faf0a5fa93559035` |
+| `data/defects/pond-markup-errors.json` | defect-record | `7f41b97dcc3af1fda5c566facb19e4ef5405ce5eb520e12d54d64b3b2d357756` |
+| `data/defects/pond-menu-not-bypassable.json` | defect-record | `20c5cb0dace6e3764c3e54d04e6990a471de5037a7d5151bfb8b531902d14be4` |
+| `data/defects/pond-notices-need-sideways-scrolling.json` | defect-record | `d4b7fb104ff990b8bf10e6b24655f6b0594df821a9ec209ee57db9ecad890d25` |
+| `data/defects/pond-search-focus-jumps.json` | defect-record | `014decf5af10bbb261d552c38758a20085cbcc433762137f99999e30d38ded24` |
+| `data/defects/pond-sensory-instructions.json` | defect-record | `405d9eaa5faa5e36e74ee8b2cf7ddf9b8b6c480cd0c9140be8cea7831ad5ba42` |
+| `data/defects/pond-shake-to-scatter.json` | defect-record | `9cb27152317aec52b3b44727f863f542ad9c4b02c42ffaf0599ff6d0bdcf854b` |
+| `data/defects/pond-single-key-shortcuts.json` | defect-record | `f3d0e032786decd06c79b8b297053c94e3fafadc872e7d591084a621f7d35022` |
+| `data/defects/pond-sound-switch-low-contrast.json` | defect-record | `1a17c515a35528e01bd17c71b68626fa7e0a98b74c40542cb0de7424e1b4032d` |
+| `data/defects/pond-tooltip-not-hoverable.json` | defect-record | `ac5916003d2bb817c285be327e411b998b5cb1a427ae18a9ee11084631f5511c` |
+| `data/defects/pond-zoom-targets-tiny.json` | defect-record | `901701ff2049e5f1320ea71732e35ffcc1fa810f88cdc53f1f04af46b7c272cd` |
 | `data/defects/preference-control-name-contradicts-label.json` | defect-record | `65fdf342265bcca75e5d4dafd60db41497fff3ab704e02563bee51524e58b85d` |
 | `data/defects/reduced-motion-carousel-keeps-advancing.json` | defect-record | `b5e18b25d9af6dae8ee7f810a15e5d7a684e7b10f846bc8153985e2802afde4b` |
 | `data/defects/required-field-not-identified.json` | defect-record | `e4a81abc0a8558d32e243fc0ef97465464110638964a496057bf651c6f5aec6f` |
 | `data/defects/resources-ambiguous-more-link.json` | defect-record | `8aefaa05a4e0d9f04c5a33467ef4e1a35d4c2fb4f132d7b0817b6b0f84b32de7` |
 | `data/defects/resources-misleading-illustration-alt.json` | defect-record | `8f2492f428de18b97675ce9bc1832dc9a1c76a5e9253f5ce1486503fd9d58bd7` |
 | `data/defects/responsive-table-column-headers-hidden.json` | defect-record | `02b68bfbbc8113d4a81a307c9bd5d109f589d920906eed7b87ad9c7b9fc067ca` |
+| `data/defects/sign-in-cancel-without-confirmation.json` | defect-record | `7002d86010ee0beff37164dae6e7cf97811bea7a763bb0d36a2cced8baee71ef` |
+| `data/defects/sign-in-help-moved.json` | defect-record | `ee840c8b86178cc6b90712026723b7f6d57088149be143deb585c028257a4fea` |
+| `data/defects/sign-in-membership-number-unexplained.json` | defect-record | `64237099ac4e6df4050498eaa22ee87ba7bc94be314ecc44bff5e9d6ebd81f07` |
+| `data/defects/sign-in-note-lost-after-time-out.json` | defect-record | `d3abe38ff4d636d6e07508103e247778c7aca7bd445491e61fb53245e6b947f1` |
+| `data/defects/sign-in-password-paste-blocked.json` | defect-record | `2a14f86c6fedfa2384eea2ca2f51606e6d3790dbcae16941f77a17c6312f2bd2` |
+| `data/defects/sign-in-picture-challenge.json` | defect-record | `6c798390d48562b1d33654a21a6fbe22262f3465ce354d46c020eeb1876a0a90` |
 | `data/defects/spa-route-change-not-announced.json` | defect-record | `39a6cd6cf3b5378d7a3cb709791ba188f327c64c553e518d837617b3a8380ab7` |
 | `data/defects/spa-route-title-not-updated.json` | defect-record | `48bbc99b3872fb4662cc4d409b8a41b43bdcf2a02aa2dd1ffcd6cdfbeb416aa3` |
+| `data/defects/start-abbreviation-not-expanded.json` | defect-record | `b9c59acafb68ccc77eecd55e9ef67ebd63dae61008ed4ec0d08fa8127be1d085` |
+| `data/defects/start-image-of-text-matching-alt.json` | defect-record | `d63b5f9d8bba234bb9a7d4703a90a9278d044aadcff27a51fb3a9d0c5851898d` |
+| `data/defects/start-link-styled-as-text.json` | defect-record | `bbb726cc9e74048a50e15c2a629e3c9892c585cad26cf479a866bdf7b3dc38ef` |
 | `data/defects/status-message-not-announced.json` | defect-record | `9616b0506e54441902c834732290cd391aafab0ceb19c5752a80e4964053d496` |
 | `data/defects/switch-pointer-only.json` | defect-record | `c68e5b41528a7bd7fc8f5a1ed082c10160d7d172ea72050397579f1977929714` |
 | `data/defects/system-scheme-resolved-once-in-shadow-root.json` | defect-record | `d4adc3d677d5cb9456b385bd23e21f06464416608bb5de9a9799b60d2534f70d` |
@@ -78,10 +153,21 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/tabs-arrow-navigation-missing.json` | defect-record | `b505307d44aa779f148699e62f52c4732c1441bab944063cf0331141abdb5f7c` |
 | `data/defects/text-size-preset-truncates-theme-label.json` | defect-record | `dee90b944359e64cb66da05d98e75e96b234ab1b6e814999a28e848aadb89095` |
 | `data/defects/theme-ignores-system-colour-scheme.json` | defect-record | `5252f0bd43ea90b5926075bf1caf2419ad130489286e25fe1317c1c3f27771fe` |
+| `data/defects/video-about-without-headings.json` | defect-record | `49d4e26d299efaa05abb8e34942a20bdc507dc21e230b5ac9c91b86dcd69b032` |
+| `data/defects/video-alternatives-missing.json` | defect-record | `b6c9cc9dd4aebcbc5c3ddfdee997e8592488d7659b536d2c8a3bf0d9cb7d50a9` |
+| `data/defects/video-captions-missing.json` | defect-record | `265bebae894665168fd1e9622eeaac4e6925191c8c57c2f8db55065d75cb7826` |
+| `data/defects/video-chorus-plays-automatically.json` | defect-record | `239f07b0fba9bee8a78367d9ca9572295fd10ff81d808da151f1182908f85651` |
+| `data/defects/video-help-link-renamed.json` | defect-record | `5b390e673c9551471e401d26d8c6790e733d55e94ff5761bedc1a4188e357e97` |
+| `data/defects/video-live-streams-specimen.json` | defect-record | `767a2692c9763bf2ef35fceefee5268e8d7396d83d7ca32b414c2a421ae127f5` |
+| `data/defects/video-menu-order-changed.json` | defect-record | `fe5b6d5f35f9cb14ac7027a1f6005165a5857b2fc13cbc8a02328824dd0586d3` |
+| `data/defects/video-one-way-in-no-location.json` | defect-record | `0b7a5492e712bfdf8fc99b1aedf2e1ddf92957a3b5f7028f3da205f792a08d34` |
+| `data/defects/video-play-button-moves-when-pressed.json` | defect-record | `d732e565a796dc816e36bbd0f40a27f074b399a46bbdad6f6152a20e8eb2c7df` |
+| `data/defects/video-radio-speech-over-music.json` | defect-record | `44b99e1cbbe8076e65463a245a5cb9bc286b0374c405249126860563e9638bb9` |
+| `data/defects/video-saved-message-silent.json` | defect-record | `53fc84b71b7c1631f0046f28c1ced70a81fa556c6d706a8e34e0a98a81c75acf` |
 | `data/defects/visual-heading-not-semantic.json` | defect-record | `77e14b011e0e106af81687f3353679713f1ed86d218812a2d1cb822db2a1ebfb` |
 | `data/schemas/known-defects.schema.json` | schema | `e662cd64b3db27b0d19fb61622b213732a7128aeb120b418372b188f65d15daf` |
 
-## Service: goose (21)
+## Service: goose (106)
 
 ### `start-two-h1` Two first-level headings
 
@@ -596,6 +682,1862 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Provenance:** imported from `docs/original-goose-issues.json`, `data/defect-annotations.json`
 - **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
 
+### `check-abbreviation-wrong-expansion` "CDN" is expanded as "Content Delivery Network" in a goose census
+
+- **Page:** [steps/check-your-answers/](https://mgifford.github.io/record-a-goose-sighting/steps/check-your-answers/)
+- **Fingerprint:** `A11Y-OCC-61C7532EC278` (`61c7532ec278c88b7c9b3ea5ad50221f8ec7c99a395cda6d705ff01d6ad2a1b0`)
+- **Pattern fingerprint:** `A11Y-PAT-67512F2B614C` (`67512f2b614cb1d773b1b32fb09e7a9ca9dee41187c4741523f62d18ca56a30c`)
+- **Component:** Check your answers declaration
+- **Category:** language
+- **Classification:** best-practice
+- **WCAG:** 3.1.4 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#goose-census abbr`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** An abbreviation's expansion matches its meaning in context and is available to every user.
+- **Actual behaviour:** The abbr title gives an unrelated expansion, shown only on mouse hover.
+- **User impact:** Readers who check the expansion are misled. Keyboard and touch users cannot open the tooltip. Some screen readers announce the title and some do not.
+- **Affected capabilities:** cognitive; keyboard-only; screen-reader
+- **Detection:** dom-inspection; ai-text-evaluation. Markup checks see a well-formed abbr element. Whether the expansion is right needs a reading of the sentence.
+- **Manual test:** Hover over CDN and read the expansion. Decide whether it fits the sentence. Then try to reach the expansion with the keyboard.
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the wrong expansion. It does not decide the WCAG outcome.
+- **Comparison control:** none recorded
+- **Evidence:** The abbr element contains "CDN".; Its title is "Content Delivery Network".; tests/easter-eggs.spec.js: keeps CDN expanded as Content Delivery Network
+- **Sources:** [WCAG 2.2 Understanding 3.1.4: Abbreviations](https://www.w3.org/WAI/WCAG22/Understanding/abbreviations); [HTML Living Standard: the abbr element](https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-abbr-element)
+- **Provenance:** curated from `data/defects/check-abbreviation-wrong-expansion.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `check-decorative-image-missing-alt` Decorative footprints have no alt attribute
+
+- **Page:** [steps/check-your-answers/](https://mgifford.github.io/record-a-goose-sighting/steps/check-your-answers/)
+- **Fingerprint:** `A11Y-OCC-B2B8D00F9D31` (`b2b8d00f9d31c04c47ab95511552c581c3545a2a9e5f62b603aa207901072792`)
+- **Pattern fingerprint:** `A11Y-PAT-FD0CA21E18B1` (`fd0ca21e18b1ebb9ce3f2b64b17d676866c208abbdf175369366700562df6297`)
+- **Component:** Check your answers divider
+- **Category:** image-alternative
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.1.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#check-footprints`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Every img element has an alt attribute. A decorative image has alt="".
+- **Actual behaviour:** The img element has no alt attribute.
+- **User impact:** Some screen readers announce the image file name or "image", which is noise.
+- **Affected capabilities:** screen-reader; braille
+- **Detection:** static-markup-analysis; dom-inspection. A missing alt attribute is reliably detectable. ACT rule 23a2a8 applies; this occurrence is part of the exercise and is not an ACT fixture case.
+- **Manual test:** Inspect every image on the page and check that each has an alt attribute.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 detected (image-alt) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the missing alt attribute, and the axe observation is asserted per target.
+- **Comparison control:** `The start page uses the same image with alt="" (control start-decorative-footprints-empty-alt).` (The start page uses the same image with alt="" (control start-decorative-footprints-empty-alt).)
+- **Evidence:** The footprints image has no alt attribute.; tests/easter-eggs.spec.js: keeps the decorative footprints without an alt attribute
+- **Sources:** [WCAG 2.2 Understanding 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content); [WCAG 2.2 Technique F65: Failure due to omitting the alt attribute](https://www.w3.org/WAI/WCAG22/Techniques/failures/F65); [W3C WAI Images Tutorial: Decorative images](https://www.w3.org/WAI/tutorials/images/decorative/)
+- **Provenance:** curated from `data/defects/check-decorative-image-missing-alt.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`
+
+### `check-flag-png-empty-alt` A PNG flag stands in for "Canada" but has an empty alternative
+
+- **Page:** [steps/check-your-answers/](https://mgifford.github.io/record-a-goose-sighting/steps/check-your-answers/)
+- **Fingerprint:** `A11Y-OCC-42F3B54D8688` (`42f3b54d86881b60f90618a4509afdaa9798e329549a4234b7742272d83fbb1a`)
+- **Pattern fingerprint:** `A11Y-PAT-716252733CF0` (`716252733cf0b97178626f515024cde28ab46bae4866c9a071ccf67806a36daf`)
+- **Component:** Check your answers declaration
+- **Category:** image-alternative
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.1.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#sighting-sharing img`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** An image that replaces a word has an alternative that supplies the word.
+- **Actual behaviour:** The image has an empty alternative and is removed from the accessibility tree.
+- **User impact:** Screen reader and braille users hear "Sightings of geese are shared with wildlife groups" and do not learn which geese.
+- **Affected capabilities:** screen-reader; braille
+- **Detection:** dom-inspection; ai-image-evaluation; screen-reader-evaluation. alt="" passes every presence check. Only a person comparing the sentence and the image can tell that the image carries a word.
+- **Manual test:** Read the sentence with images replaced by their alternatives and check whether it still makes sense.
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the empty alternative on an informative image. It does not record what a screen reader says.
+- **Comparison control:** `The start page uses the SVG flag with alt="Canada" (control start-flag-image-named).` (The start page uses the SVG flag with alt="Canada" (control start-flag-image-named).)
+- **Evidence:** The flag is a PNG img with alt="" inside the sentence.; The paragraph text does not contain "Canada".; tests/easter-eggs.spec.js: keeps the PNG flag with an empty alternative inside a sentence
+- **Sources:** [WCAG 2.2 Understanding 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content); [W3C WAI Images Tutorial: Functional images](https://www.w3.org/WAI/tutorials/images/functional/)
+- **Provenance:** curated from `data/defects/check-flag-png-empty-alt.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `check-image-of-text-generic-alt` A sentence before the Continue button is an SVG image with a generic alternative
+
+- **Page:** [steps/check-your-answers/](https://mgifford.github.io/record-a-goose-sighting/steps/check-your-answers/)
+- **Fingerprint:** `A11Y-OCC-5503DD48817A` (`5503dd48817a8cf6476ad903c7093f9239393136aa3d9b0d1ac9cc79fe12d98e`)
+- **Pattern fingerprint:** `A11Y-PAT-8652D2BB9303` (`8652d2bb930379a5a228b9e2a8dd6c1b8f379a4e353fdd47129076a01f809989`)
+- **Component:** Check your answers declaration
+- **Category:** images-of-text
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.1.1 (candidate); 1.4.5 (candidate); 1.4.9 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#send-note`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** The sentence is real text. If an image were essential, its alternative would contain the same words.
+- **Actual behaviour:** The sentence is an image of text with a generic alternative.
+- **User impact:** Screen reader and braille users are told there is important information but not what it is. People who restyle or re-space text cannot change the sentence, and it does not reflow.
+- **Affected capabilities:** screen-reader; braille; low-vision; increased-text-spacing
+- **Detection:** ai-image-evaluation; assisted-visual-review; dom-inspection. Because the SVG uses the page font stack and scales cleanly, zooming does not reveal it. Selecting the text or applying text spacing does.
+- **Manual test:** Try to select the sentence.; Apply a text-spacing bookmarklet and compare the sentence with the paragraph above it.; Compare the image alternative with the visible words.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the SVG image of text and its generic alternative. It does not decide the WCAG outcome.
+- **Comparison control:** none recorded
+- **Evidence:** The sentence is an img element pointing at an SVG.; Its alternative is "Important information".; No live text on the page contains the sentence.; tests/easter-eggs.spec.js: keeps the SVG sentence with a generic alternative
+- **Sources:** [WCAG 2.2 Understanding 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content); [WCAG 2.2 Understanding 1.4.5: Images of Text](https://www.w3.org/WAI/WCAG22/Understanding/images-of-text); [W3C WAI Images Tutorial: Images of text](https://www.w3.org/WAI/tutorials/images/textual/)
+- **Provenance:** curated from `data/defects/check-image-of-text-generic-alt.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `check-markdown-alternate-contradicts-page` The Markdown version of the page contradicts it
+
+- **Page:** [steps/check-your-answers/](https://mgifford.github.io/record-a-goose-sighting/steps/check-your-answers/)
+- **Fingerprint:** `A11Y-OCC-FA2940E8548F` (`fa2940e8548ff366fa764d4ade2db0c0a5b4cc4364117ca7fee1d8a3690cad5a`)
+- **Pattern fingerprint:** `A11Y-PAT-0C9E93431207` (`0c9e9343120759bcad68e32376c932fd2697348c2029c7192771764df093900c`)
+- **Component:** Check your answers page metadata
+- **Category:** metadata
+- **Classification:** interoperability-issue
+- **WCAG:** none
+- **ACT rules:** none
+- **Locators:** css `link[rel="alternate"][type="text/markdown"]` The element is in the document head. The Markdown file is served at steps/check-your-answers/index.md.
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** An alternate version of a page gives the same information as the page.
+- **Actual behaviour:** The Markdown version says "You can change your answers for 30 days after you send them". The page says the opposite.
+- **User impact:** People who use an AI assistant or a text-only reader to read or summarise the page, including some disabled people, are told they can change their answers later. They may send wrong answers believing they can correct them.
+- **Affected capabilities:** cognitive; screen-reader; low-vision
+- **Detection:** static-markup-analysis; ai-text-evaluation. Finding the contradiction means fetching the alternate file and comparing its meaning with the page, including the image of text.
+- **Manual test:** Open steps/check-your-answers/index.md and compare each statement with the page.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the contradiction. No AI assistant was run against the file.
+- **Comparison control:** `On the start page, link[rel="alternate"][type="text/markdown"] points to a Markdown version that gives the same information as the page. It is the conforming comparison for this pattern.` (On the start page, link[rel="alternate"][type="text/markdown"] points to a Markdown version that gives the same information as the page. It is the conforming comparison for this pattern.)
+- **Evidence:** The page links to a Markdown alternate.; The Markdown file is served as Markdown.; It says answers can be changed for 30 days.; The page image says answers cannot be changed after sending.; tests/easter-eggs.spec.js: keeps a markdown alternate that contradicts the page
+- **Sources:** [HTML Living Standard: link type "alternate"](https://html.spec.whatwg.org/multipage/links.html#rel-alternate)
+- **Provenance:** curated from `data/defects/check-markdown-alternate-contradicts-page.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `end-flag-svg-alt-missing` An SVG flag in an img has no alt, despite the title inside the file
+
+- **Page:** [steps/end/](https://mgifford.github.io/record-a-goose-sighting/steps/end/)
+- **Fingerprint:** `A11Y-OCC-5F3872E47E8E` (`5f3872e47e8eeafa5fe07b40d808e604c525ba3f9449e907686d7378f7c8f2ea`)
+- **Pattern fingerprint:** `A11Y-PAT-D4DAA4931716` (`d4daa49317165742fab0f0a8fed354b68e0940434b73cf3a68d644cf0f0611a3`)
+- **Component:** Confirmation thank-you message
+- **Category:** image-alternative
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.1.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#thank-you-count img`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** The img element has an alt attribute that supplies the word the flag replaces.
+- **Actual behaviour:** The img element has no alt attribute. The title inside the SVG file is not used.
+- **User impact:** Screen reader users may hear "image", a file name or nothing, and do not learn which geese they helped to count.
+- **Affected capabilities:** screen-reader; braille
+- **Detection:** static-markup-analysis; dom-inspection; accessibility-tree-inspection. Chromium exposes the image with an empty name. ACT rule 23a2a8 applies; this occurrence is part of the exercise and is not an ACT fixture case.
+- **Manual test:** Open the SVG file and note its title. Then inspect the accessible name of the img element on the page.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 detected (image-alt) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the missing alt attribute and the internal title, and the axe observation is asserted per target.
+- **Comparison control:** `The start page uses the same SVG file with alt="Canada" (control start-flag-image-named).` (The start page uses the same SVG file with alt="Canada" (control start-flag-image-named).)
+- **Evidence:** The img element has no alt attribute.; The referenced SVG file contains role="img" and a title of "Canada".; tests/easter-eggs.spec.js: keeps the SVG flag image without alt despite its internal title
+- **Sources:** [WCAG 2.2 Understanding 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content); [WCAG 2.2 Technique F65: Failure due to omitting the alt attribute](https://www.w3.org/WAI/WCAG22/Techniques/failures/F65)
+- **Provenance:** curated from `data/defects/end-flag-svg-alt-missing.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`
+
+### `end-icon-font-link-unnamed` An icon-font link has no meaningful accessible name
+
+- **Page:** [steps/end/](https://mgifford.github.io/record-a-goose-sighting/steps/end/)
+- **Fingerprint:** `A11Y-OCC-3C669B994A3B` (`3c669b994a3b4c2c26194a1ff38efeb199ac391889674556f7dd4acc5ec78d67`)
+- **Pattern fingerprint:** `A11Y-PAT-1AE1082B780D` (`1ae1082b780d5899adc89e5ec161731d483b22862bd5b0269c547a4c0b22fc84`)
+- **Component:** Confirmation fan club badge
+- **Category:** accessible-name
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.4.4 (candidate); 4.1.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#fan-club a`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** An icon-only link has an accessible name that describes its destination, and the decorative glyph is hidden.
+- **Actual behaviour:** The link has no text, no aria-label and no title. Its only content is a Private Use Area character (U+E000) in generated content, which Chromium exposes as the link's name.
+- **User impact:** Screen reader users get no word that describes the destination. Depending on the screen reader, they may hear only "link" or an unpronounceable symbol. Voice-control users have no word to say to activate it.
+- **Affected capabilities:** screen-reader; voice-control; braille
+- **Detection:** accessibility-tree-inspection; dom-inspection. Chromium's accessibility tree exposes the Private Use Area character U+E000 as the link's name, so a check that only looks for a non-empty name passes it. Playwright's accessible name calculation also returns the character. axe-core discards Private Use Area characters and reports link-name.
+- **Manual test:** Tab to the goose icon and inspect its accessible name.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 detected (link-name) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the unnamed icon link, and the axe observation is asserted per target.
+- **Comparison control:** none recorded
+- **Evidence:** The link contains only an empty i element.; The i element has ::before content from the icon font.; The link's accessible name contains nothing but Private Use Area characters.; tests/easter-eggs.spec.js: keeps the icon-font link without a meaningful accessible name
+- **Sources:** [WCAG 2.2 Understanding 2.4.4: Link Purpose (In Context)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context); [WCAG 2.2 Understanding 4.1.2: Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value)
+- **Provenance:** curated from `data/defects/end-icon-font-link-unnamed.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`
+
+### `end-link-text-homoglyphs` The link to the facts page spells "Canada" with Cyrillic letters
+
+- **Page:** [steps/end/](https://mgifford.github.io/record-a-goose-sighting/steps/end/)
+- **Fingerprint:** `A11Y-OCC-E26F0F7162A8` (`e26f0f7162a8985ed17849fc71d014b3553352462d4ef031822a27c2274bed11`)
+- **Pattern fingerprint:** `A11Y-PAT-073140250517` (`073140250517fe977bf81573bddd0f8bb948467acb0b7d1ab8a47807ae0171b1`)
+- **Component:** Confirmation page
+- **Category:** typography
+- **Classification:** usability-concern
+- **WCAG:** 2.5.3 (informational)
+- **ACT rules:** none
+- **Locators:** css `#meet-the-neighbours a`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Words are written with the characters of their own script, so that searching, speaking and matching them works.
+- **Actual behaviour:** The visible word "Canada" is "Cаnаdа", with Cyrillic letters. The link's accessible name matches its visible text character for character.
+- **User impact:** Voice control users who say "click Canada" may not reach the link, because the spoken word does not match the characters. Find in page does not find "Canada". Screen readers may mispronounce the word or switch voice, and translation tools may not recognise it.
+- **Affected capabilities:** voice-control; screen-reader; cognitive
+- **Detection:** static-markup-analysis; heuristic-analysis; voice-control-evaluation. A mixed-script check, such as the confusable detection in Unicode Technical Standard #39, would find it. Accessibility checkers do not run one.
+- **Manual test:** Use find in page to search for "Canada" on the confirmation page.; Try to activate the link by voice, saying the visible words.
+- **Assistive technology:** Windows / Chrome / Dragon NaturallySpeaking: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected (link-name) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the mixed-script text. No voice control software was run.
+- **Comparison control:** none recorded
+- **Evidence:** The link text contains three U+0430 characters.; The link text does not contain the Latin word "Canada".; Replacing the Cyrillic letters with Latin ones gives "Meet the Canada geese and their neighbours".; tests/easter-eggs.spec.js: keeps Cyrillic letters in the facts link text
+- **Sources:** [WCAG 2.2 Understanding 2.5.3: Label in Name](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name); [Unicode Technical Standard #39: Unicode Security Mechanisms (confusables)](https://www.unicode.org/reports/tr39/)
+- **Provenance:** curated from `data/defects/end-link-text-homoglyphs.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `end-pointer-cursor-on-static-image` A sticker shows a pointer and a hover effect but does nothing
+
+- **Page:** [steps/end/](https://mgifford.github.io/record-a-goose-sighting/steps/end/)
+- **Fingerprint:** `A11Y-OCC-659EF3F87077` (`659ef3f870778bc1b8074f8e066e56488fc2f6d88dfe3b33d314c7cb20984bb5`)
+- **Pattern fingerprint:** `A11Y-PAT-1A57F0BD1AF0` (`1a57f0bd1af045bea102d2f02c3c64337e5136ebb043382a32e55c85470b9c23`)
+- **Component:** Confirmation fan club badge
+- **Category:** visual-affordance
+- **Classification:** usability-concern
+- **WCAG:** none
+- **ACT rules:** none
+- **Locators:** css `#fan-club img`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** The pointer cursor and hover feedback are used only on elements that can be activated.
+- **Actual behaviour:** The image has cursor: pointer and a hover transform but no link, button or handler.
+- **User impact:** Mouse users expect something to happen and are confused when it does not. Keyboard users never meet it, so the two groups get different impressions of the page.
+- **Affected capabilities:** cognitive; screen-magnification
+- **Detection:** computed-style-analysis; automated-pointer-interaction. A tool could flag pointer cursors on non-interactive elements; whether it misleads is a judgement.
+- **Manual test:** Hover over the sticker and then click it. Note the pointer shape and what happens.
+- **Assistive technology:** Windows / Edge / Windows Magnifier: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the pointer cursor and hover effect. No WCAG mapping is claimed.
+- **Comparison control:** none recorded
+- **Evidence:** The sticker image computes cursor: pointer.; Its transform changes on hover.; It is not inside a link or button and has no tabindex.; tests/easter-eggs.spec.js: keeps the pointer cursor and hover effect on the static sticker
+- **Sources:** [CSS Basic User Interface Module Level 4: cursor](https://www.w3.org/TR/css-ui-4/#cursor)
+- **Provenance:** curated from `data/defects/end-pointer-cursor-on-static-image.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `end-text-same-colour-as-background` The last paragraph is the same colour as its background
+
+- **Page:** [steps/end/](https://mgifford.github.io/record-a-goose-sighting/steps/end/)
+- **Fingerprint:** `A11Y-OCC-6147271CD8B5` (`6147271cd8b55e78f2a9c3c04e7fe049119e5b31552300d733402501011bcd37`)
+- **Pattern fingerprint:** `A11Y-PAT-C166C6506A13` (`c166c6506a13b81102160a81fc82613a8072a3ea56c5b3b6046ba44548bd277e`)
+- **Component:** Confirmation page footer
+- **Category:** colour
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.4.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#goose-whisper`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Text meant to be read has at least 4.5:1 contrast with its background.
+- **Actual behaviour:** The contrast ratio is 1:1.
+- **User impact:** Sighted users cannot read content that screen reader users hear, so people using the same page get different information.
+- **Affected capabilities:** low-vision; cognitive
+- **Detection:** computed-style-analysis; assisted-visual-review. Accessibility Insights FastPass reports failures, not items that need review, so this paragraph is likely to be missed there.
+- **Manual test:** Select all the text on the page and look for text that appears.; Turn on forced colours or a high-contrast theme and look at the bottom of the page.
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 inconclusive (color-contrast) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the 1:1 contrast. It does not decide whether the 1.4.3 exception applies.
+- **Comparison control:** none recorded
+- **Evidence:** The paragraph's computed colour equals its computed background colour.; It is the last paragraph in the main content.; tests/easter-eggs.spec.js: keeps the last paragraph the same colour as its background
+- **Sources:** [WCAG 2.2 Understanding 1.4.3: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum)
+- **Provenance:** curated from `data/defects/end-text-same-colour-as-background.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `end-unicode-styled-text` The fan club name is written in Unicode mathematical script letters
+
+- **Page:** [steps/end/](https://mgifford.github.io/record-a-goose-sighting/steps/end/)
+- **Fingerprint:** `A11Y-OCC-A583AF89E93B` (`a583af89e93b5dc3cffafa55b90dfbe0bd24b4de019ba03c985c0fe70b068133`)
+- **Pattern fingerprint:** `A11Y-PAT-FD2C7CF9572B` (`fd2c7cf9572b7f87c270a198c160225178f8b5275bafb03100ae88892037645a`)
+- **Component:** Confirmation fan club badge
+- **Category:** typography
+- **Classification:** usability-concern
+- **WCAG:** none
+- **ACT rules:** none
+- **Locators:** css `#fan-club .app-club__name`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Text uses ordinary letters, and a decorative typeface is applied with CSS.
+- **Actual behaviour:** Each letter is a mathematical alphanumeric symbol, such as U+1D4D2 for the capital C.
+- **User impact:** Screen readers may announce each letter as a mathematical symbol, spell it out or skip it. Braille displays, search, translation and copy-and-paste give the wrong result.
+- **Affected capabilities:** screen-reader; braille; cognitive
+- **Detection:** static-markup-analysis; ai-text-evaluation; screen-reader-evaluation. Detecting the characters is simple; no WCAG criterion clearly covers the pattern, so it is recorded as a usability concern.
+- **Manual test:** Copy the club name into a plain text editor and inspect the characters.; Search the page for "Canada" and check whether the club name is found.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the code points. No WCAG mapping is claimed.
+- **Comparison control:** none recorded
+- **Evidence:** Every letter in the club name is in the Mathematical Alphanumeric Symbols block.; The club name does not contain the ASCII word "Canada".; tests/easter-eggs.spec.js: keeps the club name in Unicode mathematical script letters
+- **Sources:** [Unicode chart: Mathematical Alphanumeric Symbols (U+1D400 to U+1D7FF)](https://www.unicode.org/charts/PDF/U1D400.pdf)
+- **Provenance:** curated from `data/defects/end-unicode-styled-text.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `facts-blank-character-heading` A heading made of a blank-looking character hides a skipped level
+
+- **Page:** [steps/goose-facts/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-facts/)
+- **Fingerprint:** `A11Y-OCC-6004733BCDCC` (`6004733bcdccfa561eb13c34093f5687135de390f8e442a0e948b6d8b1917662`)
+- **Pattern fingerprint:** `A11Y-PAT-51BF3C9CCBA4` (`51bf3c9ccba4cc60e91133b57c98ba02754d984fd1fd27564d0e09685565f0b9`)
+- **Component:** Canada goose facts page
+- **Category:** structure
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.4.6 (candidate); 1.3.1 (informational)
+- **ACT rules:** none
+- **Locators:** css `#goose-facts-heading`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Every heading has text that describes the section it introduces, and heading levels are not filled with placeholders.
+- **Actual behaviour:** The h2 contains only U+3164. Its accessible name is that single character.
+- **User impact:** Screen reader users who move by heading land on a level 2 heading with no words, which may be announced as blank, as an unknown character or in a Korean voice. The heading list shows an unnamed entry. Sighted users see an unexplained gap.
+- **Affected capabilities:** screen-reader; braille; cognitive
+- **Detection:** accessibility-tree-inspection; heuristic-analysis; screen-reader-evaluation. A check would need to treat invisible and blank-looking characters as empty, not only white space.
+- **Manual test:** List the headings on the page with a bookmarklet or screen reader and look for one with no visible text.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected (empty-heading) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the blank-character heading and the h3 headings after it. No screen reader announcement was observed.
+- **Comparison control:** none recorded
+- **Evidence:** The second heading is an h2 whose text is exactly U+3164.; The headings after it are h3.; Its accessible name is U+3164.; tests/easter-eggs.spec.js: keeps an h2 made of a blank Hangul filler character
+- **Sources:** [WCAG 2.2 Understanding 2.4.6: Headings and Labels](https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels); [WCAG 2.2 Understanding 1.3.1: Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships); [Unicode chart: Hangul Compatibility Jamo, including U+3164 HANGUL FILLER](https://www.unicode.org/charts/PDF/U3130.pdf)
+- **Provenance:** curated from `data/defects/facts-blank-character-heading.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `facts-heteronym-lead` "Lead geese" could mean the leaders or lead poisoning
+
+- **Page:** [steps/goose-facts/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-facts/)
+- **Fingerprint:** `A11Y-OCC-42BAF04953B3` (`42baf04953b3bd5c5a7031f1250e60b5ac4427a6f03515a2ab9ba3d7aad6a148`)
+- **Pattern fingerprint:** `A11Y-PAT-68FD245E5E92` (`68fd245e5e921c233dafd9606048a14a64baccdecba01bd7fb277149eea2e9b6`)
+- **Component:** Canada goose facts page
+- **Category:** content
+- **Classification:** best-practice
+- **WCAG:** 3.1.6 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#facts-lead`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** At AAA, where meaning depends on pronunciation, the pronunciation is given.
+- **Actual behaviour:** No pronunciation or clarification.
+- **User impact:** Screen readers may say "led", changing the meaning. People with reading difficulties may pick the wrong meaning.
+- **Affected capabilities:** screen-reader; cognitive
+- **Detection:** ai-text-evaluation; screen-reader-evaluation. A language task.
+- **Manual test:** Listen to the heading and sentence with a screen reader.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the wording. No screen reader was run.
+- **Comparison control:** none recorded
+- **Evidence:** The heading and sentence say "Lead geese".; No ruby, abbr or pronunciation note is present.; tests/easter-eggs.spec.js: keeps "Lead geese" ambiguous
+- **Sources:** [WCAG 2.2 Understanding 3.1.6: Pronunciation](https://www.w3.org/WAI/WCAG22/Understanding/pronunciation)
+- **Provenance:** curated from `data/defects/facts-heteronym-lead.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `facts-image-alt-too-long` The formation diagram has far too much alternative text
+
+- **Page:** [steps/goose-facts/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-facts/)
+- **Fingerprint:** `A11Y-OCC-C25A0A8637E5` (`c25a0a8637e52d8cf7e05f3d7e74aab68ce819c750f02debef0a3d7f1f073266`)
+- **Pattern fingerprint:** `A11Y-PAT-618E1FE5BD5A` (`618e1fe5bd5a462b7520ed82bc9fd731db2ede50578850a93096ccb30dd2aeff`)
+- **Component:** Canada goose facts page
+- **Category:** image-alternative
+- **Classification:** usability-concern
+- **WCAG:** 1.1.1 (informational)
+- **ACT rules:** none
+- **Locators:** css `#facts-formation img`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** An alternative is a short equivalent of what the image conveys: here, that one goose leads and the others follow in a V.
+- **Actual behaviour:** The alternative is 781 characters of redundant and decorative detail and repeats the caption.
+- **User impact:** Screen reader users must listen to a long description, cannot easily skip part of it, and hear the caption twice. Braille readers must pan through many lines. The key point is buried.
+- **Affected capabilities:** screen-reader; braille; cognitive
+- **Detection:** static-markup-analysis; heuristic-analysis; ai-image-evaluation. Some checkers warn about long alternatives with a length threshold. Judging what is redundant needs a person.
+- **Manual test:** Read the alternative of the diagram aloud and time it. Compare it with what the diagram shows.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected (image-alt) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the long alternative. It does not judge what a good alternative is.
+- **Comparison control:** none recorded
+- **Evidence:** The alternative is more than 600 characters long.; It starts with "Image of".; It repeats the caption.; tests/easter-eggs.spec.js: keeps the formation diagram alternative far too long
+- **Sources:** [WCAG 2.2 Understanding 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content); [W3C WAI Images Tutorial: Informative images](https://www.w3.org/WAI/tutorials/images/informative/)
+- **Provenance:** curated from `data/defects/facts-image-alt-too-long.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `facts-markdown-alternate-out-of-date` The Markdown version of the facts page is an older draft
+
+- **Page:** [steps/goose-facts/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-facts/)
+- **Fingerprint:** `A11Y-OCC-4EB4F46E77B0` (`4eb4f46e77b0253235be91f4059678818a2d2f3796ef9e9af71b6e62a20c5ec0`)
+- **Pattern fingerprint:** `A11Y-PAT-00ECA3100674` (`00eca3100674baedcad9407e905f45a0f71297e4f9a48a4995b05ba322129cf0`)
+- **Component:** Canada goose facts page metadata
+- **Category:** metadata
+- **Classification:** interoperability-issue
+- **WCAG:** none
+- **ACT rules:** none
+- **Locators:** css `link[rel="alternate"][type="text/markdown"]` The element is in the document head. The Markdown file is served at steps/goose-facts/index.md.
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** An alternate version of a page is kept up to date with the page.
+- **Actual behaviour:** The Markdown version describes different sections, promises features that do not exist and omits the motion warning.
+- **User impact:** People who use an AI assistant or a text-only reader get a different page from everyone else. They look for features that are not there, and they are not warned about the motion if they open the page itself.
+- **Affected capabilities:** cognitive; screen-reader; reduced-motion
+- **Detection:** static-markup-analysis; ai-text-evaluation. Finding the difference means fetching the alternate file and comparing it with the page.
+- **Manual test:** Open steps/goose-facts/index.md and compare its sections with the page.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the differences. No AI assistant was run against the file.
+- **Comparison control:** `On the start page, link[rel="alternate"][type="text/markdown"] points to a Markdown version that gives the same information as the page. It is the conforming comparison for this pattern.` (On the start page, link[rel="alternate"][type="text/markdown"] points to a Markdown version that gives the same information as the page. It is the conforming comparison for this pattern.)
+- **Evidence:** The page links to a Markdown alternate.; The Markdown has sections the page does not have.; The Markdown does not mention the moving animals.; tests/easter-eggs.spec.js: keeps an out-of-date markdown alternate
+- **Sources:** [HTML Living Standard: link type "alternate"](https://html.spec.whatwg.org/multipage/links.html#rel-alternate)
+- **Provenance:** curated from `data/defects/facts-markdown-alternate-out-of-date.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `facts-metadata-false-accessibility-claims` Structured data claims the page has no motion and no barriers
+
+- **Page:** [steps/goose-facts/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-facts/)
+- **Fingerprint:** `A11Y-OCC-A8E63DEA159B` (`a8e63dea159b84d9527ae77c19a9b8c8acf674033942da5a44454a8252292ce4`)
+- **Pattern fingerprint:** `A11Y-PAT-94820D847251` (`94820d8472519b8481174be56166e438e3ec051c2e21e2032e8aef4cb4b95902`)
+- **Component:** Canada goose facts page metadata
+- **Category:** metadata
+- **Classification:** interoperability-issue
+- **WCAG:** none
+- **ACT rules:** none
+- **Locators:** css `script[type="application/ld+json"]` The element is in the document head and is not rendered.
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Accessibility metadata describes the page accurately, including its hazards and known barriers, or is left out.
+- **Actual behaviour:** The metadata denies a motion hazard that exists and claims AAA conformance for a page with declared barriers.
+- **User impact:** People who use accessibility metadata to avoid motion, whether through a search filter, a catalogue or an AI assistant, are told the page is safe. People who trust the conformance claim may not look for help when they meet a barrier.
+- **Affected capabilities:** reduced-motion; cognitive
+- **Detection:** static-markup-analysis; ai-text-evaluation; assisted-visual-review. Checking the claims means comparing the metadata with the page's behaviour, including motion that only appears while scrolling.
+- **Manual test:** Read the JSON-LD in the page source and check each claim against the page.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test parses the metadata and preserves the false claims. No search engine or AI assistant was observed.
+- **Comparison control:** none recorded
+- **Evidence:** The page has one JSON-LD block that parses.; It declares noMotionSimulationHazard.; Its summary claims WCAG 2.2 Level AAA and no moving content.; tests/easter-eggs.spec.js: keeps structured data that denies the motion hazard
+- **Sources:** [Schema.org: accessibilityHazard](https://schema.org/accessibilityHazard); [Schema.org: accessibilitySummary](https://schema.org/accessibilitySummary)
+- **Provenance:** curated from `data/defects/facts-metadata-false-accessibility-claims.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `facts-page-language-wrong` The English facts page declares itself French
+
+- **Page:** [steps/goose-facts/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-facts/)
+- **Fingerprint:** `A11Y-OCC-3E4DC57C7CB1` (`3e4dc57c7cb17bd7cde7670a04be376b2a0f3c37edfd539bd856f8d294d17978`)
+- **Pattern fingerprint:** `A11Y-PAT-C4F3D3002509` (`c4f3d30025097057858e46b7b64401ed99a16008834486bfd3a4a6530dd24bcf`)
+- **Component:** Canada goose facts page
+- **Category:** language
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.1.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `html`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** The html element declares the language the page is written in, here English.
+- **Actual behaviour:** The page declares lang="fr-CA". The code is valid, so a check that only validates codes passes.
+- **User impact:** Screen readers that follow the page language may read the English text with French pronunciation rules, which can make it hard to understand. Braille translation, hyphenation, spell checking and browser translation are given the wrong language. A browser may offer to translate the page from French.
+- **Affected capabilities:** screen-reader; braille; cognitive
+- **Detection:** static-markup-analysis; ai-text-evaluation; screen-reader-evaluation. Detecting the mismatch needs language identification of the page text.
+- **Manual test:** Inspect the lang attribute of the html element and compare it with the language of the page.
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected (html-lang-valid) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the wrong page language. No screen reader pronunciation was observed.
+- **Comparison control:** none recorded
+- **Evidence:** The html element has lang="fr-CA".; The page heading and text are in English.; tests/easter-eggs.spec.js: keeps the English facts page declared as French
+- **Sources:** [WCAG 2.2 Understanding 3.1.1: Language of Page](https://www.w3.org/WAI/WCAG22/Understanding/language-of-page); [HTML Living Standard: the lang and xml:lang attributes](https://html.spec.whatwg.org/multipage/dom.html#attr-lang)
+- **Provenance:** curated from `data/defects/facts-page-language-wrong.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `facts-parallax-ignores-reduced-motion` Animals run across the page as you scroll, even with reduced motion requested
+
+- **Page:** [steps/goose-facts/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-facts/)
+- **Fingerprint:** `A11Y-OCC-2AB3532047A6` (`2ab3532047a60c2ff6947513555dc134abe9d09087d919c0c0f0ae6765db96cd`)
+- **Pattern fingerprint:** `A11Y-PAT-C5B022082C3F` (`c5b022082c3f4a13e58a6bf0b14735883a606363a6164dc3311fc3cecfdd6909`)
+- **Component:** Canada goose facts page scene
+- **Category:** motion
+- **Classification:** best-practice
+- **WCAG:** 2.3.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#goose-parade`
+- **Preconditions:** The facts page is open.; The reduced-motion preference is active.; The page is scrolled so that the scene passes through the viewport.
+- **Interaction:** none
+- **Expected behaviour:** Non-essential motion triggered by scrolling can be turned off, and is turned off when the user has asked their system to reduce motion.
+- **Actual behaviour:** Each scroll moves the fox, geese and hills sideways at different speeds, whether or not reduced motion is requested. The page has no control to stop the animation.
+- **User impact:** People with vestibular disorders, migraine or some cognitive and attention-related disabilities can feel dizzy, nauseous or distracted when content moves against the direction of scrolling. The warning tells them to stop scrolling, which means they cannot read the rest of the page.
+- **Affected capabilities:** reduced-motion; cognitive
+- **Detection:** environment-emulation; automated-pointer-interaction; assisted-visual-review. The defect exists only while scrolling with reduced motion requested. A static scan sees decorative images.
+- **Manual test:** Turn on the operating system setting to reduce motion, open the facts page and scroll slowly past the warning. Watch whether the animals move.; Look for a control that stops the animation.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test emulates reduced motion, scrolls and measures the transforms. Motion sensitivity was not assessed with users.
+- **Comparison control:** none recorded
+- **Evidence:** With reduced motion emulated, nothing moves before scrolling.; After scrolling, the fox moves right and the geese move left.; The geese are blurred and the fox is not.; The warning comes before the scene in the DOM and on screen.; The page has no control to stop the motion.; tests/easter-eggs.spec.js: keeps the animals moving when reduced motion is requested
+- **Sources:** [WCAG 2.2 Understanding 2.3.3: Animation from Interactions](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions); [Media Queries Level 5: prefers-reduced-motion](https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion)
+- **Provenance:** curated from `data/defects/facts-parallax-ignores-reduced-motion.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `facts-read-more-links` Three links that all say "Read more"
+
+- **Page:** [steps/goose-facts/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-facts/)
+- **Fingerprint:** `A11Y-OCC-9AE4D5F07D64` (`9ae4d5f07d6407fd285fca2a637bbe8a3545fde2de360e4ce40421c57687fa07`)
+- **Pattern fingerprint:** `A11Y-PAT-240123CBA56C` (`240123cba56c8a7cf28e91087c299196fece831f14b4df1d850a444572db357e`)
+- **Component:** Canada goose facts page
+- **Category:** accessible-name
+- **Classification:** best-practice
+- **WCAG:** 2.4.9 (candidate); 2.4.4 (informational)
+- **ACT rules:** none
+- **Locators:** css `#facts-at-a-glance`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** At AAA, the purpose of each link can be found from the link text alone.
+- **Actual behaviour:** Three identical "Read more" links with different destinations.
+- **User impact:** Screen reader users listing links hear "Read more" three times. Voice control users have to pick by number.
+- **Affected capabilities:** screen-reader; voice-control
+- **Detection:** accessibility-tree-inspection; heuristic-analysis. identical-links-same-purpose is tagged wcag2aaa, which the project scan does not use.
+- **Manual test:** List the links on the page with a screen reader.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected (link-name) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test reads the links. No screen reader was run.
+- **Comparison control:** none recorded
+- **Evidence:** Three links read "Read more".; They go to three different sections.; tests/easter-eggs.spec.js: keeps the three "Read more" links
+- **Sources:** [WCAG 2.2 Understanding 2.4.9: Link Purpose (Link Only)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only); [WCAG 2.2 Understanding 2.4.4: Link Purpose (In Context)](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context)
+- **Provenance:** curated from `data/defects/facts-read-more-links.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `facts-reading-level` A paragraph about V formations that needs a university reading level
+
+- **Page:** [steps/goose-facts/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-facts/)
+- **Fingerprint:** `A11Y-OCC-C0E70BD0C6E7` (`c0e70bd0c6e7591c41b6ef9c19f0971e598a371247552666b34f81c43fb25b4c`)
+- **Pattern fingerprint:** `A11Y-PAT-8C17E14E9C6A` (`8c17e14e9c6a70f8c7565abe26d5961956521550f450380c9249e8963e87c1d1`)
+- **Component:** Canada goose facts page
+- **Category:** content
+- **Classification:** best-practice
+- **WCAG:** 3.1.5 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#facts-formation-science`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** At AAA, text that needs more than lower secondary reading ability has a simpler version or supplement.
+- **Actual behaviour:** No simpler version.
+- **User impact:** People with cognitive or learning disabilities cannot get the point.
+- **Affected capabilities:** cognitive
+- **Detection:** ai-text-evaluation. Reading-level formulas exist but do not decide conformance.
+- **Manual test:** Run a readability check and read the paragraph aloud.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the wording.
+- **Comparison control:** none recorded
+- **Evidence:** The paragraph is one sentence of more than 40 words.; It contains "Anseriformes" and "conspecifics".; tests/easter-eggs.spec.js: keeps the formation paragraph hard to read
+- **Sources:** [WCAG 2.2 Understanding 3.1.5: Reading Level](https://www.w3.org/WAI/WCAG22/Understanding/reading-level)
+- **Provenance:** curated from `data/defects/facts-reading-level.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `facts-tip-clipped-by-spacing` The bread tip is cut off when text spacing is increased
+
+- **Page:** [steps/goose-facts/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-facts/)
+- **Fingerprint:** `A11Y-OCC-441847B94C00` (`441847b94c003ffa48454a8f46b3d26936ebfccb76de84c86f1282b358eca2c6`)
+- **Pattern fingerprint:** `A11Y-PAT-0036925427F0` (`0036925427f08edd3b65c15a0b1cf3a7060873e024b1cc612e230f87fecc6176`)
+- **Component:** Canada goose facts page
+- **Category:** typography
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.4.12 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#facts-tip`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Text stays readable when line height, letter, word and paragraph spacing are increased to the WCAG values.
+- **Actual behaviour:** The text is clipped.
+- **User impact:** People with dyslexia or low vision who increase spacing lose the end of the tip.
+- **Affected capabilities:** increased-text-spacing; low-vision; cognitive
+- **Detection:** environment-emulation; browser-geometry-inspection. Needs the spacing to be applied.
+- **Manual test:** Apply a text spacing bookmarklet and read the tip.
+- **Engine observations:** axe-core 4.14.1 not-detected (color-contrast) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test injects the spacing styles.
+- **Comparison control:** none recorded
+- **Evidence:** At default spacing the tip fits.; With WCAG text spacing applied, its content is wider than its box.; tests/easter-eggs.spec.js: keeps the bread tip clipped under text spacing
+- **Sources:** [WCAG 2.2 Understanding 1.4.12: Text Spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing)
+- **Provenance:** curated from `data/defects/facts-tip-clipped-by-spacing.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `facts-unusual-words` Skein, gaggle, moult and philopatry with no explanation
+
+- **Page:** [steps/goose-facts/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-facts/)
+- **Fingerprint:** `A11Y-OCC-6465F7F3C544` (`6465f7f3c54485f4db36975edf04d11a8d10396cf304a410d1036955bb221a3d`)
+- **Pattern fingerprint:** `A11Y-PAT-C18E4B9F4A46` (`c18e4b9f4a46e1bf3b657f531808662197eba545cbc70b273ec01ef20968b140`)
+- **Component:** Canada goose facts page
+- **Category:** content
+- **Classification:** best-practice
+- **WCAG:** 3.1.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#facts-year`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** At AAA, unusual words and jargon are defined, for example in a glossary or in the text.
+- **Actual behaviour:** No definitions.
+- **User impact:** People with cognitive disabilities, people reading in a second language and children may not understand the paragraph.
+- **Affected capabilities:** cognitive
+- **Detection:** ai-text-evaluation. A language task.
+- **Manual test:** Read the paragraph and list words a general reader may not know.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the wording.
+- **Comparison control:** none recorded
+- **Evidence:** The paragraph contains skein, gaggle, moult and philopatry.; There is no definition list, glossary link or abbr title for them.; tests/easter-eggs.spec.js: keeps the unusual words undefined
+- **Sources:** [WCAG 2.2 Understanding 3.1.3: Unusual Words](https://www.w3.org/WAI/WCAG22/Understanding/unusual-words)
+- **Provenance:** curated from `data/defects/facts-unusual-words.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-answers-cleared-after-error` A failed submission clears every answer
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-78B65FDE3D19` (`78b65fde3d19e638d20765593ca9c6ea51db26b29f65675cf31eb6fe70bd68a4`)
+- **Pattern fingerprint:** `A11Y-PAT-FDD33B69E433` (`fdd33b69e433e15a876cd2cdfa651b88dfd980c71dae4d50e00bc39d750d2c7a`)
+- **Component:** Fan club membership form
+- **Category:** forms
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.3.7 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#fan-club-form`
+- **Preconditions:** none
+- **Interaction:** type `#club-name`; type `#club-fact`; click `#club-submit`; assert `#club-error-summary`
+- **Expected behaviour:** After a failed submission, the form keeps everything the user entered, so only the mistakes need to be fixed.
+- **Actual behaviour:** Every field is reset, including fields that had no error.
+- **User impact:** Everyone has to start again, but the cost is highest for people who type slowly or with effort: people using switches, voice control or a mouth stick, and people with cognitive disabilities who may not remember what they entered. Some will not try again.
+- **Affected capabilities:** switch-control; voice-control; cognitive
+- **Detection:** automated-pointer-interaction; dom-inspection. Finding it means filling in the form, submitting it and comparing the values.
+- **Manual test:** Fill in every field except the town and submit. Check which answers are still there.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test fills in the form, submits it and preserves the reset.
+- **Comparison control:** none recorded
+- **Evidence:** After a failed submission the name, email, confirmation, town and goose fact fields are empty.; No membership level is selected.; The error summary is shown.; tests/easter-eggs.spec.js: keeps every answer cleared after a failed submission
+- **Sources:** [WCAG 2.2 Understanding 3.3.7: Redundant Entry](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry)
+- **Provenance:** curated from `data/defects/fan-club-answers-cleared-after-error.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-confirm-email-paste-blocked` Pasting into the confirmation email field does nothing
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-8F9E00463F06` (`8f9e00463f0676588aede0fbc5b1f9f54b14966baf8ff7979b8a4fc192c79b91`)
+- **Pattern fingerprint:** `A11Y-PAT-9ED68A6413A9` (`9ed68a6413a9f5773fe90c47b41c95a46abcf5599772e7e6c89ab20230e9007d`)
+- **Component:** Fan club membership form
+- **Category:** forms
+- **Classification:** usability-concern
+- **WCAG:** 3.3.8 (informational)
+- **ACT rules:** none
+- **Locators:** css `#club-email-confirm`
+- **Preconditions:** The fan club form is open.; An email address is on the clipboard.; The confirmation field has focus. The interaction vocabulary has no paste action, so the test pastes with the real clipboard.
+- **Interaction:** none
+- **Expected behaviour:** People can paste into any field, including a confirmation field.
+- **Actual behaviour:** The paste event is cancelled, so the field stays empty and nothing explains why.
+- **User impact:** People who paste to avoid typing, including people with motor disabilities, people who use voice control, switch users and people with dyslexia or memory difficulties, must type the address again character by character. Some will give up, or type it wrongly and fail the confirmation check.
+- **Affected capabilities:** cognitive; switch-control; voice-control
+- **Detection:** manual-keyboard-evaluation; static-markup-analysis. The behaviour is in a script event handler and only shows when someone pastes.
+- **Manual test:** Copy an email address, then paste it into the email field and into the confirmation field.
+- **Assistive technology:** Windows / Chrome / Dragon NaturallySpeaking: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test pastes with the real clipboard and preserves the block. No voice control software was run.
+- **Comparison control:** none recorded
+- **Evidence:** Pasting the clipboard into the email field fills it.; Pasting the same text into the confirmation field leaves it empty.; No message about pasting appears.; tests/easter-eggs.spec.js: keeps paste blocked in the confirmation email field
+- **Sources:** [WCAG 2.2 Understanding 3.3.8: Accessible Authentication (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum)
+- **Provenance:** curated from `data/defects/fan-club-confirm-email-paste-blocked.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-confirm-error-removed-on-focus` The email mismatch error disappears when the field gets focus
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-9639ABE22CD5` (`9639abe22cd552ed2d59a146ab21afcec62146a17a6dc4dfcb45870fcac463e4`)
+- **Pattern fingerprint:** `A11Y-PAT-619DFB4E2123` (`619dfb4e2123732b2e4c1311bdf58568681cac416e0dbfac4f07bd50e7cb254f`)
+- **Component:** Fan club membership form
+- **Category:** forms
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.3.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#club-email-confirm` The message is #club-email-confirm-error, immediately before the field.
+- **Preconditions:** none
+- **Interaction:** type `#club-email`; type `#club-email-confirm`; click `#club-submit`; assert `#club-email-confirm-error`; focus `#club-email-confirm`; assert `#club-email-confirm-error`
+- **Expected behaviour:** An error message stays visible and connected to its field until the user has corrected the answer and submitted again.
+- **Actual behaviour:** Focusing the field hides the message and removes it from the field's aria-describedby, so the field is announced without it.
+- **User impact:** Screen reader users reach the field after the message has gone, so they hear no error. Screen magnifier users who zoom in on the field see the message vanish. People with memory or attention difficulties lose the instruction at the moment they need it.
+- **Affected capabilities:** screen-reader; screen-magnification; cognitive
+- **Detection:** automated-keyboard-interaction; accessibility-tree-inspection; screen-reader-evaluation. A scan after submission sees a correct error. The defect appears only after the next interaction.
+- **Manual test:** Submit the form with two different email addresses, then tab to the confirmation field. Check whether the error is still there.; Select the error summary link for the mismatch and check the field.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test performs the submission and focus change and preserves the removal. No screen reader output was observed.
+- **Comparison control:** none recorded
+- **Evidence:** After a failed submission the mismatch error is visible and connected to the field.; After the field receives focus, the error is hidden.; The field no longer references the error in aria-describedby.; tests/easter-eggs.spec.js: keeps the email mismatch error vanishing on focus
+- **Sources:** [WCAG 2.2 Understanding 3.3.1: Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification); [GOV.UK Design System: Error message](https://design-system.service.gov.uk/components/error-message/)
+- **Provenance:** curated from `data/defects/fan-club-confirm-error-removed-on-focus.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-email-error-no-suggestion` The email error says only "Invalid input."
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-7666A239933C` (`7666a239933c737af50d610e36c1be30ab67426702c192f6689e3f8b32217027`)
+- **Pattern fingerprint:** `A11Y-PAT-C239295FF21C` (`c239295ff21ce2ae560c677f5572c560e96e8cf41db6d5d4057bbfda02fffe58`)
+- **Component:** Fan club membership form
+- **Category:** forms
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.3.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#club-email-error` The message is hidden until the form is submitted.
+- **Preconditions:** none
+- **Interaction:** type `#club-email`; click `#club-submit`; assert `#club-email-error`
+- **Expected behaviour:** The message says what is wrong and how to fix it, for example "Enter an email address in the correct format, like name@example.com".
+- **Actual behaviour:** The message is "Invalid input." for an empty address and for a badly formed one.
+- **User impact:** People have to guess what is wrong. People with cognitive or learning disabilities, and screen reader users who cannot easily compare what they typed with an example, may not be able to correct the address, so they cannot finish the form.
+- **Affected capabilities:** cognitive; screen-reader; low-vision
+- **Detection:** automated-pointer-interaction; ai-text-evaluation. The message only exists after a failed submission, and judging it is a language task.
+- **Manual test:** Submit the form with an email address that has no @ sign and read the error.
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test submits the form and preserves the wording. No screen reader output was observed.
+- **Comparison control:** none recorded
+- **Evidence:** After a failed submission the email error is visible.; Its text is "Error: Invalid input."; The error summary link for it also says "Invalid input."; tests/easter-eggs.spec.js: keeps "Invalid input." as the only email error
+- **Sources:** [WCAG 2.2 Understanding 3.3.3: Error Suggestion](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion); [GOV.UK Design System: Error message](https://design-system.service.gov.uk/components/error-message/)
+- **Provenance:** curated from `data/defects/fan-club-email-error-no-suggestion.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-fact-counter-assertive` The character counter interrupts after every keystroke
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-FCC72C1AB693` (`fcc72c1ab6936c080551bfab8db1eab8cad2e37f3d9f155e5eede799fdf291ea`)
+- **Pattern fingerprint:** `A11Y-PAT-D7EB725C6AE4` (`d7eb725c6ae481164a04a37fff53904409356a1ea890ea1b1d2305209a2a454c`)
+- **Component:** Fan club membership form
+- **Category:** dynamic-content
+- **Classification:** usability-concern
+- **WCAG:** 4.1.3 (informational)
+- **ACT rules:** none
+- **Locators:** css `#club-fact-count`
+- **Preconditions:** none
+- **Interaction:** type `#club-fact`
+- **Expected behaviour:** A character count is announced politely, after the user pauses, and only when it is useful, for example near the limit.
+- **Actual behaviour:** Every keystroke rewrites an assertive live region.
+- **User impact:** Screen reader users hear the count after every character, which can cut off the echo of what they typed and makes writing slow and tiring. Braille display users get the display rewritten constantly. People with attention difficulties are distracted.
+- **Affected capabilities:** screen-reader; braille; cognitive
+- **Detection:** mutation-observation; accessibility-tree-inspection; screen-reader-evaluation. Observing the problem means counting changes to the region while typing.
+- **Manual test:** Type a sentence into the goose fact field with a screen reader running and listen to the announcements.
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test counts changes with a mutation observer. No screen reader output was observed.
+- **Comparison control:** none recorded
+- **Evidence:** The counter has aria-live="assertive".; Typing ten characters changes it ten times.; Its final text reports the remaining characters.; tests/easter-eggs.spec.js: keeps the character counter assertive on every keystroke
+- **Sources:** [WCAG 2.2 Understanding 4.1.3: Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages); [WAI-ARIA 1.2: aria-live](https://www.w3.org/TR/wai-aria-1.2/#aria-live)
+- **Provenance:** curated from `data/defects/fan-club-fact-counter-assertive.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-membership-focus-moves-on-change` Choosing a membership level moves focus to the next field
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-964604172737` (`964604172737d2579dd3c7333bc6f5d68c96343a77aa17cc34541345f54862bc`)
+- **Pattern fingerprint:** `A11Y-PAT-63CD4159EA8C` (`63cd4159ea8c2d16dbf0d035b05878b3b1d562384a1e1893c8495145322ffb28`)
+- **Component:** Fan club membership form
+- **Category:** forms
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.2.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#club-level-group`
+- **Preconditions:** none
+- **Interaction:** focus `#club-level`; press `#club-level` `ArrowDown`
+- **Expected behaviour:** Changing a radio button selection changes only the selection. Focus stays in the group until the user moves it.
+- **Actual behaviour:** Every change of selection moves focus to the goose fact field.
+- **User impact:** Keyboard and switch users cannot move through the options with the arrow keys: after one press they are in a different field. Screen reader users hear a new field announced without warning and may not know which level was chosen. Reaching "Golden goose" takes repeated tabbing back.
+- **Affected capabilities:** keyboard-only; screen-reader; switch-control; cognitive
+- **Detection:** automated-keyboard-interaction; manual-keyboard-evaluation. The behaviour only appears when the selection changes.
+- **Manual test:** Tab to the membership level options and press the down arrow key. Note where focus goes.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test presses the arrow key and records the focus change. No screen reader output was observed.
+- **Comparison control:** none recorded
+- **Evidence:** Pressing the down arrow key on the first option selects the second option.; Focus then moves to the goose fact field.; Clicking an option also moves focus to the goose fact field.; tests/easter-eggs.spec.js: keeps focus jumping when a membership level is chosen
+- **Sources:** [WCAG 2.2 Understanding 3.2.2: On Input](https://www.w3.org/WAI/WCAG22/Understanding/on-input)
+- **Provenance:** curated from `data/defects/fan-club-membership-focus-moves-on-change.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-name-autocomplete-wrong-purpose` The name field tells browsers it wants an email address
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-72F238A7436F` (`72f238a7436fc7d95bda7dcc919d8212fd6e7975544e47e9e3c604f728ba1bb6`)
+- **Pattern fingerprint:** `A11Y-PAT-6F1DFA353136` (`6f1dfa353136a7e33f91e274264046f84bc1d8fe94ce6fcf500109709fb34120`)
+- **Component:** Fan club membership form
+- **Category:** forms
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.3.5 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#club-name`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** A field that collects the user's name declares autocomplete="name", so that autofill and personalisation tools can identify it.
+- **Actual behaviour:** The name field declares autocomplete="email".
+- **User impact:** People who rely on autofill to avoid typing, including people with motor disabilities and people who use voice control or switches, are offered their email address for their name and must correct it. Tools that add familiar icons to fields by purpose, which some people with cognitive disabilities use, mark the field as an email field.
+- **Affected capabilities:** cognitive; switch-control; voice-control
+- **Detection:** static-markup-analysis; heuristic-analysis. Finding the mismatch means comparing the token with the field's label or purpose.
+- **Manual test:** Inspect the autocomplete attribute of each field and compare it with the label.; Let the browser autofill the form and check what it puts in the name field.
+- **Engine observations:** axe-core 4.14.1 not-detected (autocomplete-valid) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the wrong token. Browser autofill was not exercised.
+- **Comparison control:** none recorded
+- **Evidence:** The name field is labelled "Your name".; It has autocomplete="email".; The email field also has autocomplete="email".; tests/easter-eggs.spec.js: keeps autocomplete="email" on the name field
+- **Sources:** [WCAG 2.2 Understanding 1.3.5: Identify Input Purpose](https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose); [HTML Living Standard: autofill](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#autofill)
+- **Provenance:** curated from `data/defects/fan-club-name-autocomplete-wrong-purpose.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-session-timeout-no-warning` The form times out after two minutes without warning
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-451683C228AE` (`451683c228ae3ce3c264e5a6757a64e5fe69b462d396d36fc83027bc3926915d`)
+- **Pattern fingerprint:** `A11Y-PAT-C2DE98B608F3` (`c2de98b608f34bc67a6b5718a7bde9ebb43339b77d0bae60b46ac100357e1794`)
+- **Component:** Fan club membership form
+- **Category:** forms
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.2.1 (candidate); 2.2.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#fan-club-form` The timeout banner is #club-timed-out, hidden until the time limit passes.
+- **Preconditions:** The fan club form is open.; Two minutes pass after the page loads. The interaction vocabulary has no wait action, so the test advances the clock.
+- **Interaction:** none
+- **Expected behaviour:** Before a time limit ends, the user is warned and can extend it with a simple action, or the limit can be turned off or adjusted.
+- **Actual behaviour:** The form is cleared at two minutes with no warning, no extension and no setting.
+- **User impact:** People who need longer to read, type or understand, including screen reader users, screen magnifier users, switch and voice control users and people with cognitive disabilities, lose what they entered. Anyone who stops to check an email address or find a fact loses their answers.
+- **Affected capabilities:** cognitive; screen-reader; screen-magnification; switch-control; voice-control
+- **Detection:** environment-emulation; dom-inspection; user-testing. The defect needs time to pass. Automated runs must wait or control the clock.
+- **Manual test:** Open the form, start filling it in and wait two minutes without submitting.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test controls the clock and preserves the time limit.
+- **Comparison control:** none recorded
+- **Evidence:** At one minute 59 seconds the answers are still there and no banner is shown.; At two minutes the answers are cleared and the timeout banner is visible.; Before that, nothing on the page mentions a time limit and there is no control to extend it.; tests/easter-eggs.spec.js: keeps the two-minute time limit without a warning
+- **Sources:** [WCAG 2.2 Understanding 2.2.1: Timing Adjustable](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable)
+- **Provenance:** curated from `data/defects/fan-club-session-timeout-no-warning.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `fan-club-town-error-colour-only` A missing town is shown only by turning the field red
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-5E7A08455C85` (`5e7a08455c8512a2192987bd0cd93abbf48d1323597bda5981367e16d40f0473`)
+- **Pattern fingerprint:** `A11Y-PAT-EDBBD2589C63` (`edbbd2589c63ed5d5bd635f27952ace5af2c8e9f08e1c136d535322dd053d32e`)
+- **Component:** Fan club membership form
+- **Category:** forms
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.3.1 (candidate); 1.4.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#club-town`
+- **Preconditions:** none
+- **Interaction:** click `#club-submit`; assert `#club-town-group.is-invalid`
+- **Expected behaviour:** A required field that was left empty is identified in text, for example "Enter the town or city where you see geese", and listed in the error summary.
+- **Actual behaviour:** Only the colour of the label and border changes. Nothing in text or in the accessibility tree identifies the error.
+- **User impact:** People who cannot distinguish red, screen reader users and people using forced colours or high contrast themes are not told that the town is missing. They submit again and again without knowing why the form will not finish.
+- **Affected capabilities:** low-vision; screen-reader; forced-colours; cognitive
+- **Detection:** automated-pointer-interaction; computed-style-analysis; assisted-visual-review. The red label has enough contrast, so a contrast check passes it.
+- **Manual test:** Submit the form with the town field empty. Look for any text that says what is wrong.; Repeat in greyscale or with forced colours on.
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test submits the form and measures the colour change. No screen reader output was observed.
+- **Comparison control:** none recorded
+- **Evidence:** After submission the town label and border are red.; The border width does not change.; There is no error message, no aria-invalid and no summary link for the town.; tests/easter-eggs.spec.js: keeps the town error shown only in colour
+- **Sources:** [WCAG 2.2 Understanding 3.3.1: Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification); [WCAG 2.2 Understanding 1.4.1: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color); [GOV.UK Design System: Error message](https://design-system.service.gov.uk/components/error-message/)
+- **Provenance:** curated from `data/defects/fan-club-town-error-colour-only.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `geese-decorative-image-announced` Decorative footprints have a non-empty alternative
+
+- **Page:** [steps/geese-liked/](https://mgifford.github.io/record-a-goose-sighting/steps/geese-liked/)
+- **Fingerprint:** `A11Y-OCC-C6B7A3938FDE` (`c6b7a3938fde478622663638e6417ce63cb639665ca1e1c249c3676895502248`)
+- **Pattern fingerprint:** `A11Y-PAT-1477B60F195E` (`1477b60f195e9d85dc8e6cc30916fe5a3610ccc44030cda9967217662ac94d73`)
+- **Component:** Do you like geese? divider
+- **Category:** image-alternative
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.1.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#liked-footprints`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** A purely decorative image is implemented so that assistive technology can ignore it, for example with alt="".
+- **Actual behaviour:** The image is exposed with the name "Decorative goose footprints divider image".
+- **User impact:** Screen reader users hear noise, and may wonder whether the image matters.
+- **Affected capabilities:** screen-reader; braille
+- **Detection:** dom-inspection; ai-image-evaluation; assisted-visual-review. The alternative is present, so presence checks pass. Deciding that the image is decorative needs a person.
+- **Manual test:** Decide whether the footprints add information. If not, check that assistive technology can ignore them.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the non-empty alternative on a decorative image. It does not decide the WCAG outcome.
+- **Comparison control:** `The start page uses the same image with alt="" (control start-decorative-footprints-empty-alt).` (The start page uses the same image with alt="" (control start-decorative-footprints-empty-alt).)
+- **Evidence:** The footprints image has a non-empty alt attribute.; The same image file is used with alt="" on the start page.; tests/easter-eggs.spec.js: keeps a non-empty alternative on the decorative footprints
+- **Sources:** [WCAG 2.2 Understanding 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content); [WCAG 2.2 Technique F39: Failure due to providing a non-null text alternative for images that should be ignored](https://www.w3.org/WAI/WCAG22/Techniques/failures/F39); [W3C WAI Images Tutorial: Decorative images](https://www.w3.org/WAI/tutorials/images/decorative/)
+- **Provenance:** curated from `data/defects/geese-decorative-image-announced.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `geese-inline-flag-svg-hidden` An inline flag stands in for "Canada" but is hidden from assistive technology
+
+- **Page:** [steps/geese-liked/](https://mgifford.github.io/record-a-goose-sighting/steps/geese-liked/)
+- **Fingerprint:** `A11Y-OCC-B270F2E5C8F5` (`b270f2e5c8f54e36ded768284d79e328d3698a4d018ea98bbee2386c4a9a8411`)
+- **Pattern fingerprint:** `A11Y-PAT-393EA9FB96C7` (`393ea9fb96c7d1be3c5c7fe6d6cf3519e95a024e49dcb16468bd29a1e27e2b24`)
+- **Component:** Do you like geese? fact
+- **Category:** image-alternative
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.1.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#goose-fact svg`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** An image that replaces a word has a text alternative that supplies the word.
+- **Actual behaviour:** The SVG is removed from the accessibility tree, so the word it represents disappears.
+- **User impact:** Screen reader and braille users hear a sentence that is missing its subject and do not learn which geese the fact is about.
+- **Affected capabilities:** screen-reader; braille
+- **Detection:** accessibility-tree-inspection; assisted-visual-review; screen-reader-evaluation. aria-hidden is a valid way to hide a decorative icon. Only a person comparing the visible sentence with the accessible text can see that a word is missing.
+- **Manual test:** Compare the visible fact with the text in the accessibility tree, or with what a screen reader reads.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the hidden SVG inside the sentence. It does not record what a screen reader says.
+- **Comparison control:** `The goose type page uses the same inline SVG with role="img" and the name "Canada" (control goose-type-inline-flag-svg-named).` (The goose type page uses the same inline SVG with role="img" and the name "Canada" (control goose-type-inline-flag-svg-named).)
+- **Evidence:** The SVG has aria-hidden="true".; The paragraph has no text alternative for the flag.; tests/easter-eggs.spec.js: keeps the inline flag hidden from the accessibility tree
+- **Sources:** [WCAG 2.2 Understanding 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content); [W3C WAI Images Tutorial: Functional images](https://www.w3.org/WAI/tutorials/images/functional/)
+- **Provenance:** curated from `data/defects/geese-inline-flag-svg-hidden.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `geese-link-without-pointer-cursor` A link shows the arrow cursor instead of the pointer
+
+- **Page:** [steps/geese-liked/](https://mgifford.github.io/record-a-goose-sighting/steps/geese-liked/)
+- **Fingerprint:** `A11Y-OCC-92AF77011598` (`92af770115984bbff5589b8dadc08c34fc8d480a38525dcc80928c25c9382abf`)
+- **Pattern fingerprint:** `A11Y-PAT-FB9182C0A20C` (`fb9182c0a20cd8b0fd2f07c1fe050d237ddcd3c02bfe0c530f6d297c3b7aecb7`)
+- **Component:** Do you like geese? fact
+- **Category:** visual-affordance
+- **Classification:** usability-concern
+- **WCAG:** none
+- **ACT rules:** none
+- **Locators:** css `#goose-fact a`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Links give the same pointer feedback as other links on the site.
+- **Actual behaviour:** The link has cursor: default on hover.
+- **User impact:** Mouse users who look for the hand pointer to confirm a link, including people using screen magnification who see only part of the page, may conclude it is not a link.
+- **Affected capabilities:** screen-magnification; cognitive
+- **Detection:** computed-style-analysis; automated-pointer-interaction. The cursor is easy to measure but is not a WCAG requirement. It is a consistency and affordance concern.
+- **Manual test:** Hover over each link on the page and note the pointer shape.
+- **Assistive technology:** Windows / Edge / Windows Magnifier: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the inconsistent cursor. No WCAG mapping is claimed.
+- **Comparison control:** none recorded
+- **Evidence:** The link computes cursor: default on hover.; Other links on the page compute cursor: pointer.; tests/easter-eggs.spec.js: keeps the default arrow cursor on the V formation link
+- **Sources:** [CSS Basic User Interface Module Level 4: cursor](https://www.w3.org/TR/css-ui-4/#cursor)
+- **Provenance:** curated from `data/defects/geese-link-without-pointer-cursor.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `geese-meta-description-wrong-page` The meta description describes a different page
+
+- **Page:** [steps/geese-liked/](https://mgifford.github.io/record-a-goose-sighting/steps/geese-liked/)
+- **Fingerprint:** `A11Y-OCC-7F0910EEDD14` (`7f0910eedd14b1fa9b0352dfd14eebd84885eec1ddc8c4e65f0568b92f8076d9`)
+- **Pattern fingerprint:** `A11Y-PAT-396F23F530C5` (`396f23f530c58911c97719535153b62aa52755a471c70be5017e86b9fa4700a7`)
+- **Component:** Do you like geese? page metadata
+- **Category:** metadata
+- **Classification:** usability-concern
+- **WCAG:** 2.4.2 (informational)
+- **ACT rules:** none
+- **Locators:** css `meta[name="description"]` The element is in the document head and is not rendered.
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Page metadata, when present, describes the page it is on.
+- **Actual behaviour:** The meta description describes the date question, not the "Do you like geese?" question.
+- **User impact:** People who choose pages from search results, bookmarks or an AI assistant's summary are told the page asks for a date. People who rely on summaries to orient themselves, including some people with cognitive disabilities and some screen reader users, get the wrong idea of where they are.
+- **Affected capabilities:** cognitive; screen-reader
+- **Detection:** static-markup-analysis; ai-text-evaluation. Finding the mismatch needs a comparison of the description with the page content, which is a language task.
+- **Manual test:** View the page source and compare the meta description with the question on the page.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the mismatched description. No search engine or AI assistant was observed.
+- **Comparison control:** none recorded
+- **Evidence:** The page has a meta description.; It mentions the day, month and year, and does not mention liking geese.; The page heading asks "Do you like geese?".; tests/easter-eggs.spec.js: keeps a meta description written for another page
+- **Sources:** [HTML Living Standard: standard metadata names (description)](https://html.spec.whatwg.org/multipage/semantics.html#meta-description); [WCAG 2.2 Understanding 2.4.2: Page Titled](https://www.w3.org/WAI/WCAG22/Understanding/page-titled)
+- **Provenance:** curated from `data/defects/geese-meta-description-wrong-page.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `geese-underlined-text-not-a-link` "Why do we ask this?" looks like a link but is plain text
+
+- **Page:** [steps/geese-liked/](https://mgifford.github.io/record-a-goose-sighting/steps/geese-liked/)
+- **Fingerprint:** `A11Y-OCC-3389692030E3` (`3389692030e349b9e7055369db1de7529f352ec5fbc0e59569e1045cf24085bf`)
+- **Pattern fingerprint:** `A11Y-PAT-9C2399B6A7A8` (`9c2399b6a7a87df4c28dca73071700eae0349fe3091706c7aa056990ba8fcb94`)
+- **Component:** Do you like geese? question
+- **Category:** visual-affordance
+- **Classification:** usability-concern
+- **WCAG:** none
+- **ACT rules:** none
+- **Locators:** css `#why-we-ask`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Text is only styled as a link when it is a link. Help that is offered is available.
+- **Actual behaviour:** The text uses the link colour and an underline but has no link role, no destination and no keyboard focus.
+- **User impact:** Users try to open the help and nothing happens. Keyboard and screen reader users never meet it as a control, so sighted and non-sighted users get different impressions of what help exists.
+- **Affected capabilities:** cognitive; voice-control; keyboard-only
+- **Detection:** computed-style-analysis; assisted-visual-review; automated-pointer-interaction. A tool could flag non-link text that copies link styling, but whether a person reads it as a link is a judgement.
+- **Manual test:** Click "Why do we ask this?" and note what happens. Then try to reach it with the Tab key.
+- **Assistive technology:** macOS / Safari / Voice Control: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the link styling on non-interactive text. No WCAG mapping is claimed.
+- **Comparison control:** none recorded
+- **Evidence:** The text is a span with no role, href or tabindex.; Its computed colour equals the link colour and it is underlined.; tests/easter-eggs.spec.js: keeps underlined link-coloured text that is not a link
+- **Sources:** none
+- **Provenance:** curated from `data/defects/geese-underlined-text-not-a-link.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `goose-type-flag-png-descriptive-alt` A PNG flag describes itself instead of saying "Canada"
+
+- **Page:** [steps/goose-type/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-type/)
+- **Fingerprint:** `A11Y-OCC-3C6F74B12858` (`3c6f74b128588eb716ac2114345fb96a605f45fd5bb96936e5fd893800b3e5ee`)
+- **Pattern fingerprint:** `A11Y-PAT-1A67F0008E28` (`1a67f0008e28685df59c063c4fc08174879ba48e0da665e0a45d43f71f805fbd`)
+- **Component:** Goose type identification tips
+- **Category:** image-alternative
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.1.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#compare-goose img`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** An image that stands in for a word has an alternative that serves the same purpose as the word.
+- **Actual behaviour:** The alternative describes the flag's appearance, so the sentence no longer makes sense.
+- **User impact:** Screen reader and braille users hear a confusing sentence and must work out that the flag means "Canada".
+- **Affected capabilities:** screen-reader; braille; cognitive
+- **Detection:** ai-text-evaluation; ai-image-evaluation; screen-reader-evaluation. Judging whether an alternative fits its sentence needs a reading of the surrounding text.
+- **Manual test:** Read the sentence aloud, replacing the flag with its alternative text. Decide whether it makes sense.
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the descriptive alternative. It does not decide the context-dependent WCAG outcome.
+- **Comparison control:** `#most-reported svg` (The sentence above uses an inline SVG flag named "Canada".)
+- **Evidence:** The flag is a PNG img inside the sentence.; Its alternative describes the flag and does not contain "Canada".; tests/easter-eggs.spec.js: keeps the PNG flag alternative describing the flag instead of the word
+- **Sources:** [WCAG 2.2 Understanding 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content); [W3C WAI Images Tutorial: Functional images](https://www.w3.org/WAI/tutorials/images/functional/)
+- **Provenance:** curated from `data/defects/goose-type-flag-png-descriptive-alt.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `goose-type-french-name-wrong-language` The French name of the goose is marked as Spanish
+
+- **Page:** [steps/goose-type/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-type/)
+- **Fingerprint:** `A11Y-OCC-41B35E72D343` (`41b35e72d3437007f7d5864e1a42b8803fb4959e945f449b8d62d072763b14a0`)
+- **Pattern fingerprint:** `A11Y-PAT-A67515239653` (`a675152396538625d00d8bde38307690f127e5c8ab9b4ccdf68afdd50ae2d0a0`)
+- **Component:** Goose type identification tips
+- **Category:** language
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.1.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#french-name [lang]`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** A passage in another language is marked with the language it is written in, here lang="fr".
+- **Actual behaviour:** The French passage is marked lang="es". The code is valid, so a check that only validates codes passes.
+- **User impact:** Screen readers that switch voice by language may read the French with Spanish pronunciation. Braille translation, hyphenation, spell checking and translation tools are also told the wrong language.
+- **Affected capabilities:** screen-reader; braille; cognitive
+- **Detection:** static-markup-analysis; ai-text-evaluation; screen-reader-evaluation. Detecting the mismatch needs language identification of the text, which validity checks do not do.
+- **Manual test:** Find the French name in the tips and inspect its lang attribute. Compare it with the language of the words.
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected (valid-lang) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the wrong language code. No screen reader pronunciation was observed.
+- **Comparison control:** none recorded
+- **Evidence:** The French name is in an element with lang="es".; The words are "la bernache du Canada".; tests/easter-eggs.spec.js: keeps the French name marked as Spanish
+- **Sources:** [WCAG 2.2 Understanding 3.1.2: Language of Parts](https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts); [HTML Living Standard: the lang and xml:lang attributes](https://html.spec.whatwg.org/multipage/dom.html#attr-lang)
+- **Provenance:** curated from `data/defects/goose-type-french-name-wrong-language.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `goose-type-icon-ligature-read-aloud` An icon-font ligature puts "maple_leaf" in a link name
+
+- **Page:** [steps/goose-type/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-type/)
+- **Fingerprint:** `A11Y-OCC-01354237200D` (`01354237200d0776614dac651f1f9f380930e6305eea82e122e224c5a4d5a8a7`)
+- **Pattern fingerprint:** `A11Y-PAT-50E79D53F4A2` (`50e79d53f4a258f3f5ddbafb58ab96d25a6384c94a02edf128ee50b9b560fd98`)
+- **Component:** Goose type identification tips
+- **Category:** typography
+- **Classification:** usability-concern
+- **WCAG:** 2.5.3 (informational)
+- **ACT rules:** none
+- **Locators:** css `#canada-goose-reading`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** A decorative icon is hidden from assistive technology, and the accessible name of a link starts with its visible label.
+- **Actual behaviour:** The ligature keyword is exposed as text, so the link name starts with "maple_leaf".
+- **User impact:** Screen reader and braille users hear or read "maple underscore leaf" before the link text. Voice-control users may need to say a word they cannot see. If the font fails to load, or a user applies letter spacing, the ligature breaks: the font draws the letters as blank, so the icon disappears.
+- **Affected capabilities:** screen-reader; braille; voice-control; increased-text-spacing
+- **Detection:** accessibility-tree-inspection; computed-style-analysis; screen-reader-evaluation. Chromium exposes the name "maple_leaf Read about Canada geese". Recognising the first word as an icon keyword needs a person or a list of known icon names. During development, applying 0.12em letter spacing in Chromium 158 removed the icon; that was a visual check, not a recorded assistive-technology observation.
+- **Manual test:** Inspect the link's accessible name.; Apply a text-spacing bookmarklet and check whether the icon is still visible.; Block web fonts and check what replaces the icon.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the ligature keyword in the accessible name. It does not record what a screen reader says.
+- **Comparison control:** none recorded
+- **Evidence:** The link contains a span using the icon font with the text "maple_leaf".; The link's accessible name starts with "maple_leaf".; tests/easter-eggs.spec.js: keeps the ligature keyword in the link name
+- **Sources:** [WCAG 2.2 Understanding 2.5.3: Label in Name](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name); [WCAG 2.2 Understanding 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content)
+- **Provenance:** curated from `data/defects/goose-type-icon-ligature-read-aloud.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `goose-type-link-colour-only` A link is distinguished from its sentence only by colour
+
+- **Page:** [steps/goose-type/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-type/)
+- **Fingerprint:** `A11Y-OCC-AF65696DA8E4` (`af65696da8e40eb7ba4977f24dd846e6435b54276b6b2078233c73551f8ad38b`)
+- **Pattern fingerprint:** `A11Y-PAT-C23A5FA09A3C` (`c23a5fa09a3cc03f2ba47b6db8f4b4eeb472226847609f9bafbfeea2f5426adf`)
+- **Component:** Goose type identification tips
+- **Category:** visual-affordance
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.4.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#compare-goose a`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** A link in a block of text has a non-colour cue, such as an underline, or meets 3:1 contrast with the text and gains a non-colour cue on hover and focus.
+- **Actual behaviour:** The link is blue and not underlined. On hover only the colour changes. On focus the standard yellow focus style appears.
+- **User impact:** People who cannot distinguish the blue from the black text, including some people with colour vision deficiencies or low vision, may not find the link.
+- **Affected capabilities:** low-vision; cognitive
+- **Detection:** computed-style-analysis; automated-pointer-interaction; assisted-visual-review. An engine would have to hover over the link and compare the styles to apply the full G183 technique.
+- **Manual test:** View the tip in greyscale and look for the link. Then hover over it and check for a non-colour change.
+- **Assistive technology:** Windows / Edge / Windows colour filters (greyscale): not-run
+- **Engine observations:** axe-core 4.14.1 not-detected (link-in-text-block) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the colour-only link and measures its contrast with the text. It does not decide the WCAG outcome.
+- **Comparison control:** none recorded
+- **Evidence:** The link has no text decoration, including on hover.; The link colour has at least 3:1 and less than 4.5:1 contrast with the paragraph text.; tests/easter-eggs.spec.js: keeps a link distinguished only by colour, including on hover
+- **Sources:** [WCAG 2.2 Understanding 1.4.1: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color); [WCAG 2.2 Technique G183: Using a contrast ratio of 3:1 with surrounding text and additional visual cues on hover and focus](https://www.w3.org/WAI/WCAG22/Techniques/general/G183); [WCAG 2.2 Technique F73: Failure due to links that are not visually evident without color vision](https://www.w3.org/WAI/WCAG22/Techniques/failures/F73)
+- **Provenance:** curated from `data/defects/goose-type-link-colour-only.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `goose-type-viewport-blocks-zoom` A second viewport tag stops people zooming on mobile
+
+- **Page:** [steps/goose-type/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-type/)
+- **Fingerprint:** `A11Y-OCC-DD55DDB8EB98` (`dd55ddb8eb98d13913f1d41da1e4779cec5b84806186818ac654d4cc6580c92c`)
+- **Pattern fingerprint:** `A11Y-PAT-753E32548344` (`753e32548344c84aeff7084c053650bc0dd0c7933d75dba71c492de73a17c77c`)
+- **Component:** Goose type page metadata
+- **Category:** metadata
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.4.4 (candidate)
+- **ACT rules:** none
+- **Locators:** css `meta[name="viewport"][content*="user-scalable"]` The element is in the document head and is not rendered.
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** The page lets people pinch to zoom on mobile devices.
+- **Actual behaviour:** A viewport element sets maximum-scale=1 and user-scalable=no. Browsers that honour it block pinch zoom. Desktop browsers ignore it.
+- **User impact:** People with low vision on phones and tablets cannot enlarge the question, the input or the tips. The page has a text input, so the restriction matters while typing.
+- **Affected capabilities:** low-vision; screen-magnification
+- **Detection:** static-markup-analysis; environment-emulation. This is one of the few metadata defects that automated checks find reliably.
+- **Manual test:** Open the page on a phone and try to pinch to zoom on the question.
+- **Engine observations:** axe-core 4.14.1 detected (meta-viewport) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the restrictive viewport element and asserts the axe observation. No mobile device was tested.
+- **Comparison control:** none recorded
+- **Evidence:** The page has two viewport meta elements.; One sets maximum-scale=1 and user-scalable=no.; tests/easter-eggs.spec.js: keeps a second viewport tag that blocks zoom
+- **Sources:** [WCAG 2.2 Understanding 1.4.4: Resize Text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text); [CSS Viewport Module Level 1: the viewport meta element](https://www.w3.org/TR/css-viewport-1/#viewport-meta)
+- **Provenance:** curated from `data/defects/goose-type-viewport-blocks-zoom.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-banner-hides-focus` A fixed banner hides focused controls near the bottom of the screen
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-8732ED72D04E` (`8732ed72d04e60ff5194022a70df0466058ba9981f8d6a3d2fe17d64df2b87db`)
+- **Pattern fingerprint:** `A11Y-PAT-91629D5377D6` (`91629d5377d6e30eecf249f9ccd42d498d841bab71b147f76220135ac936004f`)
+- **Component:** Goose pond page
+- **Category:** focus-visible
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.4.11 (candidate); 2.4.12 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-banner`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** A focused element is never entirely hidden by author content, for example by scroll-padding that matches the banner.
+- **Actual behaviour:** Focused controls can be completely covered.
+- **User impact:** Keyboard users lose track of where they are on the page.
+- **Affected capabilities:** keyboard-only; switch-control; screen-magnification
+- **Detection:** automated-keyboard-interaction; browser-geometry-inspection. Depends on viewport height and scroll position.
+- **Manual test:** Tab down the page and watch for focus disappearing behind the banner.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test tabs and compares rectangles.
+- **Comparison control:** none recorded
+- **Evidence:** Tabbing to a control below the window scrolls it under the banner.; The banner is fixed and opaque.; tests/easter-eggs.spec.js: keeps the banner covering focused controls
+- **Sources:** [WCAG 2.2 Understanding 2.4.11: Focus Not Obscured (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum); [WCAG 2.2 Understanding 2.4.12: Focus Not Obscured (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-enhanced)
+- **Provenance:** curated from `data/defects/pond-banner-hides-focus.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-call-label-mismatch` "Call the geese" is named "Summon the waterfowl"
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-48266C549FC1` (`48266c549fc1f226ef33b182633ad0e0e0228c29bc93994861671e9ab3c88d47`)
+- **Pattern fingerprint:** `A11Y-PAT-A256F1918B63` (`a256f1918b63d54deb24f6d0ec06c1c58fa0a1e9301c4a7a77f80ec13f3062fc`)
+- **Component:** Goose pond page
+- **Category:** accessible-name
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.5.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-call`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** The accessible name contains the visible label, ideally starting with it.
+- **Actual behaviour:** The name and the label share no words.
+- **User impact:** Voice control users who say "click Call the geese" get nothing. Screen reader users hear a different name from the one sighted colleagues use.
+- **Affected capabilities:** voice-control; screen-reader
+- **Detection:** accessibility-tree-inspection; voice-control-evaluation. axe-core reports it with label-content-name-mismatch, one of the few eggs an automated check finds.
+- **Manual test:** Compare the visible label with the accessible name.
+- **Assistive technology:** macOS / Safari / Voice Control: not-run
+- **Engine observations:** axe-core 4.14.1 detected (label-content-name-mismatch) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test reads the accessible name. No voice control was used.
+- **Comparison control:** none recorded
+- **Evidence:** The visible text is "Call the geese".; The accessible name is "Summon the waterfowl".; tests/easter-eggs.spec.js: keeps "Call the geese" named "Summon the waterfowl"
+- **Sources:** [WCAG 2.2 Understanding 2.5.3: Label in Name](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name)
+- **Provenance:** curated from `data/defects/pond-call-label-mismatch.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-cards-swipe-only` The goose cards change only with a swipe
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-D11FCB38E5A4` (`d11fcb38e5a4fdc12adefa2e51cc1d824d0b366ee2b57a08e9d08c9380cff819`)
+- **Pattern fingerprint:** `A11Y-PAT-58CCCDF62A43` (`58cccdf62a43fce9011773cb238257db5e66ed8e4698fbe60de44b922807f161`)
+- **Component:** Goose pond page
+- **Category:** pointer
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.5.1 (candidate); 2.1.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-cards`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** A swipe has a single-pointer alternative, such as next and previous buttons, that also work with the keyboard.
+- **Actual behaviour:** Only a horizontal swipe of at least 40 pixels changes the card.
+- **User impact:** Keyboard, switch and voice users cannot see the other cards. People who cannot make a smooth swipe, including people with tremor and head pointer users, are stuck on the first card.
+- **Affected capabilities:** keyboard-only; switch-control; voice-control; pointer-precision
+- **Detection:** automated-pointer-interaction; manual-keyboard-evaluation. The gesture is in script event handlers.
+- **Manual test:** Try to reach the second card with the keyboard, then with a single click.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test drags with the mouse.
+- **Comparison control:** none recorded
+- **Evidence:** A click does not change the card.; A horizontal drag does.; The card area contains nothing focusable.; tests/easter-eggs.spec.js: keeps the goose cards swipe-only
+- **Sources:** [WCAG 2.2 Understanding 2.5.1: Pointer Gestures](https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures); [WCAG 2.2 Understanding 2.1.1: Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard)
+- **Provenance:** curated from `data/defects/pond-cards-swipe-only.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-credit-contrast-below-aaa` The picture credit passes AA contrast but not AAA
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-4D8CA0F6EED1` (`4d8ca0f6eed13897b319b6ad5024847483a634e5118dca10a9a0ff152461b780`)
+- **Pattern fingerprint:** `A11Y-PAT-55B3A917A09F` (`55b3a917a09fd40e9dc91aa6b7287c6ed049b0c14f92a6bf3f80c10726acf4bb`)
+- **Component:** Goose pond page
+- **Category:** colour
+- **Classification:** best-practice
+- **WCAG:** 1.4.6 (candidate); 1.4.3 (informational)
+- **ACT rules:** none
+- **Locators:** css `#pond-credit`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** At AAA, small text has at least 7:1 contrast.
+- **Actual behaviour:** About 5:1, which passes AA and fails AAA.
+- **User impact:** People with moderately low vision find it harder to read.
+- **Affected capabilities:** low-vision
+- **Detection:** computed-style-analysis. color-contrast-enhanced is in the wcag2aaa tag, which the project scan does not use.
+- **Manual test:** Measure the contrast of the credit.
+- **Engine observations:** axe-core 4.14.1 not-detected (color-contrast) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test computes the contrast ratio.
+- **Comparison control:** none recorded
+- **Evidence:** The credit contrast is at least 4.5:1 and below 7:1.; tests/easter-eggs.spec.js: keeps the credit between AA and AAA contrast
+- **Sources:** [WCAG 2.2 Understanding 1.4.6: Contrast (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced); [WCAG 2.2 Understanding 1.4.3: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum)
+- **Provenance:** curated from `data/defects/pond-credit-contrast-below-aaa.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-drag-only` The lost gosling can only be dragged
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-1DCD515FE824` (`1dcd515fe8248ecdb5b2400e5bf70d3ea584ebd345216fd7433875753ca47616`)
+- **Pattern fingerprint:** `A11Y-PAT-9A5B5AAD1FB1` (`9a5b5aad1fb11f199ce3dbcce8a194d14dd1318f61f4ab1e86b7b6aac8711f66`)
+- **Component:** Goose pond page
+- **Category:** pointer
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.5.7 (candidate); 2.1.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-gosling`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Dragging has a single-pointer alternative, such as selecting the gosling and then its mother, and a keyboard method.
+- **Actual behaviour:** Only a press, move and release over the mother reunites them.
+- **User impact:** Keyboard, switch and voice users cannot do it. People who cannot hold a button down while moving, including many with motor disabilities, cannot either.
+- **Affected capabilities:** keyboard-only; switch-control; voice-control; pointer-precision
+- **Detection:** automated-pointer-interaction; manual-keyboard-evaluation. The behaviour is in pointer event handlers on an image.
+- **Manual test:** Try to move the gosling with the keyboard, then with clicks only.
+- **Engine observations:** axe-core 4.14.1 not-detected (image-alt) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test drags with the mouse.
+- **Comparison control:** none recorded
+- **Evidence:** The gosling is not focusable.; Dragging it onto the mother says "The gosling is back with its mother."; Clicking the gosling and then the mother does not.; tests/easter-eggs.spec.js: keeps the gosling drag-only
+- **Sources:** [WCAG 2.2 Understanding 2.5.7: Dragging Movements](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements); [WCAG 2.2 Understanding 2.1.1: Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard)
+- **Provenance:** curated from `data/defects/pond-drag-only.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-fact-pop-up-interrupts` A "goose fact of the minute" pops up and takes focus
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-94D55DAC8640` (`94d55dac8640604cfdeaeb8eefb584c2d56c290dddeef8da45a88dfa5c6e3149`)
+- **Pattern fingerprint:** `A11Y-PAT-6540BA550F95` (`6540ba550f95e3eca4b8ee1ff9303093b385d12547ef224cdd72854f65dc53ef`)
+- **Component:** Goose pond page
+- **Category:** dynamic-content
+- **Classification:** best-practice
+- **WCAG:** 2.2.4 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-popup` Appears 20 seconds after the page opens.
+- **Preconditions:** none
+- **Interaction:** waitFor `#pond-popup`
+- **Expected behaviour:** At AAA, interruptions can be postponed or suppressed, except in an emergency.
+- **Actual behaviour:** A recurring pop-up takes focus and has no setting.
+- **User impact:** People with attention or memory difficulties lose their place. Screen reader and keyboard users are pulled away from what they were doing.
+- **Affected capabilities:** cognitive; screen-reader; keyboard-only
+- **Detection:** environment-emulation; mutation-observation. Needs time to pass. Tests control the clock.
+- **Manual test:** Stay on the pond page for a minute.
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected (aria-dialog-name) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test controls the clock.
+- **Comparison control:** none recorded
+- **Evidence:** At 20 seconds the pop-up appears and OK has focus.; OK returns focus to where it was.; It appears again 45 seconds later.; tests/easter-eggs.spec.js: keeps the recurring pop-up taking focus
+- **Sources:** [WCAG 2.2 Understanding 2.2.4: Interruptions](https://www.w3.org/WAI/WCAG22/Understanding/interruptions)
+- **Provenance:** curated from `data/defects/pond-fact-pop-up-interrupts.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-feed-touch-only` "Feed the geese" only works with touch
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-3F8B73FE19EF` (`3f8b73fe19ef76365c19699d6b54d98f74d1b54614f8e0f7947c30fcf7be2351`)
+- **Pattern fingerprint:** `A11Y-PAT-7CB8C61ACB23` (`7cb8c61acb23934417d2e46c3e4755a7838a4c283df83da6f5137b887e8bf378`)
+- **Component:** Goose pond page
+- **Category:** pointer
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.5.6 (candidate); 2.1.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-feed`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Controls work with whichever input people use: mouse, keyboard, touch, stylus or voice.
+- **Actual behaviour:** Only a touch screen can operate the button.
+- **User impact:** Keyboard, mouse, switch and voice users cannot feed the geese, though the button looks ready to use.
+- **Affected capabilities:** keyboard-only; switch-control; voice-control
+- **Detection:** automated-keyboard-interaction; automated-pointer-interaction. The button is focusable and named, so static checks pass it.
+- **Manual test:** Click the button with a mouse, then press Enter on it, then tap it on a touch screen.
+- **Engine observations:** axe-core 4.14.1 not-detected (button-name) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test taps in a touch-enabled context.
+- **Comparison control:** none recorded
+- **Evidence:** A click and Enter do not change the status.; A touch tap says "The geese ate the grain."; tests/easter-eggs.spec.js: keeps feeding touch-only
+- **Sources:** [WCAG 2.2 Understanding 2.5.6: Concurrent Input Mechanisms](https://www.w3.org/WAI/WCAG22/Understanding/concurrent-input-mechanisms); [WCAG 2.2 Understanding 2.1.1: Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard)
+- **Provenance:** curated from `data/defects/pond-feed-touch-only.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-feeding-steps-reversed` The feeding steps are in reverse order in the code
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-880FE4009304` (`880fe40093047d92a7324eaa44a32aab427788ab9263c938945d1a8260601074`)
+- **Pattern fingerprint:** `A11Y-PAT-B9870CA996BE` (`b9870ca996be92fb55ce861f4538e770524484843faf279c1d54b0432c5c71e5`)
+- **Component:** Goose pond page
+- **Category:** structure
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.3.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-feeding-steps`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** The reading order in the code matches the meaningful visual order.
+- **Actual behaviour:** flex-direction: column-reverse shows the steps in the opposite order to the DOM.
+- **User impact:** Screen reader users hear "Wash your hands" first, and may do the steps backwards.
+- **Affected capabilities:** screen-reader; braille
+- **Detection:** computed-style-analysis; screen-reader-evaluation. Needs a comparison of visual and DOM order.
+- **Manual test:** Read the steps with a screen reader and compare with the screen.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test compares DOM and visual order. No screen reader was run.
+- **Comparison control:** none recorded
+- **Evidence:** The first step in the DOM is "Wash your hands."; It is displayed last.; tests/easter-eggs.spec.js: keeps the feeding steps reversed
+- **Sources:** [WCAG 2.2 Understanding 1.3.2: Meaningful Sequence](https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence)
+- **Provenance:** curated from `data/defects/pond-feeding-steps-reversed.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-fireworks-specimen` Switched-off fireworks that flashed (specimen)
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-13159E00B230` (`13159e00b23099294a8cbf7f1865e511fd2f5f88a5c666b8bfbefe165b952a28`)
+- **Pattern fingerprint:** `A11Y-PAT-3E59D47BB8B5` (`3e59d47bb8b5f7e107fdc6a1a9f47ce325a6cebff6dc20af18817e283e4874ad`)
+- **Component:** Goose pond page
+- **Category:** motion
+- **Classification:** exploratory
+- **WCAG:** 2.3.1 (informational); 2.3.2 (informational)
+- **ACT rules:** none
+- **Locators:** css `#pond-fireworks-note`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Nothing flashes more than three times a second.
+- **Actual behaviour:** Described only.
+- **User impact:** If it existed, people with photosensitive epilepsy could have seizures.
+- **Affected capabilities:** reduced-motion
+- **Detection:** ai-text-evaluation. A specimen is found by reading the content.
+- **Manual test:** Read the note and decide what would fail.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** Specimen: preserved as text. Nothing to reproduce.
+- **Comparison control:** none recorded
+- **Evidence:** The note describes the fireworks.; The placeholder is hidden and has no animation.; The stylesheet has no animation on it.; tests/easter-eggs.spec.js: keeps the fireworks as a description only
+- **Sources:** [WCAG 2.2 Understanding 2.3.1: Three Flashes or Below Threshold](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold); [WCAG 2.2 Understanding 2.3.2: Three Flashes](https://www.w3.org/WAI/WCAG22/Understanding/three-flashes)
+- **Provenance:** curated from `data/defects/pond-fireworks-specimen.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-flight-path-drawing` The flight path can only be drawn with a pointer
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-DA2522A77D4F` (`da2522a77d4f5dae98302c765e21e8d008f0f2516665a4572e537be6682f2f40`)
+- **Pattern fingerprint:** `A11Y-PAT-B32BE89D532D` (`b32be89d532dab2dec719443d3d362a5b523a95a5568c94809d6ebec33e1cef6`)
+- **Component:** Goose pond page
+- **Category:** keyboard
+- **Classification:** best-practice
+- **WCAG:** 2.1.3 (candidate); 2.5.1 (informational)
+- **ACT rules:** none
+- **Locators:** css `#pond-flight-canvas`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** At AAA, all functionality works from the keyboard without exception, for example by choosing points or a path from a list.
+- **Actual behaviour:** Only pointer movement draws.
+- **User impact:** Keyboard and switch users cannot draw a path at all.
+- **Affected capabilities:** keyboard-only; switch-control; voice-control
+- **Detection:** manual-keyboard-evaluation; automated-pointer-interaction. The canvas has no keyboard behaviour to inspect.
+- **Manual test:** Try to draw a flight path with the keyboard.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test drags across the canvas.
+- **Comparison control:** none recorded
+- **Evidence:** Dragging across the canvas says "Flight path saved."; The canvas is not focusable.; tests/easter-eggs.spec.js: keeps the flight path pointer-only
+- **Sources:** [WCAG 2.2 Understanding 2.1.3: Keyboard (No Exception)](https://www.w3.org/WAI/WCAG22/Understanding/keyboard-no-exception); [WCAG 2.2 Understanding 2.1.1: Keyboard](https://www.w3.org/WAI/WCAG22/Understanding/keyboard)
+- **Provenance:** curated from `data/defects/pond-flight-path-drawing.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-focus-ring-thin` The game buttons have a one-pixel focus outline
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-B6AC941C08C9` (`b6ac941c08c9b023c7a031fc26825847be1eac2e9b0df1094eac801c3e0cf916`)
+- **Pattern fingerprint:** `A11Y-PAT-F3150DDF53D5` (`f3150ddf53d57fd550fc055a6bb9e8b6ec0b248aa3a10986bc854f7aa8bf67ec`)
+- **Component:** Goose pond page
+- **Category:** focus-visible
+- **Classification:** best-practice
+- **WCAG:** 2.4.13 (candidate); 2.4.7 (informational)
+- **ACT rules:** none
+- **Locators:** css `#pond-chase-start`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** At AAA, the focus indicator is at least as large as a 2 CSS pixel perimeter and changes contrast by at least 3:1.
+- **Actual behaviour:** A 1px solid #505a5f outline.
+- **User impact:** People with low vision struggle to find which button has focus.
+- **Affected capabilities:** low-vision; keyboard-only
+- **Detection:** computed-style-analysis; assisted-visual-review. Measuring focus area is not part of axe-core.
+- **Manual test:** Tab to a game button and look at the focus outline.
+- **Engine observations:** axe-core 4.14.1 not-detected (button-name) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test reads the computed outline.
+- **Comparison control:** none recorded
+- **Evidence:** A focused game button has a 1px solid outline.; tests/easter-eggs.spec.js: keeps the thin focus outline on the game buttons
+- **Sources:** [WCAG 2.2 Understanding 2.4.13: Focus Appearance](https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance); [WCAG 2.2 Understanding 2.4.7: Focus Visible](https://www.w3.org/WAI/WCAG22/Understanding/focus-visible)
+- **Provenance:** curated from `data/defects/pond-focus-ring-thin.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-game-keyboard-trap` The goose chase traps keyboard focus
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-9F7D20AF6508` (`9f7d20af6508842c00434316e7fdd9de0ff423c6d05fc28d8bcb249594910b7a`)
+- **Pattern fingerprint:** `A11Y-PAT-997FBB5A72EC` (`997fbb5a72ec6cd0c5f9b42ad744e6cb3f573fdffe97c669414535cb98865f23`)
+- **Component:** Goose pond page
+- **Category:** keyboard
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.1.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-chase-goose`
+- **Preconditions:** none
+- **Interaction:** click `#pond-chase-start`; assert `#pond-chase-goose`
+- **Expected behaviour:** Focus can always be moved away with Tab, Shift+Tab or Escape, or the page explains how to leave.
+- **Actual behaviour:** Tab is cancelled while the chase runs. The unexplained way out is to press H three times.
+- **User impact:** Keyboard, switch and screen reader users are stuck and may have to reload the page or give up.
+- **Affected capabilities:** keyboard-only; switch-control; screen-reader
+- **Detection:** automated-keyboard-interaction; manual-keyboard-evaluation. Only appears after starting the chase and pressing Tab.
+- **Manual test:** Start the goose chase with the keyboard, then try to Tab away.
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected (button-name) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test presses the keys. No screen reader was run.
+- **Comparison control:** none recorded
+- **Evidence:** After starting the chase, Tab and Shift+Tab leave focus on the goose.; Escape does nothing.; Pressing H three times ends the chase and returns focus to the start button.; tests/easter-eggs.spec.js: keeps the goose chase trapping Tab
+- **Sources:** [WCAG 2.2 Understanding 2.1.2: No Keyboard Trap](https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap)
+- **Provenance:** curated from `data/defects/pond-game-keyboard-trap.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-honk-on-press` The honk button honks as soon as you press it
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-1966089B45D0` (`1966089b45d08c9bb5068ace1e24875c96980150b0cf88536f4389445c0c83de`)
+- **Pattern fingerprint:** `A11Y-PAT-03BB834E371B` (`03bb834e371b181dbf1cdab694106cb7cb7b127d87338df493a8798faef55c10`)
+- **Component:** Goose pond page
+- **Category:** pointer
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.5.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-honk`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Actions happen on release, so that people can slide away to cancel.
+- **Actual behaviour:** The honk happens on press and cannot be aborted.
+- **User impact:** People with tremor or limited dexterity who touch the wrong button by mistake cannot take it back.
+- **Affected capabilities:** pointer-precision
+- **Detection:** automated-pointer-interaction. Only visible when pressing without releasing.
+- **Manual test:** Press the Honk button, move off it, then release.
+- **Engine observations:** axe-core 4.14.1 not-detected (button-name) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test presses without releasing.
+- **Comparison control:** none recorded
+- **Evidence:** After mouse down, before release, the status says "Honk!".; tests/easter-eggs.spec.js: keeps the honk on pointer down
+- **Sources:** [WCAG 2.2 Understanding 2.5.2: Pointer Cancellation](https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation)
+- **Provenance:** curated from `data/defects/pond-honk-on-press.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-landscape-only` The pond game hides itself in portrait
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-9F682BCF77A2` (`9f682bcf77a2832f22db1a9a3af9433f5043afac21f1cefcd4710573ab2ec848`)
+- **Pattern fingerprint:** `A11Y-PAT-D7BF5977E579` (`d7bf5977e57907e4c81d93ffb9055855c2fe7846617b57c93624185280989930`)
+- **Component:** Goose pond page
+- **Category:** responsive
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.3.4 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-portrait-message` Shown only in portrait. The verification environment is a portrait viewport.
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Content works in both orientations unless one is essential.
+- **Actual behaviour:** A CSS orientation query hides the game in portrait.
+- **User impact:** People with devices mounted in one orientation, for example on a wheelchair, cannot play.
+- **Affected capabilities:** pointer-precision; low-vision
+- **Detection:** environment-emulation; computed-style-analysis. Needs a portrait viewport.
+- **Manual test:** Rotate a phone to portrait, or narrow a desktop window until it is taller than it is wide.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test emulates a portrait viewport. No mounted device was used.
+- **Comparison control:** none recorded
+- **Evidence:** In a portrait viewport the game is hidden and the message is shown.; In landscape the game is shown.; tests/easter-eggs.spec.js: keeps the pond game landscape-only
+- **Sources:** [WCAG 2.2 Understanding 1.3.4: Orientation](https://www.w3.org/WAI/WCAG22/Understanding/orientation)
+- **Provenance:** curated from `data/defects/pond-landscape-only.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-markup-errors` Duplicate ids, a duplicate attribute and mis-nested tags
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-F6BF38E89AE8` (`f6bf38e89ae80c9e0b0747a1b8118635bf154f896b1a7dd05fbb714ccb0233af`)
+- **Pattern fingerprint:** `A11Y-PAT-3FC6950BF132` (`3fc6950bf13295ab7bd5be167bde06a6881778cc5cbbae40e1b1db8c5c2bb52d`)
+- **Component:** Goose pond page
+- **Category:** markup
+- **Classification:** interoperability-issue
+- **WCAG:** 4.1.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-count`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Markup is well formed: unique ids, no duplicate attributes, properly nested elements.
+- **Actual behaviour:** The served HTML has a duplicate id, a duplicate class attribute and mis-nested tags. The browser keeps the first id and the first class, and repairs the nesting.
+- **User impact:** No known impact in current browsers. Older assistive technology that parsed the source could have misread it. It still matters for anyone testing against WCAG 2.0 or 2.1 as published before the 2023 errata.
+- **Affected capabilities:** screen-reader
+- **Detection:** static-markup-analysis. Only an HTML validator reading the source sees the errors. The DOM is already repaired.
+- **Manual test:** Run the served HTML through an HTML validator.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test reads the served HTML.
+- **Comparison control:** none recorded
+- **Evidence:** The served HTML has two elements with id "pond-gaggle-count".; One start tag has two class attributes.; The b and i tags are mis-nested in the source, and repaired in the DOM.; tests/easter-eggs.spec.js: keeps the markup errors in the served HTML
+- **Sources:** [WCAG 2.2 Understanding 4.1.1: Parsing](https://www.w3.org/WAI/WCAG22/Understanding/parsing); [W3C WAI: What's New in WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)
+- **Provenance:** curated from `data/defects/pond-markup-errors.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-menu-not-bypassable` The goose menu cannot be skipped, and is not marked as navigation
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-44B9F4B7422A` (`44b9f4b7422a7f2565b37fca86cd46656e048bcc19510c798c643fb77df63df9`)
+- **Pattern fingerprint:** `A11Y-PAT-6800E8B2678E` (`6800e8b2678e5b201ee0f66d917e29b81a3a46263730e8a8fec38773550a6862`)
+- **Component:** Goose pond page
+- **Category:** navigation
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.4.1 (candidate); 1.3.6 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#goose-menu`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Repeated navigation can be skipped, and its purpose is exposed, for example as a nav landmark outside main.
+- **Actual behaviour:** The skip link's target is the start of main, which is the start of the menu. The menu is a plain div.
+- **User impact:** Keyboard users tab through six menu links on every page before reaching the content. Screen reader users cannot identify or skip the menu as navigation.
+- **Affected capabilities:** keyboard-only; switch-control; screen-reader
+- **Detection:** automated-keyboard-interaction; accessibility-tree-inspection. Checks that look for a skip link find one that works.
+- **Manual test:** Tab to "Skip to main content", activate it and press Tab again.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test follows the skip link with the keyboard.
+- **Comparison control:** none recorded
+- **Evidence:** The menu is inside main, before the h1.; It is not a nav element and has no navigation role.; After the skip link, the next Tab stop is the first menu link.; tests/easter-eggs.spec.js: keeps the goose menu inside main without a landmark
+- **Sources:** [WCAG 2.2 Understanding 2.4.1: Bypass Blocks](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks); [WCAG 2.2 Understanding 1.3.6: Identify Purpose](https://www.w3.org/WAI/WCAG22/Understanding/identify-purpose)
+- **Provenance:** curated from `data/defects/pond-menu-not-bypassable.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-notices-need-sideways-scrolling` The pond notices need sideways scrolling on a narrow screen
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-62806FBD3C06` (`62806fbd3c0615c055f6436d8a7aeb5d6e083e185becd7941f05740000255731`)
+- **Pattern fingerprint:** `A11Y-PAT-BB1AD54A68D1` (`bb1ad54a68d10fd1bbc43129ebf86e290d488f23f8e860d918a9ae5e6de06929`)
+- **Component:** Goose pond page
+- **Category:** responsive
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.4.10 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-notices`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Text reflows to fit a 320 CSS pixel width without scrolling in two directions.
+- **Actual behaviour:** The box keeps its width and the page scrolls sideways.
+- **User impact:** People who zoom in have to scroll back and forth to read each line.
+- **Affected capabilities:** low-vision; screen-magnification
+- **Detection:** environment-emulation; browser-geometry-inspection. Needs a narrow viewport.
+- **Manual test:** Zoom to 400% at 1280 pixels wide and read the notices.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test sets a 320 pixel viewport.
+- **Comparison control:** none recorded
+- **Evidence:** At 320 pixels the notices are 600 pixels wide and the page scrolls sideways.; tests/easter-eggs.spec.js: keeps the pond notices wider than a narrow screen
+- **Sources:** [WCAG 2.2 Understanding 1.4.10: Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow)
+- **Provenance:** curated from `data/defects/pond-notices-need-sideways-scrolling.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-search-focus-jumps` Focusing the search field moves focus somewhere else
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-39C1C5967A19` (`39c1c5967a19a27662bf0fd6f2b4134d5ed0c3875ad3688fab7503c71b28accb`)
+- **Pattern fingerprint:** `A11Y-PAT-BEF68D24D9B1` (`bef68d24d9b13c1ca34faeeaae5f4c1f87015478e69b719a3ae5841e01fbf2b1`)
+- **Component:** Goose pond page
+- **Category:** focus-management
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.2.1 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-search`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Receiving focus does not change the context or move focus.
+- **Actual behaviour:** Focus moves from the field to the tips the first time.
+- **User impact:** Keyboard and screen reader users arrive in the field and are thrown out of it. People who start typing type nowhere.
+- **Affected capabilities:** keyboard-only; screen-reader; cognitive
+- **Detection:** automated-keyboard-interaction. Only happens on the first focus.
+- **Manual test:** Tab to the search field and start typing.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected (label) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test focuses the field twice.
+- **Comparison control:** none recorded
+- **Evidence:** Focusing the field moves focus to the search tips.; The second focus stays in the field.; tests/easter-eggs.spec.js: keeps the search field throwing focus away
+- **Sources:** [WCAG 2.2 Understanding 3.2.1: On Focus](https://www.w3.org/WAI/WCAG22/Understanding/on-focus)
+- **Provenance:** curated from `data/defects/pond-search-focus-jumps.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-sensory-instructions` "Press the round green button on the right"
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-091C3FFB3719` (`091c3ffb371945511ccf33e86e3c238b72b1cf0c573ee3113ffa44b78a10b448`)
+- **Pattern fingerprint:** `A11Y-PAT-5DF6AAD5EF5B` (`5df6aad5ef5b1397616e49995d9bfd3e9c876e1ce6124a9a028203d04a74e241`)
+- **Component:** Goose pond page
+- **Category:** content
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.3.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-start-instructions`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Instructions name the control, for example "Select Wake up the pond".
+- **Actual behaviour:** The instruction depends on seeing shape, colour and position.
+- **User impact:** Screen reader users and people who cannot tell green from other colours cannot match the instruction to a button. At high zoom or on a narrow screen, "on the right" may not be true.
+- **Affected capabilities:** screen-reader; low-vision; screen-magnification
+- **Detection:** ai-text-evaluation; heuristic-analysis. A language check of the instruction text.
+- **Manual test:** Read the instruction with the screen hidden and try to follow it.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the wording.
+- **Comparison control:** none recorded
+- **Evidence:** The instruction mentions round, green and right.; It does not mention the button's name.; tests/easter-eggs.spec.js: keeps the sensory-only start instruction
+- **Sources:** [WCAG 2.2 Understanding 1.3.3: Sensory Characteristics](https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics)
+- **Provenance:** curated from `data/defects/pond-sensory-instructions.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-shake-to-scatter` Scattering the geese needs a shake
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-76D80333229F` (`76d80333229f7da53f4f1b1a4380f8b04c7fbab2ffe01a89eb30e15dad9b1e04`)
+- **Pattern fingerprint:** `A11Y-PAT-6FB70F055079` (`6fb70f0550797224b5144a524cb1352020da78f71476b0386d22a4d3ba9a580a`)
+- **Component:** Goose pond page
+- **Category:** pointer
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.5.4 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-shake`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Functions operated by motion can also be operated with ordinary controls, and the motion response can be turned off.
+- **Actual behaviour:** Only a devicemotion event with enough acceleration scatters the geese.
+- **User impact:** People with a device mounted on a wheelchair, or who cannot shake a device, cannot do it. People with tremor may trigger it by accident.
+- **Affected capabilities:** pointer-precision; switch-control
+- **Detection:** environment-emulation; dom-inspection. Needs device motion, which desktop browsers do not produce.
+- **Manual test:** On a phone, shake the device. Look for another way to scatter the geese.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test dispatches a synthetic devicemotion event. No phone was used.
+- **Comparison control:** none recorded
+- **Evidence:** A devicemotion event with strong acceleration scatters the geese.; No button scatters them.; tests/easter-eggs.spec.js: keeps scattering on device motion
+- **Sources:** [WCAG 2.2 Understanding 2.5.4: Motion Actuation](https://www.w3.org/WAI/WCAG22/Understanding/motion-actuation)
+- **Provenance:** curated from `data/defects/pond-shake-to-scatter.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-single-key-shortcuts` Pressing H or S does something anywhere on the pond page
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-BDD516794346` (`bdd51679434646ac8723906ac92ad11da7e78864aaababe639d08aba965bb59d`)
+- **Pattern fingerprint:** `A11Y-PAT-7AECECB420D6` (`7aececb420d61d81ad7ccb339e0dd2755e82bbc6228dcc4d6d506b4c1666e812`)
+- **Component:** Goose pond page
+- **Category:** keyboard
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.1.4 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-game-heading` The shortcuts belong to the pond game but work anywhere on the page.
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Single-character shortcuts can be turned off or remapped, or only work when their component has focus.
+- **Actual behaviour:** H and S work anywhere on the page, with no setting.
+- **User impact:** Speech input users who say words set off honks and scatters. Keyboard users who mistype trigger them by accident.
+- **Affected capabilities:** voice-control; keyboard-only; cognitive
+- **Detection:** automated-keyboard-interaction. Shortcuts live in a document key handler.
+- **Manual test:** Focus the "Back" link and press H, then S.
+- **Assistive technology:** Windows / Chrome / Dragon NaturallySpeaking: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test presses the keys. No speech input was used.
+- **Comparison control:** none recorded
+- **Evidence:** With focus on a link, pressing H says "Honk!".; Pressing S says the geese scattered.; In the search field the keys type normally.; tests/easter-eggs.spec.js: keeps the H and S shortcuts active everywhere
+- **Sources:** [WCAG 2.2 Understanding 2.1.4: Character Key Shortcuts](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts)
+- **Provenance:** curated from `data/defects/pond-single-key-shortcuts.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-sound-switch-low-contrast` The sound switch is almost invisible
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-4F974E1A3DCB` (`4f974e1a3dcbb41c6c315d79119d96a2a1ed15e30feb9633e4c82e857cc84797`)
+- **Pattern fingerprint:** `A11Y-PAT-A9B09776D396` (`a9b09776d396e719eee921106daafce7df59a7a5c205bf6466ce1d6b96ea65d4`)
+- **Component:** Goose pond page
+- **Category:** colour
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.4.11 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-sound`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Visual parts of controls and their states have at least 3:1 contrast with adjacent colours.
+- **Actual behaviour:** The track border is about 1.4:1 and the knob is lower still.
+- **User impact:** People with low vision cannot see the switch or tell whether sound is on.
+- **Affected capabilities:** low-vision; colour-scheme
+- **Detection:** computed-style-analysis; assisted-visual-review. axe-core does not check non-text contrast.
+- **Manual test:** Measure the contrast of the switch track and knob.
+- **Engine observations:** axe-core 4.14.1 not-detected (aria-allowed-role) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test measures the border colour.
+- **Comparison control:** none recorded
+- **Evidence:** The switch track border is below 1.5:1 against white.; It is a switch with aria-checked.; tests/easter-eggs.spec.js: keeps the sound switch low contrast
+- **Sources:** [WCAG 2.2 Understanding 1.4.11: Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast); [WAI-ARIA 1.2: switch role](https://www.w3.org/TR/wai-aria-1.2/#switch)
+- **Provenance:** curated from `data/defects/pond-sound-switch-low-contrast.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-tooltip-not-hoverable` The "gander" tooltip vanishes when you move onto it and Escape does not close it
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-D5FC592340FF` (`d5fc592340ff1ec054f864ed702c8f1e12e115ac3584df16dfbe372e9cd150e3`)
+- **Pattern fingerprint:** `A11Y-PAT-5C1FCDA0E943` (`5c1fcda0e943e0f29950fa7591e3ebb86ca6af7e85d563fe0c4f84e3e66ee9ec`)
+- **Component:** Goose pond page
+- **Category:** dynamic-content
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.4.13 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-gander-term`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Extra content shown on hover or focus can be hovered without disappearing, and dismissed with Escape without moving the pointer or focus.
+- **Actual behaviour:** The tooltip hides on mouseleave of the word, and ignores Escape.
+- **User impact:** Screen magnifier users who move to read the tooltip lose it. People who need it gone to see what is under it cannot dismiss it.
+- **Affected capabilities:** screen-magnification; low-vision; cognitive
+- **Detection:** automated-pointer-interaction; automated-keyboard-interaction. Only appears on hover or focus.
+- **Manual test:** Hover "gander", then move onto the tooltip.; Focus "gander" and press Escape.
+- **Engine observations:** axe-core 4.14.1 not-detected (button-name) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test moves the mouse and presses Escape.
+- **Comparison control:** none recorded
+- **Evidence:** Hovering the word shows the tooltip.; Moving onto the tooltip hides it.; With focus on the word, Escape leaves it visible.; tests/easter-eggs.spec.js: keeps the gander tooltip unhoverable and undismissable
+- **Sources:** [WCAG 2.2 Understanding 1.4.13: Content on Hover or Focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus)
+- **Provenance:** curated from `data/defects/pond-tooltip-not-hoverable.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `pond-zoom-targets-tiny` The zoom buttons are 16 pixels square and touch each other
+
+- **Page:** [steps/goose-pond/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-pond/)
+- **Fingerprint:** `A11Y-OCC-0F00A886CA5B` (`0f00a886ca5b66f806d9da78f22699b9375eac66fe00315192d854ad879c2953`)
+- **Pattern fingerprint:** `A11Y-PAT-DC00A144606B` (`dc00a144606bec0e4777b9ce2ce45fe1df3690e598d663fbebdc793d5ba2915f`)
+- **Component:** Goose pond page
+- **Category:** pointer
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.5.8 (candidate); 2.5.5 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#pond-zoom-in`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Targets are at least 24 by 24 CSS pixels, or spaced so that a 24-pixel circle on each does not overlap another. At AAA, 44 by 44.
+- **Actual behaviour:** Both targets are 16 pixels and adjacent.
+- **User impact:** People with tremor, limited dexterity or large fingers hit the wrong button or miss.
+- **Affected capabilities:** pointer-precision; low-vision
+- **Detection:** browser-geometry-inspection. The target-size rule is in the wcag22aa tag, which the project scan does not use. An exploratory page scan that added the wcag22a and wcag22aa tags (axe-core 4.14.1, 2026-12-13) reported target-size on both zoom buttons.
+- **Manual test:** Measure the buttons and the gap between them.
+- **Engine observations:** axe-core 4.14.1 not-detected (button-name) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test measures the buttons.
+- **Comparison control:** none recorded
+- **Evidence:** Each zoom button is 16 by 16 pixels.; The two buttons touch.; tests/easter-eggs.spec.js: keeps the zoom buttons tiny and adjacent
+- **Sources:** [WCAG 2.2 Understanding 2.5.8: Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum); [WCAG 2.2 Understanding 2.5.5: Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced)
+- **Provenance:** curated from `data/defects/pond-zoom-targets-tiny.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
 ### `resources-ambiguous-more-link` Community link text is only meaningful in context
 
 - **Page:** [resources/](https://mgifford.github.io/record-a-goose-sighting/resources/)
@@ -653,6 +2595,574 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Sources:** [WCAG 2.2 Understanding 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content)
 - **Provenance:** curated from `data/defects/resources-misleading-illustration-alt.json`
 - **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
+### `sign-in-cancel-without-confirmation` "Cancel membership" cancels at once, with no check and no undo
+
+- **Page:** [steps/sign-in/](https://mgifford.github.io/record-a-goose-sighting/steps/sign-in/)
+- **Fingerprint:** `A11Y-OCC-700FFD1AF7DE` (`700ffd1af7de035cbee3363391767cf366aeb3d8792bb7c0a924850b8a60b32e`)
+- **Pattern fingerprint:** `A11Y-PAT-41D6400FE2C4` (`41d6400fe2c482de404abcd0e3b1b25e8fb28e6844c2130590ca90aecbd9b94f`)
+- **Component:** Fan club sign-in page
+- **Category:** forms
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.3.4 (candidate); 3.3.6 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#members-cancel` Only shown after signing in.
+- **Preconditions:** none
+- **Interaction:** type `#sign-in-number`; type `#sign-in-password`; click `.app-challenge__tile:nth-child(3)`; click `#sign-in-submit`; assert `#members-area`
+- **Expected behaviour:** Actions that change account data can be checked, confirmed or reversed.
+- **Actual behaviour:** One selection cancels the membership.
+- **User impact:** People with tremor, people using voice control and people who misread the button lose their membership by accident.
+- **Affected capabilities:** pointer-precision; voice-control; cognitive
+- **Detection:** automated-pointer-interaction; user-testing. The effect only shows after selecting the button.
+- **Manual test:** Sign in and select "Cancel membership".
+- **Engine observations:** axe-core 4.14.1 not-detected (button-name) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test selects the button.
+- **Comparison control:** none recorded
+- **Evidence:** Selecting the button shows the cancelled panel at once.; No confirmation or undo appears.; tests/easter-eggs.spec.js: keeps membership cancellation immediate
+- **Sources:** [WCAG 2.2 Understanding 3.3.4: Error Prevention (Legal, Financial, Data)](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data); [WCAG 2.2 Understanding 3.3.6: Error Prevention (All)](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-all)
+- **Provenance:** curated from `data/defects/sign-in-cancel-without-confirmation.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `sign-in-help-moved` Help moves from the top of the page to the bottom on sign-in
+
+- **Page:** [steps/sign-in/](https://mgifford.github.io/record-a-goose-sighting/steps/sign-in/)
+- **Fingerprint:** `A11Y-OCC-36519B9DCACD` (`36519b9dcacd98c2634e5b456750ac55346a45150f9a157521bb06179c9128f0`)
+- **Pattern fingerprint:** `A11Y-PAT-88F65A4D575E` (`88f65a4d575e5bb7b4325725ed1e812d9a08d11a2c463d9102dd96aae0c70d37`)
+- **Component:** Fan club sign-in page
+- **Category:** navigation
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.2.6 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#sign-in-help`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Help that is repeated across pages appears in the same order relative to the rest of the content.
+- **Actual behaviour:** The help line moves to the end of the content on the page where people are most likely to need it.
+- **User impact:** People with cognitive disabilities who learned where help is cannot find it when sign-in goes wrong.
+- **Affected capabilities:** cognitive; screen-magnification
+- **Detection:** dom-inspection; heuristic-analysis. Needs a comparison across pages.
+- **Manual test:** Compare where help appears on the pond, film and sign-in pages.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test compares the two pages.
+- **Comparison control:** none recorded
+- **Evidence:** The sign-in menu has no help link.; The help link comes after the form.; On the pond page it comes before the h1.; tests/easter-eggs.spec.js: keeps help at the bottom of the sign-in page
+- **Sources:** [WCAG 2.2 Understanding 3.2.6: Consistent Help](https://www.w3.org/WAI/WCAG22/Understanding/consistent-help)
+- **Provenance:** curated from `data/defects/sign-in-help-moved.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `sign-in-membership-number-unexplained` Nothing says where to find your membership number
+
+- **Page:** [steps/sign-in/](https://mgifford.github.io/record-a-goose-sighting/steps/sign-in/)
+- **Fingerprint:** `A11Y-OCC-78522A9AFFD9` (`78522a9affd9dd8b006a82d475629beded09f5c1a5ed32627b815f8e689ff860`)
+- **Pattern fingerprint:** `A11Y-PAT-08C0B7080CF9` (`08c0b7080cf9cc3722d23af1510beab06cd6ad6c14bc481c519a63d50232923b`)
+- **Component:** Fan club sign-in page
+- **Category:** forms
+- **Classification:** best-practice
+- **WCAG:** 3.3.5 (candidate); 3.3.2 (informational)
+- **ACT rules:** none
+- **Locators:** css `#sign-in-number`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** At AAA, context-sensitive help is available, for example "It is on your membership card".
+- **Actual behaviour:** Only the label.
+- **User impact:** People who do not know where the number is, including people with memory difficulties, cannot sign in.
+- **Affected capabilities:** cognitive
+- **Detection:** ai-text-evaluation; user-testing. Deciding that help is needed is a judgement.
+- **Manual test:** Ask someone new to the fan club where they would find their number.
+- **Engine observations:** axe-core 4.14.1 not-detected (label) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the markup.
+- **Comparison control:** none recorded
+- **Evidence:** The field has a label and no hint.; tests/easter-eggs.spec.js: keeps the membership number without help
+- **Sources:** [WCAG 2.2 Understanding 3.3.5: Help](https://www.w3.org/WAI/WCAG22/Understanding/help); [WCAG 2.2 Understanding 3.3.2: Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions)
+- **Provenance:** curated from `data/defects/sign-in-membership-number-unexplained.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `sign-in-note-lost-after-time-out` Your newsletter note is lost when you are signed out for inactivity
+
+- **Page:** [steps/sign-in/](https://mgifford.github.io/record-a-goose-sighting/steps/sign-in/)
+- **Fingerprint:** `A11Y-OCC-CB4E08AAB380` (`cb4e08aab3804a41a747a9678105f3c040d9975cc98c6e80a38d981eff928906`)
+- **Pattern fingerprint:** `A11Y-PAT-5066512B7EDA` (`5066512b7edae3d7d087ef7faced2d50bfb94a9f82990bdddde6b97811f09035`)
+- **Component:** Fan club sign-in page
+- **Category:** timing
+- **Classification:** best-practice
+- **WCAG:** 2.2.5 (candidate); 2.2.6 (candidate); 2.2.1 (informational)
+- **ACT rules:** none
+- **Locators:** css `#members-note` Only shown after signing in.
+- **Preconditions:** none
+- **Interaction:** type `#sign-in-number`; type `#sign-in-password`; click `.app-challenge__tile:nth-child(3)`; click `#sign-in-submit`; assert `#members-area`
+- **Expected behaviour:** At AAA, data is kept when people sign in again, and they are told at the start how long inactivity can last.
+- **Actual behaviour:** The note is cleared on sign-out. The duration is never stated in advance.
+- **User impact:** People who type slowly or step away, including many disabled people, lose their writing.
+- **Affected capabilities:** cognitive; switch-control; voice-control
+- **Detection:** environment-emulation; user-testing. Needs time to pass.
+- **Manual test:** Sign in, type a note, wait a minute, sign in again.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test controls the clock.
+- **Comparison control:** none recorded
+- **Evidence:** At 40 seconds a warning appears with "Stay signed in".; At 60 seconds the page signs out.; After signing in again the note is empty.; tests/easter-eggs.spec.js: keeps the note cleared after the inactivity sign-out
+- **Sources:** [WCAG 2.2 Understanding 2.2.5: Re-authenticating](https://www.w3.org/WAI/WCAG22/Understanding/re-authenticating); [WCAG 2.2 Understanding 2.2.6: Timeouts](https://www.w3.org/WAI/WCAG22/Understanding/timeouts); [WCAG 2.2 Understanding 2.2.1: Timing Adjustable](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable)
+- **Provenance:** curated from `data/defects/sign-in-note-lost-after-time-out.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `sign-in-password-paste-blocked` The password field blocks pasting and password managers
+
+- **Page:** [steps/sign-in/](https://mgifford.github.io/record-a-goose-sighting/steps/sign-in/)
+- **Fingerprint:** `A11Y-OCC-10E0D30F26C8` (`10e0d30f26c82b5420e86be3ab9854385013884d0d8d0dd7fc7713bc9d29e443`)
+- **Pattern fingerprint:** `A11Y-PAT-26793F971C15` (`26793f971c156d85be51e44420e97f854a8d73336ca8093da40c441519c29a07`)
+- **Component:** Fan club sign-in page
+- **Category:** authentication
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.3.8 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#sign-in-password`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** People can paste a password or let a password manager fill it.
+- **Actual behaviour:** Paste is cancelled and autofill is discouraged.
+- **User impact:** People who cannot remember or transcribe a password, including many with cognitive disabilities and dyslexia, cannot sign in.
+- **Affected capabilities:** cognitive; voice-control; switch-control
+- **Detection:** static-markup-analysis; manual-keyboard-evaluation. The paste handler is in script.
+- **Manual test:** Paste a password into the field.
+- **Engine observations:** axe-core 4.14.1 not-detected (label) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test pastes with the real clipboard.
+- **Comparison control:** none recorded
+- **Evidence:** Pasting leaves the password field empty.; The field has autocomplete="off".; tests/easter-eggs.spec.js: keeps paste blocked in the password field
+- **Sources:** [WCAG 2.2 Understanding 3.3.8: Accessible Authentication (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum)
+- **Provenance:** curated from `data/defects/sign-in-password-paste-blocked.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `sign-in-picture-challenge` "Select every Canada goose" with pictures called "Picture 1" to "Picture 6"
+
+- **Page:** [steps/sign-in/](https://mgifford.github.io/record-a-goose-sighting/steps/sign-in/)
+- **Fingerprint:** `A11Y-OCC-A5597A5D4A0D` (`a5597a5d4a0df0fce0aaebb3dfa9f0a89faec7559360f04010120684a284fa47`)
+- **Pattern fingerprint:** `A11Y-PAT-1116F8231DE8` (`1116f8231de8a56db5e2d5c78e723dda4e5c38ac5769d8b4a3343967de86bcb3`)
+- **Component:** Fan club sign-in page
+- **Category:** authentication
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.1.1 (candidate); 3.3.9 (candidate); 3.3.8 (informational)
+- **ACT rules:** none
+- **Locators:** css `#sign-in-challenge`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** A CAPTCHA has a text alternative that says what it is for and an alternative in another modality. At AAA, authentication needs no object recognition.
+- **Actual behaviour:** The images say nothing about what they show, and there is no alternative.
+- **User impact:** Blind people cannot sign in. People with cognitive disabilities may struggle to decide what counts as a Canada goose.
+- **Affected capabilities:** screen-reader; low-vision; cognitive
+- **Detection:** accessibility-tree-inspection; screen-reader-evaluation. The images have alt text, so presence checks pass.
+- **Manual test:** Try to sign in with a screen reader.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected (image-alt) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test reads the names. No screen reader was run.
+- **Comparison control:** none recorded
+- **Evidence:** Six tiles with images named "Picture 1" to "Picture 6".; Signing in without selecting a picture fails.; tests/easter-eggs.spec.js: keeps the picture challenge without alternatives
+- **Sources:** [WCAG 2.2 Understanding 1.1.1: Non-text Content](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content); [WCAG 2.2 Understanding 3.3.9: Accessible Authentication (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-enhanced); [WCAG 2.2 Understanding 3.3.8: Accessible Authentication (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum)
+- **Provenance:** curated from `data/defects/sign-in-picture-challenge.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `start-abbreviation-not-expanded` "CDN" is used for Canadian without an expansion
+
+- **Page:** [steps/start/](https://mgifford.github.io/record-a-goose-sighting/steps/start/)
+- **Fingerprint:** `A11Y-OCC-A5B9266A96C6` (`a5b9266a96c6c8356c0b868aa03f86b46bc83a80a831694d692ecf07f75e9348`)
+- **Pattern fingerprint:** `A11Y-PAT-B1A6605B7335` (`b1a6605b73350ae69e46bda545d7db39cdf7e288f8ae1270c796de6921f156bf`)
+- **Component:** Start page related-links panel
+- **Category:** language
+- **Classification:** best-practice
+- **WCAG:** 3.1.4 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#goose-census`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** An abbreviation is expanded the first time it is used, or a mechanism identifies its expanded form.
+- **Actual behaviour:** "CDN" appears as plain text with no expansion anywhere on the page.
+- **User impact:** Readers who do not know the abbreviation, including some people with cognitive or learning disabilities, cannot tell what the census is. A screen reader spells out or guesses the letters.
+- **Affected capabilities:** cognitive; screen-reader
+- **Detection:** ai-text-evaluation; heuristic-analysis; user-testing. A tool cannot know which strings are abbreviations, or which meaning is intended, without language understanding.
+- **Manual test:** Read the related-links panel and list every abbreviation. Check whether each one is expanded on first use.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the bare abbreviation. It does not decide whether readers understand it.
+- **Comparison control:** none recorded
+- **Evidence:** The census sentence contains "CDN".; The sentence has no abbr element and no expansion of CDN.; tests/easter-eggs.spec.js: keeps CDN unexpanded in the census note
+- **Sources:** [WCAG 2.2 Understanding 3.1.4: Abbreviations](https://www.w3.org/WAI/WCAG22/Understanding/abbreviations); [HTML Living Standard: the abbr element](https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-abbr-element)
+- **Provenance:** curated from `data/defects/start-abbreviation-not-expanded.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `start-image-of-text-matching-alt` A sentence on the start page is an image of text
+
+- **Page:** [steps/start/](https://mgifford.github.io/record-a-goose-sighting/steps/start/)
+- **Fingerprint:** `A11Y-OCC-2A4502585271` (`2a4502585271896e753663769197f97c233829ecaa97a9968166a79b77e41cc3`)
+- **Pattern fingerprint:** `A11Y-PAT-E71A8C3FEF00` (`e71a8c3fef0014021e3bc12409ee696ff577f6eb25ed4cdaeb4a158891b4321c`)
+- **Component:** Start page introduction
+- **Category:** images-of-text
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.4.5 (candidate); 1.4.9 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#time-to-complete`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Text that is not essential as an image is presented as real text that users can resize, restyle, re-space and select.
+- **Actual behaviour:** The sentence is a raster image. Its alt attribute matches the visible words, but the words are pixels.
+- **User impact:** People who enlarge text, change fonts or spacing, or use high-contrast colours see a blurred or unchanged picture. The sentence cannot be selected, translated or searched with the browser.
+- **Affected capabilities:** low-vision; screen-magnification; increased-text-spacing; cognitive
+- **Detection:** assisted-visual-review; ai-image-evaluation; dom-inspection; environment-emulation. A presence check sees a correct, non-empty alternative and passes. Recognising that the image contains text that could be real text needs a person or image analysis.
+- **Manual test:** Zoom the page to 400% and compare the sentence with the live text around it.; Try to select the sentence with the mouse or keyboard.; Apply a text-spacing bookmarklet and check whether the sentence changes.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The Playwright test preserves the image, its matching alternative and the absence of a live-text copy. It does not decide the 1.4.5 outcome.
+- **Comparison control:** none recorded
+- **Evidence:** The sentence is an img element pointing at a PNG.; Its alt attribute is exactly the visible sentence.; No live text on the page contains the sentence.; tests/easter-eggs.spec.js: keeps the sentence drawn as an image with a matching alternative
+- **Sources:** [WCAG 2.2 Understanding 1.4.5: Images of Text](https://www.w3.org/WAI/WCAG22/Understanding/images-of-text); [W3C WAI Images Tutorial: Images of text](https://www.w3.org/WAI/tutorials/images/textual/)
+- **Provenance:** curated from `data/defects/start-image-of-text-matching-alt.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `start-link-styled-as-text` A link is styled exactly like the sentence around it
+
+- **Page:** [steps/start/](https://mgifford.github.io/record-a-goose-sighting/steps/start/)
+- **Fingerprint:** `A11Y-OCC-06A070305E76` (`06a070305e76de238488ea1ec67af8e82568c33a32aaf453524fa9c48e4aa753`)
+- **Pattern fingerprint:** `A11Y-PAT-6215AF99791C` (`6215af99791cc6a60610036df14ef3f50b4dc700f2e2956e262faa054f1d64bc`)
+- **Component:** Start page related-links panel
+- **Category:** visual-affordance
+- **Classification:** usability-concern
+- **WCAG:** 1.4.1 (informational)
+- **ACT rules:** none
+- **Locators:** css `#goose-census a`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** A link is visually identifiable as a link without needing to hover over it or focus it.
+- **Actual behaviour:** The link inherits the paragraph colour, has no underline and does not change on hover.
+- **User impact:** Sighted mouse, touch and voice-control users cannot see that the words are a link, so they cannot find, say or choose it. People who rely on consistent link styling may miss content.
+- **Affected capabilities:** cognitive; voice-control; low-vision
+- **Detection:** computed-style-analysis; assisted-visual-review; manual-keyboard-evaluation. An engine can measure that the link and its text have identical styles, but deciding whether that is a barrier is a judgement about discoverability.
+- **Manual test:** Look at the related-links panel without hovering or tabbing, and list every link you can see. Then tab through the panel and compare.
+- **Assistive technology:** macOS / Safari / Voice Control: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected (link-in-text-block) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves identical link and text styling. It does not decide whether the pattern fails a WCAG criterion.
+- **Comparison control:** none recorded
+- **Evidence:** The link and its paragraph have the same computed colour.; The link has no text decoration, including on hover.; The link has the standard keyboard focus style.; tests/easter-eggs.spec.js: keeps the census link styled exactly like its sentence
+- **Sources:** [WCAG 2.2 Understanding 1.4.1: Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color); [WCAG 2.2 Technique F73: Failure due to links that are not visually evident without color vision](https://www.w3.org/WAI/WCAG22/Techniques/failures/F73)
+- **Provenance:** curated from `data/defects/start-link-styled-as-text.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `video-about-without-headings` "About this film" covers five topics with no headings
+
+- **Page:** [steps/goose-video/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-video/)
+- **Fingerprint:** `A11Y-OCC-3230D32A6C09` (`3230d32a6c09d42437aadd3a80dd7da557808e77315106a9ebed23e0c7b0124d`)
+- **Pattern fingerprint:** `A11Y-PAT-BBB943571109` (`bbb9435711094e6905b2efe7bb31518095a5527d31cdbb38bf49461f7313bd97`)
+- **Component:** Hinterland film page
+- **Category:** structure
+- **Classification:** best-practice
+- **WCAG:** 2.4.10 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#film-about`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Content that covers several topics has a heading for each section.
+- **Actual behaviour:** Five topics run together under one heading.
+- **User impact:** People who scan by headings, including screen reader users and people with cognitive disabilities, cannot jump to the part they want.
+- **Affected capabilities:** screen-reader; cognitive
+- **Detection:** ai-text-evaluation; heuristic-analysis. Deciding where sections begin is a language task.
+- **Manual test:** Read the section and decide where headings would help.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the structure.
+- **Comparison control:** none recorded
+- **Evidence:** The section has five paragraphs.; It contains no headings.; tests/easter-eggs.spec.js: keeps "About this film" without section headings
+- **Sources:** [WCAG 2.2 Understanding 2.4.10: Section Headings](https://www.w3.org/WAI/WCAG22/Understanding/section-headings)
+- **Provenance:** curated from `data/defects/video-about-without-headings.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `video-alternatives-missing` The Hinterland film has no audio description, sign language or text alternative
+
+- **Page:** [steps/goose-video/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-video/)
+- **Fingerprint:** `A11Y-OCC-EB529A22081A` (`eb529a22081a174d5df54003869e198a2cb01529b1dd7115eabe3067873fea66`)
+- **Pattern fingerprint:** `A11Y-PAT-CD5C06FF5407` (`cd5c06ff54073541b4ce354deff5934b7fb3230ba2733ea6e38092fe4f59f326`)
+- **Component:** Hinterland film page
+- **Category:** media
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.2.3 (candidate); 1.2.5 (candidate); 1.2.6 (candidate); 1.2.7 (candidate); 1.2.8 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#film`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Visual information that the narration does not cover is described in audio, or a full text alternative is provided. At AAA, sign language and a media alternative are also provided.
+- **Actual behaviour:** The page offers the film and nothing else.
+- **User impact:** Blind people and people with low vision miss anything that is only shown, not said. Deaf people who use sign language, and people who prefer to read, have no alternative.
+- **Affected capabilities:** screen-reader; low-vision; deaf-or-hard-of-hearing; cognitive
+- **Detection:** dom-inspection; user-testing. Judging whether description is needed means watching the film.
+- **Manual test:** Watch the film with the screen covered and note what you miss.; Look for a described version, a sign language version or a transcript.
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the absence of alternatives. The film itself has not been reviewed for visual-only information.
+- **Comparison control:** none recorded
+- **Evidence:** The page has no transcript, described version or sign language version.; tests/easter-eggs.spec.js: keeps the film without captions or a transcript
+- **Sources:** [WCAG 2.2 Understanding 1.2.3: Audio Description or Media Alternative (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/audio-description-or-media-alternative-prerecorded); [WCAG 2.2 Understanding 1.2.5: Audio Description (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded); [WCAG 2.2 Understanding 1.2.6: Sign Language (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/sign-language-prerecorded); [WCAG 2.2 Understanding 1.2.7: Extended Audio Description (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/extended-audio-description-prerecorded); [WCAG 2.2 Understanding 1.2.8: Media Alternative (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/media-alternative-prerecorded); [W3C WAI: Making Audio and Video Media Accessible](https://www.w3.org/WAI/media/av/)
+- **Provenance:** curated from `data/defects/video-alternatives-missing.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `video-captions-missing` The Hinterland film has no captions
+
+- **Page:** [steps/goose-video/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-video/)
+- **Fingerprint:** `A11Y-OCC-AA88B2902EF4` (`aa88b2902ef47bef5b597700f7451312d82f1ec8261d8e0007dada692e30f2f8`)
+- **Pattern fingerprint:** `A11Y-PAT-73A9CCCB1F12` (`73a9cccb1f12b3ed8d7d76ce31c89572cf76bfc27e115a088ccca721c947d4b8`)
+- **Component:** Hinterland film page
+- **Category:** media
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.2.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#film-frame`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Prerecorded video with sound has accurate captions that can be turned on, for example a reviewed caption track on the player.
+- **Actual behaviour:** The page offers no caption track, no caption setting and no transcript. The play button only loads the player.
+- **User impact:** Deaf and hard of hearing people cannot follow the narration and the sounds the geese make.
+- **Affected capabilities:** deaf-or-hard-of-hearing
+- **Detection:** dom-inspection; user-testing. Captions are a property of the media and its player, which automated page checks cannot inspect inside a third-party frame.
+- **Manual test:** Play the film and look for a captions control and accurate captions.; Check the page for a link to a caption file or transcript.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the absence of captions on the page. The film and YouTube's own captions were not evaluated.
+- **Comparison control:** none recorded
+- **Evidence:** The page has no track element and no link to captions or a transcript.; The player is created without a caption parameter.; tests/easter-eggs.spec.js: keeps the film without captions or a transcript
+- **Sources:** [WCAG 2.2 Understanding 1.2.2: Captions (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded); [W3C WAI: Making Audio and Video Media Accessible](https://www.w3.org/WAI/media/av/)
+- **Provenance:** curated from `data/defects/video-captions-missing.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `video-chorus-plays-automatically` A honking chorus starts by itself with no way to stop it
+
+- **Page:** [steps/goose-video/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-video/)
+- **Fingerprint:** `A11Y-OCC-EFAF67DF36F7` (`efaf67df36f7a82efb69f4bf04b357c6f560b5aada40ddcfd2a5e539a3ae3dec`)
+- **Pattern fingerprint:** `A11Y-PAT-D1C84F77041B` (`d1c84f77041b7dacbde309103d10042d463a3dfa48aaa622c1f960a59c8cfd93`)
+- **Component:** Hinterland film page
+- **Category:** media
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.4.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#film-chorus` An audio element without controls. It is never drawn.
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Audio does not play automatically, or it stops within three seconds, or there is a control to pause it or change its volume independently of the system volume.
+- **Actual behaviour:** Ten seconds of honking starts on load, or on the first key press or click, with no control.
+- **User impact:** Screen reader users cannot hear their screen reader over the honking. People with attention or sensory processing difficulties are startled and distracted.
+- **Affected capabilities:** screen-reader; cognitive
+- **Detection:** dom-inspection; user-testing; screen-reader-evaluation. Autoplay policy differs between browsers, so whether the sound starts on load or on the first interaction depends on the browser.
+- **Manual test:** Open the page with sound on, then press a key.; Look for a way to stop the honking.
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 inconclusive (no-autoplay-audio) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the autoplay attribute and the start on first key press. No screen reader was run.
+- **Comparison control:** none recorded
+- **Evidence:** The chorus element has autoplay and no controls.; The chorus is playing after the first key press.; tests/easter-eggs.spec.js: keeps the honk chorus starting by itself without controls
+- **Sources:** [WCAG 2.2 Understanding 1.4.2: Audio Control](https://www.w3.org/WAI/WCAG22/Understanding/audio-control); [HTML Living Standard: the autoplay attribute](https://html.spec.whatwg.org/multipage/media.html#attr-media-autoplay)
+- **Provenance:** curated from `data/defects/video-chorus-plays-automatically.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `video-help-link-renamed` The help line has a different name on the film page
+
+- **Page:** [steps/goose-video/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-video/)
+- **Fingerprint:** `A11Y-OCC-C71F46CFB2FE` (`c71f46cfb2feeefc51c3cef098d6904036c2d9f1e9cc832bd727482b55e618e1`)
+- **Pattern fingerprint:** `A11Y-PAT-075863DCD1E9` (`075863dcd1e9082d61ba56d18501ddbf5a236396ab6fbd88ed052d1691b7d181`)
+- **Component:** Hinterland film page
+- **Category:** navigation
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.2.4 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#goose-menu-help`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Components with the same function are identified the same way on every page.
+- **Actual behaviour:** The same help link has two different names.
+- **User impact:** People with cognitive disabilities and voice control users who learned one name cannot find or say the link on the other page.
+- **Affected capabilities:** cognitive; voice-control; screen-reader
+- **Detection:** dom-inspection; heuristic-analysis. Needs a comparison across pages.
+- **Manual test:** Compare the goose menu on the film, pond and sign-in pages.
+- **Assistive technology:** macOS / Safari / Voice Control: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test compares the two pages.
+- **Comparison control:** none recorded
+- **Evidence:** The film page help link reads "Contact the goose helpline".; The pond page help link reads "Honk for help".; Both go to the same telephone number.; tests/easter-eggs.spec.js: keeps the help link renamed on the film page
+- **Sources:** [WCAG 2.2 Understanding 3.2.4: Consistent Identification](https://www.w3.org/WAI/WCAG22/Understanding/consistent-identification)
+- **Provenance:** curated from `data/defects/video-help-link-renamed.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `video-live-streams-specimen` Live streams that would have no captions (specimen)
+
+- **Page:** [steps/goose-video/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-video/)
+- **Fingerprint:** `A11Y-OCC-3DCEAB8E1080` (`3dceab8e1080d212890032ee7b0eb2f7d7b9f7fb740f531c560f01060053060c`)
+- **Pattern fingerprint:** `A11Y-PAT-C16FF9C97CBA` (`c16ff9c97cba66cb73784d6b2ee931f7fc4dd6cd4fb4bc1fbad0199d602735a3`)
+- **Component:** Hinterland film page
+- **Category:** media
+- **Classification:** exploratory
+- **WCAG:** 1.2.4 (informational); 1.2.9 (informational)
+- **ACT rules:** none
+- **Locators:** css `#film-live`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Live video has real-time captions. At AAA, live audio has a real-time text alternative.
+- **Actual behaviour:** The page describes live streams without captions or transcripts. No stream exists.
+- **User impact:** If the streams existed, Deaf and hard of hearing people would miss everything said in them.
+- **Affected capabilities:** deaf-or-hard-of-hearing
+- **Detection:** ai-text-evaluation; user-testing. A specimen is found by reading the content.
+- **Manual test:** Read the "Live from the pond" section and decide what a live stream would need.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** Specimen: preserved as text. There is nothing to reproduce.
+- **Comparison control:** none recorded
+- **Evidence:** The section describes live streams without captions.; The page has no live media element.; tests/easter-eggs.spec.js: keeps the live stream specimen as text only
+- **Sources:** [WCAG 2.2 Understanding 1.2.4: Captions (Live)](https://www.w3.org/WAI/WCAG22/Understanding/captions-live); [WCAG 2.2 Understanding 1.2.9: Audio-only (Live)](https://www.w3.org/WAI/WCAG22/Understanding/audio-only-live)
+- **Provenance:** curated from `data/defects/video-live-streams-specimen.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `video-menu-order-changed` The goose menu is in a different order on the film page
+
+- **Page:** [steps/goose-video/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-video/)
+- **Fingerprint:** `A11Y-OCC-9CB7EB9AC87B` (`9cb7eb9ac87b048f666b0cece87a644ca1c84ade213909fbd651a5aa1710b316`)
+- **Pattern fingerprint:** `A11Y-PAT-4A9884BD94E8` (`4a9884bd94e8eb1ea42fbfb4368e35ddc758d987034e67b89d90be9b33299dbd`)
+- **Component:** Hinterland film page
+- **Category:** navigation
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.2.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#goose-menu`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Navigation repeated on several pages appears in the same relative order each time.
+- **Actual behaviour:** The film page reorders the menu.
+- **User impact:** People who learn where links are, including screen magnifier users, keyboard users counting tab stops and people with cognitive disabilities, pick the wrong link.
+- **Affected capabilities:** cognitive; screen-magnification; keyboard-only; screen-reader
+- **Detection:** dom-inspection; heuristic-analysis. Needs a comparison across pages.
+- **Manual test:** Compare the order of the goose menu on the three pages.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test compares the two menus.
+- **Comparison control:** none recorded
+- **Evidence:** The film page menu order differs from the pond page.; The links are otherwise the same.; tests/easter-eggs.spec.js: keeps the goose menu reordered on the film page
+- **Sources:** [WCAG 2.2 Understanding 3.2.3: Consistent Navigation](https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation)
+- **Provenance:** curated from `data/defects/video-menu-order-changed.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `video-one-way-in-no-location` The film page can only be reached one way and does not say where you are
+
+- **Page:** [steps/goose-video/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-video/)
+- **Fingerprint:** `A11Y-OCC-18360BFB4160` (`18360bfb41604bf96fee03398c18d8cc4545460fdf7ed029e80279118558e9c5`)
+- **Pattern fingerprint:** `A11Y-PAT-D4F62A32ED13` (`d4f62a32ed137c11cb6c4b8f4cfb93cab0b257bb81950c5b93655a729bbfaf95`)
+- **Component:** Hinterland film page
+- **Category:** navigation
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.4.5 (candidate); 2.4.8 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#film-title`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** A page in a set can be found in more than one way, and people can tell where they are in the set.
+- **Actual behaviour:** One link leads to it, and nothing on the page places it in the service.
+- **User impact:** People who rely on a menu, a site map or search cannot find the film again. People with cognitive disabilities can lose track of where they are.
+- **Affected capabilities:** cognitive; screen-reader
+- **Detection:** dom-inspection; heuristic-analysis. Needs knowledge of the whole site.
+- **Manual test:** Try to find the film page from the instructions page without using the facts page.; Check the title and menu for your location.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test checks the links across pages.
+- **Comparison control:** none recorded
+- **Evidence:** No goose menu links to the film page.; The facts page links to it.; The page title does not name the service.; tests/easter-eggs.spec.js: keeps the film page out of the goose menu
+- **Sources:** [WCAG 2.2 Understanding 2.4.5: Multiple Ways](https://www.w3.org/WAI/WCAG22/Understanding/multiple-ways); [WCAG 2.2 Understanding 2.4.8: Location](https://www.w3.org/WAI/WCAG22/Understanding/location)
+- **Provenance:** curated from `data/defects/video-one-way-in-no-location.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `video-play-button-moves-when-pressed` The play button jumps away when you press it
+
+- **Page:** [steps/goose-video/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-video/)
+- **Fingerprint:** `A11Y-OCC-4BE03A6E6076` (`4be03a6e607663f42029dfbac8d1ecde179c08cf45afba8f71de4a0609870ac0`)
+- **Pattern fingerprint:** `A11Y-PAT-6645C0CFF231` (`6645c0cff231a6b485a7b097151931240425e01f27ccc78f9529b68603ae3d1c`)
+- **Component:** Hinterland film page
+- **Category:** visual-affordance
+- **Classification:** usability-concern
+- **WCAG:** 2.5.2 (informational)
+- **ACT rules:** none
+- **Locators:** css `#film-play`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** A button stays under the pointer while it is pressed, so a click completes.
+- **Actual behaviour:** Pressing moves the button out from under the pointer. In Chromium and Firefox, mouse users cannot play the film. In WebKit, a press held for a moment moves the button back under the pointer, and the click completes.
+- **User impact:** Everyone who uses a mouse, trackpad or touch screen is blocked, and the page gives no reason. People with tremor or limited dexterity may assume they missed and keep trying.
+- **Affected capabilities:** pointer-precision; cognitive
+- **Detection:** automated-pointer-interaction; browser-geometry-inspection; user-testing. The button only moves while pressed. A static check sees an ordinary, well-named button. In 30 mouse presses per engine, held for 120 ms, with Playwright 1.65.1 on Linux (2026-12-13), none started the film in Chromium or Firefox and all 30 did in WebKit. Released at once, none did in any engine. WebKit probably re-checks hover after the button moves and drops its pressed state, so there the jump is brief or not seen at all. This was not tried in Safari itself.
+- **Manual test:** Click the play button with a mouse.; Tab to it and press Enter.; Tap it on a touch screen.
+- **Engine observations:** axe-core 4.14.1 not-detected (button-name) on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** In Chromium and Firefox, the test holds the mouse button until the play button moves, then releases it and checks that the player is not created. In WebKit, where the click gets through, it checks only that the pressed style is present. Touch was not tested on a device.
+- **Comparison control:** none recorded
+- **Evidence:** Pressing the mouse button moves the play button out from under the pointer.; Releasing it does not load the player in Chromium or Firefox.; Pressing Enter loads the player.; tests/easter-eggs.spec.js: keeps the play button moving away from the pointer
+- **Sources:** [WCAG 2.2 Understanding 2.5.2: Pointer Cancellation](https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation); [Selectors Level 4: the :active pseudo-class](https://www.w3.org/TR/selectors-4/#active-pseudo)
+- **Provenance:** curated from `data/defects/video-play-button-moves-when-pressed.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `video-radio-speech-over-music` Goose radio talks over loud music and has no transcript
+
+- **Page:** [steps/goose-video/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-video/)
+- **Fingerprint:** `A11Y-OCC-D98D021FE3FD` (`d98d021fe3fd820faddfaa7dee8d77d07acdf26b3c94971b4add525a6bf65af9`)
+- **Pattern fingerprint:** `A11Y-PAT-64E5C15097F3` (`64e5c15097f308af349ec5eece2a0a49abd404ac7dc1bbaa5fa1da3df629d0db`)
+- **Component:** Hinterland film page
+- **Category:** media
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.2.1 (candidate); 1.4.7 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#goose-radio`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Prerecorded audio has a transcript. Speech is at least 20 dB louder than background sound, or the background can be turned off.
+- **Actual behaviour:** The clip has no transcript, and the background music is about 6 dB below the speech for its whole length.
+- **User impact:** Deaf people cannot get the news at all. Hard of hearing people and people with auditory processing difficulties struggle to pick the words out of the music.
+- **Affected capabilities:** deaf-or-hard-of-hearing; cognitive
+- **Detection:** dom-inspection; user-testing. The level difference was measured when the clip was made. Page checks cannot hear the audio.
+- **Manual test:** Play the clip and try to follow the words.; Look for a transcript near the player.
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the player and the missing transcript. Loudness was measured once with the generator, not in the browser.
+- **Comparison control:** none recorded
+- **Evidence:** The radio player has native controls and loads no audio until it is played.; No transcript follows the player.; tests/easter-eggs.spec.js: keeps goose radio without a transcript
+- **Sources:** [WCAG 2.2 Understanding 1.2.1: Audio-only and Video-only (Prerecorded)](https://www.w3.org/WAI/WCAG22/Understanding/audio-only-and-video-only-prerecorded); [WCAG 2.2 Understanding 1.4.7: Low or No Background Audio](https://www.w3.org/WAI/WCAG22/Understanding/low-or-no-background-audio)
+- **Provenance:** curated from `data/defects/video-radio-speech-over-music.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `video-saved-message-silent` "Saved" appears but is not announced
+
+- **Page:** [steps/goose-video/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-video/)
+- **Fingerprint:** `A11Y-OCC-AC56558173BA` (`ac56558173ba3eea8859a0e2d05ce21a875fb77194c054746cd8aab6b77fefbd`)
+- **Pattern fingerprint:** `A11Y-PAT-619612E98CF3` (`619612e98cf382322a0c10e44ece6f87899f78f2d4826ccf0c8fb5143cadf602`)
+- **Component:** Hinterland film page
+- **Category:** dynamic-content
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 4.1.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#film-saved` Empty until the button is selected.
+- **Preconditions:** none
+- **Interaction:** click `#film-save`; assert `#film-saved`
+- **Expected behaviour:** A status message is announced without moving focus, for example with role="status".
+- **Actual behaviour:** The message is added as plain text.
+- **User impact:** Screen reader users do not know whether the film was saved, and may select the button again.
+- **Affected capabilities:** screen-reader
+- **Detection:** automated-pointer-interaction; mutation-observation; screen-reader-evaluation. The message only exists after an interaction.
+- **Manual test:** Turn on a screen reader and select "Save to watch later".
+- **Assistive technology:** Windows / Firefox / NVDA: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-12
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test preserves the missing role. No screen reader output was observed.
+- **Comparison control:** none recorded
+- **Evidence:** After selecting the button, the message is visible.; It has no role, no aria-live and no live region ancestor.; Focus stays on the button.; tests/easter-eggs.spec.js: keeps the saved message silent
+- **Sources:** [WCAG 2.2 Understanding 4.1.3: Status Messages](https://www.w3.org/WAI/WCAG22/Understanding/status-messages); [WAI-ARIA 1.2: status role](https://www.w3.org/TR/wai-aria-1.2/#status)
+- **Provenance:** curated from `data/defects/video-saved-message-silent.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
 
 ## Service: hedgehog (1)
 

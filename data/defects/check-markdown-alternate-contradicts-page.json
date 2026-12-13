@@ -1,0 +1,105 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "check-markdown-alternate-contradicts-page",
+  "title": "The Markdown version of the page contradicts it",
+  "description": "The check your answers page links to a Markdown version with <link rel=\"alternate\" type=\"text/markdown\">, a format that AI assistants and agents increasingly fetch instead of the HTML. The Markdown version says answers can be changed for 30 days after sending. The page itself says, in an image of text, that answers cannot be changed after they are sent.",
+  "component": "Check your answers page metadata",
+  "category": "metadata",
+  "classification": "interoperability-issue",
+  "url": "steps/check-your-answers/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "link[rel=\"alternate\"][type=\"text/markdown\"]",
+      "note": "The element is in the document head. The Markdown file is served at steps/check-your-answers/index.md."
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "comparison-control",
+      "note": "On the start page, link[rel=\"alternate\"][type=\"text/markdown\"] points to a Markdown version that gives the same information as the page. It is the conforming comparison for this pattern."
+    },
+    {
+      "purpose": "context",
+      "note": "The sentence the Markdown contradicts is the image of text check-image-of-text-generic-alt, whose alternative is only \"Important information\". Software that reads the page therefore only finds the wrong version."
+    }
+  ],
+  "expectedBehaviour": "An alternate version of a page gives the same information as the page.",
+  "actualBehaviour": "The Markdown version says \"You can change your answers for 30 days after you send them\". The page says the opposite.",
+  "userImpact": "People who use an AI assistant or a text-only reader to read or summarise the page, including some disabled people, are told they can change their answers later. They may send wrong answers believing they can correct them.",
+  "affectedCapabilities": [
+    "cognitive",
+    "screen-reader",
+    "low-vision"
+  ],
+  "wcag": [],
+  "detection": {
+    "expectedMethods": [
+      "static-markup-analysis",
+      "ai-text-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule examines alternate versions of a page.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Finding the contradiction means fetching the alternate file and comparing its meaning with the page, including the image of text."
+  },
+  "manualTests": [
+    "Open steps/check-your-answers/index.md and compare each statement with the page."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The page links to a Markdown alternate.",
+      "The Markdown file is served as Markdown.",
+      "It says answers can be changed for 30 days.",
+      "The page image says answers cannot be changed after sending."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps a markdown alternate that contradicts the page"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "HTML Living Standard: link type \"alternate\"",
+      "url": "https://html.spec.whatwg.org/multipage/links.html#rel-alternate"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the contradiction. No AI assistant was run against the file."
+  }
+}

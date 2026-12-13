@@ -1,0 +1,109 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "geese-meta-description-wrong-page",
+  "title": "The meta description describes a different page",
+  "description": "The Do you like geese? page has a meta description copied from the date page: \"When did you see the goose? Tell us the day, month and year you saw it.\" The page also has an empty title, so the description is the only summary a search engine, browser or AI assistant receives, and it is wrong.",
+  "component": "Do you like geese? page metadata",
+  "category": "metadata",
+  "classification": "usability-concern",
+  "url": "steps/geese-liked/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "meta[name=\"description\"]",
+      "note": "The element is in the document head and is not rendered."
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "note": "The empty page title on this page is the original defect geese-empty-title. The two together leave no accurate summary of the page."
+    }
+  ],
+  "expectedBehaviour": "Page metadata, when present, describes the page it is on.",
+  "actualBehaviour": "The meta description describes the date question, not the \"Do you like geese?\" question.",
+  "userImpact": "People who choose pages from search results, bookmarks or an AI assistant's summary are told the page asks for a date. People who rely on summaries to orient themselves, including some people with cognitive disabilities and some screen reader users, get the wrong idea of where they are.",
+  "affectedCapabilities": [
+    "cognitive",
+    "screen-reader"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.4.2",
+      "status": "informational",
+      "note": "Page Titled applies to the title element, not to the meta description. No WCAG success criterion covers the meta description. Recorded as a usability concern, not a WCAG failure."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "static-markup-analysis",
+      "ai-text-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule examines the meta description.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Finding the mismatch needs a comparison of the description with the page content, which is a language task."
+  },
+  "manualTests": [
+    "View the page source and compare the meta description with the question on the page."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The page has a meta description.",
+      "It mentions the day, month and year, and does not mention liking geese.",
+      "The page heading asks \"Do you like geese?\"."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps a meta description written for another page"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "HTML Living Standard: standard metadata names (description)",
+      "url": "https://html.spec.whatwg.org/multipage/semantics.html#meta-description"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 2.4.2: Page Titled",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the mismatched description. No search engine or AI assistant was observed."
+  }
+}

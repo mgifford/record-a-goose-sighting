@@ -48,10 +48,17 @@ test.describe('registry locators resolve', () => {
         if (locator.type === 'document-title') continue
         expect(locator.evidence?.absoluteXPath, `${defect.id}: missing XPath evidence`).toBeTruthy()
 
-        if (locator.evidence?.ariaHidden) {
-          // A target hidden from the accessibility tree is expected to expose an
-          // empty snapshot; that absence is the evidence, not a capture failure.
+        if (locator.evidence?.ariaHidden || locator.evidence?.presentational || locator.evidence?.metadata ||
+          locator.evidence?.unrenderedMedia) {
+          // A target hidden from the accessibility tree (aria-hidden, alt="" or
+          // a presentational role), a metadata element in the document head, or
+          // audio without controls is expected to expose an empty snapshot;
+          // that absence is the evidence, not a capture failure.
           expect(locator.accessibility?.snapshot, `${defect.id}: hidden target should have no snapshot`).toBe('')
+        } else if (locator.evidence?.media) {
+          // Playwright's ARIA snapshot leaves out audio and video elements,
+          // even with visible controls. The snapshot must still be captured.
+          expect(typeof locator.accessibility?.snapshot, `${defect.id}: snapshot not captured`).toBe('string')
         } else {
           expect(locator.accessibility?.snapshot, `${defect.id}: missing ARIA snapshot`).toBeTruthy()
         }

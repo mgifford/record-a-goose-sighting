@@ -1,0 +1,118 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [
+    "The fan club form is open.",
+    "Two minutes pass after the page loads. The interaction vocabulary has no wait action, so the test advances the clock."
+  ],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "fan-club-session-timeout-no-warning",
+  "title": "The form times out after two minutes without warning",
+  "description": "Two minutes after the fan club form opens, everything entered is cleared and a banner says the session has timed out. Nothing warns that the limit is coming, the page never mentions a time limit, and there is no way to turn it off, adjust it or ask for more time. Typing does not reset the timer. It happens once per visit.",
+  "component": "Fan club membership form",
+  "category": "forms",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/fan-club/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#fan-club-form",
+      "note": "The timeout banner is #club-timed-out, hidden until the time limit passes."
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "css": "#club-timed-out",
+      "note": "The banner appears after the time limit. It is not announced and does not receive focus."
+    }
+  ],
+  "expectedBehaviour": "Before a time limit ends, the user is warned and can extend it with a simple action, or the limit can be turned off or adjusted.",
+  "actualBehaviour": "The form is cleared at two minutes with no warning, no extension and no setting.",
+  "userImpact": "People who need longer to read, type or understand, including screen reader users, screen magnifier users, switch and voice control users and people with cognitive disabilities, lose what they entered. Anyone who stops to check an email address or find a fact loses their answers.",
+  "affectedCapabilities": [
+    "cognitive",
+    "screen-reader",
+    "screen-magnification",
+    "switch-control",
+    "voice-control"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.2.1",
+      "status": "candidate",
+      "note": "The time limit cannot be turned off, adjusted or extended, and none of the exceptions applies. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "2.2.3",
+      "status": "candidate",
+      "note": "AAA: timing is not essential to joining a fan club."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "environment-emulation",
+      "dom-inspection",
+      "user-testing"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. A scan in the first two minutes sees an ordinary form.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "The defect needs time to pass. Automated runs must wait or control the clock."
+  },
+  "manualTests": [
+    "Open the form, start filling it in and wait two minutes without submitting."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "At one minute 59 seconds the answers are still there and no banner is shown.",
+      "At two minutes the answers are cleared and the timeout banner is visible.",
+      "Before that, nothing on the page mentions a time limit and there is no control to extend it."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the two-minute time limit without a warning"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.2.1: Timing Adjustable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test controls the clock and preserves the time limit."
+  }
+}

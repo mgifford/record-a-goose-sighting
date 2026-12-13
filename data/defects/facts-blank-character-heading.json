@@ -1,0 +1,127 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "facts-blank-character-heading",
+  "title": "A heading made of a blank-looking character hides a skipped level",
+  "description": "The facts page goes from its h1 to a series of h3 headings. Between them is an h2 whose only content is U+3164 HANGUL FILLER, a character that takes up space but shows nothing. On screen there is only a gap. To a checker, the outline has no skipped level and no empty heading.",
+  "component": "Canada goose facts page",
+  "category": "structure",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-facts/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#goose-facts-heading"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "note": "The check your answers page has a plain skipped heading level (check-heading-order), which axe-core reports. This version hides the same problem from the rule."
+    }
+  ],
+  "expectedBehaviour": "Every heading has text that describes the section it introduces, and heading levels are not filled with placeholders.",
+  "actualBehaviour": "The h2 contains only U+3164. Its accessible name is that single character.",
+  "userImpact": "Screen reader users who move by heading land on a level 2 heading with no words, which may be announced as blank, as an unknown character or in a Korean voice. The heading list shows an unnamed entry. Sighted users see an unexplained gap.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "braille",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.4.6",
+      "status": "candidate",
+      "note": "The heading does not describe a topic or purpose. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "1.3.1",
+      "status": "informational",
+      "note": "The heading structure is present in markup, but the level exists only to satisfy an outline check."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "accessibility-tree-inspection",
+      "heuristic-analysis",
+      "screen-reader-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": "empty-heading",
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. empty-heading and heading-order both passed. During planning, U+2800 BRAILLE PATTERN BLANK and U+200B ZERO WIDTH SPACE also passed empty-heading; a no-break space was reported.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "A check would need to treat invisible and blank-looking characters as empty, not only white space."
+  },
+  "manualTests": [
+    "List the headings on the page with a bookmarklet or screen reader and look for one with no visible text."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Move through the facts page by heading and record what is announced for the second heading.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The second heading is an h2 whose text is exactly U+3164.",
+      "The headings after it are h3.",
+      "Its accessible name is U+3164."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps an h2 made of a blank Hangul filler character"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.4.6: Headings and Labels",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 1.3.1: Info and Relationships",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+    },
+    {
+      "title": "Unicode chart: Hangul Compatibility Jamo, including U+3164 HANGUL FILLER",
+      "url": "https://www.unicode.org/charts/PDF/U3130.pdf"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the blank-character heading and the h3 headings after it. No screen reader announcement was observed."
+  }
+}

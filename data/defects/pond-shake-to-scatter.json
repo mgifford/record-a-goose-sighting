@@ -1,0 +1,97 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-shake-to-scatter",
+  "title": "Scattering the geese needs a shake",
+  "description": "\"Shake your phone to scatter the geese.\" There is no button for it, and no way to turn off the response to motion.",
+  "component": "Goose pond page",
+  "category": "pointer",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-shake"
+    }
+  ],
+  "expectedBehaviour": "Functions operated by motion can also be operated with ordinary controls, and the motion response can be turned off.",
+  "actualBehaviour": "Only a devicemotion event with enough acceleration scatters the geese.",
+  "userImpact": "People with a device mounted on a wheelchair, or who cannot shake a device, cannot do it. People with tremor may trigger it by accident.",
+  "affectedCapabilities": [
+    "pointer-precision",
+    "switch-control"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.5.4",
+      "status": "candidate",
+      "note": "Motion actuation with no user interface alternative and no way to disable it. Pressing S also scatters the geese, but that shortcut is undocumented and is itself a defect. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "environment-emulation",
+      "dom-inspection"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "Needs device motion, which desktop browsers do not produce."
+  },
+  "manualTests": [
+    "On a phone, shake the device. Look for another way to scatter the geese."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "A devicemotion event with strong acceleration scatters the geese.",
+      "No button scatters them."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps scattering on device motion"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.5.4: Motion Actuation",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/motion-actuation"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test dispatches a synthetic devicemotion event. No phone was used."
+  }
+}

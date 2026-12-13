@@ -301,6 +301,346 @@
     "resources-misleading-illustration-alt": {
       "namespace": "project",
       "id": "image-alt-misleading"
+    },
+    "start-image-of-text-matching-alt": {
+      "namespace": "project",
+      "id": "image-of-text"
+    },
+    "start-abbreviation-not-expanded": {
+      "namespace": "project",
+      "id": "abbreviation-not-expanded"
+    },
+    "start-link-styled-as-text": {
+      "namespace": "project",
+      "id": "link-not-visually-distinct"
+    },
+    "geese-underlined-text-not-a-link": {
+      "namespace": "project",
+      "id": "non-link-styled-as-link"
+    },
+    "geese-inline-flag-svg-hidden": {
+      "namespace": "project",
+      "id": "informative-image-hidden"
+    },
+    "geese-link-without-pointer-cursor": {
+      "namespace": "project",
+      "id": "link-cursor-inconsistent"
+    },
+    "geese-decorative-image-announced": {
+      "namespace": "project",
+      "id": "decorative-image-alt-not-empty"
+    },
+    "goose-type-flag-png-descriptive-alt": {
+      "namespace": "project",
+      "id": "image-alt-describes-appearance-not-purpose"
+    },
+    "goose-type-link-colour-only": {
+      "namespace": "project",
+      "id": "link-distinguished-by-colour-only"
+    },
+    "goose-type-icon-ligature-read-aloud": {
+      "namespace": "project",
+      "id": "icon-ligature-in-accessible-name"
+    },
+    "check-flag-png-empty-alt": {
+      "namespace": "project",
+      "id": "informative-image-empty-alt"
+    },
+    "check-decorative-image-missing-alt": {
+      "namespace": "project",
+      "id": "image-alt-missing"
+    },
+    "check-abbreviation-wrong-expansion": {
+      "namespace": "project",
+      "id": "abbreviation-expansion-wrong"
+    },
+    "check-image-of-text-generic-alt": {
+      "namespace": "project",
+      "id": "image-of-text-alt-generic"
+    },
+    "end-flag-svg-alt-missing": {
+      "namespace": "project",
+      "id": "image-alt-missing"
+    },
+    "end-unicode-styled-text": {
+      "namespace": "project",
+      "id": "unicode-styled-text"
+    },
+    "end-pointer-cursor-on-static-image": {
+      "namespace": "project",
+      "id": "static-element-pointer-cursor"
+    },
+    "end-icon-font-link-unnamed": {
+      "namespace": "project",
+      "id": "icon-font-link-unnamed"
+    },
+    "end-text-same-colour-as-background": {
+      "namespace": "project",
+      "id": "text-same-colour-as-background"
+    },
+    "geese-meta-description-wrong-page": {
+      "namespace": "project",
+      "id": "meta-description-mismatch"
+    },
+    "goose-type-french-name-wrong-language": {
+      "namespace": "project",
+      "id": "language-of-parts-wrong"
+    },
+    "goose-type-viewport-blocks-zoom": {
+      "namespace": "project",
+      "id": "viewport-zoom-disabled"
+    },
+    "check-markdown-alternate-contradicts-page": {
+      "namespace": "project",
+      "id": "markdown-alternate-contradicts-page"
+    },
+    "end-link-text-homoglyphs": {
+      "namespace": "project",
+      "id": "link-text-homoglyphs"
+    },
+    "facts-page-language-wrong": {
+      "namespace": "project",
+      "id": "page-language-wrong"
+    },
+    "facts-blank-character-heading": {
+      "namespace": "project",
+      "id": "heading-blank-unicode"
+    },
+    "facts-parallax-ignores-reduced-motion": {
+      "namespace": "project",
+      "id": "motion-scroll-linked-ignores-preference"
+    },
+    "facts-metadata-false-accessibility-claims": {
+      "namespace": "project",
+      "id": "structured-data-false-accessibility-claims"
+    },
+    "facts-markdown-alternate-out-of-date": {
+      "namespace": "project",
+      "id": "markdown-alternate-out-of-date"
+    },
+    "facts-image-alt-too-long": {
+      "namespace": "project",
+      "id": "image-alt-excessive"
+    },
+    "fan-club-name-autocomplete-wrong-purpose": {
+      "namespace": "project",
+      "id": "autocomplete-wrong-purpose"
+    },
+    "fan-club-email-error-no-suggestion": {
+      "namespace": "project",
+      "id": "form-error-no-suggestion"
+    },
+    "fan-club-confirm-email-paste-blocked": {
+      "namespace": "project",
+      "id": "paste-blocked"
+    },
+    "fan-club-confirm-error-removed-on-focus": {
+      "namespace": "project",
+      "id": "form-error-removed-on-focus"
+    },
+    "fan-club-town-error-colour-only": {
+      "namespace": "project",
+      "id": "form-error-colour-only"
+    },
+    "fan-club-membership-focus-moves-on-change": {
+      "namespace": "project",
+      "id": "focus-moves-on-input"
+    },
+    "fan-club-fact-counter-assertive": {
+      "namespace": "project",
+      "id": "live-region-assertive-every-keystroke"
+    },
+    "fan-club-answers-cleared-after-error": {
+      "namespace": "project",
+      "id": "form-cleared-after-error"
+    },
+    "fan-club-session-timeout-no-warning": {
+      "namespace": "project",
+      "id": "time-limit-no-warning"
+    },
+    "video-captions-missing": {
+      "namespace": "project",
+      "id": "video-captions-missing"
+    },
+    "video-alternatives-missing": {
+      "namespace": "project",
+      "id": "video-description-missing"
+    },
+    "video-radio-speech-over-music": {
+      "namespace": "project",
+      "id": "audio-speech-over-music-no-transcript"
+    },
+    "video-chorus-plays-automatically": {
+      "namespace": "project",
+      "id": "audio-autoplay-no-control"
+    },
+    "video-live-streams-specimen": {
+      "namespace": "project",
+      "id": "live-media-specimen"
+    },
+    "video-about-without-headings": {
+      "namespace": "project",
+      "id": "section-headings-missing"
+    },
+    "video-help-link-renamed": {
+      "namespace": "project",
+      "id": "consistent-identification-renamed"
+    },
+    "video-saved-message-silent": {
+      "namespace": "project",
+      "id": "saved-message-without-status-role"
+    },
+    "video-menu-order-changed": {
+      "namespace": "project",
+      "id": "consistent-navigation-reordered"
+    },
+    "video-one-way-in-no-location": {
+      "namespace": "project",
+      "id": "single-way-no-location"
+    },
+    "video-play-button-moves-when-pressed": {
+      "namespace": "project",
+      "id": "control-moves-when-pressed"
+    },
+    "pond-menu-not-bypassable": {
+      "namespace": "project",
+      "id": "bypass-block-inside-main"
+    },
+    "pond-cards-swipe-only": {
+      "namespace": "project",
+      "id": "swipe-only-carousel"
+    },
+    "pond-honk-on-press": {
+      "namespace": "project",
+      "id": "action-on-down-event"
+    },
+    "pond-shake-to-scatter": {
+      "namespace": "project",
+      "id": "motion-only-action"
+    },
+    "pond-feed-touch-only": {
+      "namespace": "project",
+      "id": "touch-only-control"
+    },
+    "pond-drag-only": {
+      "namespace": "project",
+      "id": "drag-only-control"
+    },
+    "pond-zoom-targets-tiny": {
+      "namespace": "project",
+      "id": "target-size-tiny-adjacent"
+    },
+    "pond-game-keyboard-trap": {
+      "namespace": "project",
+      "id": "keyboard-trap"
+    },
+    "pond-single-key-shortcuts": {
+      "namespace": "project",
+      "id": "single-character-shortcuts"
+    },
+    "pond-flight-path-drawing": {
+      "namespace": "project",
+      "id": "freehand-drawing-pointer-only"
+    },
+    "pond-landscape-only": {
+      "namespace": "project",
+      "id": "orientation-locked"
+    },
+    "pond-tooltip-not-hoverable": {
+      "namespace": "project",
+      "id": "tooltip-not-hoverable-not-dismissible"
+    },
+    "pond-search-focus-jumps": {
+      "namespace": "project",
+      "id": "focus-moves-on-focus"
+    },
+    "pond-sensory-instructions": {
+      "namespace": "project",
+      "id": "sensory-only-instructions"
+    },
+    "pond-sound-switch-low-contrast": {
+      "namespace": "project",
+      "id": "switch-low-contrast"
+    },
+    "pond-banner-hides-focus": {
+      "namespace": "project",
+      "id": "sticky-banner-obscures-focus"
+    },
+    "pond-focus-ring-thin": {
+      "namespace": "project",
+      "id": "focus-indicator-thin"
+    },
+    "pond-fact-pop-up-interrupts": {
+      "namespace": "project",
+      "id": "interruption-popup"
+    },
+    "pond-notices-need-sideways-scrolling": {
+      "namespace": "project",
+      "id": "fixed-width-text-box"
+    },
+    "pond-call-label-mismatch": {
+      "namespace": "project",
+      "id": "label-not-in-name"
+    },
+    "pond-credit-contrast-below-aaa": {
+      "namespace": "project",
+      "id": "contrast-below-enhanced"
+    },
+    "pond-markup-errors": {
+      "namespace": "project",
+      "id": "parsing-errors"
+    },
+    "pond-feeding-steps-reversed": {
+      "namespace": "project",
+      "id": "visual-order-reversed"
+    },
+    "pond-fireworks-specimen": {
+      "namespace": "project",
+      "id": "flashing-specimen"
+    },
+    "sign-in-password-paste-blocked": {
+      "namespace": "project",
+      "id": "password-paste-blocked"
+    },
+    "sign-in-picture-challenge": {
+      "namespace": "project",
+      "id": "image-captcha-no-alternative"
+    },
+    "sign-in-membership-number-unexplained": {
+      "namespace": "project",
+      "id": "context-help-missing"
+    },
+    "sign-in-note-lost-after-time-out": {
+      "namespace": "project",
+      "id": "session-timeout-data-loss"
+    },
+    "sign-in-cancel-without-confirmation": {
+      "namespace": "project",
+      "id": "irreversible-action-unconfirmed"
+    },
+    "sign-in-help-moved": {
+      "namespace": "project",
+      "id": "help-moved"
+    },
+    "facts-unusual-words": {
+      "namespace": "project",
+      "id": "unusual-words-undefined"
+    },
+    "facts-reading-level": {
+      "namespace": "project",
+      "id": "reading-level-high"
+    },
+    "facts-heteronym-lead": {
+      "namespace": "project",
+      "id": "pronunciation-ambiguous"
+    },
+    "facts-read-more-links": {
+      "namespace": "project",
+      "id": "link-text-only-in-context"
+    },
+    "facts-tip-clipped-by-spacing": {
+      "namespace": "project",
+      "id": "text-clipped-by-spacing"
     }
   }
 }

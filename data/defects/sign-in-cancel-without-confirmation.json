@@ -1,0 +1,133 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [
+    {
+      "action": "type",
+      "selector": "#sign-in-number",
+      "value": "1957"
+    },
+    {
+      "action": "type",
+      "selector": "#sign-in-password",
+      "value": "honk-honk-honk"
+    },
+    {
+      "action": "click",
+      "selector": ".app-challenge__tile:nth-child(3)",
+      "note": "Select picture 3, a Canada goose."
+    },
+    {
+      "action": "click",
+      "selector": "#sign-in-submit"
+    },
+    {
+      "action": "assert",
+      "selector": "#members-area",
+      "state": "visible"
+    }
+  ],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "sign-in-cancel-without-confirmation",
+  "title": "\"Cancel membership\" cancels at once, with no check and no undo",
+  "description": "In the members' area, selecting \"Cancel membership\" immediately says \"Your membership has been cancelled.\" There is no confirmation step and no way to undo it.",
+  "component": "Fan club sign-in page",
+  "category": "forms",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/sign-in/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#members-cancel",
+      "note": "Only shown after signing in."
+    }
+  ],
+  "expectedBehaviour": "Actions that change account data can be checked, confirmed or reversed.",
+  "actualBehaviour": "One selection cancels the membership.",
+  "userImpact": "People with tremor, people using voice control and people who misread the button lose their membership by accident.",
+  "affectedCapabilities": [
+    "pointer-precision",
+    "voice-control",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.3.4",
+      "status": "candidate",
+      "note": "Modifies user data with no reversal, check or confirmation. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "3.3.6",
+      "status": "candidate",
+      "note": "AAA applies to all submissions."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-pointer-interaction",
+      "user-testing"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "after signing in",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "button-name",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, after signing in. button-name passed."
+      }
+    ],
+    "note": "The effect only shows after selecting the button."
+  },
+  "manualTests": [
+    "Sign in and select \"Cancel membership\"."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "Selecting the button shows the cancelled panel at once.",
+      "No confirmation or undo appears."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps membership cancellation immediate"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.3.4: Error Prevention (Legal, Financial, Data)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 3.3.6: Error Prevention (All)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-all"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test selects the button."
+  }
+}

@@ -1,0 +1,99 @@
+{% extends "layout_unbranded.html" %}
+
+{% block pageTitle %}
+Sign in to the fan club - Record a goose sighting
+{% endblock %}
+
+{% block content %}
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds app-sign-in-page">
+
+    <a href="{{ siteUrl('steps/fan-club/') }}" class="govuk-back-link govuk-!-margin-top-0">Back</a>
+
+    <div class="app-goose-menu" id="goose-menu">
+      <p class="app-goose-menu__title">Goose menu</p>
+      <ul class="app-goose-menu__list">
+        <li><a class="govuk-link" href="{{ siteUrl('') }}">Instructions</a></li>
+        <li><a class="govuk-link" href="{{ siteUrl('steps/goose-facts/') }}">Goose facts</a></li>
+        <li><a class="govuk-link" href="{{ siteUrl('steps/goose-pond/') }}">Goose pond</a></li>
+        <li><a class="govuk-link" href="{{ siteUrl('steps/fan-club/') }}">Fan club</a></li>
+        <li><a class="govuk-link" href="{{ siteUrl('steps/sign-in/') }}" aria-current="page">Sign in</a></li>
+      </ul>
+    </div>
+
+    <h1 class="govuk-heading-xl">Sign in to the fan club</h1>
+
+    <div class="govuk-notification-banner" id="sign-in-signed-out" role="region" aria-labelledby="sign-in-signed-out-title" hidden>
+      <div class="govuk-notification-banner__header">
+        <h2 class="govuk-notification-banner__title" id="sign-in-signed-out-title">Important</h2>
+      </div>
+      <div class="govuk-notification-banner__content">
+        <p class="govuk-notification-banner__heading">You were signed out because you were inactive. Sign in again to carry on.</p>
+      </div>
+    </div>
+
+    <form id="sign-in-form" action="{{ siteUrl('steps/sign-in/') }}" method="get" novalidate>
+
+      <p class="govuk-error-message" id="sign-in-error" role="alert" hidden><span class="govuk-visually-hidden">Error:</span> <span id="sign-in-error-text"></span></p>
+
+      <div class="govuk-form-group">
+        <label class="govuk-label govuk-label--s" for="sign-in-number">Membership number</label>
+        <input class="govuk-input govuk-input--width-10" id="sign-in-number" name="sign-in-number" type="text" inputmode="numeric" spellcheck="false">
+      </div>
+
+      <div class="govuk-form-group">
+        <label class="govuk-label govuk-label--s" for="sign-in-password">Password</label>
+        <input class="govuk-input govuk-!-width-two-thirds" id="sign-in-password" name="sign-in-password" type="password" autocomplete="off">
+      </div>
+
+      <div class="govuk-form-group">
+      <fieldset class="govuk-fieldset" id="sign-in-challenge">
+        <legend class="govuk-fieldset__legend govuk-fieldset__legend--s">Select every Canada goose</legend>
+        <div class="app-challenge">
+          <button type="button" class="app-challenge__tile" aria-pressed="false"><img src="{{ asset_path }}images/goose-illustration.svg" alt="Picture 1" width="96" height="96"></button>
+          <button type="button" class="app-challenge__tile" aria-pressed="false"><img src="{{ asset_path }}images/parade-fox.svg" alt="Picture 2" width="96" height="96"></button>
+          <button type="button" class="app-challenge__tile" aria-pressed="false"><img src="{{ asset_path }}images/parade-goose.svg" alt="Picture 3" width="96" height="96"></button>
+          <button type="button" class="app-challenge__tile" aria-pressed="false"><img src="{{ asset_path }}images/goose-footprints.svg" alt="Picture 4" width="96" height="96"></button>
+          <button type="button" class="app-challenge__tile" aria-pressed="false"><img src="{{ asset_path }}images/canada-flag.svg" alt="Picture 5" width="96" height="96"></button>
+          <button type="button" class="app-challenge__tile" aria-pressed="false"><img src="{{ asset_path }}images/goose-sticker.svg" alt="Picture 6" width="96" height="96"></button>
+        </div>
+      </fieldset>
+      </div>
+
+      <button type="submit" class="govuk-button" id="sign-in-submit">Sign in</button>
+    </form>
+
+    <div class="app-members" id="members-area" hidden>
+      <h2 class="govuk-heading-l" id="members-title" tabindex="-1">Members' area</h2>
+      <p class="govuk-body">You are signed in.</p>
+
+      <div class="govuk-form-group">
+        <label class="govuk-label govuk-label--s" for="members-note">Your note for Friday's newsletter</label>
+        <textarea class="govuk-textarea" id="members-note" name="members-note" rows="4"></textarea>
+      </div>
+
+      <div class="app-members__cancel" id="members-cancel-area">
+        <button type="button" class="govuk-button govuk-button--warning" id="members-cancel">Cancel membership</button>
+      </div>
+      <div class="govuk-panel govuk-panel--confirmation app-members__cancelled" id="members-cancelled" hidden>
+        <p class="govuk-panel__body">Your membership has been cancelled.</p>
+      </div>
+    </div>
+
+    <p class="govuk-body" id="sign-in-help">Need help? <a class="govuk-link" href="tel:+16135550142">Honk for help (613-555-0142)</a></p>
+
+  </div>
+</div>
+
+<div class="app-members-warning" id="members-timeout-warning" role="alertdialog" aria-labelledby="members-timeout-text" hidden>
+  <p class="govuk-body" id="members-timeout-text">You will be signed out in 20 seconds.</p>
+  <button type="button" class="govuk-button govuk-!-margin-bottom-0" id="members-stay">Stay signed in</button>
+</div>
+
+{% endblock %}
+
+{% block bodyEnd %}
+  {{ super() }}
+  <script src="{{ siteUrl('public/javascripts/sign-in.js') }}"></script>
+{% endblock %}

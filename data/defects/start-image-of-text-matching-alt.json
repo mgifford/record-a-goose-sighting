@@ -1,0 +1,127 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "start-image-of-text-matching-alt",
+  "title": "A sentence on the start page is an image of text",
+  "description": "The sentence \"It takes about 3 minutes to record a sighting.\" is a PNG drawn to look like the surrounding body text. Its alternative repeats the words exactly, so a screen reader user receives the same information, but the text cannot be resized without blurring, reflowed, restyled or re-spaced by the user.",
+  "component": "Start page introduction",
+  "category": "images-of-text",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/start/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#time-to-complete"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "note": "The SVG sentence on the check your answers page (check-image-of-text-generic-alt) is the same pattern with a generic alternative. The correct alternative here does not make the image of text acceptable. No conforming comparison exists: the conforming version is ordinary text."
+    }
+  ],
+  "expectedBehaviour": "Text that is not essential as an image is presented as real text that users can resize, restyle, re-space and select.",
+  "actualBehaviour": "The sentence is a raster image. Its alt attribute matches the visible words, but the words are pixels.",
+  "userImpact": "People who enlarge text, change fonts or spacing, or use high-contrast colours see a blurred or unchanged picture. The sentence cannot be selected, translated or searched with the browser.",
+  "affectedCapabilities": [
+    "low-vision",
+    "screen-magnification",
+    "increased-text-spacing",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.4.5",
+      "status": "candidate",
+      "note": "The image is not essential and the text could be presented as text. 1.1.1 is satisfied because the alternative is equivalent. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "1.4.9",
+      "status": "candidate",
+      "note": "AAA allows no images of text except decoration or where essential."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "assisted-visual-review",
+      "ai-image-evaluation",
+      "dom-inspection",
+      "environment-emulation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the image. axe-core has no rule for images of text.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "A presence check sees a correct, non-empty alternative and passes. Recognising that the image contains text that could be real text needs a person or image analysis."
+  },
+  "manualTests": [
+    "Zoom the page to 400% and compare the sentence with the live text around it.",
+    "Try to select the sentence with the mouse or keyboard.",
+    "Apply a text-spacing bookmarklet and check whether the sentence changes."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Read the start page in order and compare the announcement of the sentence with the visible words.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The sentence is an img element pointing at a PNG.",
+      "Its alt attribute is exactly the visible sentence.",
+      "No live text on the page contains the sentence."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the sentence drawn as an image with a matching alternative"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.4.5: Images of Text",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/images-of-text"
+    },
+    {
+      "title": "W3C WAI Images Tutorial: Images of text",
+      "url": "https://www.w3.org/WAI/tutorials/images/textual/"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The Playwright test preserves the image, its matching alternative and the absence of a live-text copy. It does not decide the 1.4.5 outcome."
+  }
+}

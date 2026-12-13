@@ -1,0 +1,124 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [
+    {
+      "action": "type",
+      "selector": "#club-fact",
+      "value": "Geese mate for life."
+    }
+  ],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "fan-club-fact-counter-assertive",
+  "title": "The character counter interrupts after every keystroke",
+  "description": "Below the goose fact field, a counter says how many characters remain. It is an aria-live=\"assertive\" region, and it is rewritten on every keystroke without any delay, so assistive technology is told to interrupt the user each time a character is typed.",
+  "component": "Fan club membership form",
+  "category": "dynamic-content",
+  "classification": "usability-concern",
+  "url": "steps/fan-club/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#club-fact-count"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "note": "The GOV.UK character count component uses a polite region and waits until the user stops typing before it updates the announcement."
+    }
+  ],
+  "expectedBehaviour": "A character count is announced politely, after the user pauses, and only when it is useful, for example near the limit.",
+  "actualBehaviour": "Every keystroke rewrites an assertive live region.",
+  "userImpact": "Screen reader users hear the count after every character, which can cut off the echo of what they typed and makes writing slow and tiring. Braille display users get the display rewritten constantly. People with attention difficulties are distracted.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "braille",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "4.1.3",
+      "status": "informational",
+      "note": "Status Messages requires that status messages can be announced without receiving focus, which this one can. No criterion limits how often or how urgently they are announced. Recorded as a usability concern, not a WCAG failure."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "mutation-observation",
+      "accessibility-tree-inspection",
+      "screen-reader-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "after typing a goose fact",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, after typing a goose fact, scoped to the target. The live region is valid ARIA. No rule judges how often it changes.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Observing the problem means counting changes to the region while typing."
+  },
+  "manualTests": [
+    "Type a sentence into the goose fact field with a screen reader running and listen to the announcements."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Firefox",
+      "assistiveTechnology": "NVDA",
+      "procedure": "Type \"Geese mate for life\" into the goose fact field and record what is announced after each keystroke.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The counter has aria-live=\"assertive\".",
+      "Typing ten characters changes it ten times.",
+      "Its final text reports the remaining characters."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the character counter assertive on every keystroke"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 4.1.3: Status Messages",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+    },
+    {
+      "title": "WAI-ARIA 1.2: aria-live",
+      "url": "https://www.w3.org/TR/wai-aria-1.2/#aria-live"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test counts changes with a mutation observer. No screen reader output was observed."
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "sign-in-help-moved",
+  "title": "Help moves from the top of the page to the bottom on sign-in",
+  "description": "On the pond and film pages, the help line is the last link in the goose menu, above the heading. On the sign-in page it is left out of the menu and appears at the bottom, after the form.",
+  "component": "Fan club sign-in page",
+  "category": "navigation",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/sign-in/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#sign-in-help"
+    }
+  ],
+  "expectedBehaviour": "Help that is repeated across pages appears in the same order relative to the rest of the content.",
+  "actualBehaviour": "The help line moves to the end of the content on the page where people are most likely to need it.",
+  "userImpact": "People with cognitive disabilities who learned where help is cannot find it when sign-in goes wrong.",
+  "affectedCapabilities": [
+    "cognitive",
+    "screen-magnification"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.2.6",
+      "status": "candidate",
+      "note": "A repeated help mechanism in a different relative order. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "dom-inspection",
+      "heuristic-analysis"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "Needs a comparison across pages."
+  },
+  "manualTests": [
+    "Compare where help appears on the pond, film and sign-in pages."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The sign-in menu has no help link.",
+      "The help link comes after the form.",
+      "On the pond page it comes before the h1."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps help at the bottom of the sign-in page"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.2.6: Consistent Help",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-help"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test compares the two pages."
+  }
+}

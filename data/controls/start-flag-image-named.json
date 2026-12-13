@@ -1,0 +1,65 @@
+{
+  "id": "start-flag-image-named",
+  "title": "SVG flag that stands in for \"Canada\" with a matching alternative",
+  "kind": "conforming-control",
+  "service": "goose",
+  "url": "steps/start/",
+  "component": "Start page introduction",
+  "description": "In \"Most of the geese reported to us are [flag] geese\", canada-flag.svg is used in an img element with alt=\"Canada\". The alternative supplies the word the image replaces, so the sentence reads correctly. The same file is used without alt on the confirmation page.",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#common-species img",
+      "note": "The image is inline in the sentence and replaces a word."
+    }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "1.1.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "The alternative \"Canada\" serves the same purpose as the word the image replaces."
+    }
+  ],
+  "actRules": [],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright test checks the alt attribute and the accessible name of the image in its sentence."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "The image has alt=\"Canada\".",
+      "Its accessible name is \"Canada\"."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the SVG flag named \"Canada\""
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+    },
+    {
+      "title": "W3C WAI Images Tutorial: Functional images",
+      "url": "https://www.w3.org/WAI/tutorials/images/functional/"
+    }
+  ],
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [],
+  "interactionSteps": [],
+  "environment": null
+}
