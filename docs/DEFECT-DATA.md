@@ -93,7 +93,7 @@ separator.
 | `catalogue_url` | Absolute catalogue anchor for the record |
 | `component` | Component or page region |
 | `category` | Defect category |
-| `classification` | `wcag-failure`, `candidate-wcag-failure`, `act-rule-failure`, `best-practice`, `usability-concern` or `exploratory` |
+| `classification` | `wcag-failure`, `candidate-wcag-failure`, `act-rule-failure`, `best-practice`, `usability-concern`, `interoperability-issue`, `disputed` or `exploratory` |
 | `wcag` | Criteria with status, for example `1.3.1 (claimed)` |
 | `act_rules` | ACT rule IDs with status, for example `97a4e1 (failed)` |
 | `affected_capabilities` | Capabilities likely to be affected |

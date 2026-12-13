@@ -38,7 +38,7 @@
     {
       "criterion": "2.5.3",
       "status": "candidate",
-      "note": "The visible label is not part of the name. No independent conformance review is recorded."
+      "note": "The visible label is not part of the name. Matches failure technique F96. No independent conformance review is recorded."
     }
   ],
   "detection": {

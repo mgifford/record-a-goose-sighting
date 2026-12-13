@@ -63,7 +63,7 @@
     {
       "criterion": "1.4.1",
       "status": "candidate",
-      "note": "Colour is the only visual means of showing the error."
+      "note": "Colour is the only visual means of showing the error. Matches failure technique F81. No independent conformance review is recorded."
     }
   ],
   "detection": {

@@ -54,7 +54,8 @@
   "wcag": [
     {
       "criterion": "2.1.1",
-      "status": "candidate"
+      "status": "candidate",
+      "note": "The switch has a click handler and no key handling. Matches failure technique F54. No independent conformance review is recorded."
     }
   ],
   "detection": {

@@ -40,7 +40,7 @@
     {
       "criterion": "2.1.4",
       "status": "candidate",
-      "note": "Letter-only shortcuts with no way to turn off or remap them. No independent conformance review is recorded."
+      "note": "Letter-only shortcuts with no way to turn off or remap them. Matches failure technique F99. No independent conformance review is recorded."
     }
   ],
   "detection": {

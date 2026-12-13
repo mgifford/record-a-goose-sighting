@@ -1620,17 +1620,27 @@ test.describe('Easter eggs on the answer sheet', () => {
       id: element.id,
       failures: /Fails or may fail:/.test(element.textContent),
       specimen: /Specimen:/.test(element.textContent),
+      disputedOrRelated: /Disputed:|Related, not failed:/.test(element.textContent),
       links: element.querySelectorAll('a[data-coverage-id]').length
     })))
     for (const item of coverage) expect(item.links, item.id).toBeGreaterThan(0)
 
-    const specimenOnly = coverage.filter((item) => !item.failures).map((item) => item.id)
-    expect(specimenOnly).toEqual(['sc-1-2-4', 'sc-1-2-9', 'sc-2-3-1', 'sc-2-3-2'])
-    for (const id of specimenOnly) expect(coverage.find((item) => item.id === id).specimen, id).toBe(true)
+    // The WCAG mapping review (docs/WCAG-MAPPING-REVIEW.md) left three
+    // criteria with only a disputed or related barrier.
+    const withoutFailure = coverage.filter((item) => !item.failures).map((item) => item.id)
+    expect(withoutFailure).toEqual(['sc-1-2-4', 'sc-1-2-9', 'sc-2-3-1', 'sc-2-3-2', 'sc-2-4-1', 'sc-2-4-3', 'sc-3-3-2'])
+    for (const id of ['sc-1-2-4', 'sc-1-2-9', 'sc-2-3-1', 'sc-2-3-2']) {
+      expect(coverage.find((item) => item.id === id).specimen, id).toBe(true)
+    }
+    for (const id of ['sc-2-4-1', 'sc-2-4-3', 'sc-3-3-2']) {
+      expect(coverage.find((item) => item.id === id).disputedOrRelated, id).toBe(true)
+    }
+    await expect(page.locator('#sc-2-4-1')).toContainText('Disputed:')
 
     await expect(page.locator('#sc-4-1-1')).toContainText('removed in WCAG 2.2')
     await expect(page.locator('#sc-4-1-1 a[data-coverage-id="pond-markup-errors"]')).toHaveCount(1)
-    await expect(page.locator('#wcag-coverage')).toContainText('83 of the 87 criteria')
+    await expect(page.locator('#wcag-coverage')).toContainText('80 of the 87 criteria')
+    await expect(page.locator('#wcag-coverage')).toContainText('No barrier clearly fails 2.4.1, 2.4.3 and 3.3.2')
 
     const known = new Set(readJson('data/known-defects.json').defects.map((defect) => defect.id))
     const linked = await page.locator('#wcag-coverage a[data-coverage-id]').evaluateAll((links) =>

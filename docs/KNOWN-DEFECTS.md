@@ -26,11 +26,12 @@ An expected outcome is a hypothesis until the review dimensions show an independ
 | Service: wombat | 1 |
 | Classification: act-rule-failure | 20 |
 | Classification: best-practice | 25 |
-| Classification: candidate-wcag-failure | 80 |
+| Classification: candidate-wcag-failure | 76 |
+| Classification: disputed | 2 |
 | Classification: exploratory | 3 |
 | Classification: interoperability-issue | 4 |
-| Classification: usability-concern | 17 |
-| Classification: wcag-failure | 11 |
+| Classification: usability-concern | 21 |
+| Classification: wcag-failure | 9 |
 
 See [DEFECT-COVERAGE.md](DEFECT-COVERAGE.md) for WCAG, ACT, capability, detection and
 assistive-technology matrices.
@@ -43,49 +44,49 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | :--- | :--- | :--- |
 | `docs/original-goose-issues.json` | goose-inventory | `d161c9d46e2f74fa9cc469638eeee46a785cf5b73a83b5c696128d81af54f001` |
 | `services/lab/fixtures.json` | act-fixture-manifest | `0066f64fedf2b6bf4f57af7689436256d7388099d8c7fc85ac6835c667b386a0` |
-| `data/defect-annotations.json` | annotation | `7e4606251a6a74cc1fe50cba90068e8ca84abf8959ca1a864c40e6099203fb72` |
+| `data/defect-annotations.json` | annotation | `0309ad0ce3c1e5c4818d308fa7a198b779d9e51bdf50f02ef174165a10c9d398` |
 | `data/defect-patterns.json` | pattern | `7d588a4b4ce1a14c045485f8a2c423103c16a840afdc111891d2007260e52f15` |
-| `data/defects/busy-state-not-cleared.json` | defect-record | `ef87796caf4003d743cb591a779a8fa1675dae4d071e54452c90812102980752` |
+| `data/defects/busy-state-not-cleared.json` | defect-record | `7ed1ac66e4ca1a09fba72daa32cc25914da1a38137bdff69d7b145ac73b2185b` |
 | `data/defects/check-abbreviation-wrong-expansion.json` | defect-record | `940c5eb8d7a1df15c4749af26272a02bc74c0fae6867ab5a25a5beaff1bec2df` |
-| `data/defects/check-decorative-image-missing-alt.json` | defect-record | `bf13ced6012243938887620d4ff8bd0039ec1f86eb42dc53c9a96a8f6a39e97f` |
+| `data/defects/check-decorative-image-missing-alt.json` | defect-record | `b4206a334d41a518bdbdfd4c219bbd3dfa2be88bc9ab4fa4d5bf2e22e25a1beb` |
 | `data/defects/check-flag-png-empty-alt.json` | defect-record | `e98e4d65fa59444c306a99bf3e8125bd77e32f6936316f14ff30451314a63986` |
 | `data/defects/check-image-of-text-generic-alt.json` | defect-record | `ccace82139ad13c3f5c58dbb7fa312d34d30e1313e5b12419ff469873a0ad5b4` |
 | `data/defects/check-markdown-alternate-contradicts-page.json` | defect-record | `7b97c3f9869f9c13087e1b8d8ebb4f613f16f1f77ef7892a9816381ca9b33485` |
-| `data/defects/combobox-active-descendant-stale.json` | defect-record | `c3dc231b7f0882558e6deb7d944cfc7609077d3120bd3117cd9c171846ab3159` |
+| `data/defects/combobox-active-descendant-stale.json` | defect-record | `a978ca688de651ea719b8b8d52b8a6a4ed4e2cb737d3d26c8a6aa53efc5876fa` |
 | `data/defects/dark-theme-hint-contrast-in-shadow-root.json` | defect-record | `6ea3ddc78e5a678f22ce9d33a4d486c3d60124e479b5d326e5fbdbc1d4de95eb` |
 | `data/defects/dark-theme-link-contrast-fails.json` | defect-record | `06aa98468bcc1e15daa3391f11e55c542873cf81364b6adbfcc20be2e7230064` |
-| `data/defects/disclosure-expanded-state-stale.json` | defect-record | `5b804d2d11289b2cdc3417db78bbb3b3133ee083d82ae625479e3eceadbf43fb` |
-| `data/defects/end-flag-svg-alt-missing.json` | defect-record | `42ddc02da36cacdab359a14b9395d491216c781e4318eba2ee0f63c012736e02` |
+| `data/defects/disclosure-expanded-state-stale.json` | defect-record | `28d1c81f316a7a09a3426c625725e66cc9df7df8003e1468e268179b0d60d6ca` |
+| `data/defects/end-flag-svg-alt-missing.json` | defect-record | `3aa0be55189c946f5b0b3e469ec0beb6f331d5e64f927177da6acd2f81ff06b1` |
 | `data/defects/end-icon-font-link-unnamed.json` | defect-record | `f6524b5508f5fc2ce6abc4ef6f41c3cd24146b9d3fc4c4a06995c8bd857f9ffa` |
 | `data/defects/end-link-text-homoglyphs.json` | defect-record | `6c280e07eeea7781e5b7ff53a8a483d69e8050b4fb50f616244924bdcf21f0b8` |
 | `data/defects/end-pointer-cursor-on-static-image.json` | defect-record | `c99fdf32b5e1d216a54b4e176e6b608d066c32df526201e2e2993ab612f67dad` |
-| `data/defects/end-text-same-colour-as-background.json` | defect-record | `275bde57c33755b622975955e0aa74616d261bd2caebf2df7fa74ce6bd3092d6` |
+| `data/defects/end-text-same-colour-as-background.json` | defect-record | `e1398a7aa7b6ce0cf6200ce7123a1ad441a6f3e198d9d2e665f6c346d801a0ff` |
 | `data/defects/end-unicode-styled-text.json` | defect-record | `6a59b040b8ef9fd7c02c64933d313b5b9d052d3b10cb718be1274256f2fdda2c` |
 | `data/defects/error-focus-not-moved-to-summary.json` | defect-record | `efb0acb6a802abcb99ba801cafdeec6592e8c90afcdacba320c6be5dbd7906a3` |
-| `data/defects/error-not-associated-with-field.json` | defect-record | `226ad1880fb4a7f9a64e5a3b69a44d5a7a0971583dddc2a6e40803df27b4068c` |
+| `data/defects/error-not-associated-with-field.json` | defect-record | `e595d879d940220900fcffb35193fa902d4302cd9b61ba9036718d8144e4bf29` |
 | `data/defects/error-summary-link-broken.json` | defect-record | `49f187f0861361c1d21f1d2d149e6d7793e4fbfe523a25f2329da21b31a350dd` |
 | `data/defects/facts-blank-character-heading.json` | defect-record | `a65604bac4eda356982f324cc898ed3660ab98bc1a5594115cc5fcc1ed40d055` |
 | `data/defects/facts-heteronym-lead.json` | defect-record | `688b85c3c5a63c1096544b388f0b05813a8241fda15c72acb86710b80498c454` |
 | `data/defects/facts-image-alt-too-long.json` | defect-record | `bec654db262cab7de4befbe974b3f6b982720b991e6373cd20b2d4eac0dbc5fa` |
 | `data/defects/facts-markdown-alternate-out-of-date.json` | defect-record | `b164b21b87180735362ece89e61ca51b3204b119bf11cf131ff0dff7cf168087` |
 | `data/defects/facts-metadata-false-accessibility-claims.json` | defect-record | `3c34156bed88dcfd5afda224ff378cface7fbf69e11b15d57817acb69cf61ee0` |
-| `data/defects/facts-page-language-wrong.json` | defect-record | `b32316d0d621f69f1916bd40a16cd5f3c688f0194105d879d0fb2a99e1116efa` |
+| `data/defects/facts-page-language-wrong.json` | defect-record | `786d24fff6112a4ca3e59cf9456bc6cb4a2e7293e8f6b2e5112404d6c69c237d` |
 | `data/defects/facts-parallax-ignores-reduced-motion.json` | defect-record | `1f93bfb722cc1b642ac54aeb6bec417883d5eeba238ae615db45929da180129d` |
-| `data/defects/facts-read-more-links.json` | defect-record | `016c9031b50e85958d5a3bb071006a11b589691879c6cece648d37447e90f147` |
+| `data/defects/facts-read-more-links.json` | defect-record | `948b5d2bb5db4be240735ad1f21949b8c35dba2cd2a2a5c813b29a90f5eaa927` |
 | `data/defects/facts-reading-level.json` | defect-record | `fc02b3e0bd4d82e75725d394516bd1ab39272b33e35dc7ff0c42bfa0846913ed` |
-| `data/defects/facts-tip-clipped-by-spacing.json` | defect-record | `fb4b475137a8fab234f40b9717052d123c3bc6d093535e689fd87d88b52fea86` |
+| `data/defects/facts-tip-clipped-by-spacing.json` | defect-record | `d20e62a48728ab2b6231c41f46fd31a7f4897aef16d7df3fa72eef64626a9f07` |
 | `data/defects/facts-unusual-words.json` | defect-record | `7dee85d0ac8e3f4e3626c6ee090a1f291cd986efba904b90986c0589ad5d2013` |
-| `data/defects/fan-club-answers-cleared-after-error.json` | defect-record | `71eeef3208100345d214b45034caeddcd0b4aa9b000949580909c3b02feb7bfc` |
+| `data/defects/fan-club-answers-cleared-after-error.json` | defect-record | `3172b76088337942f84e69e6528dabdf7eb5dc7aceeec5b54cb54564281e1eb2` |
 | `data/defects/fan-club-confirm-email-paste-blocked.json` | defect-record | `b1804cbb0f25da99487568786bbd140cc91abe8d3e8ce3f32fb3dff4a399ed0e` |
-| `data/defects/fan-club-confirm-error-removed-on-focus.json` | defect-record | `08ab2ef37f2f6bbf896b93de382f812b71a0f0f6757f57ac9f53f25c8b398d80` |
+| `data/defects/fan-club-confirm-error-removed-on-focus.json` | defect-record | `6c4b2a3512fd24bb0a38bd65da74ef3efbb705bc87f018c4ce314673c24ccf60` |
 | `data/defects/fan-club-email-error-no-suggestion.json` | defect-record | `644a76a1683d34668520804dd20230224f69d75658885a4b07ed40ab644d0acf` |
 | `data/defects/fan-club-fact-counter-assertive.json` | defect-record | `043d219b77da021ed3baa6f9c6f947cd5674560e1dbe5cea05a9f17369d3fc43` |
 | `data/defects/fan-club-membership-focus-moves-on-change.json` | defect-record | `602fdbad0b1391f2818f881d6735a33f0cfada17cda2bd57465fb161058d5b55` |
 | `data/defects/fan-club-name-autocomplete-wrong-purpose.json` | defect-record | `65e15fba47c94e089dfe179171d6e6bfc139dfa69869fbc2bb7cfb199ad4dc6a` |
 | `data/defects/fan-club-session-timeout-no-warning.json` | defect-record | `8f5bbd087d8dd34794c5ddabd77015eb43ce1684702e2e65903dcc0388345d04` |
-| `data/defects/fan-club-town-error-colour-only.json` | defect-record | `72d0f3e07c181b8448049a3c2e7654cefe3f8a2f82bb77e63bff4df81f5335d8` |
+| `data/defects/fan-club-town-error-colour-only.json` | defect-record | `4c7cd9e151c9750b43b70d63d1b22490c888eb67265898876ad19d323467e72f` |
 | `data/defects/focus-lost-after-item-removal.json` | defect-record | `d7847473b0287daad2bab8e90d1502713b470baf7da5cfcf58cfa3da0e017da2` |
-| `data/defects/geese-decorative-image-announced.json` | defect-record | `10c3ef77232eea419428424b02e17916857f42594653236ceebc98f82676a46e` |
+| `data/defects/geese-decorative-image-announced.json` | defect-record | `e8d06c56426a1820f7706bfce18392432a1e518285de3a99d92044f434fb1dbc` |
 | `data/defects/geese-inline-flag-svg-hidden.json` | defect-record | `ec1b84e1a64cb226947093918470fee04396e31ecfc8f946a5bb4b718eb50c4a` |
 | `data/defects/geese-link-without-pointer-cursor.json` | defect-record | `b8eed5ed0fffd694c6d6e6e14d8dc21195a9954badbd172e42ad79769c780b77` |
 | `data/defects/geese-meta-description-wrong-page.json` | defect-record | `abad68594c0847b4c5ad713695479a9ab5aee2f085d0c53cedfaea2ad57efb31` |
@@ -93,22 +94,22 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/goose-type-flag-png-descriptive-alt.json` | defect-record | `f0900f79ea7e4f1c672d540104b4eefebc7712818b5a8e6465578d5c2eed4dc1` |
 | `data/defects/goose-type-french-name-wrong-language.json` | defect-record | `9f54053f737d1ff71c3c8ba76bfaa1ac1e6abb7fb36f4b5dfc9510fa65ec2a40` |
 | `data/defects/goose-type-icon-ligature-read-aloud.json` | defect-record | `321da85369d307afdd65d96e6c4a6e51192b4779e22125443919d601e704e81f` |
-| `data/defects/goose-type-link-colour-only.json` | defect-record | `e8e95cbbb721a7ca4166b9e385aed07bbfecf944e5515404abdca5739fa25832` |
-| `data/defects/goose-type-viewport-blocks-zoom.json` | defect-record | `e090d74757078d207ab12fab851dbe3db10e762dab728537bfcaaa2f409781e9` |
+| `data/defects/goose-type-link-colour-only.json` | defect-record | `51c00f2b38484972106f42a496131bfad60932d7d93e2ffcdb82fa215c15efda` |
+| `data/defects/goose-type-viewport-blocks-zoom.json` | defect-record | `853273e2ae7c3cbb9c0beb7d807ff788cb8dccb30c7f1d1951dc442b1d68d403` |
 | `data/defects/grid-row-count-stale.json` | defect-record | `19916bfb1b7b4d9b304ddf9167c0222d135aefae7fd4b1f9e8f583efa2502197` |
-| `data/defects/hint-hidden-from-accessibility-tree.json` | defect-record | `573eec73047d294eff52b2a0fa84e8c79f60693c5f99db7702b4fa04e36836d1` |
-| `data/defects/journey-conditional-question-unannounced.json` | defect-record | `8f8f7aed2195e76729e94d5497f7fe44c6141c8ba916dc6b96ec35d7067ef65b` |
+| `data/defects/hint-hidden-from-accessibility-tree.json` | defect-record | `f2db0be3de58b737c17f500972efc1ec470944910223ed0ba548a2c3aa066588` |
+| `data/defects/journey-conditional-question-unannounced.json` | defect-record | `efdda9825c45d491df6db49ecebc6437622bdc2b191c8b0c79dbb3c209c71c33` |
 | `data/defects/journey-progress-hidden-from-assistive-technology.json` | defect-record | `94b425792838f33bbecc109a894b3539c700d7b1352a70d4eb3b1c28853281df` |
 | `data/defects/journey-state-lost-on-back.json` | defect-record | `4024446b9f7f14061f5c8dad60d8ee11176f7d707dc7e8d45cc4acfb8f4797c2` |
 | `data/defects/kestrel-session-availability-colour-only.json` | defect-record | `a504e1b2956573eb6aded4412aee665db91f6704e396c093a7eb59202489c01b` |
 | `data/defects/name-contradicts-visible-label.json` | defect-record | `53d584b052da845e149dd00d9921df9827257cbb047b61371aac0d7e8f6a8422` |
-| `data/defects/passage-language-not-identified.json` | defect-record | `c41dbcf22113ab66fb11f5814fd8cf8561e03ab91406e684353ff25d7495e4cf` |
-| `data/defects/pond-banner-hides-focus.json` | defect-record | `a868f58176f0ac450dc6dea61de5d1662de41a4d46aca50a558a6bc34914ee23` |
-| `data/defects/pond-call-label-mismatch.json` | defect-record | `24931650f92d73cd8172345c0fb483017a8c5e6422080ae9c31f7c5feb42eda2` |
-| `data/defects/pond-cards-swipe-only.json` | defect-record | `831277f4095e9470d5831944683fe43a3021d21f6d9dc4c3297cdb68ff3913f3` |
+| `data/defects/passage-language-not-identified.json` | defect-record | `0b61681e46c79efd95dfc0950a82242712f331c00ed65b1b8712eed5a8ac6855` |
+| `data/defects/pond-banner-hides-focus.json` | defect-record | `ac90ccdbc8a24ba650eba8ffdd65cb87ad51b7a345c718a474548e517b9eaae9` |
+| `data/defects/pond-call-label-mismatch.json` | defect-record | `3dff2a5f3f3c069c81bb43a5076176b5badb0e11ef3a2c2457c1a76a02108d40` |
+| `data/defects/pond-cards-swipe-only.json` | defect-record | `81cc7dccdb9e2d0ddb73247c9e44ac7ceded2e535e10c920fc18c0b5fa1408e5` |
 | `data/defects/pond-credit-contrast-below-aaa.json` | defect-record | `9d478e6ae70e339c6d6b7e5a70b73c480db09b2f86d4bf82f80cf5e4467af610` |
 | `data/defects/pond-drag-only.json` | defect-record | `f62412461489efac4be3dfe85dd5894a8c3813c01db014fccde28e5dc0af8fea` |
-| `data/defects/pond-fact-pop-up-interrupts.json` | defect-record | `c67b83a01ab610e4d87e695316a2ffd7adece72787e27151c1dc907011ccd829` |
+| `data/defects/pond-fact-pop-up-interrupts.json` | defect-record | `cb52c8d435a7320a060708b64d7eb14790ea12fd9cd6e2b463feb7d8db29644a` |
 | `data/defects/pond-feed-touch-only.json` | defect-record | `8e28075121172300771545284896b99e64e5b465d0ff2c10d468fce875c8df5a` |
 | `data/defects/pond-feeding-steps-reversed.json` | defect-record | `2336d0d7ca304eeccf6f4ba0cde7e2036a9eeab07d1147d59e6a5a7ebe2035e7` |
 | `data/defects/pond-fireworks-specimen.json` | defect-record | `e7f51dff9aa56230fa4954b1e8c3b4f9716b2ecb8e652c34b15fef23954136ba` |
@@ -116,55 +117,55 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/pond-focus-ring-thin.json` | defect-record | `e62886e065907161382331a8d59a9adf919d33d7503aa4c52376103c4010cf6e` |
 | `data/defects/pond-game-keyboard-trap.json` | defect-record | `93c48a1524caa13978a1b62be13c3cc69082c3832ec357df3732af46163d47ec` |
 | `data/defects/pond-honk-on-press.json` | defect-record | `3eb416410cebf39083c2632906052c41a56e44e35f9333b2d4917579ef71f37b` |
-| `data/defects/pond-landscape-only.json` | defect-record | `3ae8a5f95a1de1a18bce07c0a7e2f2fbef81e3562dc35920faf0a5fa93559035` |
+| `data/defects/pond-landscape-only.json` | defect-record | `0d6a6ed25caf3a8d619cc94712deb0d101cd44e3e2d9d446db9b35b90202ae13` |
 | `data/defects/pond-markup-errors.json` | defect-record | `7f41b97dcc3af1fda5c566facb19e4ef5405ce5eb520e12d54d64b3b2d357756` |
-| `data/defects/pond-menu-not-bypassable.json` | defect-record | `20c5cb0dace6e3764c3e54d04e6990a471de5037a7d5151bfb8b531902d14be4` |
+| `data/defects/pond-menu-not-bypassable.json` | defect-record | `28fc18ba28110de3a2822c9d2ceb7f031bc9d96f03f5e66561c0bcd9092852e6` |
 | `data/defects/pond-notices-need-sideways-scrolling.json` | defect-record | `d4b7fb104ff990b8bf10e6b24655f6b0594df821a9ec209ee57db9ecad890d25` |
-| `data/defects/pond-search-focus-jumps.json` | defect-record | `014decf5af10bbb261d552c38758a20085cbcc433762137f99999e30d38ded24` |
-| `data/defects/pond-sensory-instructions.json` | defect-record | `405d9eaa5faa5e36e74ee8b2cf7ddf9b8b6c480cd0c9140be8cea7831ad5ba42` |
-| `data/defects/pond-shake-to-scatter.json` | defect-record | `9cb27152317aec52b3b44727f863f542ad9c4b02c42ffaf0599ff6d0bdcf854b` |
-| `data/defects/pond-single-key-shortcuts.json` | defect-record | `f3d0e032786decd06c79b8b297053c94e3fafadc872e7d591084a621f7d35022` |
+| `data/defects/pond-search-focus-jumps.json` | defect-record | `920c38bdac9bc3b4651c32379a3703a6e02fdc5cad7181a17529346e3dff712e` |
+| `data/defects/pond-sensory-instructions.json` | defect-record | `027e210b73ff945a68dc41c9ed68ba5df49654014ae039458bbeb3c5c5b5365a` |
+| `data/defects/pond-shake-to-scatter.json` | defect-record | `f6db8e5cb053bad4c891bdd8066984afd2663bb5b9f9cecbe84af7cbc62597ea` |
+| `data/defects/pond-single-key-shortcuts.json` | defect-record | `533d70f8bb9b58e4150c33d924bbad22ca2cad08d60568df12cee8670123518d` |
 | `data/defects/pond-sound-switch-low-contrast.json` | defect-record | `1a17c515a35528e01bd17c71b68626fa7e0a98b74c40542cb0de7424e1b4032d` |
-| `data/defects/pond-tooltip-not-hoverable.json` | defect-record | `ac5916003d2bb817c285be327e411b998b5cb1a427ae18a9ee11084631f5511c` |
+| `data/defects/pond-tooltip-not-hoverable.json` | defect-record | `0f16e94cb8c8306e70851f469e92b8c755a56590766d8699e9840aa001eb3649` |
 | `data/defects/pond-zoom-targets-tiny.json` | defect-record | `901701ff2049e5f1320ea71732e35ffcc1fa810f88cdc53f1f04af46b7c272cd` |
 | `data/defects/preference-control-name-contradicts-label.json` | defect-record | `65fdf342265bcca75e5d4dafd60db41497fff3ab704e02563bee51524e58b85d` |
 | `data/defects/reduced-motion-carousel-keeps-advancing.json` | defect-record | `b5e18b25d9af6dae8ee7f810a15e5d7a684e7b10f846bc8153985e2802afde4b` |
-| `data/defects/required-field-not-identified.json` | defect-record | `e4a81abc0a8558d32e243fc0ef97465464110638964a496057bf651c6f5aec6f` |
-| `data/defects/resources-ambiguous-more-link.json` | defect-record | `8aefaa05a4e0d9f04c5a33467ef4e1a35d4c2fb4f132d7b0817b6b0f84b32de7` |
+| `data/defects/required-field-not-identified.json` | defect-record | `6cd8f4dbb980747c6c3ec7abbe02b212d136d2b0f9bc36d3c402a235aaed1002` |
+| `data/defects/resources-ambiguous-more-link.json` | defect-record | `0ac11fa122911dbe1393db134b5e91b2a40543ce07942ee907aa847dbac415e6` |
 | `data/defects/resources-misleading-illustration-alt.json` | defect-record | `8f2492f428de18b97675ce9bc1832dc9a1c76a5e9253f5ce1486503fd9d58bd7` |
-| `data/defects/responsive-table-column-headers-hidden.json` | defect-record | `02b68bfbbc8113d4a81a307c9bd5d109f589d920906eed7b87ad9c7b9fc067ca` |
+| `data/defects/responsive-table-column-headers-hidden.json` | defect-record | `08f3aca81692d4f4ba973c0004332c680873cd4764670982040fcbc9f5a05f46` |
 | `data/defects/sign-in-cancel-without-confirmation.json` | defect-record | `7002d86010ee0beff37164dae6e7cf97811bea7a763bb0d36a2cced8baee71ef` |
 | `data/defects/sign-in-help-moved.json` | defect-record | `ee840c8b86178cc6b90712026723b7f6d57088149be143deb585c028257a4fea` |
 | `data/defects/sign-in-membership-number-unexplained.json` | defect-record | `64237099ac4e6df4050498eaa22ee87ba7bc94be314ecc44bff5e9d6ebd81f07` |
 | `data/defects/sign-in-note-lost-after-time-out.json` | defect-record | `d3abe38ff4d636d6e07508103e247778c7aca7bd445491e61fb53245e6b947f1` |
 | `data/defects/sign-in-password-paste-blocked.json` | defect-record | `2a14f86c6fedfa2384eea2ca2f51606e6d3790dbcae16941f77a17c6312f2bd2` |
 | `data/defects/sign-in-picture-challenge.json` | defect-record | `6c798390d48562b1d33654a21a6fbe22262f3465ce354d46c020eeb1876a0a90` |
-| `data/defects/spa-route-change-not-announced.json` | defect-record | `39a6cd6cf3b5378d7a3cb709791ba188f327c64c553e518d837617b3a8380ab7` |
+| `data/defects/spa-route-change-not-announced.json` | defect-record | `28208505dc39e0fd97130c1297e59aa97597499928f2787b3b49da54f413e04b` |
 | `data/defects/spa-route-title-not-updated.json` | defect-record | `48bbc99b3872fb4662cc4d409b8a41b43bdcf2a02aa2dd1ffcd6cdfbeb416aa3` |
 | `data/defects/start-abbreviation-not-expanded.json` | defect-record | `b9c59acafb68ccc77eecd55e9ef67ebd63dae61008ed4ec0d08fa8127be1d085` |
 | `data/defects/start-image-of-text-matching-alt.json` | defect-record | `d63b5f9d8bba234bb9a7d4703a90a9278d044aadcff27a51fb3a9d0c5851898d` |
 | `data/defects/start-link-styled-as-text.json` | defect-record | `bbb726cc9e74048a50e15c2a629e3c9892c585cad26cf479a866bdf7b3dc38ef` |
-| `data/defects/status-message-not-announced.json` | defect-record | `9616b0506e54441902c834732290cd391aafab0ceb19c5752a80e4964053d496` |
-| `data/defects/switch-pointer-only.json` | defect-record | `c68e5b41528a7bd7fc8f5a1ed082c10160d7d172ea72050397579f1977929714` |
+| `data/defects/status-message-not-announced.json` | defect-record | `764a1379209175f39b33922aa05aacdd15274f129aae1e5c7fd3f75ff27f2f1d` |
+| `data/defects/switch-pointer-only.json` | defect-record | `87c19580cbab1da79c23dca7d859d199b5bb3290950a20b478818a6ede0cef00` |
 | `data/defects/system-scheme-resolved-once-in-shadow-root.json` | defect-record | `d4adc3d677d5cb9456b385bd23e21f06464416608bb5de9a9799b60d2534f70d` |
-| `data/defects/table-column-headers-not-marked-up.json` | defect-record | `3f3fa7893911b51cf89c57ce449132238e023eaf628b81628af685ff8e6b479b` |
-| `data/defects/table-sort-state-stale.json` | defect-record | `b18269fff304ac74839a2fbae9469b086c5bfb7ccddf15223d84e02202cadda5` |
+| `data/defects/table-column-headers-not-marked-up.json` | defect-record | `77126671eb48195af8d94942c2dd62c881d9c1ef1027f0c4fa85d8e41fe639b6` |
+| `data/defects/table-sort-state-stale.json` | defect-record | `b11b0cb235e064fcaa747c95cf1d5d7861539255f57a5e99824a0245179427d4` |
 | `data/defects/tabs-all-in-tab-order.json` | defect-record | `e42b7e874612b7d2c361cb400d2ed668105497efcccd2b5230105f97e50c7e9e` |
 | `data/defects/tabs-arrow-navigation-missing.json` | defect-record | `b505307d44aa779f148699e62f52c4732c1441bab944063cf0331141abdb5f7c` |
 | `data/defects/text-size-preset-truncates-theme-label.json` | defect-record | `dee90b944359e64cb66da05d98e75e96b234ab1b6e814999a28e848aadb89095` |
 | `data/defects/theme-ignores-system-colour-scheme.json` | defect-record | `5252f0bd43ea90b5926075bf1caf2419ad130489286e25fe1317c1c3f27771fe` |
 | `data/defects/video-about-without-headings.json` | defect-record | `49d4e26d299efaa05abb8e34942a20bdc507dc21e230b5ac9c91b86dcd69b032` |
 | `data/defects/video-alternatives-missing.json` | defect-record | `b6c9cc9dd4aebcbc5c3ddfdee997e8592488d7659b536d2c8a3bf0d9cb7d50a9` |
-| `data/defects/video-captions-missing.json` | defect-record | `265bebae894665168fd1e9622eeaac4e6925191c8c57c2f8db55065d75cb7826` |
-| `data/defects/video-chorus-plays-automatically.json` | defect-record | `239f07b0fba9bee8a78367d9ca9572295fd10ff81d808da151f1182908f85651` |
-| `data/defects/video-help-link-renamed.json` | defect-record | `5b390e673c9551471e401d26d8c6790e733d55e94ff5761bedc1a4188e357e97` |
+| `data/defects/video-captions-missing.json` | defect-record | `d4c8b78c2a0bc8203dd05c60cdb81f86ba15ebf68282d23517d0176f4d6f8ebf` |
+| `data/defects/video-chorus-plays-automatically.json` | defect-record | `0b72aaea587f70c4c5522b94fed18db812d50a34105593ef6f8dae94562dce31` |
+| `data/defects/video-help-link-renamed.json` | defect-record | `856b6ac8cf283553457f8743fc2abfcaf2543a9b6747bfa4ff13466f4615e5ee` |
 | `data/defects/video-live-streams-specimen.json` | defect-record | `767a2692c9763bf2ef35fceefee5268e8d7396d83d7ca32b414c2a421ae127f5` |
-| `data/defects/video-menu-order-changed.json` | defect-record | `fe5b6d5f35f9cb14ac7027a1f6005165a5857b2fc13cbc8a02328824dd0586d3` |
+| `data/defects/video-menu-order-changed.json` | defect-record | `6a131c8e0b53e95e22bfc6a53769b191da1dd5cee05c512c21670910744c0c7d` |
 | `data/defects/video-one-way-in-no-location.json` | defect-record | `0b7a5492e712bfdf8fc99b1aedf2e1ddf92957a3b5f7028f3da205f792a08d34` |
 | `data/defects/video-play-button-moves-when-pressed.json` | defect-record | `d732e565a796dc816e36bbd0f40a27f074b399a46bbdad6f6152a20e8eb2c7df` |
 | `data/defects/video-radio-speech-over-music.json` | defect-record | `44b99e1cbbe8076e65463a245a5cb9bc286b0374c405249126860563e9638bb9` |
 | `data/defects/video-saved-message-silent.json` | defect-record | `53fc84b71b7c1631f0046f28c1ced70a81fa556c6d706a8e34e0a98a81c75acf` |
-| `data/defects/visual-heading-not-semantic.json` | defect-record | `77e14b011e0e106af81687f3353679713f1ed86d218812a2d1cb822db2a1ebfb` |
+| `data/defects/visual-heading-not-semantic.json` | defect-record | `00008e3c7913186f78abf26ad813c5be479b4c140795fceb36d11c1b6cf2979b` |
 | `data/schemas/known-defects.schema.json` | schema | `e662cd64b3db27b0d19fb61622b213732a7128aeb120b418372b188f65d15daf` |
 
 ## Service: goose (106)
@@ -177,7 +178,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Component:** Start page headings and related-links section
 - **Category:** structure
 - **Classification:** best-practice
-- **WCAG:** 1.3.1 (claimed)
+- **WCAG:** 1.3.1 (informational)
 - **ACT rules:** none
 - **Locators:** xpath `(//h1)[2]` The second h1 is the related-links heading.; role heading "Information about Geese"
 - **Preconditions:** none
@@ -204,7 +205,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Component:** Related links list
 - **Category:** focus-order
 - **Classification:** usability-concern
-- **WCAG:** 2.4.3 (claimed)
+- **WCAG:** 2.4.3 (informational)
 - **ACT rules:** none
 - **Locators:** css `.custom-list` The related-links list itself; CSS order is 1, 3, 2 while DOM order is Wikipedia, More, RSPB.
 - **Preconditions:** none
@@ -258,7 +259,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Component:** Related links: 'More' link
 - **Category:** content
 - **Classification:** best-practice
-- **WCAG:** 2.4.4 (claimed)
+- **WCAG:** 2.4.4 (informational); 2.4.9 (candidate)
 - **ACT rules:** none
 - **Locators:** role link "More"; css `a[href="https://www.wildlondon.org.uk/"]`
 - **Preconditions:** none
@@ -339,7 +340,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Component:** Do you like geese radio group
 - **Category:** forms
 - **Classification:** wcag-failure
-- **WCAG:** 1.3.1 (claimed); 4.1.2 (claimed)
+- **WCAG:** 1.3.1 (claimed); 4.1.2 (disputed)
 - **ACT rules:** none
 - **Locators:** css `fieldset`; role group The fieldset is exposed as an unnamed group because it has no legend.
 - **Preconditions:** none
@@ -365,8 +366,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Pattern fingerprint:** `A11Y-PAT-602A5620A9FB` (`602a5620a9fbeef9c5db4c8e6355cb62aee577cb17554ea02d74c68538b44bee`)
 - **Component:** Do you like geese continue button
 - **Category:** keyboard
-- **Classification:** wcag-failure
-- **WCAG:** 2.1.1 (claimed)
+- **Classification:** disputed
+- **WCAG:** 2.1.1 (disputed)
 - **ACT rules:** none
 - **Locators:** css `button.govuk-button`
 - **Preconditions:** none
@@ -474,7 +475,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Component:** Goose type input
 - **Category:** forms
 - **Classification:** best-practice
-- **WCAG:** 3.3.2 (claimed)
+- **WCAG:** 3.3.2 (informational)
 - **ACT rules:** none
 - **Locators:** css `input[name="goose-type"]`
 - **Preconditions:** none
@@ -500,7 +501,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Pattern fingerprint:** `A11Y-PAT-A66D73F88586` (`a66d73f8858619c6a2c2db4ca00b8fc351abdc49ec218aa17ac9dfce825c6de2`)
 - **Component:** Check your answers change links
 - **Category:** content
-- **Classification:** best-practice
+- **Classification:** candidate-wcag-failure
 - **WCAG:** 2.4.4 (claimed)
 - **ACT rules:** none
 - **Locators:** xpath `//*[contains(@class,'govuk-visually-hidden') and contains(., 'biscuits')]` The first of the two incorrect hidden change labels.
@@ -527,8 +528,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Pattern fingerprint:** `A11Y-PAT-32EF955322E9` (`32ef955322e9b9da8fa9ab4103dd10037b0ce1a307d52dd3bf7a5685bddef3c3`)
 - **Component:** Check your answers heading structure
 - **Category:** structure
-- **Classification:** wcag-failure
-- **WCAG:** 1.3.1 (claimed)
+- **Classification:** disputed
+- **WCAG:** 1.3.1 (disputed)
 - **ACT rules:** none
 - **Locators:** xpath `(//h3)[1]` The first h3 follows the h1 directly, skipping h2.; css `h1`
 - **Preconditions:** none
@@ -949,8 +950,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Pattern fingerprint:** `A11Y-PAT-C166C6506A13` (`c166c6506a13b81102160a81fc82613a8072a3ea56c5b3b6046ba44548bd277e`)
 - **Component:** Confirmation page footer
 - **Category:** colour
-- **Classification:** candidate-wcag-failure
-- **WCAG:** 1.4.3 (candidate)
+- **Classification:** usability-concern
+- **WCAG:** 1.4.3 (informational)
 - **ACT rules:** none
 - **Locators:** css `#goose-whisper`
 - **Preconditions:** none
@@ -964,7 +965,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Assistive technology:** Windows / Firefox / NVDA: not-run
 - **Engine observations:** axe-core 4.14.1 inconclusive (color-contrast) on 2026-12-12
 - **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
-- **Review note:** The test preserves the 1:1 contrast. It does not decide whether the 1.4.3 exception applies.
+- **Review note:** The test preserves the 1:1 contrast. The 2026-12-13 mapping review, which is not independent, treats the text as covered by the 1.4.3 exception for text designed to be invisible to all viewers.
 - **Comparison control:** none recorded
 - **Evidence:** The paragraph's computed colour equals its computed background colour.; It is the last paragraph in the main content.; tests/easter-eggs.spec.js: keeps the last paragraph the same colour as its background
 - **Sources:** [WCAG 2.2 Understanding 1.4.3: Contrast (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum)
@@ -1377,8 +1378,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Pattern fingerprint:** `A11Y-PAT-619DFB4E2123` (`619dfb4e2123732b2e4c1311bdf58568681cac416e0dbfac4f07bd50e7cb254f`)
 - **Component:** Fan club membership form
 - **Category:** forms
-- **Classification:** candidate-wcag-failure
-- **WCAG:** 3.3.1 (candidate)
+- **Classification:** usability-concern
+- **WCAG:** 3.3.1 (informational)
 - **ACT rules:** none
 - **Locators:** css `#club-email-confirm` The message is #club-email-confirm-error, immediately before the field.
 - **Preconditions:** none
@@ -1809,17 +1810,17 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Pattern fingerprint:** `A11Y-PAT-C23A5FA09A3C` (`c23a5fa09a3cc03f2ba47b6db8f4b4eeb472226847609f9bafbfeea2f5426adf`)
 - **Component:** Goose type identification tips
 - **Category:** visual-affordance
-- **Classification:** candidate-wcag-failure
-- **WCAG:** 1.4.1 (candidate)
+- **Classification:** usability-concern
+- **WCAG:** 1.4.1 (informational)
 - **ACT rules:** none
 - **Locators:** css `#compare-goose a`
 - **Preconditions:** none
 - **Interaction:** none
-- **Expected behaviour:** A link in a block of text has a non-colour cue, such as an underline, or meets 3:1 contrast with the text and gains a non-colour cue on hover and focus.
+- **Expected behaviour:** A link in a block of text is easy to tell apart from the words around it, for example by an underline.
 - **Actual behaviour:** The link is blue and not underlined. On hover only the colour changes. On focus the standard yellow focus style appears.
 - **User impact:** People who cannot distinguish the blue from the black text, including some people with colour vision deficiencies or low vision, may not find the link.
 - **Affected capabilities:** low-vision; cognitive
-- **Detection:** computed-style-analysis; automated-pointer-interaction; assisted-visual-review. An engine would have to hover over the link and compare the styles to apply the full G183 technique.
+- **Detection:** computed-style-analysis; automated-pointer-interaction; assisted-visual-review. Engines that measure the 3:1 contrast with the surrounding text pass it, which matches the revised technique G183.
 - **Manual test:** View the tip in greyscale and look for the link. Then hover over it and check for a non-colour change.
 - **Assistive technology:** Windows / Edge / Windows colour filters (greyscale): not-run
 - **Engine observations:** axe-core 4.14.1 not-detected (link-in-text-block) on 2026-12-12
@@ -2008,7 +2009,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Component:** Goose pond page
 - **Category:** dynamic-content
 - **Classification:** best-practice
-- **WCAG:** 2.2.4 (candidate)
+- **WCAG:** 2.2.4 (candidate); 3.2.5 (candidate)
 - **ACT rules:** none
 - **Locators:** css `#pond-popup` Appears 20 seconds after the page opens.
 - **Preconditions:** none
@@ -2290,8 +2291,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Pattern fingerprint:** `A11Y-PAT-6800E8B2678E` (`6800e8b2678e5b201ee0f66d917e29b81a3a46263730e8a8fec38773550a6862`)
 - **Component:** Goose pond page
 - **Category:** navigation
-- **Classification:** candidate-wcag-failure
-- **WCAG:** 2.4.1 (candidate); 1.3.6 (candidate)
+- **Classification:** best-practice
+- **WCAG:** 2.4.1 (disputed); 1.3.6 (candidate)
 - **ACT rules:** none
 - **Locators:** css `#goose-menu`
 - **Preconditions:** none
@@ -2545,8 +2546,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Pattern fingerprint:** `A11Y-PAT-45889E4C52F8` (`45889e4c52f864dc401607fc9d13721f04a7ee6a19211e8e0d106b35420ec8d9`)
 - **Component:** Featured community collection
 - **Category:** content
-- **Classification:** usability-concern
-- **WCAG:** 2.4.4 (candidate)
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.4.4 (candidate); 2.4.9 (candidate)
 - **ACT rules:** none
 - **Locators:** css `#community-more`
 - **Preconditions:** none
@@ -3231,8 +3232,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Pattern fingerprint:** `A11Y-PAT-8918A6B7D434` (`8918a6b7d434ae5bc5662dabfda1fbefa96cdba23a765ed33b07bc24ea71f13e`)
 - **Component:** Access requirements conditional question
 - **Category:** journey
-- **Classification:** candidate-wcag-failure
-- **WCAG:** 4.1.3 (candidate)
+- **Classification:** usability-concern
+- **WCAG:** 4.1.3 (informational)
 - **ACT rules:** none
 - **Locators:** css `#access-details-wrapper`
 - **Preconditions:** The access requirements question is visible and No is selected.
@@ -3827,7 +3828,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Component:** Observation date field (variant A)
 - **Category:** forms
 - **Classification:** candidate-wcag-failure
-- **WCAG:** 3.3.1 (candidate)
+- **WCAG:** 3.3.1 (informational); 1.3.1 (candidate)
 - **ACT rules:** none
 - **Locators:** css `#date-a`
 - **Preconditions:** The form is submitted with an empty date.
@@ -4077,7 +4078,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Component:** Reference code field (variant A)
 - **Category:** forms
 - **Classification:** candidate-wcag-failure
-- **WCAG:** 3.3.2 (candidate)
+- **WCAG:** 3.3.2 (informational); 1.3.1 (candidate)
 - **ACT rules:** none
 - **Locators:** css `#reference-a`
 - **Preconditions:** none
@@ -4359,7 +4360,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Component:** Attendance table (variant A)
 - **Category:** responsive
 - **Classification:** candidate-wcag-failure
-- **WCAG:** 1.3.1 (candidate); 1.4.10 (candidate)
+- **WCAG:** 1.3.1 (candidate); 1.4.10 (informational)
 - **ACT rules:** none
 - **Locators:** css `#attendance-a`
 - **Preconditions:** The viewport is 320 CSS pixels wide.
@@ -4387,8 +4388,8 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Pattern fingerprint:** `A11Y-PAT-F83EDA1DD1D1` (`f83eda1dd1d1872402eca53ac3d2d7e9104992b3fcad74ef0af24c6035508d07`)
 - **Component:** Records view navigation (variant A)
 - **Category:** dynamic-content
-- **Classification:** candidate-wcag-failure
-- **WCAG:** 4.1.3 (candidate)
+- **Classification:** usability-concern
+- **WCAG:** 4.1.3 (informational)
 - **ACT rules:** none
 - **Locators:** css `#a-title`
 - **Preconditions:** none

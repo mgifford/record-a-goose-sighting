@@ -176,6 +176,28 @@ function gooseDetectionMethods (issue) {
   return uniqueMethods(methods)
 }
 
+const CLAIMED_NOTE = 'Documented as a failure in the original exercise. No independent conformance review is recorded.'
+
+/**
+ * The inventory keeps what the original exercise claimed. A mapping review
+ * recorded in the curated annotation (`wcagReview`) replaces the status and
+ * note of a claimed criterion, or adds a criterion the inventory does not
+ * list. See docs/WCAG-MAPPING-REVIEW.md.
+ */
+function reviewedGooseWcag (issue, annotation, errors, where) {
+  const review = annotation?.wcagReview ?? []
+  const byCriterion = new Map()
+  for (const entry of review) {
+    if (byCriterion.has(entry.criterion)) errors.push(`${where}: wcagReview lists ${entry.criterion} twice`)
+    if (!entry.status || !entry.note) errors.push(`${where}: wcagReview ${entry.criterion} needs a status and a note`)
+    byCriterion.set(entry.criterion, entry)
+  }
+
+  const mappings = issue.wcag.criteria.map((criterion) => byCriterion.get(criterion) ?? { criterion, status: 'claimed', note: CLAIMED_NOTE })
+  const added = review.filter((entry) => !issue.wcag.criteria.includes(entry.criterion))
+  return [...mappings, ...added].map(({ criterion, status, note }) => ({ criterion, status, note }))
+}
+
 function buildGooseRecord (issue, annotation, root) {
   const errors = []
   const where = `goose issue ${issue.id}`
@@ -196,7 +218,7 @@ function buildGooseRecord (issue, annotation, root) {
     fixtureId: null,
     component: annotation?.component ?? null,
     category: issue.category,
-    classification: CLASSIFICATION_BY_WCAG_STATUS[issue.wcag.status] ?? 'usability-concern',
+    classification: annotation?.classification ?? CLASSIFICATION_BY_WCAG_STATUS[issue.wcag.status] ?? 'usability-concern',
     url: issue.route,
     fragment: null,
     locators: annotation?.locators ?? [],
@@ -208,11 +230,7 @@ function buildGooseRecord (issue, annotation, root) {
     actualBehaviour: issue.evidence.assertion,
     userImpact: annotation?.userImpact ?? '',
     affectedCapabilities: annotation?.affectedCapabilities ?? [],
-    wcag: issue.wcag.criteria.map((criterion) => ({
-      criterion,
-      status: 'claimed',
-      note: 'Documented as a failure in the original exercise. No independent conformance review is recorded.'
-    })),
+    wcag: reviewedGooseWcag(issue, annotation, errors, where),
     actRules: [],
     detection: {
       expectedMethods: gooseDetectionMethods(issue),

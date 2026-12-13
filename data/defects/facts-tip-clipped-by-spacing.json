@@ -39,7 +39,7 @@
     {
       "criterion": "1.4.12",
       "status": "candidate",
-      "note": "Content is lost with the specified spacing. No independent conformance review is recorded."
+      "note": "Content is lost with the specified spacing. Matches failure technique F104. No independent conformance review is recorded."
     }
   ],
   "detection": {

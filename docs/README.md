@@ -58,6 +58,7 @@ document to contribute.
 | [KNOWN-CONTROLS.md](KNOWN-CONTROLS.md) | Generated answer key for conforming controls and comparison controls |
 | [ACCESSIBILITY-TESTING-BOUNDARIES.md](ACCESSIBILITY-TESTING-BOUNDARIES.md) | Intentional defects, surrounding UI, unverified findings, and evidence requirements |
 | [KNOWN-DEFECTS.md](KNOWN-DEFECTS.md) | Generated answer key for every declared defect |
+| [WCAG-MAPPING-REVIEW.md](WCAG-MAPPING-REVIEW.md) | The author's (not independent) review of every WCAG mapping: what changed, why, and the open questions |
 | [DEFECT-DATA.md](DEFECT-DATA.md) | JSON structure, CSV columns, and direct download URLs |
 | [DEFECT-COVERAGE.md](DEFECT-COVERAGE.md) | Generated WCAG, ACT, capability, detection, and AT coverage matrices |
 | [DETECTION-MATRIX.md](DETECTION-MATRIX.md) | How automation coverage is assessed and maintained |

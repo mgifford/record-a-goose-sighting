@@ -45,7 +45,7 @@
     {
       "criterion": "3.1.1",
       "status": "candidate",
-      "note": "The default human language of the page can be programmatically determined, but it is wrong. No independent conformance review is recorded."
+      "note": "The default human language can be programmatically determined, but it is wrong. The proposed ACT rule ucwvc8 (HTML page language subtag matches default language) fails. No independent conformance review is recorded."
     }
   ],
   "detection": {

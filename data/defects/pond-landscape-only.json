@@ -44,7 +44,7 @@
     {
       "criterion": "1.3.4",
       "status": "candidate",
-      "note": "Landscape is not essential to the game. No independent conformance review is recorded."
+      "note": "Landscape is not essential to the game. Matches failure technique F97. No independent conformance review is recorded."
     }
   ],
   "detection": {

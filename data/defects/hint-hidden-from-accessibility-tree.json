@@ -47,7 +47,13 @@
   "wcag": [
     {
       "criterion": "3.3.2",
-      "status": "candidate"
+      "status": "informational",
+      "note": "The instruction is shown on screen, so labels or instructions are provided and 3.3.2 is met. Removing the visible hint from the accessibility tree is covered by 1.3.1. Related, not failed."
+    },
+    {
+      "criterion": "1.3.1",
+      "status": "candidate",
+      "note": "Visible instruction text carries aria-hidden=\"true\", so information shown on screen cannot be programmatically determined. No independent conformance review is recorded."
     }
   ],
   "detection": {

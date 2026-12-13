@@ -37,7 +37,7 @@
     {
       "criterion": "1.2.2",
       "status": "candidate",
-      "note": "The film has narration and no captions are provided by the page. No independent conformance review is recorded."
+      "note": "The film has narration and the page provides no captions. Whether the YouTube player offers reviewed captions for this upload has not been checked; if it does, this mapping should be withdrawn. No independent conformance review is recorded."
     }
   ],
   "detection": {

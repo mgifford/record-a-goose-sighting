@@ -19,7 +19,7 @@
   "description": "A link labelled 'More' opens the Deque University demo sites. The preceding sentence names the destination, but the link text alone does not.",
   "component": "Featured community collection",
   "category": "content",
-  "classification": "usability-concern",
+  "classification": "candidate-wcag-failure",
   "url": "resources/",
   "locators": [
     {
@@ -46,7 +46,12 @@
     {
       "criterion": "2.4.4",
       "status": "candidate",
-      "note": "In context, the preceding sentence may satisfy Link Purpose (In Context). Out of context the text is ambiguous. This is a context-dependent candidate, not a confirmed failure."
+      "note": "The sentence that names the destination is in a separate paragraph, so it is not part of the programmatically determined link context, which covers the same sentence, paragraph, list item or table cell. The preceding heading, \"Start with Selfthinker's collection\", names a different resource. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "2.4.9",
+      "status": "candidate",
+      "note": "The link text \"More\" does not identify the purpose on its own. Matches failure technique F84. Level AAA."
     }
   ],
   "detection": {

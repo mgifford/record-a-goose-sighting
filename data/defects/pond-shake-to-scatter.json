@@ -38,7 +38,7 @@
     {
       "criterion": "2.5.4",
       "status": "candidate",
-      "note": "Motion actuation with no user interface alternative and no way to disable it. Pressing S also scatters the geese, but that shortcut is undocumented and is itself a defect. No independent conformance review is recorded."
+      "note": "Device motion scatters the geese and there is no way to turn off the response to motion, which fails 2.5.4 whatever the S key counts as. The S shortcut is undocumented and is not perceived as a user interface component, so it is not an alternative either. No independent conformance review is recorded."
     }
   ],
   "detection": {

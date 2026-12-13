@@ -45,7 +45,7 @@
     {
       "criterion": "1.4.4",
       "status": "candidate",
-      "note": "Text cannot be resized to 200% with browser zoom on affected mobile browsers. Some mobile browsers override the restriction. No independent conformance review is recorded."
+      "note": "Text cannot be resized to 200% with pinch zoom on mobile browsers that honour user-scalable=no and maximum-scale=1. ACT rule b4f0c3 (Meta viewport allows for zoom) fails, and axe-core maps its meta-viewport rule to 1.4.4. Some mobile browsers override the restriction. No independent conformance review is recorded."
     }
   ],
   "detection": {

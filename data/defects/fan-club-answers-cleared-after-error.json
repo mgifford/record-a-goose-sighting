@@ -67,7 +67,7 @@
     {
       "criterion": "3.3.7",
       "status": "candidate",
-      "note": "Information the user already entered must be entered again to finish the same task. Whether a failed submission on one page is part of \"the same process\" has not been independently reviewed."
+      "note": "Every answer has to be entered again after a failed submission. Understanding 3.3.7 gives a passing example in which a form with an error keeps the submitted information, which supports treating the resubmission as part of the same process. No independent conformance review is recorded."
     }
   ],
   "detection": {

@@ -19,7 +19,7 @@
   "description": "At the bottom of the confirmation page, a paragraph has text and background colours that are both #f3f2f1. It looks like an empty grey box. Selecting the text, or using forced colours, reveals a message that a screen reader reads normally.",
   "component": "Confirmation page footer",
   "category": "colour",
-  "classification": "candidate-wcag-failure",
+  "classification": "usability-concern",
   "url": "steps/end/",
   "locators": [
     {
@@ -38,8 +38,8 @@
   "wcag": [
     {
       "criterion": "1.4.3",
-      "status": "candidate",
-      "note": "The 1.4.3 exception for text that is not visible to anyone is meant for incidental text. This text carries a message and is exposed to assistive technology, so the exception is arguable. No independent conformance review is recorded."
+      "status": "informational",
+      "note": "Understanding 1.4.3 excludes text that \"is designed to be invisible or hard to discern to all viewers\", which this text is. No WCAG 2.2 success criterion requires a message that assistive technology exposes to be visible as well. Recorded as a usability concern, not a WCAG failure."
     }
   ],
   "detection": {
@@ -102,6 +102,6 @@
       "assistiveTechnology": "not-run",
       "independentReview": "not-run"
     },
-    "note": "The test preserves the 1:1 contrast. It does not decide whether the 1.4.3 exception applies."
+    "note": "The test preserves the 1:1 contrast. The 2026-12-13 mapping review, which is not independent, treats the text as covered by the 1.4.3 exception for text designed to be invisible to all viewers."
   }
 }

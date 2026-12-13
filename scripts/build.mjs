@@ -153,7 +153,8 @@ function describeCriterionStatus (mapping, defect, criterion) {
 
 /**
  * Lists every WCAG 2.2 success criterion (plus 4.1.1) with the goose
- * barriers that fail, or may fail, it and any declared specimen.
+ * barriers that fail, or may fail, it, any declared specimen, and the
+ * barriers whose mapping is disputed or related but not failed.
  */
 function wcagCoverageContext (registry, criteria) {
   const goose = registry.defects.filter((defect) => defect.service === 'goose')
@@ -166,7 +167,9 @@ function wcagCoverageContext (registry, criteria) {
     return {
       ...criterion,
       failures: mapped((mapping) => FAILING_WCAG_STATUSES.has(mapping.status)),
-      specimens: mapped((mapping, defect) => mapping.status === 'informational' && defect.classification === 'exploratory')
+      specimens: mapped((mapping, defect) => mapping.status === 'informational' && defect.classification === 'exploratory'),
+      disputed: mapped((mapping) => mapping.status === 'disputed'),
+      related: mapped((mapping, defect) => mapping.status === 'informational' && defect.classification !== 'exploratory')
     }
   })
 

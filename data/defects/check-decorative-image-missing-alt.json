@@ -43,7 +43,7 @@
     {
       "criterion": "1.1.1",
       "status": "candidate",
-      "note": "Matches failure technique F65. No independent conformance review is recorded."
+      "note": "Matches failure technique F65: the img element has no alt attribute. No independent conformance review is recorded."
     }
   ],
   "detection": {

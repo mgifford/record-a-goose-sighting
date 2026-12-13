@@ -79,11 +79,12 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | :--- | ---: |
 | act-rule-failure | 20 |
 | best-practice | 25 |
-| candidate-wcag-failure | 80 |
+| candidate-wcag-failure | 76 |
+| disputed | 2 |
 | exploratory | 3 |
 | interoperability-issue | 4 |
-| usability-concern | 17 |
-| wcag-failure | 11 |
+| usability-concern | 21 |
+| wcag-failure | 9 |
 
 ## Defects by review lifecycle
 
@@ -146,7 +147,7 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | 1.2.7 | 1 |
 | 1.2.8 | 1 |
 | 1.2.9 | 1 |
-| 1.3.1 | 8 |
+| 1.3.1 | 10 |
 | 1.3.2 | 1 |
 | 1.3.3 | 1 |
 | 1.3.4 | 1 |
@@ -190,7 +191,7 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | 2.4.6 | 1 |
 | 2.4.7 | 3 |
 | 2.4.8 | 1 |
-| 2.4.9 | 1 |
+| 2.4.9 | 3 |
 | 2.5.1 | 2 |
 | 2.5.2 | 2 |
 | 2.5.3 | 5 |
@@ -209,7 +210,7 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | 3.2.2 | 1 |
 | 3.2.3 | 1 |
 | 3.2.4 | 1 |
-| 3.2.5 | 1 |
+| 3.2.5 | 2 |
 | 3.2.6 | 1 |
 | 3.3.1 | 4 |
 | 3.3.2 | 4 |
@@ -229,9 +230,10 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | Status | Defects |
 | :--- | ---: |
 | best-practice | 1 |
-| candidate | 119 |
-| claimed | 19 |
-| informational | 23 |
+| candidate | 115 |
+| claimed | 12 |
+| disputed | 4 |
+| informational | 35 |
 
 ## Defects by ACT rule
 

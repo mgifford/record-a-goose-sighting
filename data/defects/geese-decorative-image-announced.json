@@ -48,7 +48,7 @@
     {
       "criterion": "1.1.1",
       "status": "candidate",
-      "note": "Matches the pattern described by failure technique F39. No independent conformance review is recorded."
+      "note": "Matches failure technique F39: a decorative image has a non-empty text alternative. No independent conformance review is recorded."
     }
   ],
   "detection": {
