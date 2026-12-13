@@ -10,9 +10,10 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import { test, expect } from '@playwright/test'
+import { WCAG_AND_BEST_PRACTICE_TAGS } from './support/axe-tags.js'
 
 const AXE_SOURCE = fs.readFileSync(path.resolve(import.meta.dirname, '../node_modules/axe-core/axe.min.js'), 'utf8')
-const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']
+const AXE_TAGS = WCAG_AND_BEST_PRACTICE_TAGS
 
 async function scan (page) {
   await page.addScriptTag({ content: AXE_SOURCE })

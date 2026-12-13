@@ -517,7 +517,7 @@
       "path": "data/defects/pond-zoom-targets-tiny.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "901701ff2049e5f1320ea71732e35ffcc1fa810f88cdc53f1f04af46b7c272cd"
+      "sha256": "84e4d69866abd6408d558669958c8c4f28e31ca9e98b97f1057b8cf897a3a3ee"
     },
     {
       "path": "data/defects/preference-control-name-contradicts-label.json",
@@ -691,7 +691,7 @@
       "path": "data/defects/video-captions-missing.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "d4c8b78c2a0bc8203dd05c60cdb81f86ba15ebf68282d23517d0176f4d6f8ebf"
+      "sha256": "8fd849fb91dc76a375a3fb71b1f2a2c7ff27272b2e925a54d146daac8470306f"
     },
     {
       "path": "data/defects/video-chorus-plays-automatically.json",
@@ -12423,7 +12423,7 @@
       "actRules": [],
       "controlFixtureId": null,
       "introducedIn": "easter-eggs@2026-12-12",
-      "lastVerified": "2026-12-12",
+      "lastVerified": "2026-12-13",
       "notApplicable": [
         "fixtureId",
         "controlFixtureId",
@@ -12474,6 +12474,17 @@
         ],
         "observed": [
           {
+            "date": "2026-12-13",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "evidence": "tests/easter-eggs.spec.js",
+            "ruleId": "target-size",
+            "result": "detected",
+            "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22a, wcag22aa and best-practice, in the default page state. target-size reported the zoom-in button. The page scan reports both zoom buttons."
+          },
+          {
             "date": "2026-12-12",
             "engine": "axe-core",
             "engineVersion": "4.14.1",
@@ -12485,7 +12496,7 @@
             "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. button-name passed."
           }
         ],
-        "note": "The target-size rule is in the wcag22aa tag, which the project scan does not use. An exploratory page scan that added the wcag22a and wcag22aa tags (axe-core 4.14.1, 2026-12-13) reported target-size on both zoom buttons."
+        "note": "The target-size rule is in the wcag22aa tag, which the project scans have used since 2026-12-13. Before then the scans used only the WCAG 2.0 and 2.1 tags, and the egg was not detected."
       },
       "manualTests": [
         "Measure the buttons and the gap between them."
@@ -15452,7 +15463,7 @@
       ],
       "id": "video-captions-missing",
       "title": "The Hinterland film has no captions",
-      "description": "The film page embeds a Hinterland Who's Who film about the Canada goose. The page provides no captions and does not ask the player to show any. Whether YouTube generates automatic captions for this upload is outside the page and was not checked; unreviewed automatic captions would not be enough.",
+      "description": "The film page embeds the Hinterland Who's Who film about the Canada goose from the series' own YouTube channel. The page provides no captions and does not ask the player to show any. Whether the YouTube player offers captions for this upload is outside the page and was not checked; unreviewed automatic captions would not be enough.",
       "component": "Hinterland film page",
       "category": "media",
       "classification": "candidate-wcag-failure",

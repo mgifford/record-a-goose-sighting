@@ -1,6 +1,7 @@
 import path from 'node:path'
 
 import { test, expect } from '@playwright/test'
+import { WCAG_AND_BEST_PRACTICE_TAGS } from './support/axe-tags.js'
 
 const AXE_PATH = path.resolve(import.meta.dirname, '../node_modules/axe-core/axe.min.js')
 
@@ -25,18 +26,18 @@ test.describe('interpreting tool results', () => {
     await page.goto('lab/interpretation/')
     await page.addScriptTag({ path: AXE_PATH })
 
-    const result = await page.evaluate(async () => {
+    const result = await page.evaluate(async (tags) => {
       const run = await window.axe.run(document, {
         runOnly: {
           type: 'tag',
-          values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']
+          values: tags
         }
       })
       return {
         violations: run.violations.map((violation) => violation.id).sort(),
         incomplete: run.incomplete.map((item) => item.id).sort()
       }
-    })
+    }, WCAG_AND_BEST_PRACTICE_TAGS)
 
     // The heading sequence is the intentional best-practice example.
     expect(result.violations).toEqual(['heading-order'])

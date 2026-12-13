@@ -42,7 +42,8 @@ and automatic-start conditions, but a reviewer must confirm that no exception ap
 
 Recorded on 2026-12-09 with axe-core 4.14.1 in Chromium via Playwright 1.65.1, using the
 tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa` and `best-practice`. These are engine
-observations, not a statement about every tool.
+observations, not a statement about every tool. The project scans added `wcag22a` and
+`wcag22aa` on 2026-12-13, and the preference specs gave the same results with them.
 
 | Defect | Default state | After the triggering state | Why |
 | :--- | :--- | :--- | :--- |

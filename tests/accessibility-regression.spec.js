@@ -12,6 +12,7 @@ import path from 'node:path'
 import { test, expect } from '@playwright/test'
 
 import { BASE_PATH, contrastRatio, focusOrder } from './support/exercise.js'
+import { WCAG_AND_BEST_PRACTICE_TAGS } from './support/axe-tags.js'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 
@@ -20,7 +21,7 @@ const AXE_BASELINE = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'tests/baseline/axe.json'), 'utf8')
 )
 
-const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']
+const AXE_TAGS = WCAG_AND_BEST_PRACTICE_TAGS
 
 const PAGES = {
   index: '',

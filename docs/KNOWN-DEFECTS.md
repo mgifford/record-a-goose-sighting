@@ -127,7 +127,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/pond-single-key-shortcuts.json` | defect-record | `533d70f8bb9b58e4150c33d924bbad22ca2cad08d60568df12cee8670123518d` |
 | `data/defects/pond-sound-switch-low-contrast.json` | defect-record | `1a17c515a35528e01bd17c71b68626fa7e0a98b74c40542cb0de7424e1b4032d` |
 | `data/defects/pond-tooltip-not-hoverable.json` | defect-record | `0f16e94cb8c8306e70851f469e92b8c755a56590766d8699e9840aa001eb3649` |
-| `data/defects/pond-zoom-targets-tiny.json` | defect-record | `901701ff2049e5f1320ea71732e35ffcc1fa810f88cdc53f1f04af46b7c272cd` |
+| `data/defects/pond-zoom-targets-tiny.json` | defect-record | `84e4d69866abd6408d558669958c8c4f28e31ca9e98b97f1057b8cf897a3a3ee` |
 | `data/defects/preference-control-name-contradicts-label.json` | defect-record | `65fdf342265bcca75e5d4dafd60db41497fff3ab704e02563bee51524e58b85d` |
 | `data/defects/reduced-motion-carousel-keeps-advancing.json` | defect-record | `b5e18b25d9af6dae8ee7f810a15e5d7a684e7b10f846bc8153985e2802afde4b` |
 | `data/defects/required-field-not-identified.json` | defect-record | `6cd8f4dbb980747c6c3ec7abbe02b212d136d2b0f9bc36d3c402a235aaed1002` |
@@ -156,7 +156,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/theme-ignores-system-colour-scheme.json` | defect-record | `5252f0bd43ea90b5926075bf1caf2419ad130489286e25fe1317c1c3f27771fe` |
 | `data/defects/video-about-without-headings.json` | defect-record | `49d4e26d299efaa05abb8e34942a20bdc507dc21e230b5ac9c91b86dcd69b032` |
 | `data/defects/video-alternatives-missing.json` | defect-record | `b6c9cc9dd4aebcbc5c3ddfdee997e8592488d7659b536d2c8a3bf0d9cb7d50a9` |
-| `data/defects/video-captions-missing.json` | defect-record | `d4c8b78c2a0bc8203dd05c60cdb81f86ba15ebf68282d23517d0176f4d6f8ebf` |
+| `data/defects/video-captions-missing.json` | defect-record | `8fd849fb91dc76a375a3fb71b1f2a2c7ff27272b2e925a54d146daac8470306f` |
 | `data/defects/video-chorus-plays-automatically.json` | defect-record | `0b72aaea587f70c4c5522b94fed18db812d50a34105593ef6f8dae94562dce31` |
 | `data/defects/video-help-link-renamed.json` | defect-record | `856b6ac8cf283553457f8743fc2abfcaf2543a9b6747bfa4ff13466f4615e5ee` |
 | `data/defects/video-live-streams-specimen.json` | defect-record | `767a2692c9763bf2ef35fceefee5268e8d7396d83d7ca32b414c2a421ae127f5` |
@@ -2528,9 +2528,9 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Actual behaviour:** Both targets are 16 pixels and adjacent.
 - **User impact:** People with tremor, limited dexterity or large fingers hit the wrong button or miss.
 - **Affected capabilities:** pointer-precision; low-vision
-- **Detection:** browser-geometry-inspection. The target-size rule is in the wcag22aa tag, which the project scan does not use. An exploratory page scan that added the wcag22a and wcag22aa tags (axe-core 4.14.1, 2026-12-13) reported target-size on both zoom buttons.
+- **Detection:** browser-geometry-inspection. The target-size rule is in the wcag22aa tag, which the project scans have used since 2026-12-13. Before then the scans used only the WCAG 2.0 and 2.1 tags, and the egg was not detected.
 - **Manual test:** Measure the buttons and the gap between them.
-- **Engine observations:** axe-core 4.14.1 not-detected (button-name) on 2026-12-12
+- **Engine observations:** axe-core 4.14.1 detected (target-size) on 2026-12-13; axe-core 4.14.1 not-detected (button-name) on 2026-12-12
 - **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
 - **Review note:** The test measures the buttons.
 - **Comparison control:** none recorded

@@ -96,9 +96,12 @@ Fast finishers can hunt for the Easter eggs: extra barriers scattered across
 five of the six pages and five bonus pages reached from the confirmation page
 (Canada goose facts, a Hinterland film, a goose pond, a fan club membership
 form and a fan club sign-in page), plus eight "good eggs" that look similar but
-are built correctly. Together with the original issues they cover every WCAG
+are built correctly. Together with the original issues they touch every WCAG
 2.2 success criterion, and the answer key ends with a list of all 87 criteria
-(including 4.1.1) and the barriers that fail each one. The worksheet has
+(including 4.1.1) and the barriers that fail, may fail or relate to each one.
+For 2.4.1, 2.4.3 and 3.3.2 the only barriers are disputed or related, which
+makes a good debrief question: is the
+[mapping review](WCAG-MAPPING-REVIEW.md) right? The worksheet has
 hunting questions, and the answer key lists every egg after the original
 issues. The full list is in [EASTER-EGGS.md](EASTER-EGGS.md).
 

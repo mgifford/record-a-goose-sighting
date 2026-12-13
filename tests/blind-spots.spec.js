@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import { test, expect } from '@playwright/test'
+import { WCAG_TAGS } from './support/axe-tags.js'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const AXE_PATH = path.join(ROOT, 'node_modules/axe-core/axe.min.js')
@@ -57,12 +58,12 @@ test.describe('what automation misses', () => {
     await page.goto('blind-spots/')
     await page.addScriptTag({ path: AXE_PATH })
 
-    const violations = await page.evaluate(async () => {
+    const violations = await page.evaluate(async (tags) => {
       const result = await window.axe.run(document, {
-        runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] }
+        runOnly: { type: 'tag', values: tags }
       })
       return result.violations.map((violation) => violation.id)
-    })
+    }, WCAG_TAGS)
 
     expect(violations).toEqual([])
   })

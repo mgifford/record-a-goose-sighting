@@ -47,9 +47,14 @@ target-scoped scan is stronger:
 ```js
 const result = await axe.run(
   { exclude: [['#delete-a']] },
-  { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } }
+  { runOnly: { type: 'tag', values: WCAG_TAGS } }
 )
 ```
+
+`WCAG_TAGS` comes from [`tests/support/axe-tags.js`](../tests/support/axe-tags.js),
+which every spec shares. It covers WCAG 2.0, 2.1 and 2.2 at Levels A and AA.
+In axe-core 4.14.1 the WCAG 2.2 tags add one rule, `target-size`, so a clean
+scan says very little about the criteria new in WCAG 2.2.
 
 The exclusion must be justified by a declared record. It must be tested by
 injecting a known failure elsewhere in the same region and confirming that the

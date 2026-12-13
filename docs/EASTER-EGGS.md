@@ -879,6 +879,33 @@ is fixed.
 - axe-core's WCAG 2.2 coverage is one rule. A clean WCAG 2.2 scan is not
   evidence of WCAG 2.2 conformance.
 
+### Follow-up differences found during implementation
+
+Recorded after implementation and compared with the plan above.
+
+- **The review changed more than the eggs.** It also corrected original
+  issues, laboratory fixtures and one resources-page defect. Five eggs changed
+  classification: three became usability concerns, `pond-menu-not-bypassable`
+  became best practice with 2.4.1 disputed, and `pond-fact-pop-up-interrupts`
+  gained 3.2.5. Coverage fell from 83 to 80 of the 87 criteria.
+- **Two sentences about the film were reworded.** The about section said what
+  the film shows, which was written for the earlier upload and could not be
+  checked for the official one, because YouTube refused requests from the
+  build environment. It now says only that the film introduces the Canada
+  goose and is on the series' own channel. The section still has five
+  paragraphs with no headings, so its egg is unchanged.
+- **The first build after a data change used the old registry.** `npm run
+  build` builds the goose pages before it regenerates the registry, so the
+  answer sheet showed the previous mappings until a second build. This is
+  older than the follow-up and is recorded as a next step in
+  [LEARNINGS.md](LEARNINGS.md).
+- **The new rule found only the planned egg.** With the shared tag list,
+  `target-size` was reported on the pond page and nowhere else in the
+  Chromium run. The pond's baseline entry and the zoom egg's observation were
+  updated together.
+- **The baseline capture tool keeps its old tags.** `tests/tools/capture.mjs`
+  reproduces how the original baseline was captured, so it was not changed.
+
 ## Related documents
 
 - [CONTRIBUTING-DEFECTS.md](CONTRIBUTING-DEFECTS.md)

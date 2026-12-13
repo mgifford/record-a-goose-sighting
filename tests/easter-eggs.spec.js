@@ -17,12 +17,13 @@ import { test, expect } from '@playwright/test'
 
 import { performInteractions } from '../scripts/lib/defects/verify.mjs'
 import { contrastRatio } from './support/exercise.js'
+import { WCAG_AND_BEST_PRACTICE_TAGS } from './support/axe-tags.js'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const SPEC_FILE = 'tests/easter-eggs.spec.js'
 const SPEC_SOURCE = fs.readFileSync(path.join(ROOT, SPEC_FILE), 'utf8')
 const AXE_PATH = path.join(ROOT, 'node_modules/axe-core/axe.min.js')
-const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']
+const AXE_TAGS = WCAG_AND_BEST_PRACTICE_TAGS
 
 const readJson = (relative) => JSON.parse(fs.readFileSync(path.join(ROOT, relative), 'utf8'))
 const readAsset = (name) => fs.readFileSync(path.join(ROOT, 'app/assets/images', name), 'utf8')
@@ -830,9 +831,9 @@ test.describe('Easter eggs on the Hinterland film page', () => {
     await page.locator('#film-play').focus()
     await page.keyboard.press('Enter')
     const player = page.locator('#film-frame iframe')
-    await expect(player).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/1AlYm_dPJtI?autoplay=1')
+    await expect(player).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/EUd9vtS9yMI?autoplay=1')
     expect(offSite(requests)).toEqual([
-      'https://www.youtube-nocookie.com/embed/1AlYm_dPJtI?autoplay=1'
+      'https://www.youtube-nocookie.com/embed/EUd9vtS9yMI?autoplay=1'
     ])
   })
 

@@ -4,10 +4,11 @@ import path from 'node:path'
 import { test, expect } from '@playwright/test'
 
 import { BASE_PATH, focusOrder } from './support/exercise.js'
+import { WCAG_TAGS } from './support/axe-tags.js'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const AXE_PATH = path.join(ROOT, 'node_modules/axe-core/axe.min.js')
-const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']
+const AXE_TAGS = WCAG_TAGS
 
 async function runAxe (page) {
   await page.addScriptTag({ path: AXE_PATH })
