@@ -65,7 +65,12 @@ Each state is addressable with a query parameter:
 
 ## Focus, status and headings
 
-- Each step has one `h1`.
+- Each step has one `h1`. It is the `h1` in the service's HTML page, which
+  names the service before the script runs. All three services rewrite its
+  text for each step instead of rendering a second `h1`. (Until December 2026
+  the React and Vue services rendered their own step `h1` below the static
+  one, so every step had two. That was not a declared defect, and it made
+  the three services differ in a way the comparison did not intend.)
 - Moving to a new step updates the document title and moves focus to the `h1`.
 - A polite live region announces the step change.
 - The ACT experiment heading is an `h2` below the page `h1`.

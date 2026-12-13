@@ -97,12 +97,20 @@ const status = ref('')
 const named = ref(queryState === 'updated')
 const phase = ref(queryState === 'async' ? 'async-pending' : 'ready')
 
-const heading = ref(null)
+// The page's one h1 is in index.html. Each step rewrites it.
+let heading = null
 const errorSummary = ref(null)
 
 const stepHeading = computed(() => HEADINGS[step.value])
 const stepNumber = computed(() => STEPS.indexOf(step.value) + 1)
 const errorList = computed(() => Object.entries(errors.value))
+
+function showHeading () {
+  if (!heading) return
+  heading.textContent = stepHeading.value
+  heading.setAttribute('tabindex', '-1')
+  heading.focus()
+}
 
 function markReady () {
   const app = document.getElementById('app')
@@ -117,7 +125,7 @@ watch(answers, (value) => saveAnswers(value), { deep: true })
 watch(step, async () => {
   document.title = `${HEADINGS[step.value]} - Report a wombat sighting`
   await nextTick()
-  heading.value?.focus()
+  showHeading()
   status.value = `${HEADINGS[step.value]} step`
 })
 
@@ -141,7 +149,8 @@ onMounted(async () => {
   markReady()
   document.title = `${HEADINGS[step.value]} - Report a wombat sighting`
   await nextTick()
-  heading.value?.focus()
+  heading = document.getElementById('page-heading')
+  showHeading()
   status.value = `${HEADINGS[step.value]} step`
 
   window.addEventListener('popstate', () => {
@@ -201,7 +210,6 @@ function reset () {
 
 <template>
   <p class="step-progress">Step {{ stepNumber }} of 6 · Vue</p>
-  <h1 id="page-heading" ref="heading" tabindex="-1">{{ stepHeading }}</h1>
   <p class="visually-hidden" role="status" aria-live="polite">{{ status }}</p>
 
   <nav class="compare-frameworks" aria-label="Compare this step">

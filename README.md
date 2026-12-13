@@ -6,7 +6,7 @@ This project is a fork of the original [Record a Goose Sighting](https://github.
 
 **[Explore the live playground](https://mgifford.github.io/record-a-goose-sighting/)**
 
-> **Important:** This project deliberately contains accessibility problems. They are maintained for educational and research purposes. Do not copy the defective implementations into production or fix intentional defects without reviewing the [contribution guidance](docs/CONTRIBUTING-EXERCISE.md).
+> **Important:** This project deliberately contains accessibility problems. They are maintained for educational and research purposes. Do not copy the defective implementations into production or fix intentional defects without reviewing the [contribution guidance](docs/CONTRIBUTING-EXERCISE.md). [ACCESSIBILITY.md](ACCESSIBILITY.md) explains why the site will never be made accessible and how its barriers are declared and fingerprinted.
 
 ## Explore the playground
 

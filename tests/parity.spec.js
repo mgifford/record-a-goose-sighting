@@ -86,6 +86,34 @@ for (const framework of FRAMEWORKS) {
       expect(found).toEqual([])
     })
 
+    test('has one h1 on every step, at the plain address and at a test-case address', async ({ page }) => {
+      await page.goto(`${framework.path}/`)
+      await expect(page.locator('h1')).toHaveText(framework.startHeading)
+
+      await startJourney(page, framework)
+      const headings = [await page.locator('h1').allInnerTexts()]
+      await page.locator('#liked-yes').check()
+      await page.getByRole('button', { name: 'Continue' }).click()
+      await expect(page).toHaveURL(/step=type/)
+      headings.push(await page.locator('h1').allInnerTexts())
+      await page.fill('#type', `${framework.label} example`)
+      await page.getByRole('button', { name: 'Continue' }).click()
+      await expect(page).toHaveURL(/step=date/)
+      headings.push(await page.locator('h1').allInnerTexts())
+      await page.fill('#date-day', '18')
+      await page.fill('#date-month', '11')
+      await page.fill('#date-year', '2026')
+      await page.getByRole('button', { name: 'Continue' }).click()
+      await expect(page).toHaveURL(/step=check/)
+      headings.push(await page.locator('h1').allInnerTexts())
+      await page.getByRole('button', { name: 'Send the sighting' }).click()
+      await expect(page.locator(framework.heading)).toHaveText(STEP_HEADINGS.done)
+      headings.push(await page.locator('h1').allInnerTexts())
+
+      for (const step of headings) expect(step).toHaveLength(1)
+      await expect(page.locator(framework.heading)).toBeFocused()
+    })
+
     test('links to the same step in the other frameworks', async ({ page }) => {
       await page.goto(`${framework.root}&step=check`)
 

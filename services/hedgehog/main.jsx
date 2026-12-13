@@ -103,7 +103,8 @@ function App () {
     queryState === 'async' ? 'async-pending' : queryState === 'replaced' ? 'replaced-pending' : 'ready'
   )
 
-  const headingRef = useRef(null)
+  // The page's one h1 is in index.html. Each step rewrites it.
+  const headingRef = useRef(document.getElementById('page-heading'))
   const errorRef = useRef(null)
 
   useEffect(() => {
@@ -112,7 +113,12 @@ function App () {
 
   useEffect(() => {
     document.title = `${HEADINGS[step]} - Report a hedgehog sighting`
-    headingRef.current?.focus()
+    const heading = headingRef.current
+    if (heading) {
+      heading.textContent = HEADINGS[step]
+      heading.setAttribute('tabindex', '-1')
+      heading.focus()
+    }
     setStatus(`${HEADINGS[step]} step`)
   }, [step])
 
@@ -203,7 +209,6 @@ function App () {
   return (
     <>
       <p className="step-progress">Step {stepNumber} of {STEPS.length} · React</p>
-      <h1 id="page-heading" ref={headingRef} tabIndex={-1}>{HEADINGS[step]}</h1>
       <p className="visually-hidden" role="status" aria-live="polite">{status}</p>
 
       <nav className="compare-frameworks" aria-label="Compare this step">

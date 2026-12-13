@@ -919,6 +919,14 @@ The session script handles every form submission on the page. A new bonus form t
 refuses its input must stop the event, or the page moves on and the refusal is never seen.
 Check for document-level listeners before testing a new form.
 
+### 84. An undeclared error is noise, even where errors are wanted
+
+The goose start page has two `h1` elements on purpose, and the registry declares them as
+`start-two-h1`. The React and Vue services also had two, by accident: nothing declared them,
+nothing tested them, and the Web Components service had one. The same error was a teaching
+point in one place and a confound in another. The services now share one `h1`, which each
+step rewrites, and a test counts the `h1` elements on every step of all three.
+
 ## Next steps, in priority order
 
 1. **Independent review.** All 162 declared defects remain unreviewed. A second person

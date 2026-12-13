@@ -840,7 +840,9 @@ test.describe('Easter eggs on the Hinterland film page', () => {
     await page.keyboard.press('Enter')
     const player = page.locator('#film-frame iframe')
     await expect(player).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/EUd9vtS9yMI?autoplay=1')
-    expect(offSite(requests)).toEqual([
+    // The frame requests its address shortly after the attribute is set, so
+    // wait for the request rather than reading the list straight away.
+    await expect.poll(() => offSite(requests)).toEqual([
       'https://www.youtube-nocookie.com/embed/EUd9vtS9yMI?autoplay=1'
     ])
   })

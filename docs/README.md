@@ -25,6 +25,7 @@ document to contribute.
 | Document | Purpose |
 | :--- | :--- |
 | [README.md](../README.md) | What the playground is, how to explore it, and how to run it locally |
+| [ACCESSIBILITY.md](../ACCESSIBILITY.md) | Why the site is a demonstration that will never be made accessible, where every intentional barrier is declared, and how fingerprints identify them |
 | [FACILITATOR-GUIDE.md](FACILITATOR-GUIDE.md) | Running the exercise as a workshop, debrief prompts, and common traps |
 | [MANUAL-TEST-SCRIPTS.md](MANUAL-TEST-SCRIPTS.md) | Keyboard, screen reader, zoom, forced-colours, motion, and content scripts |
 | [KEYBOARD-PRACTICE.md](KEYBOARD-PRACTICE.md) | Optional keyboard-only practice for focus failures a fast pass does not report |
