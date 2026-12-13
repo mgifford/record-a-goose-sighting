@@ -727,7 +727,7 @@
       "path": "data/defects/video-play-button-moves-when-pressed.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
-      "sha256": "758b29c38d451cbb9004b74c420576c4731c18c94bea7e22988cd2001c530702"
+      "sha256": "d732e565a796dc816e36bbd0f40a27f074b399a46bbdad6f6152a20e8eb2c7df"
     },
     {
       "path": "data/defects/video-radio-speech-over-music.json",
@@ -16331,7 +16331,7 @@
       ],
       "id": "video-play-button-moves-when-pressed",
       "title": "The play button jumps away when you press it",
-      "description": "The \"Play the Hinterland film\" button sits in the middle of the poster. While it is pressed with a mouse or finger it moves to the top of the frame, so the release lands on the poster and the click never happens. Keyboard users can start the film with Enter or Space.",
+      "description": "The \"Play the Hinterland film\" button sits in the middle of the poster. While it is pressed with a mouse or finger it moves to the top of the frame, so the release lands on the poster and the click never happens. Keyboard users can start the film with Enter or Space. The barrier depends on the browser engine: in WebKit a normal click still plays the film.",
       "component": "Hinterland film page",
       "category": "visual-affordance",
       "classification": "usability-concern",
@@ -16343,7 +16343,7 @@
         }
       ],
       "expectedBehaviour": "A button stays under the pointer while it is pressed, so a click completes.",
-      "actualBehaviour": "Pressing moves the button out from under the pointer. Mouse and touch users cannot play the film.",
+      "actualBehaviour": "Pressing moves the button out from under the pointer. In Chromium and Firefox, mouse users cannot play the film. In WebKit, a press held for a moment moves the button back under the pointer, and the click completes.",
       "userImpact": "Everyone who uses a mouse, trackpad or touch screen is blocked, and the page gives no reason. People with tremor or limited dexterity may assume they missed and keep trying.",
       "affectedCapabilities": [
         "pointer-precision",
@@ -16375,7 +16375,7 @@
             "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. button-name passed."
           }
         ],
-        "note": "The button only moves while pressed. A static check sees an ordinary, well-named button."
+        "note": "The button only moves while pressed. A static check sees an ordinary, well-named button. In 30 mouse presses per engine, held for 120 ms, with Playwright 1.65.1 on Linux (2026-12-13), none started the film in Chromium or Firefox and all 30 did in WebKit. Released at once, none did in any engine. WebKit probably re-checks hover after the button moves and drops its pressed state, so there the jump is brief or not seen at all. This was not tried in Safari itself."
       },
       "manualTests": [
         "Click the play button with a mouse.",
@@ -16386,7 +16386,7 @@
       "evidence": {
         "assertions": [
           "Pressing the mouse button moves the play button out from under the pointer.",
-          "Releasing it does not load the player.",
+          "Releasing it does not load the player in Chromium or Firefox.",
           "Pressing Enter loads the player."
         ],
         "tests": [
@@ -16415,7 +16415,7 @@
           "assistiveTechnology": "not-run",
           "independentReview": "not-run"
         },
-        "note": "The test presses and releases the mouse and checks that the player is not created. Touch was not tested on a device."
+        "note": "In Chromium and Firefox, the test holds the mouse button until the play button moves, then releases it and checks that the player is not created. In WebKit, where the click gets through, it checks only that the pressed style is present. Touch was not tested on a device."
       },
       "fragment": null,
       "relatedElements": [],

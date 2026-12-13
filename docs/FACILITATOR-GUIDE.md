@@ -116,8 +116,10 @@ The film page plays ten seconds of honking when it opens, or at the first key
 press if the browser blocks sound, and has no control to stop it. That is one
 of the eggs. Warn participants, and suggest that screen reader users turn their
 speech volume up or open the page last. The film itself loads from YouTube only
-when someone presses play, and the play button only works from the keyboard:
-press Enter or Space on it. That is another egg.
+when someone presses play, and in Chromium-based browsers and Firefox the play
+button only works from the keyboard: press Enter or Space on it. That is
+another egg. In Playwright's WebKit build a mouse click still worked, so
+Safari users may not see it.
 
 The goose pond honks, shows a pop-up 20 seconds after it opens and then every
 45 seconds, and has a "goose chase" that traps keyboard focus. To leave the

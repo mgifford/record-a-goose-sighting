@@ -204,8 +204,9 @@ The same scratch Chromium configuration was used. Firefox and WebKit were not ru
 | Playwright tests (Chromium) | 729 (582 before) |
 | Locator verification | 159 resolved, 1 documented closed-shadow limitation |
 
-The same scratch Chromium configuration was used. Firefox and WebKit were not run locally.
-Touch, device motion and orientation were emulated, not tested on a device.
+The Easter-egg spec was also run locally in Firefox and WebKit after CI found a WebKit
+failure; the rest of the suite relies on CI for those two engines. Touch, device motion and
+orientation were emulated, not tested on a device.
 
 ## What we learned
 
@@ -819,7 +820,15 @@ the button is pressed. Nothing goes to YouTube on page load, which protects priv
 saves the player's download for everyone who does not watch. Tests abort any YouTube
 request, so the suite never depends on the network.
 
-### 70. Scan the surrounding pages again with newer rules
+### 70. A pointer barrier can belong to one engine
+
+The moving play button blocked every held mouse press in Chromium and Firefox and none in
+WebKit, which appears to drop the pressed state once the button leaves the pointer. The
+Chromium-only local run could not show this; CI's WebKit run did. A barrier built from
+ordinary CSS states needs checking in each engine before anyone calls it universal, and the
+record should say where it was seen.
+
+### 71. Scan the surrounding pages again with newer rules
 
 Adding the `wcag22a` and `wcag22aa` tags at 320 CSS pixels found a `target-size` failure in
 the instructions page's list of other exercises, which predates this work. It is surrounding

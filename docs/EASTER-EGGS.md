@@ -737,6 +737,15 @@ Recorded after implementation and compared with the plan above.
   that a control the mouse cannot use is a barrier worth keeping, so the
   wrapper was removed and the jump is now declared in the page's own styles
   and recorded as `video-play-button-moves-when-pressed`.
+- **The play button barrier depends on the browser engine.** CI runs the
+  tests in Firefox and WebKit as well, and WebKit behaved differently. In 30
+  mouse presses per engine, held for 120 ms, none started the film in
+  Chromium or Firefox, and all 30 did in WebKit. WebKit probably re-checks
+  hover once the button moves and drops its pressed state, so the button
+  returns under the pointer. This was seen in Playwright's WebKit build on
+  Linux, not in Safari. The cause is kept, because a barrier that only some
+  browsers show is a reason to test in more than one. The record says so, and
+  in WebKit the test checks only that the pressed style is present.
 - **Two eggs changed shape before they were recorded.** The reflow egg is a
   fixed-width box of pond notices, not a map, because a map would have needed
   a third-party tile service. The 3.3.5 egg is a membership number with no

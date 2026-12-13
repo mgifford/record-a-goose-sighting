@@ -161,7 +161,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/video-live-streams-specimen.json` | defect-record | `767a2692c9763bf2ef35fceefee5268e8d7396d83d7ca32b414c2a421ae127f5` |
 | `data/defects/video-menu-order-changed.json` | defect-record | `fe5b6d5f35f9cb14ac7027a1f6005165a5857b2fc13cbc8a02328824dd0586d3` |
 | `data/defects/video-one-way-in-no-location.json` | defect-record | `0b7a5492e712bfdf8fc99b1aedf2e1ddf92957a3b5f7028f3da205f792a08d34` |
-| `data/defects/video-play-button-moves-when-pressed.json` | defect-record | `758b29c38d451cbb9004b74c420576c4731c18c94bea7e22988cd2001c530702` |
+| `data/defects/video-play-button-moves-when-pressed.json` | defect-record | `d732e565a796dc816e36bbd0f40a27f074b399a46bbdad6f6152a20e8eb2c7df` |
 | `data/defects/video-radio-speech-over-music.json` | defect-record | `44b99e1cbbe8076e65463a245a5cb9bc286b0374c405249126860563e9638bb9` |
 | `data/defects/video-saved-message-silent.json` | defect-record | `53fc84b71b7c1631f0046f28c1ced70a81fa556c6d706a8e34e0a98a81c75acf` |
 | `data/defects/visual-heading-not-semantic.json` | defect-record | `77e14b011e0e106af81687f3353679713f1ed86d218812a2d1cb822db2a1ebfb` |
@@ -3093,16 +3093,16 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Preconditions:** none
 - **Interaction:** none
 - **Expected behaviour:** A button stays under the pointer while it is pressed, so a click completes.
-- **Actual behaviour:** Pressing moves the button out from under the pointer. Mouse and touch users cannot play the film.
+- **Actual behaviour:** Pressing moves the button out from under the pointer. In Chromium and Firefox, mouse users cannot play the film. In WebKit, a press held for a moment moves the button back under the pointer, and the click completes.
 - **User impact:** Everyone who uses a mouse, trackpad or touch screen is blocked, and the page gives no reason. People with tremor or limited dexterity may assume they missed and keep trying.
 - **Affected capabilities:** pointer-precision; cognitive
-- **Detection:** automated-pointer-interaction; browser-geometry-inspection; user-testing. The button only moves while pressed. A static check sees an ordinary, well-named button.
+- **Detection:** automated-pointer-interaction; browser-geometry-inspection; user-testing. The button only moves while pressed. A static check sees an ordinary, well-named button. In 30 mouse presses per engine, held for 120 ms, with Playwright 1.65.1 on Linux (2026-12-13), none started the film in Chromium or Firefox and all 30 did in WebKit. Released at once, none did in any engine. WebKit probably re-checks hover after the button moves and drops its pressed state, so there the jump is brief or not seen at all. This was not tried in Safari itself.
 - **Manual test:** Click the play button with a mouse.; Tab to it and press Enter.; Tap it on a touch screen.
 - **Engine observations:** axe-core 4.14.1 not-detected (button-name) on 2026-12-12
 - **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
-- **Review note:** The test presses and releases the mouse and checks that the player is not created. Touch was not tested on a device.
+- **Review note:** In Chromium and Firefox, the test holds the mouse button until the play button moves, then releases it and checks that the player is not created. In WebKit, where the click gets through, it checks only that the pressed style is present. Touch was not tested on a device.
 - **Comparison control:** none recorded
-- **Evidence:** Pressing the mouse button moves the play button out from under the pointer.; Releasing it does not load the player.; Pressing Enter loads the player.; tests/easter-eggs.spec.js: keeps the play button moving away from the pointer
+- **Evidence:** Pressing the mouse button moves the play button out from under the pointer.; Releasing it does not load the player in Chromium or Firefox.; Pressing Enter loads the player.; tests/easter-eggs.spec.js: keeps the play button moving away from the pointer
 - **Sources:** [WCAG 2.2 Understanding 2.5.2: Pointer Cancellation](https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation); [Selectors Level 4: the :active pseudo-class](https://www.w3.org/TR/selectors-4/#active-pseudo)
 - **Provenance:** curated from `data/defects/video-play-button-moves-when-pressed.json`
 - **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`

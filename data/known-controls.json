@@ -103,7 +103,7 @@
       "path": "data/known-defects.json",
       "kind": "defect-registry",
       "description": "Generated defect registry; comparison-control relationships are derived from it, not re-entered.",
-      "sha256": "9d85d7b030ae72679d148c47feb929ec96fed4d01774da037a5a930c521783d9"
+      "sha256": "0fa7725de90fedb8ed1955cc4928fd0f1d0ea282c658d544aca3a13c2a44f4d6"
     },
     {
       "path": "data/schemas/known-controls.schema.json",

@@ -217,8 +217,11 @@ test.describe('Easter eggs on the geese page', () => {
     expect(await fact.innerText()).not.toContain('Canada')
   })
 
-  test('keeps the default arrow cursor on the V formation link', async ({ page }) => {
+  test('keeps the default arrow cursor on the V formation link', async ({ page, browserName }) => {
     const guide = page.locator('#goose-fact a')
+    // WebKit reports `auto` for an ordinary link and picks the hand cursor when
+    // the pointer is over it; Chromium and Firefox report `pointer`.
+    const linkCursor = browserName === 'webkit' ? 'auto' : 'pointer'
 
     await expect(guide).toHaveText('Read about V formations')
     await guide.hover()
@@ -230,7 +233,7 @@ test.describe('Easter eggs on the geese page', () => {
         .map((link) => getComputedStyle(link).cursor)
     )
     expect(otherCursors.length).toBeGreaterThan(0)
-    expect(new Set(otherCursors)).toEqual(new Set(['pointer']))
+    expect(new Set(otherCursors)).toEqual(new Set([linkCursor]))
   })
 
   test('keeps a non-empty alternative on the decorative footprints', async ({ page }) => {
@@ -818,14 +821,17 @@ test.describe('Easter eggs on the Hinterland film page', () => {
     const requests = []
     page.on('request', (request) => requests.push(request.url()))
     await page.goto(FILM)
+    // WebKit fetches local audio through same-origin blob: URLs, so compare
+    // origins rather than prefixes.
     const origin = new URL(page.url()).origin
-    expect(requests.filter((url) => !url.startsWith(origin))).toEqual([])
+    const offSite = (list) => list.filter((url) => new URL(url).origin !== origin)
+    expect(offSite(requests)).toEqual([])
 
     await page.locator('#film-play').focus()
     await page.keyboard.press('Enter')
     const player = page.locator('#film-frame iframe')
     await expect(player).toHaveAttribute('src', 'https://www.youtube-nocookie.com/embed/1AlYm_dPJtI?autoplay=1')
-    expect(requests.filter((url) => !url.startsWith(origin))).toEqual([
+    expect(offSite(requests)).toEqual([
       'https://www.youtube-nocookie.com/embed/1AlYm_dPJtI?autoplay=1'
     ])
   })
@@ -921,16 +927,33 @@ test.describe('Easter eggs on the Hinterland film page', () => {
     await expect(page.locator('[aria-current], .govuk-breadcrumbs')).toHaveCount(0)
   })
 
-  test('keeps the play button moving away from the pointer', async ({ page }) => {
+  test('keeps the play button moving away from the pointer', async ({ page, browserName }) => {
     const play = page.locator('#film-play')
-    const before = await play.boundingBox()
-    await page.mouse.move(before.x + before.width / 2, before.y + before.height / 2)
-    await page.mouse.down()
-    const pressed = await play.boundingBox()
-    expect(pressed.y + pressed.height).toBeLessThan(before.y)
-    await page.mouse.up()
-    await expect(page.locator('#film-frame iframe')).toHaveCount(0)
+    // The jump comes from the page's own pressed style on an absolutely
+    // positioned button.
+    expect(await page.evaluate(() => [...document.styleSheets]
+      .flatMap((sheet) => [...sheet.cssRules])
+      .some((rule) => rule.selectorText === '.app-film__play:active' && rule.style.top === '2px'))).toBe(true)
+    await expect(play).toHaveCSS('position', 'absolute')
 
+    // WebKit drops the pressed state once the button leaves the pointer, so
+    // the jump is brief or not seen and an ordinary click still plays the
+    // film there: see the record's detection note.
+    if (browserName !== 'webkit') {
+      const before = await play.boundingBox()
+      await page.mouse.move(before.x + before.width / 2, before.y + before.height / 2)
+      await page.mouse.down()
+      await expect.poll(async () => {
+        const pressed = await play.boundingBox()
+        return pressed.y + pressed.height
+      }).toBeLessThan(before.y)
+      // Hold for about as long as an ordinary click.
+      await page.waitForTimeout(120)
+      await page.mouse.up()
+      await expect(page.locator('#film-frame iframe')).toHaveCount(0)
+    }
+
+    await page.goto(FILM)
     await play.focus()
     await page.keyboard.press('Enter')
     const player = page.locator('#film-frame iframe')
@@ -997,9 +1020,17 @@ test.describe('Easter eggs on the goose pond', () => {
 
   test('keeps scattering on device motion', async ({ page }) => {
     await expect(page.locator('main').getByRole('button', { name: /scatter/i })).toHaveCount(0)
-    await page.evaluate(() => window.dispatchEvent(new DeviceMotionEvent('devicemotion', {
-      accelerationIncludingGravity: { x: 20, y: 5, z: 9.8 }
-    })))
+    await page.evaluate(() => {
+      const reading = { accelerationIncludingGravity: { x: 20, y: 5, z: 9.8 } }
+      let event
+      try {
+        event = new DeviceMotionEvent('devicemotion', reading)
+      } catch {
+        // WebKit does not allow DeviceMotionEvent to be constructed.
+        event = Object.assign(new Event('devicemotion'), reading)
+      }
+      window.dispatchEvent(event)
+    })
     await expect(status(page)).toHaveText('The geese scattered across the pond.')
   })
 
