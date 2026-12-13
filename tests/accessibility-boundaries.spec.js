@@ -11,12 +11,13 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import { test, expect } from '@playwright/test'
+import { WCAG_TAGS } from './support/axe-tags.js'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const AXE_SOURCE = fs.readFileSync(path.join(ROOT, 'node_modules/axe-core/axe.min.js'), 'utf8')
 const REGISTRY = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/known-defects.json'), 'utf8'))
 
-const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
+const AXE_TAGS = WCAG_TAGS
 
 const SURROUNDING_PAGES = [
   '',
@@ -24,6 +25,7 @@ const SURROUNDING_PAGES = [
   'lab/interpretation/',
   'controls/',
   'blind-spots/',
+  'reading-levels/',
   'steps/answers/',
   'steps/worksheet/'
 ]

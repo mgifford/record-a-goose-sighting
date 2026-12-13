@@ -58,7 +58,7 @@
     {
       "criterion": "4.1.3",
       "status": "candidate",
-      "note": "A status update may be withheld because the region is marked busy indefinitely."
+      "note": "The status region keeps aria-busy=\"true\", which tells assistive technology to hold back updates, so the status may not be presented. Whether screen readers honour aria-busy here has not been observed. No independent conformance review is recorded."
     }
   ],
   "detection": {

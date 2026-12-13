@@ -1,0 +1,105 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "facts-metadata-false-accessibility-claims",
+  "title": "Structured data claims the page has no motion and no barriers",
+  "description": "The facts page includes schema.org structured data (JSON-LD) that search engines, catalogues and AI assistants read. It declares accessibilityHazard \"noMotionSimulationHazard\" and an accessibilitySummary that says the page conforms to WCAG 2.2 Level AAA, has no moving content and has no known accessibility barriers. The page has scroll-linked motion and several declared barriers.",
+  "component": "Canada goose facts page metadata",
+  "category": "metadata",
+  "classification": "interoperability-issue",
+  "url": "steps/goose-facts/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "script[type=\"application/ld+json\"]",
+      "note": "The element is in the document head and is not rendered."
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "css": "#goose-parade",
+      "note": "The scene is the motion hazard the metadata denies (facts-parallax-ignores-reduced-motion)."
+    }
+  ],
+  "expectedBehaviour": "Accessibility metadata describes the page accurately, including its hazards and known barriers, or is left out.",
+  "actualBehaviour": "The metadata denies a motion hazard that exists and claims AAA conformance for a page with declared barriers.",
+  "userImpact": "People who use accessibility metadata to avoid motion, whether through a search filter, a catalogue or an AI assistant, are told the page is safe. People who trust the conformance claim may not look for help when they meet a barrier.",
+  "affectedCapabilities": [
+    "reduced-motion",
+    "cognitive"
+  ],
+  "wcag": [],
+  "detection": {
+    "expectedMethods": [
+      "static-markup-analysis",
+      "ai-text-evaluation",
+      "assisted-visual-review"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reads structured data.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Checking the claims means comparing the metadata with the page's behaviour, including motion that only appears while scrolling."
+  },
+  "manualTests": [
+    "Read the JSON-LD in the page source and check each claim against the page."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The page has one JSON-LD block that parses.",
+      "It declares noMotionSimulationHazard.",
+      "Its summary claims WCAG 2.2 Level AAA and no moving content."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps structured data that denies the motion hazard"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Schema.org: accessibilityHazard",
+      "url": "https://schema.org/accessibilityHazard"
+    },
+    {
+      "title": "Schema.org: accessibilitySummary",
+      "url": "https://schema.org/accessibilitySummary"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test parses the metadata and preserves the false claims. No search engine or AI assistant was observed."
+  }
+}

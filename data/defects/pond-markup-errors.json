@@ -1,0 +1,100 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-markup-errors",
+  "title": "Duplicate ids, a duplicate attribute and mis-nested tags",
+  "description": "The pond count paragraphs share the id \"pond-gaggle-count\". The first has two class attributes, and \"twelve\" is wrapped in mis-nested b and i tags. Browsers repair all of this the same way, which is why WCAG 2.2 removed 4.1.1 Parsing.",
+  "component": "Goose pond page",
+  "category": "markup",
+  "classification": "interoperability-issue",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-count"
+    }
+  ],
+  "expectedBehaviour": "Markup is well formed: unique ids, no duplicate attributes, properly nested elements.",
+  "actualBehaviour": "The served HTML has a duplicate id, a duplicate class attribute and mis-nested tags. The browser keeps the first id and the first class, and repairs the nesting.",
+  "userImpact": "No known impact in current browsers. Older assistive technology that parsed the source could have misread it. It still matters for anyone testing against WCAG 2.0 or 2.1 as published before the 2023 errata.",
+  "affectedCapabilities": [
+    "screen-reader"
+  ],
+  "wcag": [
+    {
+      "criterion": "4.1.1",
+      "status": "candidate",
+      "note": "Fails 4.1.1 Parsing as written in WCAG 2.0 and 2.1. The 2023 errata say 4.1.1 is always satisfied for HTML, and WCAG 2.2 removed it."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "static-markup-analysis"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "Only an HTML validator reading the source sees the errors. The DOM is already repaired."
+  },
+  "manualTests": [
+    "Run the served HTML through an HTML validator."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The served HTML has two elements with id \"pond-gaggle-count\".",
+      "One start tag has two class attributes.",
+      "The b and i tags are mis-nested in the source, and repaired in the DOM."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the markup errors in the served HTML"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 4.1.1: Parsing",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/parsing"
+    },
+    {
+      "title": "W3C WAI: What's New in WCAG 2.2",
+      "url": "https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test reads the served HTML."
+  }
+}

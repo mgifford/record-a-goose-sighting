@@ -1,0 +1,116 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "check-abbreviation-wrong-expansion",
+  "title": "\"CDN\" is expanded as \"Content Delivery Network\" in a goose census",
+  "description": "The census sentence marks CDN with an abbr element, but its title says \"Content Delivery Network\". In context CDN means Canadian. The expansion is also only available as a mouse hover tooltip.",
+  "component": "Check your answers declaration",
+  "category": "language",
+  "classification": "best-practice",
+  "url": "steps/check-your-answers/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#goose-census abbr"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "note": "The start page uses CDN with no expansion (start-abbreviation-not-expanded)."
+    }
+  ],
+  "expectedBehaviour": "An abbreviation's expansion matches its meaning in context and is available to every user.",
+  "actualBehaviour": "The abbr title gives an unrelated expansion, shown only on mouse hover.",
+  "userImpact": "Readers who check the expansion are misled. Keyboard and touch users cannot open the tooltip. Some screen readers announce the title and some do not.",
+  "affectedCapabilities": [
+    "cognitive",
+    "keyboard-only",
+    "screen-reader"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.1.4",
+      "status": "candidate",
+      "note": "Level AAA. A mechanism exists but identifies the wrong expanded form. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "dom-inspection",
+      "ai-text-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the abbreviation.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Markup checks see a well-formed abbr element. Whether the expansion is right needs a reading of the sentence."
+  },
+  "manualTests": [
+    "Hover over CDN and read the expansion. Decide whether it fits the sentence. Then try to reach the expansion with the keyboard."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Firefox",
+      "assistiveTechnology": "NVDA",
+      "procedure": "Read the census sentence and record whether the abbreviation title is announced.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The abbr element contains \"CDN\".",
+      "Its title is \"Content Delivery Network\"."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps CDN expanded as Content Delivery Network"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.1.4: Abbreviations",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/abbreviations"
+    },
+    {
+      "title": "HTML Living Standard: the abbr element",
+      "url": "https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-abbr-element"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the wrong expansion. It does not decide the WCAG outcome."
+  }
+}

@@ -19,15 +19,15 @@ Measurements from a local `npm run build` on 2026-12-13:
 
 | Asset | Size |
 | :--- | ---: |
-| Shared shell stylesheet `site.css` | 22,395 bytes |
-| Exercise stylesheet `unbranded.css` | 142,422 bytes |
+| Shared shell stylesheet `site.css` | 23,331 bytes |
+| Exercise stylesheet `unbranded.css` | 160,792 bytes |
 | Shared shell script `site.js` | 3,054 bytes |
 | Search script `search.js` | 6,571 bytes |
 | GOV.UK Frontend script (exercise pages) | 89,680 bytes |
-| Search index | 113,178 bytes (search page only) |
+| Search index | 206,457 bytes (search page only) |
 | Synthetic dataset JSON | 138,099 bytes |
 | Synthetic dataset CSV | 41,454 bytes |
-| Homepage HTML | 11,922 bytes |
+| Homepage HTML | 13,407 bytes |
 | Statistics default page HTML | 25,767 bytes |
 | Full observations table HTML | 67,054 bytes |
 

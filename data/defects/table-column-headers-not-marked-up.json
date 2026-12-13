@@ -56,7 +56,8 @@
   "wcag": [
     {
       "criterion": "1.3.1",
-      "status": "candidate"
+      "status": "candidate",
+      "note": "The heading row is styled to look like headers but uses td elements. Matches failure technique F91. No independent conformance review is recorded."
     }
   ],
   "detection": {

@@ -1,0 +1,109 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-cards-swipe-only",
+  "title": "The goose cards change only with a swipe",
+  "description": "The next goose card appears only after a horizontal swipe or drag across the card. There are no next or previous buttons, and the card cannot be focused.",
+  "component": "Goose pond page",
+  "category": "pointer",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-cards"
+    }
+  ],
+  "expectedBehaviour": "A swipe has a single-pointer alternative, such as next and previous buttons, that also work with the keyboard.",
+  "actualBehaviour": "Only a horizontal swipe of at least 40 pixels changes the card.",
+  "userImpact": "Keyboard, switch and voice users cannot see the other cards. People who cannot make a smooth swipe, including people with tremor and head pointer users, are stuck on the first card.",
+  "affectedCapabilities": [
+    "keyboard-only",
+    "switch-control",
+    "voice-control",
+    "pointer-precision"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.5.1",
+      "status": "candidate",
+      "note": "A path-based gesture with no single-pointer alternative. Matches failure technique F105. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "2.1.1",
+      "status": "candidate",
+      "note": "The cards cannot be changed with the keyboard."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-pointer-interaction",
+      "manual-keyboard-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "The gesture is in script event handlers."
+  },
+  "manualTests": [
+    "Try to reach the second card with the keyboard, then with a single click."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "A click does not change the card.",
+      "A horizontal drag does.",
+      "The card area contains nothing focusable."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the goose cards swipe-only"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.5.1: Pointer Gestures",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-gestures"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 2.1.1: Keyboard",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test drags with the mouse."
+  }
+}

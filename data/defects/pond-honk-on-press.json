@@ -1,0 +1,94 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-honk-on-press",
+  "title": "The honk button honks as soon as you press it",
+  "description": "The \"Honk\" button acts on pointerdown. Moving the pointer away before releasing does not cancel the honk.",
+  "component": "Goose pond page",
+  "category": "pointer",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-honk"
+    }
+  ],
+  "expectedBehaviour": "Actions happen on release, so that people can slide away to cancel.",
+  "actualBehaviour": "The honk happens on press and cannot be aborted.",
+  "userImpact": "People with tremor or limited dexterity who touch the wrong button by mistake cannot take it back.",
+  "affectedCapabilities": [
+    "pointer-precision"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.5.2",
+      "status": "candidate",
+      "note": "The down-event completes the function, with no abort or undo. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-pointer-interaction"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "button-name",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. button-name passed."
+      }
+    ],
+    "note": "Only visible when pressing without releasing."
+  },
+  "manualTests": [
+    "Press the Honk button, move off it, then release."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "After mouse down, before release, the status says \"Honk!\"."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the honk on pointer down"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.5.2: Pointer Cancellation",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/pointer-cancellation"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test presses without releasing."
+  }
+}

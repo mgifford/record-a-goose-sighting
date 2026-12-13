@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 240" width="480" height="240" role="img" aria-labelledby="t">
+  <title id="t">A wombat beside its burrow</title>
+  <rect width="480" height="240" fill="#f3ede3"/>
+  <circle cx="420" cy="48" r="26" fill="#ffdd00"/>
+  <path d="M0 182 Q120 168 240 182 T480 182 V240 H0 Z" fill="#c9a77c"/>
+  <path d="M20 186 C30 130 110 130 120 186 Z" fill="#a8845a" stroke="#0b0c0c" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M46 186 C52 158 88 158 94 186 Z" fill="#3b3029"/>
+  <path d="M168 196 C140 196 132 164 140 134 C152 96 206 82 262 84 C318 86 346 112 348 150 C350 182 336 196 316 196 Z" fill="#8a7867" stroke="#0b0c0c" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M322 104 L316 80 L340 96 Z M346 98 L352 74 L366 98 Z" fill="#8a7867" stroke="#0b0c0c" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="356" cy="140" rx="54" ry="44" fill="#8a7867" stroke="#0b0c0c" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="388" y="134" width="30" height="24" rx="11" fill="#3b3029"/>
+  <circle cx="364" cy="126" r="6" fill="#0b0c0c"/>
+  <circle cx="366" cy="124" r="2" fill="#ffffff"/>
+  <path d="M176 194 L176 210 M214 196 L214 210 M294 196 L294 210 M326 194 L326 210" stroke="#0b0c0c" stroke-width="12" stroke-linecap="round"/>
+</svg>

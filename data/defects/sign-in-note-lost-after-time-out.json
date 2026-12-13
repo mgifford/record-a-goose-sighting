@@ -1,0 +1,143 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [
+    {
+      "action": "type",
+      "selector": "#sign-in-number",
+      "value": "1957"
+    },
+    {
+      "action": "type",
+      "selector": "#sign-in-password",
+      "value": "honk-honk-honk"
+    },
+    {
+      "action": "click",
+      "selector": ".app-challenge__tile:nth-child(3)",
+      "note": "Select picture 3, a Canada goose."
+    },
+    {
+      "action": "click",
+      "selector": "#sign-in-submit"
+    },
+    {
+      "action": "assert",
+      "selector": "#members-area",
+      "state": "visible"
+    }
+  ],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "sign-in-note-lost-after-time-out",
+  "title": "Your newsletter note is lost when you are signed out for inactivity",
+  "description": "After 60 seconds without activity in the members' area, you are signed out. A warning appears after 40 seconds with \"Stay signed in\". If you miss it, signing in again shows an empty note.",
+  "component": "Fan club sign-in page",
+  "category": "timing",
+  "classification": "best-practice",
+  "url": "steps/sign-in/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#members-note",
+      "note": "Only shown after signing in."
+    }
+  ],
+  "expectedBehaviour": "At AAA, data is kept when people sign in again, and they are told at the start how long inactivity can last.",
+  "actualBehaviour": "The note is cleared on sign-out. The duration is never stated in advance.",
+  "userImpact": "People who type slowly or step away, including many disabled people, lose their writing.",
+  "affectedCapabilities": [
+    "cognitive",
+    "switch-control",
+    "voice-control"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.2.5",
+      "status": "candidate",
+      "note": "AAA only. Data is lost after re-authentication."
+    },
+    {
+      "criterion": "2.2.6",
+      "status": "candidate",
+      "note": "AAA only. The warning comes 20 seconds before the end, not in advance."
+    },
+    {
+      "criterion": "2.2.1",
+      "status": "informational",
+      "note": "Related, not failed: the warning offers at least 20 seconds to extend."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "environment-emulation",
+      "user-testing"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "after signing in",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, after signing in. No rule reported the target."
+      }
+    ],
+    "note": "Needs time to pass."
+  },
+  "manualTests": [
+    "Sign in, type a note, wait a minute, sign in again."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "At 40 seconds a warning appears with \"Stay signed in\".",
+      "At 60 seconds the page signs out.",
+      "After signing in again the note is empty."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the note cleared after the inactivity sign-out"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.2.5: Re-authenticating",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/re-authenticating"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 2.2.6: Timeouts",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/timeouts"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 2.2.1: Timing Adjustable",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test controls the clock."
+  }
+}

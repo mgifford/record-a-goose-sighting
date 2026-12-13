@@ -1,0 +1,100 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-tooltip-not-hoverable",
+  "title": "The \"gander\" tooltip vanishes when you move onto it and Escape does not close it",
+  "description": "Hovering or focusing \"gander\" shows \"A gander is a male goose.\" below it. Moving the pointer onto the tooltip hides it, and Escape does not dismiss it.",
+  "component": "Goose pond page",
+  "category": "dynamic-content",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-gander-term"
+    }
+  ],
+  "expectedBehaviour": "Extra content shown on hover or focus can be hovered without disappearing, and dismissed with Escape without moving the pointer or focus.",
+  "actualBehaviour": "The tooltip hides on mouseleave of the word, and ignores Escape.",
+  "userImpact": "Screen magnifier users who move to read the tooltip lose it. People who need it gone to see what is under it cannot dismiss it.",
+  "affectedCapabilities": [
+    "screen-magnification",
+    "low-vision",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.4.13",
+      "status": "candidate",
+      "note": "Not hoverable and not dismissible. Matches failure technique F95 for the hover part. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-pointer-interaction",
+      "automated-keyboard-interaction"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "button-name",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. button-name passed."
+      }
+    ],
+    "note": "Only appears on hover or focus."
+  },
+  "manualTests": [
+    "Hover \"gander\", then move onto the tooltip.",
+    "Focus \"gander\" and press Escape."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "Hovering the word shows the tooltip.",
+      "Moving onto the tooltip hides it.",
+      "With focus on the word, Escape leaves it visible."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the gander tooltip unhoverable and undismissable"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.4.13: Content on Hover or Focus",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test moves the mouse and presses Escape."
+  }
+}

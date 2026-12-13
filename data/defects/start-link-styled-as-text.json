@@ -1,0 +1,119 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "start-link-styled-as-text",
+  "title": "A link is styled exactly like the sentence around it",
+  "description": "In the census note, the words \"Canada geese\" are a link to an encyclopaedia article. The link has the same colour as the surrounding text and no underline, including on hover. Only the pointer cursor and the keyboard focus style reveal it.",
+  "component": "Start page related-links panel",
+  "category": "visual-affordance",
+  "classification": "usability-concern",
+  "url": "steps/start/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#goose-census a"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "css": ".custom-list a",
+      "note": "The related links above use the standard underlined link style. They are not a comparison control: they carry the original focus-style and focus-order defects."
+    }
+  ],
+  "expectedBehaviour": "A link is visually identifiable as a link without needing to hover over it or focus it.",
+  "actualBehaviour": "The link inherits the paragraph colour, has no underline and does not change on hover.",
+  "userImpact": "Sighted mouse, touch and voice-control users cannot see that the words are a link, so they cannot find, say or choose it. People who rely on consistent link styling may miss content.",
+  "affectedCapabilities": [
+    "cognitive",
+    "voice-control",
+    "low-vision"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.4.1",
+      "status": "informational",
+      "note": "Colour is not used to distinguish the link at all, so this is not a use-of-colour failure in the narrow sense. No WCAG success criterion explicitly requires links to look like links. Recorded as a usability concern, not a WCAG failure."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "computed-style-analysis",
+      "assisted-visual-review",
+      "manual-keyboard-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": "link-in-text-block",
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. link-in-text-block passed this link. axe-core 4.14.1 runs the rule with allowSameColor: true, so a link with the same text and background colour as its paragraph passes.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "An engine can measure that the link and its text have identical styles, but deciding whether that is a barrier is a judgement about discoverability."
+  },
+  "manualTests": [
+    "Look at the related-links panel without hovering or tabbing, and list every link you can see. Then tab through the panel and compare."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "Voice Control",
+      "procedure": "Ask Voice Control to show numbers and check whether the census link is offered, then try to say its visible words.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The link and its paragraph have the same computed colour.",
+      "The link has no text decoration, including on hover.",
+      "The link has the standard keyboard focus style."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the census link styled exactly like its sentence"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.4.1: Use of Color",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color"
+    },
+    {
+      "title": "WCAG 2.2 Technique F73: Failure due to links that are not visually evident without color vision",
+      "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F73"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves identical link and text styling. It does not decide whether the pattern fails a WCAG criterion."
+  }
+}

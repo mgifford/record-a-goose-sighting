@@ -1,0 +1,108 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "video-one-way-in-no-location",
+  "title": "The film page can only be reached one way and does not say where you are",
+  "description": "The film page is not in the goose menu and has no site map or search. The only way in is a link near the bottom of the facts page. Its title does not name the service, it has no breadcrumbs, and it is not marked in any menu.",
+  "component": "Hinterland film page",
+  "category": "navigation",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-video/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#film-title"
+    }
+  ],
+  "expectedBehaviour": "A page in a set can be found in more than one way, and people can tell where they are in the set.",
+  "actualBehaviour": "One link leads to it, and nothing on the page places it in the service.",
+  "userImpact": "People who rely on a menu, a site map or search cannot find the film again. People with cognitive disabilities can lose track of where they are.",
+  "affectedCapabilities": [
+    "cognitive",
+    "screen-reader"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.4.5",
+      "status": "candidate",
+      "note": "One way to reach the page within the set. Whether the set of bonus pages is large enough to need more is a judgement."
+    },
+    {
+      "criterion": "2.4.8",
+      "status": "candidate",
+      "note": "No breadcrumbs, no current-page indication and no service name in the title."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "dom-inspection",
+      "heuristic-analysis"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "Needs knowledge of the whole site."
+  },
+  "manualTests": [
+    "Try to find the film page from the instructions page without using the facts page.",
+    "Check the title and menu for your location."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "No goose menu links to the film page.",
+      "The facts page links to it.",
+      "The page title does not name the service."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the film page out of the goose menu"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.4.5: Multiple Ways",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/multiple-ways"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 2.4.8: Location",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/location"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test checks the links across pages."
+  }
+}

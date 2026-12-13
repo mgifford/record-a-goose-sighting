@@ -1,0 +1,125 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-13",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "facts-read-more-links",
+  "title": "Three links that all say \"Read more\"",
+  "description": "The \"at a glance\" list on the facts page ends each item with a \"Read more\" link to a different section. The surrounding sentence gives the context; the link text alone does not.",
+  "component": "Canada goose facts page",
+  "category": "accessible-name",
+  "classification": "best-practice",
+  "url": "steps/goose-facts/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#facts-at-a-glance"
+    }
+  ],
+  "expectedBehaviour": "At AAA, the purpose of each link can be found from the link text alone.",
+  "actualBehaviour": "Three identical \"Read more\" links with different destinations.",
+  "userImpact": "Screen reader users listing links hear \"Read more\" three times. Voice control users have to pick by number.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "voice-control"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.4.9",
+      "status": "candidate",
+      "note": "Three links say only \"Read more\". Matches failure technique F84. Level AAA."
+    },
+    {
+      "criterion": "2.4.4",
+      "status": "informational",
+      "note": "Related, not failed: the list item gives context."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "accessibility-tree-inspection",
+      "heuristic-analysis"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "link-name",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. link-name passed."
+      },
+      {
+        "date": "2026-12-13",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "identical-links-same-purpose",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2aaa, wcag21aaa and wcag22aaa, in the default page state. identical-links-same-purpose passed: the three links share a name and point to different sections of the same page, and the rule did not report them. color-contrast-enhanced reported the GOV.UK link colour, which is not this egg."
+      }
+    ],
+    "note": "identical-links-same-purpose, the AAA rule for 2.4.9, passes the three links. Why it treats them as having the same purpose was not investigated."
+  },
+  "manualTests": [
+    "List the links on the page with a screen reader."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Open the rotor links list and record the three \"Read more\" entries.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "Three links read \"Read more\".",
+      "They go to three different sections."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the three \"Read more\" links"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.4.9: Link Purpose (Link Only)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 2.4.4: Link Purpose (In Context)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test reads the links. No screen reader was run."
+  }
+}

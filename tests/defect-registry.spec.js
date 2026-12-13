@@ -198,6 +198,96 @@ test.describe('published outputs', () => {
     }
   })
 
+  test('summarises every service, with counts that add up to the total', async ({ page }) => {
+    await page.goto('defects/')
+
+    const services = [...new Set(committed.defects.map((defect) => defect.service))]
+    const rows = page.locator('#glance-services tbody tr')
+    await expect(rows).toHaveCount(services.length)
+
+    let sum = 0
+    for (const service of services) {
+      const row = rows.filter({ has: page.locator(`a[href="#service-${service}"]`) })
+      await expect(row, service).toHaveCount(1)
+      const count = Number((await row.locator('td.numeric').innerText()).trim())
+      expect(count, service).toBe(committed.defects.filter((defect) => defect.service === service).length)
+      await expect(row.locator('td').first(), service).not.toHaveText('No description recorded.')
+      await expect(page.locator(`#service-${service}`)).toHaveCount(1)
+      sum += count
+    }
+
+    expect(sum).toBe(committed.defects.length)
+    await expect(page.locator('#glance-services tfoot td.numeric')).toHaveText(String(committed.defects.length))
+    await expect(page.locator('.glance')).toContainText(`adds up to more than ${committed.defects.length}`)
+    await expect(page.locator('#glance-people tbody tr')).toHaveCount(
+      new Set(committed.defects.flatMap((defect) => defect.affectedCapabilities)).size
+    )
+  })
+
+  test('starts each entry with badges for its service, WCAG failures and the people affected', async ({ page }) => {
+    await page.goto('defects/')
+
+    const badges = await page.evaluate(() => Object.fromEntries(
+      [...document.querySelectorAll('.catalogue-card')].map((card) => [
+        card.id.replace(/^defect-/, ''),
+        [...card.querySelectorAll('.card-head .badge')].map((badge) => badge.textContent.trim())
+      ])
+    ))
+
+    for (const defect of committed.defects) {
+      const list = badges[defect.id]
+      const failing = defect.wcag
+        .filter((mapping) => ['claimed', 'candidate', 'confirmed'].includes(mapping.status))
+        .map((mapping) => mapping.criterion)
+      const wcag = failing.length > 0
+        ? `WCAG ${failing.join(', ')}`
+        : defect.wcag.length > 0 ? 'No WCAG failure claimed' : 'No WCAG mapping'
+
+      expect(list[0], defect.id).toBe(defect.service)
+      expect(list[1], defect.id).toBe(wcag)
+      expect(list.length - 2, defect.id).toBe(defect.affectedCapabilities.length)
+    }
+
+    // Every icon is decorative and sits beside visible text.
+    await expect(page.locator('svg.badge-icon:not([aria-hidden="true"])')).toHaveCount(0)
+    expect(await page.locator('.badge').evaluateAll((elements) =>
+      elements.filter((element) => element.textContent.trim() === '').length)).toBe(0)
+    await expect(page.locator('.card-head h3 + .badges')).toHaveCount(committed.defects.length)
+  })
+
+  test('hides service sections with no matching defects when filtering', async ({ page }) => {
+    await page.goto('defects/')
+    const total = committed.defects.length
+    const wombat = committed.defects.filter((defect) => defect.service === 'wombat').length
+
+    await page.locator('#filter-service').selectOption('wombat')
+    await expect(page.locator('section[aria-labelledby="service-wombat"]')).toBeVisible()
+    await expect(page.locator('section[aria-labelledby="service-goose"]')).toBeHidden()
+    await expect(page.locator('#catalogue-result')).toHaveText(`Showing ${wombat} of ${total} defects.`)
+
+    await page.locator('#filter-service').selectOption('')
+    await page.locator('#filter-capability').selectOption('deaf-or-hard-of-hearing')
+    const goose = committed.defects.filter((defect) => defect.service === 'goose')
+    const shown = goose.filter((defect) => defect.affectedCapabilities.includes('deaf-or-hard-of-hearing')).length
+    await expect(page.locator('#service-goose .catalogue-count')).toHaveText(`(${shown} of ${goose.length} shown)`)
+
+    await page.getByRole('button', { name: 'Reset filters' }).click()
+    await expect(page.locator('#service-goose .catalogue-count')).toHaveText(`(${goose.length})`)
+    await expect(page.locator('section[aria-labelledby^="service-"]:not([hidden])')).toHaveCount(
+      new Set(committed.defects.map((defect) => defect.service)).size
+    )
+  })
+
+  test('fits the catalogue and its badges into 320 pixels', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 })
+    await page.goto('defects/')
+    const { scroll, client } = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      client: document.documentElement.clientWidth
+    }))
+    expect(scroll).toBeLessThanOrEqual(client + 1)
+  })
+
   test('publishes a spreadsheet export with a header row and one row per defect', async ({ request }) => {
     const response = await request.get('defects/known-defects.csv')
     expect(response.status()).toBe(200)
@@ -241,7 +331,10 @@ test.describe('published outputs', () => {
   test('links each learner answer to its stable identifier', async ({ page }) => {
     await page.goto('steps/answers/')
 
-    const links = page.locator('a[data-defect-id]')
+    // The Easter eggs have their own section and are checked in
+    // tests/easter-eggs.spec.js.
+    const original = page.locator('#original-issues')
+    const links = original.locator('a[data-defect-id]')
     await expect(links).toHaveCount(19)
 
     const ids = await links.evaluateAll((elements) =>
@@ -253,7 +346,7 @@ test.describe('published outputs', () => {
 
     expect([...ids].sort()).toEqual([...expected].sort())
 
-    const answerText = await page.locator('main').innerText()
+    const answerText = await original.innerText()
     expect((answerText.match(/A11Y-OCC-[0-9A-F]{12}/g) || [])).toHaveLength(19)
 
     const catalogue = await page.request.get('defects/')

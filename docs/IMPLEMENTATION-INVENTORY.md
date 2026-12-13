@@ -37,24 +37,26 @@ The repository already contained a mature static accessibility benchmark:
 
 ## Research counts
 
-These are generated from the committed sources, not estimated.
+These are generated from the committed sources, not estimated. The final
+branch was merged with the Easter-egg and WCAG-mapping changes on master, so the
+counts below describe the merged tree, not the pre-merge feature branch.
 
 | Measure | Count |
 | :--- | ---: |
 | Fictional services | 6 |
 | Registered journeys | 6 |
 | Journey steps | 23 |
-| Defect patterns | 79 |
-| Defect occurrences | 79 |
-| Curated conforming controls | 11 |
+| Defect patterns | 166 |
+| Defect occurrences | 166 |
+| Curated conforming controls | 19 |
 | Derived ACT conforming examples | 16 |
-| Derived comparison controls | 40 |
+| Derived comparison controls | 48 |
 | Fixtures | 37 |
 | Scenarios | 15 |
 | Visualisation types | 4 (line chart, bar chart, schematic map, data table) |
 | Technologies represented | 12 |
-| Generated site pages before laboratory merge | 69 |
-| HTML pages in the published output | 123 |
+| Generated site pages before laboratory merge | 76 |
+| HTML pages in the published output | 130 |
 | Synthetic observations | 265 |
 
 Technologies represented: HTML, CSS, SVG, Nunjucks, GOV.UK Frontend, vanilla JavaScript, React, Vue, Web Components, shadow DOM, iframes, and browser storage APIs. JSON manifests are published for independent consumers.

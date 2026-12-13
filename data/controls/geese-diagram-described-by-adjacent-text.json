@@ -1,0 +1,70 @@
+{
+  "id": "geese-diagram-described-by-adjacent-text",
+  "title": "Informative diagram with alt=\"\" because the paragraph above describes it",
+  "kind": "context-dependent",
+  "service": "goose",
+  "url": "steps/geese-liked/",
+  "component": "Do you like geese? page",
+  "description": "The V-formation diagram is informative, but the paragraph immediately above it describes everything it shows: one goose at the front, three behind on each side, spreading out like a V, flying towards the point. The image has alt=\"\", so a screen reader does not repeat the description. A tester or tool that reports \"informative image marked as decorative\" here would be making a false claim. The same diagram has a 781-character alternative on the facts page.",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#liked-formation",
+      "note": "The description is #formation-description, immediately before the image."
+    }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "1.1.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "The information in the image is presented as text immediately before it, so the image is redundant to that text and can be ignored by assistive technology, as the W3C images tutorial advises. This depends on the paragraph: if it were removed or no longer described the diagram, the outcome would change."
+    }
+  ],
+  "actRules": [],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright test checks the empty alternative and that the paragraph immediately before the image describes the leader, the two lines, the V shape and the direction of flight."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "The diagram has alt=\"\".",
+      "The element immediately before it is the description paragraph.",
+      "The paragraph names the leader, three geese on each side, the V shape and the direction."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the formation diagram silent beside its description"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+    },
+    {
+      "title": "W3C WAI Images Tutorial: Informative images",
+      "url": "https://www.w3.org/WAI/tutorials/images/informative/"
+    },
+    {
+      "title": "W3C WAI Images Tutorial: An alt decision tree",
+      "url": "https://www.w3.org/WAI/tutorials/images/decision-tree/"
+    }
+  ],
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [],
+  "interactionSteps": [],
+  "environment": null
+}

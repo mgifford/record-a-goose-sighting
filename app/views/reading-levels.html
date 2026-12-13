@@ -1,0 +1,106 @@
+{% extends "layout_unbranded.html" %}
+
+{% block pageTitle %}
+One message at seven reading levels - Record a goose sighting
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+    <h1 class="govuk-heading-xl">One message at seven reading levels</h1>
+
+    <p class="govuk-body-l">This page says the same thing seven times, from grade 6 to post-doctoral. Only the reading level changes.</p>
+
+    <p class="govuk-body">The topic is why the service asks when you saw the goose. Every version makes these four points:</p>
+
+    <ol class="govuk-list govuk-list--number" id="reading-points">
+      {% for point in readingLevels.points %}
+      <li>{{ point }}</li>
+      {% endfor %}
+    </ol>
+
+    <p class="govuk-body">Read two versions one after the other and notice what makes one harder than the other. The technical words in the higher levels are explained in the <a class="govuk-link" href="#glossary">glossary</a>.</p>
+
+    <nav class="app-reading-contents" aria-labelledby="reading-contents-heading">
+      <h2 class="govuk-heading-s" id="reading-contents-heading">Contents</h2>
+      <ul class="govuk-list">
+        {% for level in readingLevels.levels %}
+        <li><a class="govuk-link" href="#level-{{ level.id }}">{{ level.label }}</a></li>
+        {% endfor %}
+        <li><a class="govuk-link" href="#wcag-reading-level">What WCAG says about reading level</a></li>
+        <li><a class="govuk-link" href="#how-measured">How the grades were measured</a></li>
+        <li><a class="govuk-link" href="#formula-limits">What a formula cannot tell you</a></li>
+        <li><a class="govuk-link" href="#glossary">Glossary</a></li>
+      </ul>
+    </nav>
+
+    {% for level in readingLevels.levels %}
+    <section class="app-reading-level" aria-labelledby="level-{{ level.id }}" data-level="{{ level.id }}">
+      <h2 class="govuk-heading-l" id="level-{{ level.id }}">{{ level.label }}</h2>
+
+      <div class="govuk-inset-text app-reading-level__passage" id="passage-{{ level.id }}">
+        <p class="govuk-body">{{ level.passage }}</p>
+      </div>
+
+      <dl class="govuk-summary-list govuk-summary-list--no-border app-reading-level__measures">
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Measured grade</dt>
+          <dd class="govuk-summary-list__value" data-measure="grade">{{ level.gradeText }}</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Target</dt>
+          <dd class="govuk-summary-list__value">Grade {{ level.bandText }}</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Length</dt>
+          <dd class="govuk-summary-list__value">{{ level.measures.words }} words in {{ level.measures.sentences }} sentences, {{ level.wordsPerSentenceText }} words a sentence on average</dd>
+        </div>
+        <div class="govuk-summary-list__row">
+          <dt class="govuk-summary-list__key">Long words</dt>
+          <dd class="govuk-summary-list__value">{{ level.measures.polysyllablePercent }}% have three or more syllables</dd>
+        </div>
+      </dl>
+
+      <p class="govuk-body"><strong>What changes:</strong> {{ level.changes }}</p>
+    </section>
+    {% endfor %}
+
+    <h2 class="govuk-heading-l" id="wcag-reading-level">What WCAG says about reading level</h2>
+
+    <p class="govuk-body">WCAG 2.2 success criterion 3.1.5 Reading Level is at level AAA. When text needs more reading ability than lower secondary education, it asks for a simpler version, or extra content that helps explain the text. Lower secondary education means about 7 to 9 years of school.</p>
+
+    <p class="govuk-body">On this page, the grade 6 and grade 8 versions are within that level, so they can serve as the simpler version for the others.</p>
+
+    <p class="govuk-body">Read more in <a class="govuk-link" href="https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html">Understanding Reading Level</a> from the W3C Web Accessibility Initiative.</p>
+
+    <h2 class="govuk-heading-l" id="how-measured">How the grades were measured</h2>
+
+    <p class="govuk-body">Each grade is worked out when the site is built, with the Flesch–Kincaid grade formula:</p>
+
+    <p class="govuk-body"><code class="app-reading-formula">0.39 × (words ÷ sentences) + 11.8 × (syllables ÷ words) − 15.59</code></p>
+
+    <p class="govuk-body">Syllables are counted with a simple rule. The rule counts groups of vowels, after it removes a silent "e" at the end of a word and some endings such as "-ed". Other tools count syllables in other ways, so they can give a grade or so more or less.</p>
+
+    <p class="govuk-body">A grade above 12 stands for years of study after secondary school. It is not a school grade.</p>
+
+    <h2 class="govuk-heading-l" id="formula-limits">What a formula cannot tell you</h2>
+
+    <ul class="govuk-list govuk-list--bullet">
+      <li>A formula counts how long sentences and words are. It does not know whether a reader understands.</li>
+      <li>Short words can still be hard to understand, such as jargon, idioms and abbreviations.</li>
+      <li>A long word can be easy if the reader already knows it.</li>
+      <li>Testing with the people who will use a service tells you more than any score.</li>
+      <li>These passages were written by the people who made this site. They have not been tested with readers, or reviewed by plain language specialists.</li>
+    </ul>
+
+    <h2 class="govuk-heading-l" id="glossary">Glossary</h2>
+
+    <dl class="app-glossary" id="reading-glossary">
+      {% for entry in readingLevels.glossary %}
+      <dt id="term-{{ entry.term | replace(' ', '-') }}">{{ entry.term }}</dt>
+      <dd>{{ entry.definition }}</dd>
+      {% endfor %}
+    </dl>
+  </div>
+</div>
+{% endblock %}

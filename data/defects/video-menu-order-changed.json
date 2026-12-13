@@ -1,0 +1,99 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "video-menu-order-changed",
+  "title": "The goose menu is in a different order on the film page",
+  "description": "The pond and sign-in pages list the goose menu as Instructions, Goose facts, Goose pond, Fan club, Sign in. The film page lists the same links as Goose pond, Instructions, Sign in, Goose facts, Fan club.",
+  "component": "Hinterland film page",
+  "category": "navigation",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-video/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#goose-menu"
+    }
+  ],
+  "expectedBehaviour": "Navigation repeated on several pages appears in the same relative order each time.",
+  "actualBehaviour": "The film page reorders the menu.",
+  "userImpact": "People who learn where links are, including screen magnifier users, keyboard users counting tab stops and people with cognitive disabilities, pick the wrong link.",
+  "affectedCapabilities": [
+    "cognitive",
+    "screen-magnification",
+    "keyboard-only",
+    "screen-reader"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.2.3",
+      "status": "candidate",
+      "note": "The same repeated menu, in a different relative order. Matches failure technique F66. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "dom-inspection",
+      "heuristic-analysis"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "Needs a comparison across pages."
+  },
+  "manualTests": [
+    "Compare the order of the goose menu on the three pages."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The film page menu order differs from the pond page.",
+      "The links are otherwise the same."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the goose menu reordered on the film page"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.2.3: Consistent Navigation",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-navigation"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test compares the two menus."
+  }
+}

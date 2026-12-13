@@ -1,0 +1,68 @@
+{
+  "id": "pond-status-announced",
+  "title": "Pond messages are status messages",
+  "kind": "conforming-control",
+  "service": "goose",
+  "url": "steps/goose-pond/",
+  "component": "Goose pond page",
+  "description": "Messages on the pond page, such as \"The geese are coming over to see you.\", appear in a paragraph with role=\"status\". Screen readers announce them without focus moving. Compare the silent \"Saved\" message on the film page.",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-status",
+      "note": "Empty until something happens."
+    }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "4.1.3",
+      "level": "AA",
+      "outcome": "passed",
+      "rationale": "The message region has role=\"status\", so its updates can be presented without receiving focus."
+    }
+  ],
+  "actRules": [],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright test selects \"Call the geese\" and checks the message and its role."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "The status paragraph has role=\"status\".",
+      "Selecting \"Call the geese\" puts the message in it and focus stays on the button."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the pond messages in a status region"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 4.1.3: Status Messages",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/status-messages"
+    },
+    {
+      "title": "WAI-ARIA 1.2: status role",
+      "url": "https://www.w3.org/TR/wai-aria-1.2/#status"
+    }
+  ],
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [],
+  "interactionSteps": [
+    "Select \"Call the geese\".",
+    "The message appears in the status region."
+  ],
+  "environment": null
+}

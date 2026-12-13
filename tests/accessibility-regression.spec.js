@@ -12,6 +12,7 @@ import path from 'node:path'
 import { test, expect } from '@playwright/test'
 
 import { BASE_PATH, contrastRatio, focusOrder } from './support/exercise.js'
+import { WCAG_AAA_TAGS, WCAG_AND_BEST_PRACTICE_TAGS } from './support/axe-tags.js'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 
@@ -20,7 +21,13 @@ const AXE_BASELINE = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'tests/baseline/axe.json'), 'utf8')
 )
 
-const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']
+// AAA findings are recorded apart from the AA baseline. See "AAA scans" in
+// docs/ACCESSIBILITY-TESTING-BOUNDARIES.md.
+const AXE_AAA_BASELINE = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'tests/baseline/axe-aaa.json'), 'utf8')
+)
+
+const AXE_TAGS = WCAG_AND_BEST_PRACTICE_TAGS
 
 const PAGES = {
   index: '',
@@ -30,11 +37,18 @@ const PAGES = {
   'steps-date-saw-goose': 'steps/date-saw-goose/',
   'steps-check-your-answers': 'steps/check-your-answers/',
   'steps-end': 'steps/end/',
+  'steps-goose-facts': 'steps/goose-facts/',
+  'steps-fan-club': 'steps/fan-club/',
+  'steps-goose-video': 'steps/goose-video/',
+  'steps-goose-pond': 'steps/goose-pond/',
+  'steps-sign-in': 'steps/sign-in/',
+  'steps-goose-walk': 'steps/goose-walk/',
   'steps-worksheet': 'steps/worksheet/',
-  'steps-answers': 'steps/answers/'
+  'steps-answers': 'steps/answers/',
+  'reading-levels': 'reading-levels/'
 }
 
-async function runAxe (page) {
+async function runAxe (page, tags = AXE_TAGS) {
   await page.addScriptTag({ path: AXE_PATH })
 
   return page.evaluate(async (tags) => {
@@ -43,7 +57,7 @@ async function runAxe (page) {
     })
 
     return result.violations.map((violation) => violation.id).sort()
-  }, AXE_TAGS)
+  }, tags)
 }
 
 test.describe('start page defects', () => {
@@ -318,7 +332,9 @@ test.describe('answer sheet integrity', () => {
     // The published count and the number of described issues are recorded as
     // they were found. Correcting either is a separate content decision.
     await expect(page.locator('p').first()).toContainText('There are 19 issues in total')
-    await expect(page.locator('dt')).toHaveCount(19)
+    // The Easter eggs are listed in their own section; see
+    // tests/easter-eggs.spec.js.
+    await expect(page.locator('#original-issues dt')).toHaveCount(19)
   })
 
   test('keeps the worksheet available', async ({ page }) => {
@@ -349,6 +365,24 @@ test.describe('axe baseline', () => {
         fixed,
         `${slug} no longer reproduces these recorded findings: ${fixed.join(', ')}`
       ).toEqual([])
+    })
+  }
+})
+
+test.describe('axe AAA baseline', () => {
+  // A ratchet, not a target of zero: the project aims for AA, with AAA where
+  // practical. A new AAA finding fails, and so does a recorded one that
+  // disappears, so that every change to this file is deliberate.
+  for (const [slug, route] of Object.entries(PAGES)) {
+    test(`${slug} introduces no new AAA findings`, async ({ page }) => {
+      await page.goto(route)
+
+      const found = await runAxe(page, WCAG_AAA_TAGS)
+      const expected = AXE_AAA_BASELINE[slug]
+      expect(expected, `${slug} has no entry in tests/baseline/axe-aaa.json`).toBeDefined()
+
+      expect(found.filter((rule) => !expected.includes(rule)), `${slug} has new AAA findings`).toEqual([])
+      expect(expected.filter((rule) => !found.includes(rule)), `${slug} no longer has these AAA findings`).toEqual([])
     })
   }
 })

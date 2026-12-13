@@ -65,7 +65,12 @@ Each state is addressable with a query parameter:
 
 ## Focus, status and headings
 
-- Each step has one `h1`.
+- Each step has one `h1`. It is the `h1` in the service's HTML page, which
+  names the service before the script runs. All three services rewrite its
+  text for each step instead of rendering a second `h1`. (Until December 2026
+  the React and Vue services rendered their own step `h1` below the static
+  one, so every step had two. That was not a declared defect, and it made
+  the three services differ in a way the comparison did not intend.)
 - Moving to a new step updates the document title and moves focus to the `h1`.
 - A polite live region announces the step change.
 - The ACT experiment heading is an `h2` below the page `h1`.
@@ -88,6 +93,28 @@ The existing ACT experiment stays in every framework:
 - readiness markers are deterministic.
 
 The journey must not accidentally give the target a name or change its state.
+
+### Where the experiment appears
+
+The experiment box appears only at its test-case addresses: `?state=` for
+React and Vue, and `?role=` or `?shadow=` for Web Components. A visit with
+none of those parameters, such as the link from the instructions page, shows
+the journey alone and one line saying where the test cases are.
+
+Before this change the box appeared on every step. The maintainer found it
+distracting, and it put a real failure in front of visitors: with no
+parameters, the React and Vue targets had no accessible name, and the Web
+Components target had the invalid role `goose`.
+
+At a test-case address, the heading, the target and the buttons that change
+its state stay visible. The rule, the expected outcome, the review status and
+the list of states are in a closed `details` element ("About this test case").
+The target itself is never inside the `details`: a hidden target would be
+inapplicable to the rule and would change the expected outcome.
+
+Each service page also shows an illustration of its animal beside the page
+heading. The illustrations are decorative (`alt=""`), because the heading
+already names the animal.
 
 ## Non-goals
 

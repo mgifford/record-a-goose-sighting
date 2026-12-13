@@ -1,0 +1,65 @@
+{
+  "id": "start-decorative-footprints-empty-alt",
+  "title": "Decorative goose footprints with an empty alternative",
+  "kind": "conforming-control",
+  "service": "goose",
+  "url": "steps/start/",
+  "component": "Start page divider",
+  "description": "A row of goose footprints decorates the start page and adds no information. It has alt=\"\", so assistive technology can ignore it. The same image is used with a non-empty alternative and with no alt attribute on other pages.",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#start-footprints",
+      "note": "The image is a purely visual divider."
+    }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "1.1.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "The image is pure decoration and is implemented so that assistive technology can ignore it."
+    }
+  ],
+  "actRules": [],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright test checks that the image has an empty alt attribute and is not in the accessibility tree as a named image."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "The footprints image has alt=\"\".",
+      "It has no accessible name."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the decorative footprints silent with an empty alt"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+    },
+    {
+      "title": "W3C WAI Images Tutorial: Decorative images",
+      "url": "https://www.w3.org/WAI/tutorials/images/decorative/"
+    }
+  ],
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [],
+  "interactionSteps": [],
+  "environment": null
+}

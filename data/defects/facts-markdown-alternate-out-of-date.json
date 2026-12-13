@@ -1,0 +1,104 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "facts-markdown-alternate-out-of-date",
+  "title": "The Markdown version of the facts page is an older draft",
+  "description": "The facts page links to a Markdown version with <link rel=\"alternate\" type=\"text/markdown\">. The file is an older draft: it describes \"Goose of the month\" and \"Report a nest\" sections that the page does not have, leaves out four of the page's sections, and does not mention the moving animals or the warning.",
+  "component": "Canada goose facts page metadata",
+  "category": "metadata",
+  "classification": "interoperability-issue",
+  "url": "steps/goose-facts/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "link[rel=\"alternate\"][type=\"text/markdown\"]",
+      "note": "The element is in the document head. The Markdown file is served at steps/goose-facts/index.md."
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "comparison-control",
+      "note": "On the start page, link[rel=\"alternate\"][type=\"text/markdown\"] points to a Markdown version that gives the same information as the page. It is the conforming comparison for this pattern."
+    },
+    {
+      "purpose": "context",
+      "note": "The check your answers page has a Markdown version that contradicts its page (check-markdown-alternate-contradicts-page). This one is not wrong line by line; it is out of date."
+    }
+  ],
+  "expectedBehaviour": "An alternate version of a page is kept up to date with the page.",
+  "actualBehaviour": "The Markdown version describes different sections, promises features that do not exist and omits the motion warning.",
+  "userImpact": "People who use an AI assistant or a text-only reader get a different page from everyone else. They look for features that are not there, and they are not warned about the motion if they open the page itself.",
+  "affectedCapabilities": [
+    "cognitive",
+    "screen-reader",
+    "reduced-motion"
+  ],
+  "wcag": [],
+  "detection": {
+    "expectedMethods": [
+      "static-markup-analysis",
+      "ai-text-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule examines alternate versions of a page.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Finding the difference means fetching the alternate file and comparing it with the page."
+  },
+  "manualTests": [
+    "Open steps/goose-facts/index.md and compare its sections with the page."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The page links to a Markdown alternate.",
+      "The Markdown has sections the page does not have.",
+      "The Markdown does not mention the moving animals."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps an out-of-date markdown alternate"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "HTML Living Standard: link type \"alternate\"",
+      "url": "https://html.spec.whatwg.org/multipage/links.html#rel-alternate"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the differences. No AI assistant was run against the file."
+  }
+}

@@ -32,6 +32,7 @@ const contentTypes = {
   '.json': 'application/json; charset=utf-8',
   '.csv': 'text/csv; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
+  '.md': 'text/markdown; charset=utf-8',
   '.ico': 'image/x-icon',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
@@ -39,7 +40,8 @@ const contentTypes = {
   '.gif': 'image/gif',
   '.svg': 'image/svg+xml',
   '.woff': 'font/woff',
-  '.woff2': 'font/woff2'
+  '.woff2': 'font/woff2',
+  '.mp3': 'audio/mpeg'
 }
 
 function resolveFile (pathname) {

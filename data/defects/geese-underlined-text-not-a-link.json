@@ -1,0 +1,97 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "geese-underlined-text-not-a-link",
+  "title": "\"Why do we ask this?\" looks like a link but is plain text",
+  "description": "Below the radio buttons, \"Why do we ask this?\" is blue and underlined like every link on the site, but it is a span. Clicking it, tabbing to it or saying it does nothing.",
+  "component": "Do you like geese? question",
+  "category": "visual-affordance",
+  "classification": "usability-concern",
+  "url": "steps/geese-liked/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#why-we-ask"
+    }
+  ],
+  "relatedElements": [],
+  "expectedBehaviour": "Text is only styled as a link when it is a link. Help that is offered is available.",
+  "actualBehaviour": "The text uses the link colour and an underline but has no link role, no destination and no keyboard focus.",
+  "userImpact": "Users try to open the help and nothing happens. Keyboard and screen reader users never meet it as a control, so sighted and non-sighted users get different impressions of what help exists.",
+  "affectedCapabilities": [
+    "cognitive",
+    "voice-control",
+    "keyboard-only"
+  ],
+  "wcag": [],
+  "detection": {
+    "expectedMethods": [
+      "computed-style-analysis",
+      "assisted-visual-review",
+      "automated-pointer-interaction"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the text.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "A tool could flag non-link text that copies link styling, but whether a person reads it as a link is a judgement."
+  },
+  "manualTests": [
+    "Click \"Why do we ask this?\" and note what happens. Then try to reach it with the Tab key."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "Voice Control",
+      "procedure": "Say \"Click Why do we ask this\" and record the response.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The text is a span with no role, href or tabindex.",
+      "Its computed colour equals the link colour and it is underlined."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps underlined link-coloured text that is not a link"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the link styling on non-interactive text. No WCAG mapping is claimed."
+  }
+}

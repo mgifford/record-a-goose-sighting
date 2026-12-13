@@ -1168,3 +1168,42 @@ li {
     font-size: 0.8em;
   }
 }
+
+/* GOV.UK-style warning text used by the preserved exercise guidance.
+   The shell does not load GOV.UK Frontend CSS, so the classes are styled
+   locally while keeping the contract expected by the harm-warning tests. */
+.govuk-warning-text {
+  position: relative;
+  margin: 0 0 var(--goose-space-4);
+  padding: var(--goose-space-3) 0 var(--goose-space-3) 4rem;
+  font-weight: 700;
+}
+
+.govuk-warning-text__icon {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid var(--goose-text);
+  border-radius: 50%;
+  background: var(--goose-text);
+  color: var(--goose-surface);
+  font-size: 1.5rem;
+  line-height: 2.25rem;
+  text-align: center;
+}
+
+.govuk-warning-text__assistive {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

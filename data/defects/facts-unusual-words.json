@@ -1,0 +1,95 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "facts-unusual-words",
+  "title": "Skein, gaggle, moult and philopatry with no explanation",
+  "description": "\"Through the year\" on the facts page uses gander, skein, gaggle, moult and philopatry, and defines none of them.",
+  "component": "Canada goose facts page",
+  "category": "content",
+  "classification": "best-practice",
+  "url": "steps/goose-facts/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#facts-year"
+    }
+  ],
+  "expectedBehaviour": "At AAA, unusual words and jargon are defined, for example in a glossary or in the text.",
+  "actualBehaviour": "No definitions.",
+  "userImpact": "People with cognitive disabilities, people reading in a second language and children may not understand the paragraph.",
+  "affectedCapabilities": [
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.1.3",
+      "status": "candidate",
+      "note": "AAA only."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "ai-text-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "A language task."
+  },
+  "manualTests": [
+    "Read the paragraph and list words a general reader may not know."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The paragraph contains skein, gaggle, moult and philopatry.",
+      "There is no definition list, glossary link or abbr title for them."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the unusual words undefined"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.1.3: Unusual Words",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/unusual-words"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the wording."
+  }
+}

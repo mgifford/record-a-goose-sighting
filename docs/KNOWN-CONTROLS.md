@@ -4,11 +4,102 @@
 
 This is a companion to the [known defect catalogue](KNOWN-DEFECTS.md). It records patterns that are expected to conform, context-dependent candidates and false-positive candidates. **A conforming control is not a defect, and an empty observation list is not a pass.**
 
-- Curated controls: **11**
+- Curated controls: **19**
 - Derived ACT conforming examples: **16**
-- Comparison controls derived from defect records: **40**
+- Comparison controls derived from defect records: **48**
 
 ## Curated controls
+
+### Error summary that takes focus and links to each field
+
+- ID: `fan-club-error-summary-moves-focus`
+- Kind: conforming-control
+- Service: goose
+- Page: `steps/fan-club/`
+- Component: Fan club membership form
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+When the fan club form is submitted with mistakes, an error summary titled "There is a problem" appears at the top. It receives focus, the page title starts with "Error:", and each link moves focus to its field. It follows the GOV.UK error summary pattern. The colour-only town error and the vanishing mismatch error are separate defects; the summary itself is not one of them.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 3.3.1 | A | passed | Each error the summary lists is identified and described in text, and the summary is announced and focused when it appears. This expectation is about the summary component only: the town error, which the summary leaves out, is a separate defect. |
+
+Locators: `css: #club-error-summary`
+
+Interaction: Select "Set up membership" with the form empty. The error summary appears and receives focus.
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/easter-eggs.spec.js: keeps the error summary focused with working links`
+
+### Name error shown in text and connected to its field
+
+- ID: `fan-club-name-error-associated`
+- Kind: conforming-control
+- Service: goose
+- Page: `steps/fan-club/`
+- Component: Fan club membership form
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+If the name is missing, the fan club form shows "Enter your name" above the name field, with a visually hidden "Error:" prefix, a red left border and a link in the error summary. The field references the message with aria-describedby, so it is announced with the field. It is the pattern the other errors on the form should have followed.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 3.3.1 | A | passed | The missing name is identified and described in text. |
+| WCAG 2.2 1.3.1 | A | passed | The message is programmatically associated with the field through aria-describedby. |
+
+Locators: `css: #club-name-error`
+
+Interaction: Select "Set up membership" without entering a name. The name error appears above the name field.
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/easter-eggs.spec.js: keeps the name error in text and connected to the field`
+
+### Informative diagram with alt="" because the paragraph above describes it
+
+- ID: `geese-diagram-described-by-adjacent-text`
+- Kind: context-dependent
+- Service: goose
+- Page: `steps/geese-liked/`
+- Component: Do you like geese? page
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+The V-formation diagram is informative, but the paragraph immediately above it describes everything it shows: one goose at the front, three behind on each side, spreading out like a V, flying towards the point. The image has alt="", so a screen reader does not repeat the description. A tester or tool that reports "informative image marked as decorative" here would be making a false claim. The same diagram has a 781-character alternative on the facts page.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 1.1.1 | A | passed | The information in the image is presented as text immediately before it, so the image is redundant to that text and can be ignored by assistive technology, as the W3C images tutorial advises. This depends on the paragraph: if it were removed or no longer described the diagram, the outcome would change. |
+
+Locators: `css: #liked-formation`
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/easter-eggs.spec.js: keeps the formation diagram silent beside its description`
+
+### Inline SVG flag that stands in for "Canada" with role="img" and a name
+
+- ID: `goose-type-inline-flag-svg-named`
+- Kind: conforming-control
+- Service: goose
+- Page: `steps/goose-type/`
+- Component: Goose type identification tips
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+In "Most people tell us they saw a [flag] goose", an inline SVG flag has role="img" and aria-label="Canada", so the sentence reads correctly. The same SVG markup is hidden with aria-hidden on the Do you like geese? page.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 1.1.1 | A | passed | The SVG is exposed as an image whose name supplies the word it replaces. |
+
+Locators: `css: #most-reported svg`
+
+ACT rules: `7d6734` (passed)
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/easter-eggs.spec.js: keeps the inline SVG flag named "Canada"`
 
 ### Inactive receipt download on the booking confirmation
 
@@ -31,6 +122,29 @@ Locators: `css: #download-receipt`
 Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
 
 Evidence: `tests/kestrel-controls.spec.js: keeps the receipt genuinely inactive`
+
+### Pond messages are status messages
+
+- ID: `pond-status-announced`
+- Kind: conforming-control
+- Service: goose
+- Page: `steps/goose-pond/`
+- Component: Goose pond page
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+Messages on the pond page, such as "The geese are coming over to see you.", appear in a paragraph with role="status". Screen readers announce them without focus moving. Compare the silent "Saved" message on the film page.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 4.1.3 | AA | passed | The message region has role="status", so its updates can be presented without receiving focus. |
+
+Locators: `css: #pond-status`
+
+Interaction: Select "Call the geese". The message appears in the status region.
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/easter-eggs.spec.js: keeps the pond messages in a status region`
 
 ### Decorative goose illustration on the resources page
 
@@ -146,6 +260,69 @@ Interaction: Open and close the details element with the keyboard.
 Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
 
 Evidence: `tests/resources.spec.js: keeps the native disclosure keyboard operable`
+
+### Picture challenge that AA allows
+
+- ID: `sign-in-picture-challenge-minimum`
+- Kind: context-dependent
+- Service: goose
+- Page: `steps/sign-in/`
+- Component: Fan club sign-in page
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+"Select every Canada goose" asks people to recognise objects. WCAG 2.2 AA allows that as an exception to Accessible Authentication (Minimum), so the challenge does not fail 3.3.8. It does fail 3.3.9 at AAA and 1.1.1, which the egg sign-in-picture-challenge records.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 3.3.8 | AA | context-dependent | Object recognition is an exception in 3.3.8. The same challenge fails 3.3.9, which has no such exception, and 1.1.1. |
+
+Locators: `css: #sign-in-challenge`
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/easter-eggs.spec.js: keeps the picture challenge an object recognition test`
+
+### Decorative goose footprints with an empty alternative
+
+- ID: `start-decorative-footprints-empty-alt`
+- Kind: conforming-control
+- Service: goose
+- Page: `steps/start/`
+- Component: Start page divider
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+A row of goose footprints decorates the start page and adds no information. It has alt="", so assistive technology can ignore it. The same image is used with a non-empty alternative and with no alt attribute on other pages.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 1.1.1 | A | passed | The image is pure decoration and is implemented so that assistive technology can ignore it. |
+
+Locators: `css: #start-footprints`
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/easter-eggs.spec.js: keeps the decorative footprints silent with an empty alt`
+
+### SVG flag that stands in for "Canada" with a matching alternative
+
+- ID: `start-flag-image-named`
+- Kind: conforming-control
+- Service: goose
+- Page: `steps/start/`
+- Component: Start page introduction
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+In "Most of the geese reported to us are [flag] geese", canada-flag.svg is used in an img element with alt="Canada". The alternative supplies the word the image replaces, so the sentence reads correctly. The same file is used without alt on the confirmation page.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 1.1.1 | A | passed | The alternative "Canada" serves the same purpose as the word the image replaces. |
+
+Locators: `css: #common-species img`
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/easter-eggs.spec.js: keeps the SVG flag named "Canada"`
 
 ### Accessible wildlife statistics baseline
 
@@ -286,6 +463,9 @@ These entries are derived from `controlFixtureId` and `relatedElements` in the d
 | Control | Defect | Selector or note |
 | :--- | :--- | :--- |
 | `control-busy-state-not-cleared-1` | `busy-state-not-cleared` | #results-b |
+| `control-check-decorative-image-missing-alt-1` | `check-decorative-image-missing-alt` | The start page uses the same image with alt="" (control start-decorative-footprints-empty-alt). |
+| `control-check-flag-png-empty-alt-1` | `check-flag-png-empty-alt` | The start page uses the SVG flag with alt="Canada" (control start-flag-image-named). |
+| `control-check-markdown-alternate-contradicts-page-1` | `check-markdown-alternate-contradicts-page` | On the start page, link[rel="alternate"][type="text/markdown"] points to a Markdown version that gives the same information as the page. It is the conforming comparison for this pattern. |
 | `control-combobox-active-descendant-stale-1` | `combobox-active-descendant-stale` | #species-b |
 | `control-correlation-repeated-unnamed-a-fixture` | `correlation-repeated-unnamed-a` | Separate comparison fixture: correlation-repeated-named-a |
 | `control-correlation-repeated-unnamed-b-fixture` | `correlation-repeated-unnamed-b` | Separate comparison fixture: correlation-repeated-named-a |
@@ -294,10 +474,15 @@ These entries are derived from `controlFixtureId` and `relatedElements` in the d
 | `control-correlation-two-images-a-fixture` | `correlation-two-images-a` | Separate comparison fixture: correlation-two-images-control |
 | `control-correlation-two-images-b-fixture` | `correlation-two-images-b` | Separate comparison fixture: correlation-two-images-control |
 | `control-disclosure-expanded-state-stale-1` | `disclosure-expanded-state-stale` | #toggle-b |
+| `control-end-flag-svg-alt-missing-1` | `end-flag-svg-alt-missing` | The start page uses the same SVG file with alt="Canada" (control start-flag-image-named). |
 | `control-error-focus-not-moved-to-summary-1` | `error-focus-not-moved-to-summary` | #summary-b-heading |
 | `control-error-not-associated-with-field-1` | `error-not-associated-with-field` | #date-b |
 | `control-error-summary-link-broken-1` | `error-summary-link-broken` | #summary-b a |
+| `control-facts-markdown-alternate-out-of-date-1` | `facts-markdown-alternate-out-of-date` | On the start page, link[rel="alternate"][type="text/markdown"] points to a Markdown version that gives the same information as the page. It is the conforming comparison for this pattern. |
 | `control-focus-lost-after-item-removal-1` | `focus-lost-after-item-removal` | #remove-b-2 |
+| `control-geese-decorative-image-announced-1` | `geese-decorative-image-announced` | The start page uses the same image with alt="" (control start-decorative-footprints-empty-alt). |
+| `control-geese-inline-flag-svg-hidden-1` | `geese-inline-flag-svg-hidden` | The goose type page uses the same inline SVG with role="img" and the name "Canada" (control goose-type-inline-flag-svg-named). |
+| `control-goose-type-flag-png-descriptive-alt-1` | `goose-type-flag-png-descriptive-alt` | #most-reported svg |
 | `control-grid-row-count-stale-1` | `grid-row-count-stale` | #grid-b |
 | `control-hint-hidden-from-accessibility-tree-1` | `hint-hidden-from-accessibility-tree` | #reference-b |
 | `control-html-button-unnamed-fixture` | `html-button-unnamed` | Separate comparison fixture: html-button-named |

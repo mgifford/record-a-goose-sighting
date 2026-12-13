@@ -1,0 +1,69 @@
+{
+  "id": "fan-club-error-summary-moves-focus",
+  "title": "Error summary that takes focus and links to each field",
+  "kind": "conforming-control",
+  "service": "goose",
+  "url": "steps/fan-club/",
+  "component": "Fan club membership form",
+  "description": "When the fan club form is submitted with mistakes, an error summary titled \"There is a problem\" appears at the top. It receives focus, the page title starts with \"Error:\", and each link moves focus to its field. It follows the GOV.UK error summary pattern. The colour-only town error and the vanishing mismatch error are separate defects; the summary itself is not one of them.",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#club-error-summary",
+      "note": "Hidden until the form is submitted with a mistake."
+    }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "3.3.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "Each error the summary lists is identified and described in text, and the summary is announced and focused when it appears. This expectation is about the summary component only: the town error, which the summary leaves out, is a separate defect."
+    }
+  ],
+  "actRules": [],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright test submits the empty form and checks focus, the page title and each link."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "After a failed submission the summary is visible and has focus.",
+      "The page title starts with \"Error:\".",
+      "Each summary link moves focus to its field."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the error summary focused with working links"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.3.1: Error Identification",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification"
+    },
+    {
+      "title": "GOV.UK Design System: Error summary",
+      "url": "https://design-system.service.gov.uk/components/error-summary/"
+    }
+  ],
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [],
+  "interactionSteps": [
+    "Select \"Set up membership\" with the form empty.",
+    "The error summary appears and receives focus."
+  ],
+  "environment": null
+}

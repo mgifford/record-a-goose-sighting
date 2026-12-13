@@ -1,0 +1,103 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "end-unicode-styled-text",
+  "title": "The fan club name is written in Unicode mathematical script letters",
+  "description": "The badge says \"You are now a member of the Canada Goose Fan Club\", but the club name is made of Unicode mathematical bold script characters, as produced by \"fancy font\" generators. It looks like a script typeface, but it is not ordinary text.",
+  "component": "Confirmation fan club badge",
+  "category": "typography",
+  "classification": "usability-concern",
+  "url": "steps/end/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#fan-club .app-club__name"
+    }
+  ],
+  "relatedElements": [],
+  "expectedBehaviour": "Text uses ordinary letters, and a decorative typeface is applied with CSS.",
+  "actualBehaviour": "Each letter is a mathematical alphanumeric symbol, such as U+1D4D2 for the capital C.",
+  "userImpact": "Screen readers may announce each letter as a mathematical symbol, spell it out or skip it. Braille displays, search, translation and copy-and-paste give the wrong result.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "braille",
+    "cognitive"
+  ],
+  "wcag": [],
+  "detection": {
+    "expectedMethods": [
+      "static-markup-analysis",
+      "ai-text-evaluation",
+      "screen-reader-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the characters.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Detecting the characters is simple; no WCAG criterion clearly covers the pattern, so it is recorded as a usability concern."
+  },
+  "manualTests": [
+    "Copy the club name into a plain text editor and inspect the characters.",
+    "Search the page for \"Canada\" and check whether the club name is found."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Read the badge and record how the club name is announced.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "Every letter in the club name is in the Mathematical Alphanumeric Symbols block.",
+      "The club name does not contain the ASCII word \"Canada\"."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the club name in Unicode mathematical script letters"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Unicode chart: Mathematical Alphanumeric Symbols (U+1D400 to U+1D7FF)",
+      "url": "https://www.unicode.org/charts/PDF/U1D400.pdf"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the code points. No WCAG mapping is claimed."
+  }
+}

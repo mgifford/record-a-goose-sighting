@@ -63,7 +63,8 @@
   "wcag": [
     {
       "criterion": "4.1.2",
-      "status": "candidate"
+      "status": "candidate",
+      "note": "aria-expanded stays \"false\" while the panel is open, so the state of the control is not exposed correctly. No independent conformance review is recorded."
     }
   ],
   "detection": {

@@ -1,0 +1,119 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "end-link-text-homoglyphs",
+  "title": "The link to the facts page spells \"Canada\" with Cyrillic letters",
+  "description": "The confirmation page links to the facts page with \"Meet the Canada geese and their neighbours\". Three of the letters in \"Canada\" are CYRILLIC SMALL LETTER A (U+0430), which looks the same as the Latin \"a\".",
+  "component": "Confirmation page",
+  "category": "typography",
+  "classification": "usability-concern",
+  "url": "steps/end/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#meet-the-neighbours a"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "note": "The fan club name on the same page (end-unicode-styled-text) is another Unicode trick, but one that looks different from ordinary text. This one looks identical."
+    }
+  ],
+  "expectedBehaviour": "Words are written with the characters of their own script, so that searching, speaking and matching them works.",
+  "actualBehaviour": "The visible word \"Canada\" is \"Cаnаdа\", with Cyrillic letters. The link's accessible name matches its visible text character for character.",
+  "userImpact": "Voice control users who say \"click Canada\" may not reach the link, because the spoken word does not match the characters. Find in page does not find \"Canada\". Screen readers may mispronounce the word or switch voice, and translation tools may not recognise it.",
+  "affectedCapabilities": [
+    "voice-control",
+    "screen-reader",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.5.3",
+      "status": "informational",
+      "note": "The accessible name contains the visible label exactly, so Label in Name is satisfied. The problem is that the label is not made of the characters people would say or search for. Recorded as a usability concern, not a WCAG failure."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "static-markup-analysis",
+      "heuristic-analysis",
+      "voice-control-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": "link-name",
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. link-name passed: the link has a non-empty name.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "A mixed-script check, such as the confusable detection in Unicode Technical Standard #39, would find it. Accessibility checkers do not run one."
+  },
+  "manualTests": [
+    "Use find in page to search for \"Canada\" on the confirmation page.",
+    "Try to activate the link by voice, saying the visible words."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Chrome",
+      "assistiveTechnology": "Dragon NaturallySpeaking",
+      "procedure": "Say \"click Meet the Canada geese\" and record whether the link is activated.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The link text contains three U+0430 characters.",
+      "The link text does not contain the Latin word \"Canada\".",
+      "Replacing the Cyrillic letters with Latin ones gives \"Meet the Canada geese and their neighbours\"."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps Cyrillic letters in the facts link text"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.5.3: Label in Name",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name"
+    },
+    {
+      "title": "Unicode Technical Standard #39: Unicode Security Mechanisms (confusables)",
+      "url": "https://www.unicode.org/reports/tr39/"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the mixed-script text. No voice control software was run."
+  }
+}

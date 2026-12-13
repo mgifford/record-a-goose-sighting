@@ -1,0 +1,116 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId"
+  ],
+  "id": "end-icon-font-link-unnamed",
+  "title": "An icon-font link has no meaningful accessible name",
+  "description": "After the club name, a goose icon links to an encyclopaedia article. The link contains only an empty i element, and the icon is drawn by ::before content from a self-hosted icon font, as Font Awesome does. Nothing in the markup names the link.",
+  "component": "Confirmation fan club badge",
+  "category": "accessible-name",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/end/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#fan-club a"
+    }
+  ],
+  "relatedElements": [],
+  "expectedBehaviour": "An icon-only link has an accessible name that describes its destination, and the decorative glyph is hidden.",
+  "actualBehaviour": "The link has no text, no aria-label and no title. Its only content is a Private Use Area character (U+E000) in generated content, which Chromium exposes as the link's name.",
+  "userImpact": "Screen reader users get no word that describes the destination. Depending on the screen reader, they may hear only \"link\" or an unpronounceable symbol. Voice-control users have no word to say to activate it.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "voice-control",
+    "braille"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.4.4",
+      "status": "candidate",
+      "note": "The link has no purpose that can be determined from its text or context. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "4.1.2",
+      "status": "candidate",
+      "note": "The link has no meaningful accessible name. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "accessibility-tree-inspection",
+      "dom-inspection"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": "link-name",
+        "result": "detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. link-name reported .app-icon-link.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Chromium's accessibility tree exposes the Private Use Area character U+E000 as the link's name, so a check that only looks for a non-empty name passes it. Playwright's accessible name calculation also returns the character. axe-core discards Private Use Area characters and reports link-name."
+  },
+  "manualTests": [
+    "Tab to the goose icon and inspect its accessible name."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Tab to the goose icon link and record the announcement.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The link contains only an empty i element.",
+      "The i element has ::before content from the icon font.",
+      "The link's accessible name contains nothing but Private Use Area characters."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the icon-font link without a meaningful accessible name"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.4.4: Link Purpose (In Context)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 4.1.2: Name, Role, Value",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the unnamed icon link, and the axe observation is asserted per target."
+  }
+}

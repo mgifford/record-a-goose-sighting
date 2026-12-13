@@ -1,0 +1,101 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "video-captions-missing",
+  "title": "The Hinterland film has no captions",
+  "description": "The film page embeds the Hinterland Who's Who film about the Canada goose from the series' own YouTube channel. The page provides no captions and does not ask the player to show any. Whether the YouTube player offers captions for this upload is outside the page and was not checked; unreviewed automatic captions would not be enough.",
+  "component": "Hinterland film page",
+  "category": "media",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-video/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#film-frame"
+    }
+  ],
+  "expectedBehaviour": "Prerecorded video with sound has accurate captions that can be turned on, for example a reviewed caption track on the player.",
+  "actualBehaviour": "The page offers no caption track, no caption setting and no transcript. The play button only loads the player.",
+  "userImpact": "Deaf and hard of hearing people cannot follow the narration and the sounds the geese make.",
+  "affectedCapabilities": [
+    "deaf-or-hard-of-hearing"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.2.2",
+      "status": "candidate",
+      "note": "The film has narration and the page provides no captions. Whether the YouTube player offers reviewed captions for this upload has not been checked; if it does, this mapping should be withdrawn. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "dom-inspection",
+      "user-testing"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target. No rule inspects captions on a third-party player that has not loaded."
+      }
+    ],
+    "note": "Captions are a property of the media and its player, which automated page checks cannot inspect inside a third-party frame."
+  },
+  "manualTests": [
+    "Play the film and look for a captions control and accurate captions.",
+    "Check the page for a link to a caption file or transcript."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The page has no track element and no link to captions or a transcript.",
+      "The player is created without a caption parameter."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the film without captions or a transcript"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.2.2: Captions (Prerecorded)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded"
+    },
+    {
+      "title": "W3C WAI: Making Audio and Video Media Accessible",
+      "url": "https://www.w3.org/WAI/media/av/"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the absence of captions on the page. The film and YouTube's own captions were not evaluated."
+  }
+}

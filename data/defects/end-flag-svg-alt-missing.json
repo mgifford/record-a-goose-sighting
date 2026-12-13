@@ -1,0 +1,115 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId"
+  ],
+  "id": "end-flag-svg-alt-missing",
+  "title": "An SVG flag in an img has no alt, despite the title inside the file",
+  "description": "\"Thank you for helping us count [flag] geese\" uses canada-flag.svg in an img element with no alt attribute. The SVG file itself is well formed: it has role=\"img\" and a title of \"Canada\". But an img element does not expose the contents of the file, so the image has no accessible name and the word is lost.",
+  "component": "Confirmation thank-you message",
+  "category": "image-alternative",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/end/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#thank-you-count img"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "comparison-control",
+      "note": "The start page uses the same SVG file with alt=\"Canada\" (control start-flag-image-named)."
+    }
+  ],
+  "expectedBehaviour": "The img element has an alt attribute that supplies the word the flag replaces.",
+  "actualBehaviour": "The img element has no alt attribute. The title inside the SVG file is not used.",
+  "userImpact": "Screen reader users may hear \"image\", a file name or nothing, and do not learn which geese they helped to count.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "braille"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.1.1",
+      "status": "candidate",
+      "note": "Matches failure technique F65: the img element has no alt attribute, and the title inside the SVG file is not used. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "static-markup-analysis",
+      "dom-inspection",
+      "accessibility-tree-inspection"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": "image-alt",
+        "result": "detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. image-alt reported #thank-you-count img (as .app-inline-flag). The page also has the original GIF without alt, so the page-level baseline cannot show this occurrence on its own; the test asserts it per target.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Chromium exposes the image with an empty name. ACT rule 23a2a8 applies; this occurrence is part of the exercise and is not an ACT fixture case."
+  },
+  "manualTests": [
+    "Open the SVG file and note its title. Then inspect the accessible name of the img element on the page."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Read the thank-you message and record how the flag is announced.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The img element has no alt attribute.",
+      "The referenced SVG file contains role=\"img\" and a title of \"Canada\"."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the SVG flag image without alt despite its internal title"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+    },
+    {
+      "title": "WCAG 2.2 Technique F65: Failure due to omitting the alt attribute",
+      "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F65"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the missing alt attribute and the internal title, and the axe observation is asserted per target."
+  }
+}

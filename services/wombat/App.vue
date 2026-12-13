@@ -97,12 +97,20 @@ const status = ref('')
 const named = ref(queryState === 'updated')
 const phase = ref(queryState === 'async' ? 'async-pending' : 'ready')
 
-const heading = ref(null)
+// The page's one h1 is in index.html. Each step rewrites it.
+let heading = null
 const errorSummary = ref(null)
 
 const stepHeading = computed(() => HEADINGS[step.value])
 const stepNumber = computed(() => STEPS.indexOf(step.value) + 1)
 const errorList = computed(() => Object.entries(errors.value))
+
+function showHeading () {
+  if (!heading) return
+  heading.textContent = stepHeading.value
+  heading.setAttribute('tabindex', '-1')
+  heading.focus()
+}
 
 function markReady () {
   const app = document.getElementById('app')
@@ -117,7 +125,7 @@ watch(answers, (value) => saveAnswers(value), { deep: true })
 watch(step, async () => {
   document.title = `${HEADINGS[step.value]} - Report a wombat sighting`
   await nextTick()
-  heading.value?.focus()
+  showHeading()
   status.value = `${HEADINGS[step.value]} step`
 })
 
@@ -141,7 +149,8 @@ onMounted(async () => {
   markReady()
   document.title = `${HEADINGS[step.value]} - Report a wombat sighting`
   await nextTick()
-  heading.value?.focus()
+  heading = document.getElementById('page-heading')
+  showHeading()
   status.value = `${HEADINGS[step.value]} step`
 
   window.addEventListener('popstate', () => {
@@ -201,7 +210,6 @@ function reset () {
 
 <template>
   <p class="step-progress">Step {{ stepNumber }} of 6 · Vue</p>
-  <h1 id="page-heading" ref="heading" tabindex="-1">{{ stepHeading }}</h1>
   <p class="visually-hidden" role="status" aria-live="polite">{{ status }}</p>
 
   <nav class="compare-frameworks" aria-label="Compare this step">
@@ -331,16 +339,20 @@ function reset () {
     </div>
   </template>
 
-  <section class="fixture" aria-labelledby="experiment-heading">
+  <p v-if="queryState === null" class="meta" id="test-cases-note">Automated testing research uses this service too. Its test cases are listed in the <a href="../lab/catalogue/">laboratory catalogue</a>.</p>
+  <section v-else class="fixture" aria-labelledby="experiment-heading">
     <h2 id="experiment-heading">ACT experiment: reactive button name</h2>
-    <p class="meta">Rule <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">97a4e1: Button has non-empty accessible name</a> (approved). Expected outcome: failed in the initial state, passed in the updated state. Review status: unreviewed hypothesis. This is an experimental example, not a verified ACT verdict.</p>
     <button type="button" id="test-target" :aria-label="named ? 'Review wombat sighting' : ''"><span aria-hidden="true">↪</span></button>
     <p>
       <button type="button" @click="named = !named">
         {{ named ? 'Remove the example accessible name' : 'Add the example accessible name' }}
       </button>
     </p>
-    <p class="meta">Stable states: <code>?state=initial</code>, <code>?state=updated</code> and <code>?state=async</code>. Journey states use <code>?step=</code>.</p>
+    <details>
+      <summary>About this test case</summary>
+      <p class="meta">Rule <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">97a4e1: Button has non-empty accessible name</a> (approved). Expected outcome: failed in the initial state, passed in the updated state. Review status: unreviewed hypothesis. This is an experimental example, not a verified ACT verdict.</p>
+      <p class="meta">Stable states: <code>?state=initial</code>, <code>?state=updated</code> and <code>?state=async</code>. Journey states use <code>?step=</code>.</p>
+    </details>
   </section>
 
   <p class="meta">Vue {{ vueVersion }}. Wombat service version {{ appVersion }}.</p>

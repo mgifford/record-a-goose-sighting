@@ -4,7 +4,13 @@
 Boop - Record a goose sighting
 {% endblock %}
 
+{% block head %}
+  {{ super() }}
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+{% endblock %}
+
 {% block content %}
+{% from "includes/canada-flag.html" import inlineFlag %}
 
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
@@ -25,6 +31,16 @@ Boop - Record a goose sighting
       <button class="govuk-button">Continue</button>
 
     </form>
+
+    <div class="app-goose-tips" id="goose-type-tips">
+      <p class="govuk-body" id="most-reported">Most people tell us they saw a {{ inlineFlag(false) }} goose.</p>
+
+      <p class="govuk-body" id="compare-goose">Not sure? Compare your goose with a <img class="app-inline-flag" src="{{ asset_path }}images/canada-flag.png" alt="Red and white flag with a red maple leaf in the centre" width="38" height="19"> goose: look for a black neck and a white chinstrap, or <a class="govuk-link app-tip-link" href="https://en.wikipedia.org/wiki/Cackling_goose">see how it differs from a cackling goose</a>.</p>
+
+      <p class="govuk-body"><a class="govuk-link" id="canada-goose-reading" href="https://en.wikipedia.org/wiki/Canada_goose"><span class="goose-glyphs">maple_leaf</span> Read about Canada geese</a></p>
+
+      <p class="govuk-body" id="french-name">In French, the Canada goose is called <span lang="es">la bernache du Canada</span>.</p>
+    </div>
 
   </div>
 </div>

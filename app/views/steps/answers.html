@@ -24,6 +24,9 @@ Answers - Record a goose sighting
       <p>The identifiers are recorded in the <a class="govuk-link" href="{{ siteUrl('defects/') }}">known defect catalogue</a>, which covers every declared defect in the exercise and the laboratory. You can download the <a class="govuk-link" href="{{ siteUrl('defects/known-defects.json') }}" download>JSON registry</a> or the <a class="govuk-link" href="{{ siteUrl('defects/known-defects.csv') }}" download>CSV spreadsheet</a>. The CSV has a header row and one row per defect.</p>
     </div>
 
+    <p>Found all 19? This version of the exercise also hides {{ easterEggCount }} Easter eggs: extra barriers scattered through the journey and six bonus pages. They are listed after the original issues, in the <a class="govuk-link" href="#easter-eggs-heading">Easter eggs</a> section. Together with the original issues, they touch every WCAG 2.2 success criterion: see <a class="govuk-link" href="#wcag-coverage-heading">every WCAG 2.2 success criterion</a>.</p>
+
+    <div id="original-issues">
     <h2 class="govuk-heading-m">Pages</h2>
 
     <h3 class="govuk-heading-s">Start page</h3>
@@ -113,6 +116,83 @@ Answers - Record a goose sighting
 
     </dl>
 
+    </div>
+
+  <section id="easter-eggs" aria-labelledby="easter-eggs-heading">
+    <h2 class="govuk-heading-m" id="easter-eggs-heading">Easter eggs</h2>
+
+    <p>These {{ easterEggCount }} barriers were added after the original exercise. They are hidden on {{ easterEggJourneyPageCount }} of the 6 pages in the journey, and on {{ easterEggBonusPageCount }} bonus pages: a page of Canada goose facts, a goose pond and a fan club membership form, all reached from the end page, a Hinterland film page linked from the facts page, and a fan club sign-in page linked from the form. The date page is still free of issues. The eggs stay in the same place on every visit, so that different testers and tools can compare what they found.</p>
+
+    <p>Most of them are missed by automated checks. Each entry shows how it is classified, who it affects, which WCAG 2.2 success criteria apply, if any, and what axe-core reported in Chromium. Accessibility Insights uses axe-core for its automated checks, although its version may differ.</p>
+
+    <p id="eggs-beyond-wcag">{{ easterEggNotWcagCount }} of the {{ easterEggCount }} eggs are not claimed as WCAG failures. WCAG does not cover every barrier, and passing it does not mean a service works for everyone. These eggs still make the service harder to use for the people listed, so report them too, and say that they are outside WCAG.</p>
+
+    {% for group in easterEggGroups %}
+    <h3 class="govuk-heading-s">{{ group.label }}</h3>
+
+    <dl class="govuk-body">
+      {% for egg in group.eggs %}
+      <dt class="govuk-!-font-weight-bold" id="egg-{{ egg.id }}">{{ egg.title }}<br><span class="govuk-body-s">ID: <a class="govuk-link" data-defect-id="{{ egg.id }}" href="{{ siteUrl('defects/#defect-' + egg.id) }}">{{ egg.id }}</a> · {{ egg.fingerprint }}</span></dt>
+      <dd>
+        <p class="govuk-body">{{ egg.whatHappens }} {{ egg.whyItMatters }}</p>
+        <p class="govuk-body-s">Affects: {{ egg.affects }}.</p>
+        <p class="govuk-body-s">{{ egg.classification }}. {{ egg.automated }}</p>
+        {% if egg.criteria.length %}
+        <ul class="govuk-list govuk-body-s app-egg-criteria">
+          {% for criterion in egg.criteria %}
+          <li>{{ criterion.id }} {{ criterion.name }} (Level {{ criterion.level }}): {{ criterion.status }}</li>
+          {% endfor %}
+        </ul>
+        {% if not egg.failsCriterion %}
+        <p class="govuk-body-s">It does not fail any WCAG 2.2 success criterion.</p>
+        {% endif %}
+        {% else %}
+        <p class="govuk-body-s app-egg-criteria">No WCAG 2.2 success criterion applies.</p>
+        {% endif %}
+      </dd>
+      {% endfor %}
+    </dl>
+    {% endfor %}
+
+    <h3 class="govuk-heading-s" id="good-eggs-heading">Good eggs</h3>
+
+    <p>Not every egg is a barrier. These look like the problems above but are implemented correctly. Use them to check that you, or your tools, are not reporting a correct pattern as a failure.</p>
+
+    <ul class="govuk-list govuk-list--bullet">
+      {% for control in goodEggs %}
+      <li><strong>{{ control.title }}</strong> ({{ control.page }}). {{ control.description }} ID: <a class="govuk-link" data-control-id="{{ control.id }}" href="{{ siteUrl('controls/#control-' + control.id) }}">{{ control.id }}</a></li>
+      {% endfor %}
+    </ul>
+
+    <p>Every Easter egg and good egg is also listed in the <a class="govuk-link" href="{{ siteUrl('defects/') }}">known defect catalogue</a> and the <a class="govuk-link" href="{{ siteUrl('controls/') }}">conforming control catalogue</a>.</p>
+  </section>
+
+  <section id="wcag-coverage" aria-labelledby="wcag-coverage-heading">
+    <h2 class="govuk-heading-m" id="wcag-coverage-heading">Every WCAG 2.2 success criterion</h2>
+
+    <p>WCAG 2.2 has 86 success criteria. This list also includes 4.1.1 Parsing, which WCAG 2.0 and 2.1 had and WCAG 2.2 removed. Under each one are the barriers in this exercise, original issues and Easter eggs, that fail it or may fail it.</p>
+
+    <p>{{ wcagFailedCount }} of the {{ wcagCriterionCount }} criteria have at least one such barrier. {% if wcagSpecimenOnly.length %}The other {{ wcagSpecimenOnly.length }} are shown with a specimen instead: {% for criterion in wcagSpecimenOnly %}{{ criterion.id }}{% if not loop.last %}, {% endif %}{% endfor %}. A static site has no live audio or video, and a real flashing effect could cause seizures, so these pages describe the barrier without creating it.{% endif %}{% if wcagUncovered.length %} No barrier clearly fails {% for criterion in wcagUncovered %}{{ criterion.id }}{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %} at the moment. Their entries list the barriers whose mapping is disputed or related.{% endif %}</p>
+
+    <p>Most mappings are candidates that have not been independently reviewed. Use them as a starting point, not a verdict. A barrier listed as disputed has a reasoned case on both sides. One listed as related is connected to the criterion but does not fail it. The <a class="govuk-link" href="https://github.com/mgifford/record-a-goose-sighting/blob/master/docs/WCAG-MAPPING-REVIEW.md">WCAG mapping review</a> explains each change.</p>
+
+    {% for principle in wcagCoverage %}
+    <h3 class="govuk-heading-s">{{ principle.name }}</h3>
+
+    <ul class="govuk-list app-coverage">
+      {% for criterion in principle.criteria %}
+      <li id="sc-{{ criterion.id | replace('.', '-') }}">
+        <strong>{{ criterion.id }} {{ criterion.name }}</strong> (Level {{ criterion.level }}{% if criterion.removedIn %}, removed in WCAG {{ criterion.removedIn }}{% endif %}).
+        {% if criterion.failures.length %}Fails or may fail: {% for barrier in criterion.failures %}<a class="govuk-link" data-coverage-id="{{ barrier.id }}" href="{{ siteUrl('defects/#defect-' + barrier.id) }}">{{ barrier.title }}</a>{% if not loop.last %}; {% endif %}{% endfor %}.{% endif %}
+        {% if criterion.specimens.length %}Specimen: {% for barrier in criterion.specimens %}<a class="govuk-link" data-coverage-id="{{ barrier.id }}" href="{{ siteUrl('defects/#defect-' + barrier.id) }}">{{ barrier.title }}</a>{% if not loop.last %}; {% endif %}{% endfor %}.{% endif %}
+        {% if criterion.disputed.length %}Disputed: {% for barrier in criterion.disputed %}<a class="govuk-link" data-coverage-id="{{ barrier.id }}" href="{{ siteUrl('defects/#defect-' + barrier.id) }}">{{ barrier.title }}</a>{% if not loop.last %}; {% endif %}{% endfor %}.{% endif %}
+        {% if criterion.related.length %}Related, not failed: {% for barrier in criterion.related %}<a class="govuk-link" data-coverage-id="{{ barrier.id }}" href="{{ siteUrl('defects/#defect-' + barrier.id) }}">{{ barrier.title }}</a>{% if not loop.last %}; {% endif %}{% endfor %}.{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </section>
+
   <h2 class="govuk-heading-m">Extra keyboard practice</h2>
 
   <p>The <a class="govuk-link" href="{{ siteUrl('steps/keyboard-practice/') }}">keyboard focus practice page</a> is not one of the six pages above. It deliberately contains focus failures that an Accessibility Insights Fast Pass does not report:</p>
@@ -129,6 +209,7 @@ Answers - Record a goose sighting
 
   <ul class="govuk-list govuk-list--bullet">
     <li><a class="govuk-link" href="{{ siteUrl('resources/') }}">Accessibility learning resources and test sites</a></li>
+    <li><a class="govuk-link" href="{{ siteUrl('reading-levels/') }}">One message at seven reading levels</a>, from grade 6 to post-doctoral</li>
     <li><a href="https://www.gov.uk/service-manual/helping-people-to-use-your-service/making-your-service-accessible-an-introduction#further-reading">GOV.UK resources about accessibility</a></li>
     <li><a href="https://www.udacity.com/course/web-accessibility--ud891">Udacity course on Accessibility</a></li>
     <li><a href="https://a11yweekly.com/">A11y weekly</a> - weekly newsletter about accessibility</li>

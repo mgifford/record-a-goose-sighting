@@ -63,7 +63,8 @@
   "wcag": [
     {
       "criterion": "4.1.2",
-      "status": "candidate"
+      "status": "candidate",
+      "note": "aria-activedescendant still points at an option that has been filtered out, so the exposed state does not match what is shown. No independent conformance review is recorded."
     }
   ],
   "detection": {

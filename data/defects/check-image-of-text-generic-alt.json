@@ -1,0 +1,135 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "check-image-of-text-generic-alt",
+  "title": "A sentence before the Continue button is an SVG image with a generic alternative",
+  "description": "\"You cannot change your answers after you send them.\" is an SVG image that uses the page's own font stack, so it is indistinguishable from the body text and stays sharp when zoomed. Its alternative is \"Important information\", which does not say what the information is.",
+  "component": "Check your answers declaration",
+  "category": "images-of-text",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/check-your-answers/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#send-note"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "note": "The start page has a PNG image of text with a matching alternative (start-image-of-text-matching-alt). No conforming comparison exists: the conforming version is ordinary text."
+    }
+  ],
+  "expectedBehaviour": "The sentence is real text. If an image were essential, its alternative would contain the same words.",
+  "actualBehaviour": "The sentence is an image of text with a generic alternative.",
+  "userImpact": "Screen reader and braille users are told there is important information but not what it is. People who restyle or re-space text cannot change the sentence, and it does not reflow.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "braille",
+    "low-vision",
+    "increased-text-spacing"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.1.1",
+      "status": "candidate",
+      "note": "The alternative does not present the equivalent information. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "1.4.5",
+      "status": "candidate",
+      "note": "The text is not essential as an image. Vector rendering keeps it sharp but does not make it customisable."
+    },
+    {
+      "criterion": "1.4.9",
+      "status": "candidate",
+      "note": "AAA allows no images of text except decoration or where essential."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "ai-image-evaluation",
+      "assisted-visual-review",
+      "dom-inspection"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. image-alt passed because the image has a non-empty alternative.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Because the SVG uses the page font stack and scales cleanly, zooming does not reveal it. Selecting the text or applying text spacing does."
+  },
+  "manualTests": [
+    "Try to select the sentence.",
+    "Apply a text-spacing bookmarklet and compare the sentence with the paragraph above it.",
+    "Compare the image alternative with the visible words."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Read the declaration and record how the sentence before the Continue button is announced.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The sentence is an img element pointing at an SVG.",
+      "Its alternative is \"Important information\".",
+      "No live text on the page contains the sentence."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the SVG sentence with a generic alternative"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 1.4.5: Images of Text",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/images-of-text"
+    },
+    {
+      "title": "W3C WAI Images Tutorial: Images of text",
+      "url": "https://www.w3.org/WAI/tutorials/images/textual/"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the SVG image of text and its generic alternative. It does not decide the WCAG outcome."
+  }
+}

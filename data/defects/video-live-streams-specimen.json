@@ -1,0 +1,105 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "video-live-streams-specimen",
+  "title": "Live streams that would have no captions (specimen)",
+  "description": "The film page says the goose pond is streamed live every spring morning and goose radio is live every Saturday, with no captions or transcript. The site is static, so there is no live media: this is a declared specimen for 1.2.4 and 1.2.9, not a barrier anyone meets.",
+  "component": "Hinterland film page",
+  "category": "media",
+  "classification": "exploratory",
+  "url": "steps/goose-video/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#film-live"
+    }
+  ],
+  "expectedBehaviour": "Live video has real-time captions. At AAA, live audio has a real-time text alternative.",
+  "actualBehaviour": "The page describes live streams without captions or transcripts. No stream exists.",
+  "userImpact": "If the streams existed, Deaf and hard of hearing people would miss everything said in them.",
+  "affectedCapabilities": [
+    "deaf-or-hard-of-hearing"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.2.4",
+      "status": "informational",
+      "note": "Specimen only. A static site cannot carry live media, so the criterion is described, not failed."
+    },
+    {
+      "criterion": "1.2.9",
+      "status": "informational",
+      "note": "Specimen only. There is no live audio."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "ai-text-evaluation",
+      "user-testing"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "A specimen is found by reading the content."
+  },
+  "manualTests": [
+    "Read the \"Live from the pond\" section and decide what a live stream would need."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The section describes live streams without captions.",
+      "The page has no live media element."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the live stream specimen as text only"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.2.4: Captions (Live)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/captions-live"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 1.2.9: Audio-only (Live)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-only-live"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "Specimen: preserved as text. There is nothing to reproduce."
+  }
+}

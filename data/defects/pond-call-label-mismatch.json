@@ -1,0 +1,105 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-call-label-mismatch",
+  "title": "\"Call the geese\" is named \"Summon the waterfowl\"",
+  "description": "The button shows \"Call the geese\" but its aria-label is \"Summon the waterfowl\", so its accessible name does not contain its visible label.",
+  "component": "Goose pond page",
+  "category": "accessible-name",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-call"
+    }
+  ],
+  "expectedBehaviour": "The accessible name contains the visible label, ideally starting with it.",
+  "actualBehaviour": "The name and the label share no words.",
+  "userImpact": "Voice control users who say \"click Call the geese\" get nothing. Screen reader users hear a different name from the one sighted colleagues use.",
+  "affectedCapabilities": [
+    "voice-control",
+    "screen-reader"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.5.3",
+      "status": "candidate",
+      "note": "The visible label is not part of the name. Matches failure technique F96. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "accessibility-tree-inspection",
+      "voice-control-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "label-content-name-mismatch",
+        "result": "detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state."
+      }
+    ],
+    "note": "axe-core reports it with label-content-name-mismatch, one of the few eggs an automated check finds."
+  },
+  "manualTests": [
+    "Compare the visible label with the accessible name."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "Voice Control",
+      "procedure": "Say \"click Call the geese\". Record what happens.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The visible text is \"Call the geese\".",
+      "The accessible name is \"Summon the waterfowl\"."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps \"Call the geese\" named \"Summon the waterfowl\""
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.5.3: Label in Name",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test reads the accessible name. No voice control was used."
+  }
+}

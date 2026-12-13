@@ -1,0 +1,109 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-drag-only",
+  "title": "The lost gosling can only be dragged",
+  "description": "\"Drag the gosling back to its mother.\" The gosling can only be moved with a pointer drag. It cannot be focused, and there is no button or other single-pointer way to move it.",
+  "component": "Goose pond page",
+  "category": "pointer",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-gosling"
+    }
+  ],
+  "expectedBehaviour": "Dragging has a single-pointer alternative, such as selecting the gosling and then its mother, and a keyboard method.",
+  "actualBehaviour": "Only a press, move and release over the mother reunites them.",
+  "userImpact": "Keyboard, switch and voice users cannot do it. People who cannot hold a button down while moving, including many with motor disabilities, cannot either.",
+  "affectedCapabilities": [
+    "keyboard-only",
+    "switch-control",
+    "voice-control",
+    "pointer-precision"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.5.7",
+      "status": "candidate",
+      "note": "A dragging movement without a single-pointer alternative."
+    },
+    {
+      "criterion": "2.1.1",
+      "status": "candidate",
+      "note": "No keyboard method."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-pointer-interaction",
+      "manual-keyboard-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "image-alt",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. image-alt passed."
+      }
+    ],
+    "note": "The behaviour is in pointer event handlers on an image."
+  },
+  "manualTests": [
+    "Try to move the gosling with the keyboard, then with clicks only."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The gosling is not focusable.",
+      "Dragging it onto the mother says \"The gosling is back with its mother.\"",
+      "Clicking the gosling and then the mother does not."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the gosling drag-only"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.5.7: Dragging Movements",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 2.1.1: Keyboard",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test drags with the mouse."
+  }
+}

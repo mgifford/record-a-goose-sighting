@@ -1,0 +1,113 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "video-help-link-renamed",
+  "title": "The help line has a different name on the film page",
+  "description": "The goose menu on the pond page calls the help line \"Honk for help\". On the film page the same link, to the same number, is called \"Contact the goose helpline\".",
+  "component": "Hinterland film page",
+  "category": "navigation",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-video/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#goose-menu-help"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "note": "The pond page menu has #goose-menu-help with the text \"Honk for help (613-555-0142)\"."
+    }
+  ],
+  "expectedBehaviour": "Components with the same function are identified the same way on every page.",
+  "actualBehaviour": "The same help link has two different names.",
+  "userImpact": "People with cognitive disabilities and voice control users who learned one name cannot find or say the link on the other page.",
+  "affectedCapabilities": [
+    "cognitive",
+    "voice-control",
+    "screen-reader"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.2.4",
+      "status": "candidate",
+      "note": "Same function and destination, different label, within a set of pages that share a menu. Matches failure technique F31. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "dom-inspection",
+      "heuristic-analysis"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "Needs a comparison across pages."
+  },
+  "manualTests": [
+    "Compare the goose menu on the film, pond and sign-in pages."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "Voice Control",
+      "procedure": "Say \"click Honk for help\" on the pond page and then on the film page. Record what happens.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The film page help link reads \"Contact the goose helpline\".",
+      "The pond page help link reads \"Honk for help\".",
+      "Both go to the same telephone number."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the help link renamed on the film page"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.2.4: Consistent Identification",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/consistent-identification"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test compares the two pages."
+  }
+}

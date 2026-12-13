@@ -6,7 +6,7 @@ This project is a fork of the original [Record a Goose Sighting](https://github.
 
 **[Explore the live playground](https://mgifford.github.io/record-a-goose-sighting/)**
 
-> **Important:** This project deliberately contains accessibility problems. They are maintained for educational and research purposes. Do not copy the defective implementations into production or fix intentional defects without reviewing the [contribution guidance](docs/CONTRIBUTING-EXERCISE.md).
+> **Important:** This project deliberately contains accessibility problems. They are maintained for educational and research purposes. Do not copy the defective implementations into production or fix intentional defects without reviewing the [contribution guidance](docs/CONTRIBUTING-EXERCISE.md). [ACCESSIBILITY.md](ACCESSIBILITY.md) explains why the site will never be made accessible and how its barriers are declared and fingerprinted.
 
 ## Explore the playground
 
@@ -24,7 +24,7 @@ Everything can be explored directly in your browser, without installing anything
 - **[Search](https://mgifford.github.io/record-a-goose-sighting/search/)**: Search the website, or switch to the explicit reference scope for identifier lookup.
 - **[Testing worksheet](https://mgifford.github.io/record-a-goose-sighting/steps/worksheet/)**: Record your observations before consulting the [answer key](https://mgifford.github.io/record-a-goose-sighting/steps/answers/).
 
-The original exercise takes approximately 20 minutes. The laboratory supports more detailed experimentation and research.
+The original exercise takes approximately 20 minutes. Learners who find all 19 original issues can hunt for the Easter eggs: extra barriers hidden across the journey and six bonus pages that, together with the original issues, cover every WCAG 2.2 success criterion, listed after the original issues in the answer key and described in [EASTER-EGGS.md](docs/EASTER-EGGS.md). The laboratory supports more detailed experimentation and research.
 
 ## Research structure
 

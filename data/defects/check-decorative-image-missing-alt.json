@@ -1,0 +1,117 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId"
+  ],
+  "id": "check-decorative-image-missing-alt",
+  "title": "Decorative footprints have no alt attribute",
+  "description": "The same decorative goose footprints appear below the summary list with no alt attribute at all, so assistive technology cannot tell that the image may be ignored.",
+  "component": "Check your answers divider",
+  "category": "image-alternative",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/check-your-answers/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#check-footprints"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "comparison-control",
+      "note": "The start page uses the same image with alt=\"\" (control start-decorative-footprints-empty-alt)."
+    }
+  ],
+  "expectedBehaviour": "Every img element has an alt attribute. A decorative image has alt=\"\".",
+  "actualBehaviour": "The img element has no alt attribute.",
+  "userImpact": "Some screen readers announce the image file name or \"image\", which is noise.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "braille"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.1.1",
+      "status": "candidate",
+      "note": "Matches failure technique F65: the img element has no alt attribute. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "static-markup-analysis",
+      "dom-inspection"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": "image-alt",
+        "result": "detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. image-alt reported #check-footprints.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "A missing alt attribute is reliably detectable. ACT rule 23a2a8 applies; this occurrence is part of the exercise and is not an ACT fixture case."
+  },
+  "manualTests": [
+    "Inspect every image on the page and check that each has an alt attribute."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Read past the summary list and record how the footprints image is announced.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The footprints image has no alt attribute."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the decorative footprints without an alt attribute"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+    },
+    {
+      "title": "WCAG 2.2 Technique F65: Failure due to omitting the alt attribute",
+      "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F65"
+    },
+    {
+      "title": "W3C WAI Images Tutorial: Decorative images",
+      "url": "https://www.w3.org/WAI/tutorials/images/decorative/"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the missing alt attribute, and the axe observation is asserted per target."
+  }
+}

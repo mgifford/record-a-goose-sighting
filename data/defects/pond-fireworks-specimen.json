@@ -1,0 +1,105 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-fireworks-specimen",
+  "title": "Switched-off fireworks that flashed (specimen)",
+  "description": "The pond page says its celebration fireworks are switched off and used to flash red five times a second across the whole screen. Nothing flashes and no flashing code exists: a real flashing egg could cause seizures.",
+  "component": "Goose pond page",
+  "category": "motion",
+  "classification": "exploratory",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-fireworks-note"
+    }
+  ],
+  "expectedBehaviour": "Nothing flashes more than three times a second.",
+  "actualBehaviour": "Described only.",
+  "userImpact": "If it existed, people with photosensitive epilepsy could have seizures.",
+  "affectedCapabilities": [
+    "reduced-motion"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.3.1",
+      "status": "informational",
+      "note": "Specimen only. Nothing flashes."
+    },
+    {
+      "criterion": "2.3.2",
+      "status": "informational",
+      "note": "Specimen only."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "ai-text-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "A specimen is found by reading the content."
+  },
+  "manualTests": [
+    "Read the note and decide what would fail."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The note describes the fireworks.",
+      "The placeholder is hidden and has no animation.",
+      "The stylesheet has no animation on it."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the fireworks as a description only"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.3.1: Three Flashes or Below Threshold",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 2.3.2: Three Flashes",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/three-flashes"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "Specimen: preserved as text. Nothing to reproduce."
+  }
+}

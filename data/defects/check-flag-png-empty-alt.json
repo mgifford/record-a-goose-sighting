@@ -1,0 +1,116 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "check-flag-png-empty-alt",
+  "title": "A PNG flag stands in for \"Canada\" but has an empty alternative",
+  "description": "The sentence \"Sightings of [flag] geese are shared with wildlife groups\" uses a PNG Canada flag in place of the word \"Canada\". The image has alt=\"\", so assistive technology treats it as decorative and the word disappears.",
+  "component": "Check your answers declaration",
+  "category": "image-alternative",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/check-your-answers/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#sighting-sharing img"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "comparison-control",
+      "note": "The start page uses the SVG flag with alt=\"Canada\" (control start-flag-image-named)."
+    }
+  ],
+  "expectedBehaviour": "An image that replaces a word has an alternative that supplies the word.",
+  "actualBehaviour": "The image has an empty alternative and is removed from the accessibility tree.",
+  "userImpact": "Screen reader and braille users hear \"Sightings of geese are shared with wildlife groups\" and do not learn which geese.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "braille"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.1.1",
+      "status": "candidate",
+      "note": "The image conveys information but is marked as decorative. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "dom-inspection",
+      "ai-image-evaluation",
+      "screen-reader-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. An empty alt attribute is a valid way to mark a decorative image, so no rule reported it.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "alt=\"\" passes every presence check. Only a person comparing the sentence and the image can tell that the image carries a word."
+  },
+  "manualTests": [
+    "Read the sentence with images replaced by their alternatives and check whether it still makes sense."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Firefox",
+      "assistiveTechnology": "NVDA",
+      "procedure": "Read the declaration paragraph and record whether \"Canada\" is announced.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The flag is a PNG img with alt=\"\" inside the sentence.",
+      "The paragraph text does not contain \"Canada\"."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the PNG flag with an empty alternative inside a sentence"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+    },
+    {
+      "title": "W3C WAI Images Tutorial: Functional images",
+      "url": "https://www.w3.org/WAI/tutorials/images/functional/"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the empty alternative on an informative image. It does not record what a screen reader says."
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-search-focus-jumps",
+  "title": "Focusing the search field moves focus somewhere else",
+  "description": "The first time \"Search the pond\" receives focus, the page shows search tips and moves focus to them.",
+  "component": "Goose pond page",
+  "category": "focus-management",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-search"
+    }
+  ],
+  "expectedBehaviour": "Receiving focus does not change the context or move focus.",
+  "actualBehaviour": "Focus moves from the field to the tips the first time.",
+  "userImpact": "Keyboard and screen reader users arrive in the field and are thrown out of it. People who start typing type nowhere.",
+  "affectedCapabilities": [
+    "keyboard-only",
+    "screen-reader",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.2.1",
+      "status": "candidate",
+      "note": "Receiving focus moves focus somewhere else, a change of context. Comparable to failure technique F55, which covers script that removes focus when it is received. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-keyboard-interaction"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "label",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. label passed."
+      }
+    ],
+    "note": "Only happens on the first focus."
+  },
+  "manualTests": [
+    "Tab to the search field and start typing."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "Tab to \"Search the pond\" and record what is announced and where focus ends up.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "Focusing the field moves focus to the search tips.",
+      "The second focus stays in the field."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the search field throwing focus away"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.2.1: On Focus",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/on-focus"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test focuses the field twice."
+  }
+}

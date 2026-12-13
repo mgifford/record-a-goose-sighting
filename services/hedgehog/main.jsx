@@ -103,7 +103,8 @@ function App () {
     queryState === 'async' ? 'async-pending' : queryState === 'replaced' ? 'replaced-pending' : 'ready'
   )
 
-  const headingRef = useRef(null)
+  // The page's one h1 is in index.html. Each step rewrites it.
+  const headingRef = useRef(document.getElementById('page-heading'))
   const errorRef = useRef(null)
 
   useEffect(() => {
@@ -112,7 +113,12 @@ function App () {
 
   useEffect(() => {
     document.title = `${HEADINGS[step]} - Report a hedgehog sighting`
-    headingRef.current?.focus()
+    const heading = headingRef.current
+    if (heading) {
+      heading.textContent = HEADINGS[step]
+      heading.setAttribute('tabindex', '-1')
+      heading.focus()
+    }
     setStatus(`${HEADINGS[step]} step`)
   }, [step])
 
@@ -203,7 +209,6 @@ function App () {
   return (
     <>
       <p className="step-progress">Step {stepNumber} of {STEPS.length} · React</p>
-      <h1 id="page-heading" ref={headingRef} tabIndex={-1}>{HEADINGS[step]}</h1>
       <p className="visually-hidden" role="status" aria-live="polite">{status}</p>
 
       <nav className="compare-frameworks" aria-label="Compare this step">
@@ -393,9 +398,11 @@ function App () {
         </div>
       )}
 
+      {queryState === null ? (
+        <p className="meta" id="test-cases-note">Automated testing research uses this service too. Its test cases are listed in the <a href="../lab/catalogue/">laboratory catalogue</a>.</p>
+      ) : (
       <section className="fixture" aria-labelledby="experiment-heading">
         <h2 id="experiment-heading">ACT experiment: dynamically supplied button name</h2>
-        <p className="meta">Rule <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">97a4e1: Button has non-empty accessible name</a> (approved). Expected outcome: failed in the initial state, passed in the updated state. Review status: unreviewed hypothesis. This is an experimental example, not a verified ACT verdict.</p>
         <button
           key={nodeKey}
           type="button"
@@ -425,8 +432,13 @@ function App () {
             </button>
           </p>
         )}
-        <p className="meta">Stable states: <code>?state=initial</code>, <code>?state=updated</code>, <code>?state=async</code> and <code>?state=replaced</code>. Journey states use <code>?step=</code>.</p>
+        <details>
+          <summary>About this test case</summary>
+          <p className="meta">Rule <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/">97a4e1: Button has non-empty accessible name</a> (approved). Expected outcome: failed in the initial state, passed in the updated state. Review status: unreviewed hypothesis. This is an experimental example, not a verified ACT verdict.</p>
+          <p className="meta">Stable states: <code>?state=initial</code>, <code>?state=updated</code>, <code>?state=async</code> and <code>?state=replaced</code>. Journey states use <code>?step=</code>.</p>
+        </details>
       </section>
+      )}
 
       <p className="meta">React {React.version}. Hedgehog service version {version}.</p>
     </>

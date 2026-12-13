@@ -1,0 +1,72 @@
+{
+  "id": "goose-type-inline-flag-svg-named",
+  "title": "Inline SVG flag that stands in for \"Canada\" with role=\"img\" and a name",
+  "kind": "conforming-control",
+  "service": "goose",
+  "url": "steps/goose-type/",
+  "component": "Goose type identification tips",
+  "description": "In \"Most people tell us they saw a [flag] goose\", an inline SVG flag has role=\"img\" and aria-label=\"Canada\", so the sentence reads correctly. The same SVG markup is hidden with aria-hidden on the Do you like geese? page.",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#most-reported svg",
+      "note": "The inline SVG replaces a word in the sentence."
+    }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "1.1.1",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "The SVG is exposed as an image whose name supplies the word it replaces."
+    }
+  ],
+  "actRules": [
+    {
+      "ruleId": "7d6734",
+      "status": "passed",
+      "ruleName": "svg element with explicit role has non-empty accessible name",
+      "ruleUrl": "https://www.w3.org/WAI/standards-guidelines/act/rules/7d6734/"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright test checks the role and accessible name of the inline SVG in its sentence."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "The SVG has role=\"img\".",
+      "Its accessible name is \"Canada\"."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the inline SVG flag named \"Canada\""
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.1.1: Non-text Content",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content"
+    },
+    {
+      "title": "W3C WAI Images Tutorial: Functional images",
+      "url": "https://www.w3.org/WAI/tutorials/images/functional/"
+    }
+  ],
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [],
+  "interactionSteps": [],
+  "environment": null
+}

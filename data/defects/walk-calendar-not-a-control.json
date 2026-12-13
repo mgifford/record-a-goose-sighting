@@ -1,0 +1,111 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-13",
+  "lastVerified": "2026-12-13",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "walk-calendar-not-a-control",
+  "title": "The calendar button is a picture that only a mouse can open",
+  "description": "The calendar icon beside the goose walk date field is a span with a click handler. It has no role, no accessible name and no place in the tab order, and the days in the calendar are div elements that respond only to clicks.",
+  "component": "Goose walk booking page",
+  "category": "accessible-name",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-walk/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#walk-calendar-open"
+    }
+  ],
+  "expectedBehaviour": "The calendar opens from a button with a name, and its days can be reached and chosen with a keyboard and assistive technology.",
+  "actualBehaviour": "Only a pointer can open the calendar or choose a day. Assistive technology is not told that the icon is a control.",
+  "userImpact": "Keyboard, screen reader, voice control and switch users cannot use the calendar, which is the only part of the page that fills in the date in the required format for them.",
+  "affectedCapabilities": [
+    "keyboard-only",
+    "screen-reader",
+    "braille",
+    "voice-control",
+    "switch-control"
+  ],
+  "wcag": [
+    {
+      "criterion": "4.1.2",
+      "status": "candidate",
+      "note": "Failure technique F59: script makes a span a control without a role or name. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "2.1.1",
+      "status": "informational",
+      "note": "Related, not failed: the date can still be typed, and F54 applies only when pointer events are the only way to perform the function."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-keyboard-interaction",
+      "automated-pointer-interaction",
+      "manual-keyboard-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-13",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22a, wcag22aa and best-practice, in the default page state. No rule reported the span. A click handler added by script is not visible to static checks."
+      }
+    ],
+    "note": "A tool would need to find the click handler, or try the control with a keyboard."
+  },
+  "manualTests": [
+    "Tab through the date field. Can you reach the calendar? Ask a screen reader what is next to the field."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The calendar icon has no role, no accessible name and no tabindex.",
+      "Tab moves from the date field straight to Book a place.",
+      "Clicking the icon opens the calendar, and clicking a day fills in the date."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the goose walk calendar out of keyboard reach"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "F59: Failure of Success Criterion 4.1.2 due to using script to make div or span a user interface control in HTML without providing a role for the control",
+      "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F59"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 2.1.1: Keyboard",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/keyboard"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test checks the markup, the tab order and the pointer path. No screen reader output was observed."
+  }
+}

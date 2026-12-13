@@ -4,6 +4,7 @@ import path from 'node:path'
 import { test, expect } from '@playwright/test'
 
 import { contrastRatio } from './support/exercise.js'
+import { WCAG_TAGS } from './support/axe-tags.js'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
 const DEFECTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/known-defects.json'), 'utf8'))
@@ -12,12 +13,12 @@ const AXE_PATH = path.join(ROOT, 'node_modules/axe-core/axe.min.js')
 
 async function axe (page) {
   await page.addScriptTag({ path: AXE_PATH })
-  return page.evaluate(async () => {
+  return page.evaluate(async (tags) => {
     const result = await window.axe.run(document, {
-      runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] }
+      runOnly: { type: 'tag', values: tags }
     })
     return result.violations.map((violation) => violation.id)
-  })
+  }, WCAG_TAGS)
 }
 
 test.describe('kestrel session availability', () => {

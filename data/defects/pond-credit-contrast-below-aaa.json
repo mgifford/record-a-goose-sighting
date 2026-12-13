@@ -1,0 +1,114 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-13",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "pond-credit-contrast-below-aaa",
+  "title": "The picture credit passes AA contrast but not AAA",
+  "description": "\"Pond pictures by the Goose Club art group.\" is small grey text, #6f6f6f on white, about 5:1.",
+  "component": "Goose pond page",
+  "category": "colour",
+  "classification": "best-practice",
+  "url": "steps/goose-pond/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#pond-credit"
+    }
+  ],
+  "expectedBehaviour": "At AAA, small text has at least 7:1 contrast.",
+  "actualBehaviour": "About 5:1, which passes AA and fails AAA.",
+  "userImpact": "People with moderately low vision find it harder to read.",
+  "affectedCapabilities": [
+    "low-vision"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.4.6",
+      "status": "candidate",
+      "note": "AAA only."
+    },
+    {
+      "criterion": "1.4.3",
+      "status": "informational",
+      "note": "Related, not failed: 5:1 passes AA."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "computed-style-analysis"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "color-contrast",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. color-contrast passed."
+      },
+      {
+        "date": "2026-12-13",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "color-contrast-enhanced",
+        "result": "detected",
+        "note": "axe run scoped to the target, with tags wcag2aaa, wcag21aaa and wcag22aaa, in the default page state. color-contrast-enhanced reported the credit."
+      }
+    ],
+    "note": "The AA scan passes the credit. The AAA scan, added on 2026-12-13, reports it with color-contrast-enhanced."
+  },
+  "manualTests": [
+    "Measure the contrast of the credit."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The credit contrast is at least 4.5:1 and below 7:1."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the credit between AA and AAA contrast"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.4.6: Contrast (Enhanced)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 1.4.3: Contrast (Minimum)",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test computes the contrast ratio."
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "facts-reading-level",
+  "title": "A paragraph about V formations that needs a university reading level",
+  "description": "Under the formation diagram, one sentence of 48 words explains V-formation flight with terms such as \"Anseriformes\", \"conspecifics\" and \"induced drag\". There is no simpler version.",
+  "component": "Canada goose facts page",
+  "category": "content",
+  "classification": "best-practice",
+  "url": "steps/goose-facts/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#facts-formation-science"
+    }
+  ],
+  "expectedBehaviour": "At AAA, text that needs more than lower secondary reading ability has a simpler version or supplement.",
+  "actualBehaviour": "No simpler version.",
+  "userImpact": "People with cognitive or learning disabilities cannot get the point.",
+  "affectedCapabilities": [
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.1.5",
+      "status": "candidate",
+      "note": "AAA only. The reading level was judged, not measured with a formula."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "ai-text-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "Reading-level formulas exist but do not decide conformance."
+  },
+  "manualTests": [
+    "Run a readability check and read the paragraph aloud."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The paragraph is one sentence of more than 40 words.",
+      "It contains \"Anseriformes\" and \"conspecifics\"."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the formation paragraph hard to read"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.1.5: Reading Level",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/reading-level"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the wording."
+  }
+}

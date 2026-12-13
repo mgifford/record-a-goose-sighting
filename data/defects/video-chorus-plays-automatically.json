@@ -1,0 +1,112 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "video-chorus-plays-automatically",
+  "title": "A honking chorus starts by itself with no way to stop it",
+  "description": "Opening the film page starts a ten-second chorus of honks. Browsers that block sound until the visitor interacts start it at the first key press or click instead. The audio element has no controls, and nothing on the page pauses or mutes it.",
+  "component": "Hinterland film page",
+  "category": "media",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-video/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#film-chorus",
+      "note": "An audio element without controls. It is never drawn."
+    }
+  ],
+  "expectedBehaviour": "Audio does not play automatically, or it stops within three seconds, or there is a control to pause it or change its volume independently of the system volume.",
+  "actualBehaviour": "Ten seconds of honking starts on load, or on the first key press or click, with no control.",
+  "userImpact": "Screen reader users cannot hear their screen reader over the honking. People with attention or sensory processing difficulties are startled and distracted.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.4.2",
+      "status": "candidate",
+      "note": "The audio lasts ten seconds and has no mechanism to pause, stop or change its volume. Matches failure technique F23. Starting it at the first unrelated key press is treated as automatic. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "dom-inspection",
+      "user-testing",
+      "screen-reader-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "no-autoplay-audio",
+        "result": "inconclusive",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. no-autoplay-audio is listed as needing review, not as a violation."
+      }
+    ],
+    "note": "Autoplay policy differs between browsers, so whether the sound starts on load or on the first interaction depends on the browser."
+  },
+  "manualTests": [
+    "Open the page with sound on, then press a key.",
+    "Look for a way to stop the honking."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Firefox",
+      "assistiveTechnology": "NVDA",
+      "procedure": "Open the film page and record whether NVDA speech can be heard while the chorus plays.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The chorus element has autoplay and no controls.",
+      "The chorus is playing after the first key press."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the honk chorus starting by itself without controls"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 1.4.2: Audio Control",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/audio-control"
+    },
+    {
+      "title": "HTML Living Standard: the autoplay attribute",
+      "url": "https://html.spec.whatwg.org/multipage/media.html#attr-media-autoplay"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the autoplay attribute and the start on first key press. No screen reader was run."
+  }
+}

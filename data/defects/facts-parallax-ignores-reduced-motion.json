@@ -1,0 +1,128 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [
+    "The facts page is open.",
+    "The reduced-motion preference is active.",
+    "The page is scrolled so that the scene passes through the viewport."
+  ],
+  "interactionSteps": [],
+  "environment": {
+    "colorScheme": null,
+    "reducedMotion": "reduce",
+    "forcedColors": null,
+    "viewport": null,
+    "browser": null,
+    "assistiveTechnology": null
+  },
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "facts-parallax-ignores-reduced-motion",
+  "title": "Animals run across the page as you scroll, even with reduced motion requested",
+  "description": "In the middle of the facts page, a scene moves as the page scrolls: a fox in sharp focus runs to the right in front, a family of geese, blurred as if out of focus, hurries to the left behind it, and the hills move more slowly behind them. A warning at the top of the page says what will happen. The motion ignores the reduced-motion preference and there is no way to stop it.",
+  "component": "Canada goose facts page scene",
+  "category": "motion",
+  "classification": "best-practice",
+  "url": "steps/goose-facts/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#goose-parade"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "css": "#motion-warning",
+      "note": "The GOV.UK warning text before the scene says that animals run across the page as you scroll. It helps people decide, but its only advice is to stop scrolling."
+    },
+    {
+      "purpose": "context",
+      "note": "The laboratory carousel (reduced-motion-carousel-keeps-advancing) moves on its own. This scene only moves when the user scrolls, which is why Animation from Interactions applies rather than Pause, Stop, Hide."
+    }
+  ],
+  "expectedBehaviour": "Non-essential motion triggered by scrolling can be turned off, and is turned off when the user has asked their system to reduce motion.",
+  "actualBehaviour": "Each scroll moves the fox, geese and hills sideways at different speeds, whether or not reduced motion is requested. The page has no control to stop the animation.",
+  "userImpact": "People with vestibular disorders, migraine or some cognitive and attention-related disabilities can feel dizzy, nauseous or distracted when content moves against the direction of scrolling. The warning tells them to stop scrolling, which means they cannot read the rest of the page.",
+  "affectedCapabilities": [
+    "reduced-motion",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.3.3",
+      "status": "candidate",
+      "note": "Animation from Interactions is Level AAA, outside the project's AA target, so the record is classified as best practice. The motion is not essential and cannot be disabled. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "environment-emulation",
+      "automated-pointer-interaction",
+      "assisted-visual-review"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. No rule observes motion. The scene is aria-hidden and contains only images with empty alternatives.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "The defect exists only while scrolling with reduced motion requested. A static scan sees decorative images."
+  },
+  "manualTests": [
+    "Turn on the operating system setting to reduce motion, open the facts page and scroll slowly past the warning. Watch whether the animals move.",
+    "Look for a control that stops the animation."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "With reduced motion emulated, nothing moves before scrolling.",
+      "After scrolling, the fox moves right and the geese move left.",
+      "The geese are blurred and the fox is not.",
+      "The warning comes before the scene in the DOM and on screen.",
+      "The page has no control to stop the motion."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the animals moving when reduced motion is requested"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.3.3: Animation from Interactions",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions"
+    },
+    {
+      "title": "Media Queries Level 5: prefers-reduced-motion",
+      "url": "https://www.w3.org/TR/mediaqueries-5/#prefers-reduced-motion"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test emulates reduced motion, scrolls and measures the transforms. Motion sensitivity was not assessed with users."
+  }
+}

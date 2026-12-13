@@ -1,0 +1,117 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-12",
+  "lastVerified": "2026-12-12",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "facts-page-language-wrong",
+  "title": "The English facts page declares itself French",
+  "description": "The Canada goose facts page is written in English, but its html element has lang=\"fr-CA\", as if the template from a French-language site had been reused.",
+  "component": "Canada goose facts page",
+  "category": "language",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-facts/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "html"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "context",
+      "note": "The structured data on the same page says inLanguage \"en-CA\", so the page contradicts itself."
+    }
+  ],
+  "expectedBehaviour": "The html element declares the language the page is written in, here English.",
+  "actualBehaviour": "The page declares lang=\"fr-CA\". The code is valid, so a check that only validates codes passes.",
+  "userImpact": "Screen readers that follow the page language may read the English text with French pronunciation rules, which can make it hard to understand. Braille translation, hyphenation, spell checking and browser translation are given the wrong language. A browser may offer to translate the page from French.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "braille",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.1.1",
+      "status": "candidate",
+      "note": "The default human language can be programmatically determined, but it is wrong. The proposed ACT rule ucwvc8 (HTML page language subtag matches default language) fails. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "static-markup-analysis",
+      "ai-text-evaluation",
+      "screen-reader-evaluation"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-12",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "ruleId": "html-lang-valid",
+        "result": "not-detected",
+        "note": "Page-level axe run with tags wcag2a, wcag2aa, wcag21a, wcag21aa and best-practice, in the default page state. html-lang-valid passed: \"fr-CA\" is a valid language code. axe-core does not compare the declared language with the text.",
+        "evidence": "tests/easter-eggs.spec.js"
+      }
+    ],
+    "note": "Detecting the mismatch needs language identification of the page text."
+  },
+  "manualTests": [
+    "Inspect the lang attribute of the html element and compare it with the language of the page."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Firefox",
+      "assistiveTechnology": "NVDA",
+      "procedure": "Read the facts page from the top and record the voice and pronunciation used.",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The html element has lang=\"fr-CA\".",
+      "The page heading and text are in English."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the English facts page declared as French"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.1.1: Language of Page",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page"
+    },
+    {
+      "title": "HTML Living Standard: the lang and xml:lang attributes",
+      "url": "https://html.spec.whatwg.org/multipage/dom.html#attr-lang"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test preserves the wrong page language. No screen reader pronunciation was observed."
+  }
+}
