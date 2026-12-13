@@ -2,8 +2,9 @@
 
 A record of what this build taught us, written at the end of the first three tranches
 (2026-11-26), extended after the preference tranche (2026-12-09), after the defect-data
-and fingerprint tranche (2026-12-09), and after the documentation-practice tranche
-(2026-12-11). It complements [BACKLOG.md](BACKLOG.md), which lists the remaining defect
+and fingerprint tranche (2026-12-09), after the documentation-practice tranche
+(2026-12-11), and after the Easter-egg batches and the WCAG mapping review (2026-12-13).
+It complements [BACKLOG.md](BACKLOG.md), which lists the remaining defect
 families, and [BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting point.
 
 ## Where the benchmark stands
@@ -207,6 +208,28 @@ The same scratch Chromium configuration was used. Firefox and WebKit were not ru
 The Easter-egg spec was also run locally in Firefox and WebKit after CI found a WebKit
 failure; the rest of the suite relies on CI for those two engines. Touch, device motion and
 orientation were emulated, not tested on a device.
+
+### After the mapping review and fifth batch (2026-12-13)
+
+Measured from the merge of PR #31 to `master` (workflow run 49141029270).
+
+| Measure | Value |
+| :--- | ---: |
+| Declared defects | 162 (160 before) |
+| Easter-egg defects | 87, including 2 on the goose walk page |
+| WCAG mappings reviewed by the author | 162; 16 statuses changed, 5 mappings added |
+| Independently reviewed mappings | 0 |
+| WCAG 2.2 criteria, plus 4.1.1, with a failing barrier | 80 of 87 (83 before the review) |
+| Curated conforming controls | 14 |
+| Playwright tests per engine | 783 (729 before) |
+| CI three-browser run | 2,345 passed, 4 skipped (clipboard tests outside Chromium), 12.6m |
+| CI quality job | 28 s |
+| CI build and test job | 13m37s |
+| CI workflow total, including deployment | 14m22s |
+
+The criteria count fell because the review moved weak mappings to disputed or related, not
+because any barrier was removed. The three-browser run took 7.1m for 1,326 tests on
+2026-12-11; the suite has grown by 77% in two days and its run time by about the same.
 
 ## What we learned
 
@@ -927,6 +950,31 @@ nothing tested them, and the Web Components service had one. The same error was 
 point in one place and a confound in another. The services now share one `h1`, which each
 step rewrites, and a test counts the `h1` elements on every step of all three.
 
+### 85. Open the pull request before the batches pile up
+
+CI runs only on pushes to `master` and on pull requests, and it is the only place Firefox
+and WebKit run the whole suite. The first three Easter-egg batches were committed over about
+16 hours before PR #30 was opened, so the first cross-browser run saw all three at once and
+failed in WebKit on a test from the first batch. The fourth batch was then pushed on top of
+that red run and failed on the same test. Open a draft PR with the first batch, let CI run
+for each one, and fix a red run before adding more work to it.
+
+### 86. Computed styles speak each engine's dialect
+
+The cursor egg checks that one link keeps the arrow while the others show a hand. Chromium
+and Firefox report `cursor: pointer` for an ordinary link; WebKit reports `auto` and picks the
+hand itself. The barrier was the same in all three engines, but the assertion was written
+in Chromium's vocabulary. When a test reads a computed value, check what each engine
+returns for the conforming case before deciding what the defective case looks like.
+
+### 87. Each batch makes every later push dearer
+
+The suite now runs 2,349 tests in three engines on every pull request push and again on
+merge, about 14 minutes of runner time each. Every egg adds tests to all three engines, so
+the cost of a push grows with the benchmark, not with the change. Batch small fixes into
+one push, use the documentation-only fast path where it applies, and measure before adding
+browser caching or sharding.
+
 ## Next steps, in priority order
 
 1. **Independent review.** All 162 declared defects remain unreviewed. A second person
@@ -966,9 +1014,10 @@ step rewrites, and a test counts the `h1` elements on every step of all three.
 12. **Adopt a reviewed AI Home release.** Replace the local CSpell, markdownlint, Lychee,
     and change-detection configuration only when AI Home publishes a reviewed, versioned
     interface. Keep the local approval gates and intentional-defect boundary.
-13. **Watch CI cost.** The final full run measured the quality job at 18 s and the
-    three-browser build/test job at 8m52s for 1,326 tests. Revisit browser caching only
-    if install time regresses consistently.
+13. **Watch CI cost.** The run after PR #31 measured the quality job at 28 s and the
+    three-browser build/test job at 13m37s for 2,349 tests, up from 8m52s for 1,326 on
+    2026-12-11. Run only the affected specs locally while working, and measure test
+    execution against browser install time before adding caching or sharding.
 14. **Get an independent review of the WCAG mappings.** Start with the open questions in
     [WCAG-MAPPING-REVIEW.md](WCAG-MAPPING-REVIEW.md), including the film's captions and
     narration, which need a person watching it in a browser. (The WCAG 2.2 tags this step
