@@ -12,24 +12,25 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 
 | Measure | Value |
 | :--- | ---: |
-| Declared defects | 162 |
-| Fictional services | 6 |
-| Defect categories | 31 |
+| Declared defects | 166 |
+| Fictional services | 7 |
+| Defect categories | 32 |
 | WCAG criteria represented | 87 |
 | ACT rules represented | 5 |
 | Affected capabilities | 14 |
 | Expected detection methods | 17 |
-| Defects with a comparison control | 44 |
-| Interaction-dependent defects | 41 |
+| Defects with a comparison control | 48 |
+| Interaction-dependent defects | 43 |
 | Independently reviewed | 0 |
-| Unreviewed | 162 |
-| Recorded AT procedures | 79 |
-| Defects with an AT procedure | 78 |
+| Unreviewed | 166 |
+| Recorded AT procedures | 80 |
+| Defects with an AT procedure | 79 |
 
 ## Defects by service
 
 | Service | Defects |
 | :--- | ---: |
+| explore | 4 |
 | goose | 108 |
 | hedgehog | 1 |
 | kestrel | 9 |
@@ -47,6 +48,7 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | authentication | 2 |
 | colour | 5 |
 | content | 8 |
+| data-visualisation | 4 |
 | dynamic-content | 7 |
 | focus-management | 3 |
 | focus-order | 1 |
@@ -79,35 +81,35 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | :--- | ---: |
 | act-rule-failure | 20 |
 | best-practice | 25 |
-| candidate-wcag-failure | 78 |
+| candidate-wcag-failure | 81 |
 | disputed | 2 |
 | exploratory | 3 |
 | interoperability-issue | 4 |
-| usability-concern | 21 |
+| usability-concern | 22 |
 | wcag-failure | 9 |
 
 ## Defects by review lifecycle
 
 | Lifecycle | Defects |
 | :--- | ---: |
-| reproduced-automatically | 162 |
+| reproduced-automatically | 166 |
 
 ## Defects by affected capability
 
 | Capability | Defects |
 | :--- | ---: |
 | braille | 18 |
-| cognitive | 88 |
-| colour-scheme | 6 |
+| cognitive | 91 |
+| colour-scheme | 7 |
 | deaf-or-hard-of-hearing | 4 |
 | forced-colours | 1 |
 | increased-text-spacing | 4 |
-| keyboard-only | 29 |
-| low-vision | 31 |
-| pointer-precision | 8 |
+| keyboard-only | 30 |
+| low-vision | 33 |
+| pointer-precision | 9 |
 | reduced-motion | 6 |
 | screen-magnification | 17 |
-| screen-reader | 105 |
+| screen-reader | 107 |
 | switch-control | 34 |
 | voice-control | 42 |
 
@@ -115,21 +117,21 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 
 | Detection method | Defects |
 | :--- | ---: |
-| accessibility-tree-inspection | 51 |
+| accessibility-tree-inspection | 53 |
 | ai-image-evaluation | 7 |
 | ai-text-evaluation | 19 |
-| assisted-visual-review | 25 |
-| automated-keyboard-interaction | 17 |
-| automated-pointer-interaction | 24 |
-| browser-geometry-inspection | 7 |
-| computed-style-analysis | 22 |
+| assisted-visual-review | 27 |
+| automated-keyboard-interaction | 18 |
+| automated-pointer-interaction | 25 |
+| browser-geometry-inspection | 8 |
+| computed-style-analysis | 23 |
 | dom-inspection | 64 |
-| environment-emulation | 16 |
+| environment-emulation | 17 |
 | heuristic-analysis | 19 |
 | manual-keyboard-evaluation | 19 |
 | mutation-observation | 5 |
 | screen-reader-evaluation | 24 |
-| static-markup-analysis | 16 |
+| static-markup-analysis | 17 |
 | user-testing | 11 |
 | voice-control-evaluation | 3 |
 
@@ -137,7 +139,7 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 
 | Criterion | Defects |
 | :--- | ---: |
-| 1.1.1 | 12 |
+| 1.1.1 | 13 |
 | 1.2.1 | 1 |
 | 1.2.2 | 1 |
 | 1.2.3 | 1 |
@@ -153,11 +155,11 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | 1.3.4 | 1 |
 | 1.3.5 | 1 |
 | 1.3.6 | 1 |
-| 1.4.1 | 5 |
+| 1.4.1 | 6 |
 | 1.4.10 | 2 |
 | 1.4.11 | 1 |
 | 1.4.12 | 1 |
-| 1.4.13 | 1 |
+| 1.4.13 | 2 |
 | 1.4.2 | 1 |
 | 1.4.3 | 5 |
 | 1.4.4 | 2 |
@@ -166,7 +168,7 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | 1.4.7 | 1 |
 | 1.4.8 | 1 |
 | 1.4.9 | 2 |
-| 2.1.1 | 7 |
+| 2.1.1 | 8 |
 | 2.1.2 | 1 |
 | 2.1.3 | 1 |
 | 2.1.4 | 1 |
@@ -230,7 +232,7 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 | Status | Defects |
 | :--- | ---: |
 | best-practice | 1 |
-| candidate | 119 |
+| candidate | 123 |
 | claimed | 12 |
 | disputed | 4 |
 | informational | 36 |
@@ -249,7 +251,7 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 
 | Framework | Defects |
 | :--- | ---: |
-| html | 50 |
+| html | 54 |
 | nunjucks | 108 |
 | react | 1 |
 | vue | 1 |
@@ -259,37 +261,37 @@ Generated from [`data/known-defects.json`](../data/known-defects.json). Machine-
 
 | Interaction | Defects |
 | :--- | ---: |
-| none | 121 |
-| required | 41 |
+| none | 123 |
+| required | 43 |
 
 ## Comparison controls
 
 | Control coverage | Defects |
 | :--- | ---: |
-| has-comparison-control | 44 |
+| has-comparison-control | 48 |
 | no-comparison-control | 118 |
 
 ## Review dimensions
 
 | Dimension | Status | Defects |
 | :--- | :--- | ---: |
-| automatedReproduction | verified | 162 |
-| manualReproduction | not-run | 162 |
-| assistiveTechnology | not-run | 162 |
-| independentReview | not-run | 162 |
+| automatedReproduction | verified | 166 |
+| manualReproduction | not-run | 166 |
+| assistiveTechnology | not-run | 166 |
+| independentReview | not-run | 166 |
 
 ## Assistive-technology coverage
 
-Recorded procedures: **79** across **78** defects.
+Recorded procedures: **80** across **79** defects.
 
 | Status | Count |
 | :--- | ---: |
-| not-run | 79 |
+| not-run | 80 |
 
 | Environment | Procedures |
 | :--- | ---: |
 | macOS / Safari / Voice Control | 5 |
-| macOS / Safari / VoiceOver | 51 |
+| macOS / Safari / VoiceOver | 52 |
 | Windows / Chrome / Dragon NaturallySpeaking | 3 |
 | Windows / Chrome / NVDA | 3 |
 | Windows / Edge / Windows colour filters (greyscale) | 1 |

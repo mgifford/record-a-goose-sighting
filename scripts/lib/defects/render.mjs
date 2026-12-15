@@ -448,7 +448,8 @@ const SERVICE_INFO = {
   kestrel: { icon: 'bird', purpose: 'Composite widgets and multi-step journeys.' },
   paca: { icon: 'paw', purpose: 'The journey in Web Components, kept almost clean for comparison.' },
   hedgehog: { icon: 'paw', purpose: 'The journey in React, kept almost clean for comparison.' },
-  wombat: { icon: 'paw', purpose: 'The journey in Vue, kept almost clean for comparison.' }
+  wombat: { icon: 'paw', purpose: 'The journey in Vue, kept almost clean for comparison.' },
+  explore: { icon: 'flask', purpose: 'The wildlife data service and its controlled visualisation experiments.' }
 }
 
 const CAPABILITY_INFO = {
