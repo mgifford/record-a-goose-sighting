@@ -1015,6 +1015,16 @@ the cost of a push grows with the benchmark, not with the change. Batch small fi
 one push, use the documentation-only fast path where it applies, and measure before adding
 browser caching or sharding.
 
+### 88. Order a build by what each step reads
+
+`npm run build` built the goose pages first and regenerated the registry afterwards, so
+after a source change the answer sheet showed the old record while the catalogue showed
+the new one, until a second build. The fix was to list what each step reads and writes:
+Vite empties `dist-lab/`, the generators write into it and into `data/`, the goose build
+reads `data/` and empties `dist/`, and the merge reads both. The lab manifest turned out
+not to matter, because the generators read the source manifest, not the published one. A
+test now expands the build script and checks the order, so a later edit cannot undo it.
+
 ## Next steps, in priority order
 
 1. **Independent review.** All 162 declared defects remain unreviewed. A second person
@@ -1071,14 +1081,10 @@ browser caching or sharding.
 17. **Run the controls through Open Scans.** Match observations to control ids and record
     confirmed false positives only when the evaluator's claim is demonstrably incorrect.
     Review the twelve curated controls and the derived ACT examples first.
-18. **Build the goose pages after the registry.** `npm run build` builds the goose pages
-    before `build:lab` regenerates the registry, so after a data change the answer sheet
-    shows the previous mappings until a second build. Run `npm run defects:generate` first
-    for now, and reorder the scripts once the lab manifest dependency has been checked.
-19. **Decide on the GOV.UK link colour at AAA.** The link colour fails 1.4.6 Contrast
+18. **Decide on the GOV.UK link colour at AAA.** The link colour fails 1.4.6 Contrast
     (Enhanced) on every page. Changing it would change the original exercise's look, so it
     is a maintainer decision. Until then, `tests/baseline/axe-aaa.json` records it.
-20. **Test the warnings and the reading levels with people.** Check that screen reader
+19. **Test the warnings and the reading levels with people.** Check that screen reader
     users hear each warning before the hazard, and test the seven reading-level passages
     with readers. Neither has been done.
 

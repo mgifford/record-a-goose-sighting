@@ -103,7 +103,8 @@ npm run controls:check-sync
 npm run controls:coverage
 ```
 
-The build runs `controls:generate` after `defects:generate`. CI runs both synchronization checks.
+The build runs `controls:generate` after `defects:generate`, and both before the goose pages,
+which read the two registries. CI runs both synchronization checks.
 
 ## Adding a control
 

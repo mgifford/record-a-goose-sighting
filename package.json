@@ -8,9 +8,10 @@
     "node": ">=22 <25"
   },
   "scripts": {
-    "build": "npm run build:goose && npm run build:lab",
+    "build": "npm run build:lab && npm run build:goose && npm run build:merge",
     "build:goose": "node scripts/build.mjs",
-    "build:lab": "vite build --config vite.config.mjs && node scripts/lab-manifest.mjs && node scripts/lab-catalogue.mjs && node scripts/act-upstream.mjs && node scripts/defects.mjs generate && node scripts/controls.mjs generate && node scripts/merge-lab.mjs",
+    "build:lab": "vite build --config vite.config.mjs && node scripts/lab-manifest.mjs && node scripts/lab-catalogue.mjs && node scripts/act-upstream.mjs && node scripts/defects.mjs generate && node scripts/controls.mjs generate",
+    "build:merge": "node scripts/merge-lab.mjs",
     "build:root": "SITE_BASE=/ npm run build",
     "preview": "node scripts/serve.mjs",
     "test": "npm run build && playwright test",

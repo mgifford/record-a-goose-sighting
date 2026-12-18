@@ -177,6 +177,19 @@ npm run defects:check-sync
 `defects:generate` rewrites the registry, CSV, Markdown, coverage matrices and catalogue.
 `defects:check-sync` fails when any generated file differs from a fresh generation.
 
+`npm run build` regenerates both registries before it builds the goose pages, so one build
+is enough after a source record changes. Each step runs once, in this order:
+
+1. `build:lab`: the laboratory services (Vite empties and rewrites `dist-lab/`), the ACT
+   manifest, the fixture catalogue, the W3C ACT records, then `defects:generate` and
+   `controls:generate`. The controls come second because comparison controls are derived
+   from defect records.
+2. `build:goose`: the goose pages, which read `data/known-defects.json` and
+   `data/known-controls.json`. It empties and rewrites `dist/`.
+3. `build:merge`: copies the laboratory into `dist/` and checks that no goose file changed.
+
+Commit the regenerated files with the source change: CI's sync checks fail if they differ.
+
 ## Conforming controls are separate
 
 Patterns that are expected to conform are not defects and are not included in these counts or
