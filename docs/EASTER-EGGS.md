@@ -897,8 +897,9 @@ Recorded after implementation and compared with the plan above.
 - **The first build after a data change used the old registry.** `npm run
   build` builds the goose pages before it regenerates the registry, so the
   answer sheet showed the previous mappings until a second build. This is
-  older than the follow-up and is recorded as a next step in
-  [LEARNINGS.md](LEARNINGS.md).
+  older than the follow-up. It was later fixed: the build now regenerates
+  both registries before the goose pages (see
+  [DEFECT-DATA.md](DEFECT-DATA.md#validate-and-regenerate)).
 - **The new rule found only the planned egg.** With the shared tag list,
   `target-size` was reported on the pond page and nowhere else in the
   Chromium run. The pond's baseline entry and the zoom egg's observation were

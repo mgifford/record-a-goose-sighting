@@ -47,3 +47,40 @@ test('the quality commands are available without duplicating existing scripts', 
   assert.equal(PACKAGE.scripts['controls:check-sync'], 'node scripts/controls.mjs check-sync')
   assert.equal(PACKAGE.scripts.test, 'npm run build && playwright test')
 })
+
+// Expands an npm script into the commands it runs, in order, following
+// `npm run <name>` into the scripts it names.
+function expandScript (name, seen = []) {
+  assert.ok(!seen.includes(name), `${name} runs itself`)
+  const script = PACKAGE.scripts[name]
+  assert.equal(typeof script, 'string', `${name} is missing`)
+  return script.split('&&').map((part) => part.trim()).flatMap((part) => {
+    const nested = part.match(/^npm run ([\w:-]+)$/)
+    return nested ? expandScript(nested[1], [...seen, name]) : [part]
+  })
+}
+
+test('the build regenerates the registries before it builds the goose pages', () => {
+  const steps = expandScript('build')
+  const position = (pattern) => {
+    const matches = steps.filter((step) => pattern.test(step))
+    assert.equal(matches.length, 1, `the build should run ${pattern} once, not ${matches.length} times`)
+    return steps.findIndex((step) => pattern.test(step))
+  }
+
+  const vite = position(/^vite build\b/)
+  const defects = position(/^node scripts\/defects\.mjs generate$/)
+  const controls = position(/^node scripts\/controls\.mjs generate$/)
+  const goose = position(/^node scripts\/build\.mjs$/)
+  const merge = position(/^node scripts\/merge-lab\.mjs$/)
+
+  // Vite empties dist-lab/, where the generators publish the catalogues.
+  assert.ok(vite < defects, 'the generators must run after Vite')
+  // Comparison controls are derived from defect records.
+  assert.ok(defects < controls, 'controls must be generated after defects')
+  // The goose pages read both registries.
+  assert.ok(controls < goose, 'the goose pages must be built after both registries')
+  // The merge checks the goose output, so it comes last.
+  assert.equal(merge, steps.length - 1, 'the merge must be the last step')
+  assert.ok(goose < merge)
+})
