@@ -127,12 +127,12 @@ as if it were hand-authored.
 
 ## Links
 
-The link checker runs before deployment. The six new primary research
-routes (`explore`, `journeys`, `learn`, `results`, `reference`, `search`) are
-excluded in `lychee.toml` until the first successful deployment, because the
-published URLs do not exist when the pull-request check runs. Remove the
-exclusion after deployment and verify each route returns 200. Local route
-coverage is still tested by the Playwright static and site-shell suites.
+The link checker runs before deployment and includes all six primary research
+routes (`explore`, `journeys`, `learn`, `results`, `reference`, `search`). They
+returned 200 after the first successful deployment, so the temporary exclusions
+were removed from `lychee.toml`. If a future change adds a route that is only
+published by the same workflow, add a narrow exclusion with an owner and a
+removal condition rather than weakening the whole link check.
 
 The link checker uses [Lychee](https://github.com/lycheeverse/lychee) 0.24.2
 through `scripts/quality/cli.mjs`. Lychee performs the HTTP and local-file

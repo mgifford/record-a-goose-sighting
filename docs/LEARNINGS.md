@@ -3,9 +3,46 @@
 A record of what this build taught us, written at the end of the first three tranches
 (2026-11-26), extended after the preference tranche (2026-12-09), after the defect-data
 and fingerprint tranche (2026-12-09), after the documentation-practice tranche
-(2026-12-11), and after the Easter-egg batches and the WCAG mapping review (2026-12-13).
-It complements [BACKLOG.md](BACKLOG.md), which lists the remaining defect
-families, and [BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting point.
+(2026-12-11), after the Easter-egg batches and the WCAG mapping review (2026-12-13),
+and after the navigation consistency review (2026-12-19). It complements
+[BACKLOG.md](BACKLOG.md), which lists the remaining defect families, and
+[BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting point.
+
+## After the navigation consistency review (2026-12-19)
+
+A post-merge audit of the built site found the shared Primary navigation on
+only 58 of 130 HTML pages. Of the 72 without it, 23 were declared isolated
+fixtures and 49 were non-isolated gaps. The follow-up fix uses one generated
+header in both Nunjucks layouts and injects the same header into every
+remaining non-isolated page after the laboratory merge. Current coverage is
+107 of 107 non-isolated pages, with the 23 isolated fixtures unchanged.
+`tests/site-shell.spec.js` now enforces both the coverage and the link order.
+
+Lessons:
+
+1. Measure navigation coverage on built HTML, not on template counts. The
+   missing pages came from several rendering paths, not one forgotten include.
+2. A single source of truth needs one renderer. Copying the primary links into
+   the laboratory, framework, service and catalogue pages produced label and
+   order drift. Generating one header and injecting it removed the copies.
+3. Shared shell markup changes focus order and landmarks by design. The
+   start-page and ghost-goose focus tests were scoped to main content and the
+   shared navigation, not weakened; the declared focus defects are still
+   asserted. Kestrel's own header required the shared header to become a
+   labelled `Site header` region so it did not create a second banner landmark.
+4. Fixture provenance is part of the test surface. Injecting shared chrome
+   after the laboratory manifest changes every rendered HTML hash. The
+   navigation pass now runs before the manifest for the laboratory pages, so
+   provenance includes the real delivered HTML.
+5. Build-order contracts are tests. `build:merge` must remain the last step in
+   the build script, so navigation injection runs from inside the merge
+   command rather than as a later step.
+6. Page classifications were incomplete too. Adding `resources/`,
+   `blind-spots/`, `defects/` and `controls/` made the build fail on an
+   unclassified route instead of silently exempting it.
+7. Temporary exclusions need an expiry condition. After all six research
+   routes returned 200 on the published site, the `lychee.toml` exclusions
+   were removed and the link check covers them again.
 
 ## After the research-playground tranche (2026-12-13)
 
