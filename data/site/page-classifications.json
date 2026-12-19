@@ -7,30 +7,155 @@
     "isolated-fixture": "A controlled test environment where additional shared markup could invalidate the experiment."
   },
   "routes": [
-    { "pattern": "", "classification": "infrastructure", "note": "Homepage. Lists intentional barriers but does not contain one." },
-    { "pattern": "explore/", "classification": "infrastructure", "note": "Wildlife data service without declared barriers." },
-    { "pattern": "explore/experiments/", "classification": "mixed-environment", "note": "Controlled chart variants. Each declared difference is registered as a defect or a comparison control." },
-    { "pattern": "journeys/", "classification": "infrastructure" },
-    { "pattern": "learn/", "classification": "infrastructure" },
-    { "pattern": "results/", "classification": "infrastructure" },
-    { "pattern": "reference/", "classification": "infrastructure" },
-    { "pattern": "search/", "classification": "infrastructure" },
-    { "pattern": "settings/", "classification": "infrastructure" },
-    { "pattern": "steps/", "classification": "mixed-environment", "note": "The preserved Ministry of Justice exercise and its bonus pages." },
-    { "pattern": "reading-levels/", "classification": "infrastructure", "note": "Reading-level research page; no intentional barriers." },
-    { "pattern": "kestrel/", "classification": "mixed-environment", "note": "Booking journey with declared journey and preference barriers." },
-    { "pattern": "hedgehog/", "classification": "mixed-environment", "note": "React reporting journey." },
-    { "pattern": "wombat/", "classification": "mixed-environment", "note": "Vue reporting journey." },
-    { "pattern": "paca/", "classification": "mixed-environment", "note": "Web Components reporting journey, including shadow-root states." },
-    { "pattern": "lab/aria/", "classification": "isolated-fixture", "exemptions": ["shared primary navigation omitted", "only fixture markup is present"] },
-    { "pattern": "lab/names/", "classification": "isolated-fixture", "exemptions": ["shared primary navigation omitted", "only fixture markup is present"] },
-    { "pattern": "lab/applicability/", "classification": "isolated-fixture", "exemptions": ["no eligible target is intentionally present"] },
-    { "pattern": "lab/correlation/", "classification": "isolated-fixture", "exemptions": ["multiple targets are intentional", "shared navigation omitted"] },
-    { "pattern": "lab/frames/", "classification": "isolated-fixture", "exemptions": ["document boundaries are part of the experiment"] },
-    { "pattern": "lab/interaction/", "classification": "isolated-fixture", "exemptions": ["target appears only after interaction"] },
-    { "pattern": "lab/subtle/", "classification": "mixed-environment", "note": "Comparison fixtures inside the laboratory shell." },
-    { "pattern": "lab/preferences/", "classification": "mixed-environment", "note": "Preference experiments with declared barriers." },
-    { "pattern": "lab/", "classification": "infrastructure", "note": "The laboratory index and catalogue are accessible infrastructure." }
+    {
+      "pattern": "",
+      "classification": "infrastructure",
+      "note": "Homepage. Lists intentional barriers but does not contain one."
+    },
+    {
+      "pattern": "explore/",
+      "classification": "infrastructure",
+      "note": "Wildlife data service without declared barriers."
+    },
+    {
+      "pattern": "explore/experiments/",
+      "classification": "mixed-environment",
+      "note": "Controlled chart variants. Each declared difference is registered as a defect or a comparison control."
+    },
+    {
+      "pattern": "journeys/",
+      "classification": "infrastructure"
+    },
+    {
+      "pattern": "learn/",
+      "classification": "infrastructure"
+    },
+    {
+      "pattern": "results/",
+      "classification": "infrastructure"
+    },
+    {
+      "pattern": "reference/",
+      "classification": "infrastructure"
+    },
+    {
+      "pattern": "search/",
+      "classification": "infrastructure"
+    },
+    {
+      "pattern": "settings/",
+      "classification": "infrastructure"
+    },
+    {
+      "pattern": "resources/",
+      "classification": "infrastructure",
+      "note": "Existing accessibility learning resources page; surrounding documentation."
+    },
+    {
+      "pattern": "blind-spots/",
+      "classification": "infrastructure",
+      "note": "Testing limitations and detection matrix page."
+    },
+    {
+      "pattern": "steps/",
+      "classification": "mixed-environment",
+      "note": "The preserved Ministry of Justice exercise and its bonus pages."
+    },
+    {
+      "pattern": "reading-levels/",
+      "classification": "infrastructure",
+      "note": "Reading-level research page; no intentional barriers."
+    },
+    {
+      "pattern": "defects/",
+      "classification": "infrastructure",
+      "note": "Generated known defect catalogue and answer key."
+    },
+    {
+      "pattern": "controls/",
+      "classification": "infrastructure",
+      "note": "Generated conforming control catalogue."
+    },
+    {
+      "pattern": "kestrel/",
+      "classification": "mixed-environment",
+      "note": "Booking journey with declared journey and preference barriers."
+    },
+    {
+      "pattern": "hedgehog/",
+      "classification": "mixed-environment",
+      "note": "React reporting journey."
+    },
+    {
+      "pattern": "wombat/",
+      "classification": "mixed-environment",
+      "note": "Vue reporting journey."
+    },
+    {
+      "pattern": "paca/",
+      "classification": "mixed-environment",
+      "note": "Web Components reporting journey, including shadow-root states."
+    },
+    {
+      "pattern": "lab/aria/",
+      "classification": "isolated-fixture",
+      "exemptions": [
+        "shared primary navigation omitted",
+        "only fixture markup is present"
+      ]
+    },
+    {
+      "pattern": "lab/names/",
+      "classification": "isolated-fixture",
+      "exemptions": [
+        "shared primary navigation omitted",
+        "only fixture markup is present"
+      ]
+    },
+    {
+      "pattern": "lab/applicability/",
+      "classification": "isolated-fixture",
+      "exemptions": [
+        "no eligible target is intentionally present"
+      ]
+    },
+    {
+      "pattern": "lab/correlation/",
+      "classification": "isolated-fixture",
+      "exemptions": [
+        "multiple targets are intentional",
+        "shared navigation omitted"
+      ]
+    },
+    {
+      "pattern": "lab/frames/",
+      "classification": "isolated-fixture",
+      "exemptions": [
+        "document boundaries are part of the experiment"
+      ]
+    },
+    {
+      "pattern": "lab/interaction/",
+      "classification": "isolated-fixture",
+      "exemptions": [
+        "target appears only after interaction"
+      ]
+    },
+    {
+      "pattern": "lab/subtle/",
+      "classification": "mixed-environment",
+      "note": "Comparison fixtures inside the laboratory shell."
+    },
+    {
+      "pattern": "lab/preferences/",
+      "classification": "mixed-environment",
+      "note": "Preference experiments with declared barriers."
+    },
+    {
+      "pattern": "lab/",
+      "classification": "infrastructure",
+      "note": "The laboratory index and catalogue are accessible infrastructure."
+    }
   ],
   "exemptions": [
     {

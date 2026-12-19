@@ -26,26 +26,23 @@ Routes were added around the existing exercise. No established exercise, laborat
 
 ## Shared navigation
 
-`data/site/navigation.json` is the authoritative navigation definition. The Nunjucks layout renders it at build time with `aria-current="page"` on the current section. Navigation is a plain list of links inside a `<nav aria-label="Primary">`; no ARIA `menu` or `menubar` roles are used.
+`data/site/navigation.json` is the authoritative navigation definition for **every non-isolated page**. `buildSharedHeaderHtml()` in `scripts/lib/site.mjs` generates one header from that definition. Nunjucks pages render it through `layout_site.html` or `layout_unbranded.html`; pages built by Vite, the framework services, Kestrel and the generated catalogues receive the same header from `scripts/shared-navigation.mjs` after the laboratory merge. Navigation is a plain list of links inside a `<nav aria-label="Primary">`; no ARIA `menu` or `menubar` roles are used.
 
-The laboratory index and catalogue are rendered outside Nunjucks. Their header navigation is checked against the same destination list by `tests/site-shell.spec.js`. This is a verified framework-specific renderer, not a second navigation policy.
+The generated header is applied to 107 non-isolated pages. The 23 isolated fixtures declared in `data/site/page-classifications.json` are the only pages without it. Pages that already have a service header use the shared header as a labelled `Site header` region so that they do not gain a second banner landmark.
+
+`includes` entries in the navigation configuration map related routes to a section for `aria-current="page"` without adding duplicate navigation items. For example, the Goose exercise is under User journeys, the services are under Explore, and the defect and control catalogues are under Reference.
+
+`tests/site-shell.spec.js` enforces the coverage at build time: every non-isolated page must contain exactly one Primary nav with the same link labels in the same order, and no isolated fixture may contain one. The test also checks that the shared header does not overflow at 320 CSS pixels.
 
 The footer contains research guidance and links to the known defects, controls, fixture catalogue and dataset. A service-wide disclaimer identifies the site as fictional and as a research environment.
 
 ## Shell anatomy
 
-Every infrastructure page uses `app/views/layout_site.html` and provides:
+Pages using the full site-shell layout (`app/views/layout_site.html`) provide a skip link, the shared site header, breadcrumbs where useful, a main landmark and the research footer. They load `site.css` with the full shell styling.
 
-- a skip link to `#main-content`;
-- the site identity and a short research description;
-- utility links for search and accessibility settings;
-- primary navigation;
-- breadcrumbs where they add useful context;
-- a main landmark that receives focus from the skip link;
-- a footer with the disclaimer and research links;
-- one small stylesheet, `site.css`, scoped to the shell.
+Exercise and other unbranded pages use `app/views/layout_unbranded.html`. It shares the generated header and loads `shared-navigation.css` for the header only; it does not load `site.css`. Standalone service, laboratory and catalogue pages receive the same header and stylesheet at build time. The shared-navigation stylesheet intentionally contains no rules that restyle page content, so it cannot repair an intentional experimental barrier.
 
-The shell does not load GOV.UK Frontend CSS. The original exercise keeps its own unbranded stylesheet and its original markup, so a shell style change cannot silently repair an intentional defect.
+The shell does not load GOV.UK Frontend CSS. The original exercise keeps its own unbranded stylesheet and its original markup.
 
 ## Page classifications
 

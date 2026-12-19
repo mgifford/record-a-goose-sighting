@@ -57,11 +57,16 @@ export function isCurrentRoute (itemPath, route) {
   return current === item || current.startsWith(`${item}/`)
 }
 
+export function matchesNavigationItem (item, route) {
+  return isCurrentRoute(item.path, route) ||
+    (item.includes || []).some((included) => isCurrentRoute(included, route))
+}
+
 export function buildNavigation (navigation, base, route) {
   const decorate = (item) => ({
     ...item,
     href: siteUrl(base, item.path),
-    current: isCurrentRoute(item.path, route)
+    current: matchesNavigationItem(item, route)
   })
 
   return {
@@ -73,6 +78,55 @@ export function buildNavigation (navigation, base, route) {
 
 export function resolveRoute (base, route) {
   return siteUrl(base, route)
+}
+
+function escapeHtml (value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+}
+
+export function classificationForRoute (pageClassifications, route) {
+  const current = String(route).replace(/^\/+|\/+$/g, '')
+  const matches = pageClassifications.routes.filter((entry) => {
+    const pattern = String(entry.pattern).replace(/^\/+|\/+$/g, '')
+    if (pattern === '') return current === ''
+    return current === pattern || current.startsWith(`${pattern}/`)
+  }).sort((first, second) => second.pattern.length - first.pattern.length)
+  return matches[0]?.classification || null
+}
+
+/**
+ * One generated header for every non-isolated page, whether that page is
+ * rendered by Nunjucks or by the Vite/laboratory build.
+ */
+export function buildSharedHeaderHtml (navigation, base, route) {
+  const items = buildNavigation(navigation, base, route)
+  const link = (item) => `<li><a href="${escapeHtml(item.href)}"${item.current ? ' aria-current="page"' : ''}>${escapeHtml(item.label)}</a></li>`
+
+  return `<header class="goose-header" data-shared-navigation>
+  <div class="goose-container goose-header__inner">
+    <div class="goose-header__top">
+      <a class="goose-header__brand" href="${escapeHtml(siteUrl(base, ''))}">
+        Record a Goose Sighting
+        <span>Accessibility research playground</span>
+      </a>
+      <nav aria-label="Site tools">
+        <ul class="goose-tools">
+          ${items.utility.map(link).join('\n          ')}
+        </ul>
+      </nav>
+    </div>
+    <nav class="goose-nav" aria-label="Primary">
+      <ul>
+        ${items.primary.map(link).join('\n        ')}
+      </ul>
+    </nav>
+    <p class="goose-phase"><strong>Research</strong> Fictional wildlife services with declared accessibility barriers. Not a government service.</p>
+  </div>
+</header>`
 }
 
 export function buildJourneyManifest ({ journeys, base }) {

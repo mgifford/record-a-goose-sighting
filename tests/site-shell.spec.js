@@ -1,6 +1,13 @@
+import fs from 'node:fs'
+import path from 'node:path'
+
 import { test, expect } from '@playwright/test'
 
+import { classificationForRoute } from '../scripts/lib/site.mjs'
 import { axeViolations } from './support/axe.js'
+
+const ROOT = path.resolve(import.meta.dirname, '..')
+const DIST = path.join(ROOT, 'dist')
 
 const SHELL_ROUTES = [
   { path: '', heading: 'One website. Many different experiences.' },
@@ -86,9 +93,13 @@ test.describe('accessible shared site shell', () => {
 
   test('keeps the laboratory navigation aligned with the shared destinations', async ({ page }) => {
     await page.goto('lab/')
-    const nav = page.getByRole('navigation', { name: 'Site' })
-    for (const label of ['Home', 'Explore', 'User journeys', 'Laboratory', 'Learn', 'Test results', 'Reference', 'Search', 'Accessibility settings']) {
+    const nav = page.getByRole('navigation', { name: 'Primary' })
+    for (const label of ['Home', 'Explore', 'User journeys', 'Laboratory', 'Learn', 'Test results', 'Reference']) {
       await expect(nav.getByRole('link', { name: label, exact: true })).toBeVisible()
+    }
+    const tools = page.getByRole('navigation', { name: 'Site tools' })
+    for (const label of ['Search', 'Accessibility settings']) {
+      await expect(tools.getByRole('link', { name: label, exact: true })).toBeVisible()
     }
     await expect(nav.getByRole('link', { name: 'Laboratory', exact: true })).toHaveAttribute('aria-current', 'page')
   })
@@ -102,6 +113,68 @@ test.describe('accessible shared site shell', () => {
     await expect(page.getByRole('table', { name: /Monthly recorded sightings/ })).toBeVisible()
     await expect(page.locator('#statistics-chart')).toBeVisible()
     await context.close()
+  })
+
+  test('gives every non-isolated page the same primary navigation', () => {
+    const navigation = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site/navigation.json'), 'utf8'))
+    const classifications = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site/page-classifications.json'), 'utf8'))
+    const expectedLabels = navigation.primary.map((item) => item.label)
+    const files = []
+
+    function walk (directory) {
+      for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+        const full = path.join(directory, entry.name)
+        if (entry.isDirectory()) walk(full)
+        else if (entry.name.endsWith('.html')) files.push(full)
+      }
+    }
+    walk(DIST)
+
+    let nonIsolated = 0
+    let isolated = 0
+
+    for (const file of files) {
+      const relative = path.relative(DIST, file).replaceAll(path.sep, '/')
+      const route = relative === 'index.html'
+        ? ''
+        : relative.endsWith('/index.html')
+          ? relative.slice(0, -'index.html'.length)
+          : relative
+      const classification = classificationForRoute(classifications, route)
+      expect(classification, route).not.toBeNull()
+      const html = fs.readFileSync(file, 'utf8')
+      const nav = html.match(/<nav\b[^>]*\baria-label="Primary"[^>]*>([\s\S]*?)<\/nav>/)
+
+      if (classification === 'isolated-fixture') {
+        isolated += 1
+        expect(nav, route).toBeNull()
+        continue
+      }
+
+      nonIsolated += 1
+      expect(nav, route).not.toBeNull()
+      expect((html.match(/aria-label="Primary"/g) || []).length, route).toBe(1)
+      expect(html, route).toContain('data-shared-navigation')
+
+      const labels = [...nav[1].matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)]
+        .map((link) => link[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim())
+      expect(labels, route).toEqual(expectedLabels)
+    }
+
+    expect(nonIsolated).toBeGreaterThan(100)
+    expect(isolated).toBeGreaterThan(20)
+  })
+
+  test('keeps the shared header within a 320 pixel viewport on services and exercise pages', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 })
+    for (const route of ['steps/start/', 'steps/answers/', 'resources/', 'reading-levels/', 'lab/', 'hedgehog/', 'kestrel/', 'defects/']) {
+      await page.goto(route)
+      const width = await page.evaluate(() => ({
+        scroll: document.documentElement.scrollWidth,
+        client: document.documentElement.clientWidth
+      }))
+      expect(width.scroll, route).toBeLessThanOrEqual(width.client + 1)
+    }
   })
 
   test('publishes an explicit page-classification and exemption manifest', async ({ request }) => {

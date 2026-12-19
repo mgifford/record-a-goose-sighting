@@ -27,34 +27,7 @@
 {% endblock %}
 
 {% block header %}
-  <header class="goose-header">
-    <div class="goose-container goose-header__inner">
-      <div class="goose-header__top">
-        <a class="goose-header__brand" href="{{ siteUrl('') }}">
-          Record a Goose Sighting
-          <span>Accessibility research playground</span>
-        </a>
-
-        <nav aria-label="Site tools">
-          <ul class="goose-tools">
-            {% for item in navigation.utility %}
-              <li><a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
-            {% endfor %}
-          </ul>
-        </nav>
-      </div>
-
-      <nav class="goose-nav" aria-label="Primary">
-        <ul>
-          {% for item in navigation.primary %}
-            <li><a href="{{ item.href }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
-          {% endfor %}
-        </ul>
-      </nav>
-
-      <p class="goose-phase"><strong>Research</strong> Fictional wildlife services with declared accessibility barriers. Not a government service.</p>
-    </div>
-  </header>
+  {{ sharedHeaderHtml | safe }}
 {% endblock %}
 
 {% block main %}

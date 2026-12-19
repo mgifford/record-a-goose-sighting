@@ -98,7 +98,8 @@ export async function focusOrder (page, limit = 25, browserName = 'chromium') {
         text: (element.textContent || '').replace(/\s+/g, ' ').trim(),
         name: element.getAttribute('name'),
         type: element.getAttribute('type'),
-        id: element.id || null
+        id: element.id || null,
+        inSharedNavigation: Boolean(element.closest('[data-shared-navigation]'))
       }
     })
 

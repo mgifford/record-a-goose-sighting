@@ -46,6 +46,10 @@ Lessons:
 8. Merging the research playground with the Easter-egg tranches showed that
    generated registries are the right conflict boundary: resolve the source
    records and regenerate, rather than hand-editing the generated files.
+9. A shared header template is not enough: navigation coverage has to be
+   asserted over every built route. The first research-playground pass put the
+   header on 58 of 130 pages; the remaining 72 were a mix of unintentional gaps
+   and documented isolated fixtures. The invariant now lives in a build test.
 
 ## Where the benchmark stands
 

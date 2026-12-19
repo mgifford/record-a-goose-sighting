@@ -25,6 +25,7 @@ import nunjucks from 'nunjucks'
 import * as sass from 'sass'
 
 import { loadResources } from './lib/resources.mjs'
+import { compileSharedNavigationStyles } from './lib/shared-navigation-styles.mjs'
 import { measure } from './lib/readability.mjs'
 import {
   buildEvaluationManifest,
@@ -32,7 +33,9 @@ import {
   buildNavigation,
   buildScenarioManifest,
   buildSearchIndex,
+  buildSharedHeaderHtml,
   buildStaticSiteIndex,
+  classificationForRoute,
   loadSiteSources,
   writeJson
 } from './lib/site.mjs'
@@ -847,16 +850,6 @@ function buildExperiments (dataset) {
   }))
 }
 
-function classificationForRoute (pageClassifications, route) {
-  const current = String(route).replace(/^\/+|\/+$/g, '')
-  const matches = pageClassifications.routes.filter((entry) => {
-    const pattern = String(entry.pattern).replace(/^\/+|\/+$/g, '')
-    if (pattern === '') return current === ''
-    return current === pattern || current.startsWith(`${pattern}/`)
-  }).sort((first, second) => second.pattern.length - first.pattern.length)
-  return matches[0]?.classification || null
-}
-
 function createSitePageSpecs (sources) {
   const { navigation, journeys, scenarios, capability, aiTasks, dataset, pageClassifications } = sources
   const specs = []
@@ -1453,6 +1446,8 @@ function buildPages (env, sources, siteContent) {
   ]
 
   for (const spec of specs) {
+    const navigation = buildNavigation(sources.navigation, baseUrl, spec.route)
+    const sharedHeaderHtml = buildSharedHeaderHtml(sources.navigation, baseUrl, spec.route)
     let context
     if (spec.shell) {
       context = {
@@ -1461,11 +1456,12 @@ function buildPages (env, sources, siteContent) {
         bodyClasses: 'goose-site',
         pageClassification: spec.pageClassification,
         pageScripts: spec.pageScripts || [],
-        navigation: buildNavigation(sources.navigation, baseUrl, spec.route),
+        navigation,
+        sharedHeaderHtml,
         breadcrumbs: spec.breadcrumbs || []
       }
     } else {
-      context = baseContext
+      context = { ...baseContext, navigation, sharedHeaderHtml }
     }
 
     let html
@@ -1618,6 +1614,7 @@ function validateOutput () {
   const required = [
     'public/stylesheets/unbranded.css',
     'public/stylesheets/site.css',
+    'public/stylesheets/shared-navigation.css',
     'public/javascripts/application.js',
     'public/javascripts/goose-session.js',
     'public/javascripts/govuk-frontend.js',
@@ -1673,6 +1670,7 @@ function main () {
 
   const exerciseStyles = buildExerciseStyles()
   const siteStyles = buildSiteStyles()
+  const sharedNavigationStyles = compileSharedNavigationStyles(DIST)
   copyAssets()
 
   const sources = loadSiteSources(ROOT)
@@ -1688,7 +1686,7 @@ function main () {
   const searchIndex = writeSiteData(sources, { ...siteContent, searchablePages })
   validateOutput()
 
-  console.log(`Static build complete: ${rendered.length} pages, ${exerciseStyles.bytes + siteStyles.bytes} bytes of CSS`)
+  console.log(`Static build complete: ${rendered.length} pages, ${exerciseStyles.bytes + siteStyles.bytes + sharedNavigationStyles.bytes} bytes of CSS`)
   console.log(`Shared shell images: ${searchablePages.length} searchable pages; ${searchIndex.counts.site} site entries, ${searchIndex.counts.reference} reference entries`)
   console.log(`Base URL: ${baseUrl}`)
   console.log(`Output: ${path.relative(ROOT, DIST)}/`)

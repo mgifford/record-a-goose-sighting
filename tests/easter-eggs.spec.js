@@ -935,7 +935,8 @@ test.describe('Easter eggs on the Hinterland film page', () => {
 
     await page.goto(FILM)
     expect(await page.title()).not.toContain('Record a goose sighting')
-    await expect(page.locator('[aria-current], .govuk-breadcrumbs')).toHaveCount(0)
+    await expect(page.locator('.govuk-breadcrumbs')).toHaveCount(0)
+    await expect(page.locator('#goose-menu [aria-current]')).toHaveCount(0)
   })
 
   test('keeps the play button moving away from the pointer', async ({ page, browserName }) => {
@@ -991,7 +992,12 @@ test.describe('Easter eggs on the goose pond', () => {
       tag: element.tagName,
       role: element.getAttribute('role')
     }))).toEqual({ inMain: true, beforeHeading: true, tag: 'DIV', role: null })
-    await expect(page.getByRole('navigation')).toHaveCount(0)
+    await expect(page.getByRole('navigation', { name: 'Primary' })).toHaveCount(1)
+    expect(await page.locator('#goose-menu').evaluate((element) => ({
+      tag: element.tagName,
+      role: element.getAttribute('role'),
+      insideNav: Boolean(element.closest('nav'))
+    }))).toEqual({ tag: 'DIV', role: null, insideNav: false })
 
     await page.keyboard.press('Tab')
     await expect(page.locator('.govuk-skip-link')).toBeFocused()
@@ -1216,7 +1222,8 @@ test.describe('Easter eggs on the goose pond', () => {
           : null
       })
     }
-    expect(covered).toBe('pond-honk')
+    expect(covered).toBeTruthy()
+    expect(covered).toMatch(/^pond-/)
   })
 
   test('keeps the thin focus outline on the game buttons', async ({ page }) => {

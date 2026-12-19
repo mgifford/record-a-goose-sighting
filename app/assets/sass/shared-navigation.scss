@@ -1,0 +1,229 @@
+// Shared site header for pages that do not load the full site shell stylesheet.
+//
+// This file is loaded on exercise pages (through layout_unbranded.html) and
+// injected into standalone laboratory, service and catalogue pages. It is
+// deliberately limited to the shared header, skip link and navigation. It must
+// not restyle page content or repair an intentional experimental barrier.
+
+:root {
+  --goose-surface: #ffffff;
+  --goose-surface-subtle: #eef3ef;
+  --goose-text: #14251e;
+  --goose-text-secondary: #3d4d44;
+  --goose-brand: #0f4a33;
+  --goose-link: #0f4a33;
+  --goose-link-visited: #5b2a86;
+  --goose-border: #5f6f66;
+  --goose-focus: #ffdd00;
+  --goose-focus-text: #0b0c0c;
+  --goose-space-1: 0.25rem;
+  --goose-space-2: 0.5rem;
+  --goose-space-3: 0.75rem;
+  --goose-space-4: 1rem;
+  --goose-space-6: 1.5rem;
+  --goose-content-width: 72rem;
+}
+
+.goose-container,
+.goose-header *,
+.goose-skip-link {
+  box-sizing: border-box;
+}
+
+.goose-container {
+  width: 100%;
+  max-width: var(--goose-content-width);
+  margin: 0 auto;
+  padding: 0 var(--goose-space-4);
+}
+
+@media (min-width: 40rem) {
+  .goose-container {
+    padding: 0 var(--goose-space-6);
+  }
+}
+
+.goose-skip-link {
+  position: absolute;
+  left: var(--goose-space-2);
+  top: -10rem;
+  z-index: 100;
+  padding: var(--goose-space-3) var(--goose-space-4);
+  background: var(--goose-focus);
+  color: var(--goose-focus-text);
+  font-weight: 700;
+}
+
+.goose-skip-link:focus {
+  top: var(--goose-space-2);
+}
+
+.goose-header {
+  max-width: none;
+  margin: 0 0 var(--goose-space-6);
+  border-bottom: 1px solid var(--goose-border);
+  background: var(--goose-surface);
+}
+
+.goose-header__inner {
+  padding-top: var(--goose-space-4);
+  padding-bottom: var(--goose-space-1);
+}
+
+.goose-header__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--goose-space-3) var(--goose-space-6);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.goose-header a {
+  color: var(--goose-link);
+  text-decoration: underline;
+  text-decoration-thickness: max(1px, 0.08em);
+  text-underline-offset: 0.18em;
+}
+
+.goose-header a:visited {
+  color: var(--goose-link-visited);
+}
+
+.goose-header a:hover {
+  text-decoration-thickness: max(3px, 0.12em);
+}
+
+.goose-header a:focus-visible,
+.goose-skip-link:focus-visible,
+.goose-header [tabindex]:focus-visible {
+  outline: 3px solid var(--goose-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--goose-focus-text);
+  color: var(--goose-focus-text);
+  background-color: var(--goose-focus);
+  text-decoration: none;
+}
+
+.goose-header__brand {
+  display: inline-block;
+  color: var(--goose-brand);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  margin-bottom: var(--goose-space-2);
+}
+
+.goose-header a.goose-header__brand,
+.goose-header a.goose-header__brand:visited {
+  color: var(--goose-brand);
+  text-decoration: none;
+}
+
+.goose-header__brand span {
+  display: block;
+  color: var(--goose-text-secondary);
+  font-size: 1rem;
+  font-weight: 400;
+  margin-top: var(--goose-space-1);
+}
+
+.goose-header nav {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.goose-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--goose-space-2) var(--goose-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goose-tools a {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.goose-header .goose-nav {
+  border-top: 1px solid var(--goose-border);
+  padding-top: var(--goose-space-2);
+}
+
+.goose-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--goose-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goose-nav a {
+  display: inline-block;
+  padding: var(--goose-space-2) 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 4px solid transparent;
+}
+
+.goose-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.goose-nav a[aria-current="page"] {
+  border-bottom-color: var(--goose-brand);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.goose-phase {
+  margin: 0;
+  padding: var(--goose-space-2) 0;
+  font-size: 0.9375rem;
+  color: var(--goose-text-secondary);
+}
+
+.goose-phase strong {
+  display: inline-block;
+  margin-right: var(--goose-space-2);
+  padding: 0 var(--goose-space-2);
+  background: var(--goose-brand);
+  color: var(--goose-surface);
+  font-size: 0.875rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+@media (forced-colors: active) {
+  .goose-header {
+    border-color: CanvasText;
+  }
+
+  .goose-header a,
+  .goose-header a:visited,
+  .goose-header__brand,
+  .goose-header a.goose-header__brand,
+  .goose-header a.goose-header__brand:visited {
+    color: LinkText;
+  }
+
+  .goose-header a.goose-header__brand {
+    color: CanvasText;
+  }
+
+  .goose-header .goose-nav {
+    border-color: CanvasText;
+  }
+
+  .goose-phase strong {
+    background: CanvasText;
+    color: Canvas;
+  }
+}

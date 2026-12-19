@@ -14,9 +14,12 @@
   <meta name="robots" content="noindex">
   <meta name="goose-base" content="{{ baseUrl }}">
   <link href="{{ siteUrl('public/stylesheets/unbranded.css') }}" media="all" rel="stylesheet" type="text/css">
+  <link href="{{ siteUrl('public/stylesheets/shared-navigation.css') }}" media="all" rel="stylesheet" type="text/css">
 {% endblock %}
 
-{% block header %}{% endblock %}
+{% block header %}
+  {{ sharedHeaderHtml | safe }}
+{% endblock %}
 {% block footer %}{% endblock %}
 
 {% block bodyEnd %}

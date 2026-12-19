@@ -144,7 +144,10 @@ test.describe('start page defects', () => {
   test('keeps keyboard order following the DOM, not the visual order', async ({ page, browserName }) => {
     await page.goto(PAGES['steps-start'])
 
-    const order = (await focusOrder(page, 7, browserName)).map((stop) => stop.text)
+    const order = (await focusOrder(page, 40, browserName))
+      .filter((stop) => !stop.inSharedNavigation)
+      .map((stop) => stop.text)
+      .slice(0, 7)
 
     expect(order).toEqual([
       'Skip to main content',
@@ -184,7 +187,7 @@ test.describe('do you like geese? defects', () => {
     const button = page.locator('button.govuk-button')
     await expect(button).toHaveAttribute('tabindex', '-1')
 
-    const stops = await focusOrder(page, 6, browserName)
+    const stops = await focusOrder(page, 40, browserName)
     expect(stops.some((stop) => stop.text === 'Continue')).toBe(false)
   })
 
@@ -217,7 +220,9 @@ test.describe('goose type defects', () => {
     expect(box.width).toBeLessThanOrEqual(1)
     expect(box.height).toBeLessThanOrEqual(1)
 
-    const stops = (await focusOrder(page, 3, browserName)).map((stop) => stop.text)
+    const stops = (await focusOrder(page, 40, browserName))
+      .filter((stop) => !stop.inSharedNavigation)
+      .map((stop) => stop.text)
     expect(stops[0]).toBe('Skip to main content')
     expect(stops[1]).toBe('Ghost goose')
   })
@@ -331,7 +336,7 @@ test.describe('answer sheet integrity', () => {
 
     // The published count and the number of described issues are recorded as
     // they were found. Correcting either is a separate content decision.
-    await expect(page.locator('p').first()).toContainText('There are 19 issues in total')
+    await expect(page.locator('main p').first()).toContainText('There are 19 issues in total')
     // The Easter eggs are listed in their own section; see
     // tests/easter-eggs.spec.js.
     await expect(page.locator('#original-issues dt')).toHaveCount(19)
