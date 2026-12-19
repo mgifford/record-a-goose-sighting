@@ -215,7 +215,7 @@ export function renderControlsCatalogue (registry, { base = normalizeBase(), sit
     <h1>Conforming controls and false-positive candidates</h1>
     <p class="notice">This page is an answer key. It records patterns that are expected to conform and controls already declared in defect records. It is <strong>not</strong> a defect list, and an empty observation list is not a pass.</p>
     <p><strong>${registry.counts.curated}</strong> curated controls, <strong>${registry.counts.actExamples}</strong> derived ACT conforming examples and <strong>${registry.counts.comparisonControls}</strong> comparison controls. <strong>${confirmed.length}</strong> confirmed false positives are recorded.</p>
-    <p>Read the <a href="${siteUrl}resources/">resources page</a> for the external catalogue, or the <a href="${siteUrl}defects/">known defect catalogue</a> for the intentional failures.</p>
+    <p>Read the <a href="${base}resources/">resources page</a> for the external catalogue, or the <a href="${base}defects/">known defect catalogue</a> for the intentional failures.</p>
 
     <section aria-labelledby="curated-controls">
       <h2 id="curated-controls">Curated controls and candidates</h2>

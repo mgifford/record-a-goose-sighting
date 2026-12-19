@@ -6,6 +6,7 @@
  * that existed before the merge is byte-identical afterwards.
  */
 import crypto from 'node:crypto'
+import { execFileSync } from 'node:child_process'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -110,6 +111,14 @@ function main () {
   const added = [...after.keys()].filter((relative) => !before.has(relative))
 
   console.log(`Merged laboratory into dist/: ${added.length} new files, ${before.size} existing files unchanged`)
+
+  // Apply the authoritative navigation after the merge, when every page is in
+  // its final location. Keeping this inside the merge command preserves the
+  // build-order contract: the merge remains the last build step.
+  execFileSync(process.execPath, ['scripts/shared-navigation.mjs'], {
+    cwd: ROOT,
+    stdio: 'inherit'
+  })
 }
 
 try {

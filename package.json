@@ -10,7 +10,7 @@
   "scripts": {
     "build": "npm run build:lab && npm run build:goose && npm run build:merge",
     "build:goose": "node scripts/build.mjs",
-    "build:lab": "vite build --config vite.config.mjs && node scripts/lab-manifest.mjs && node scripts/lab-catalogue.mjs && node scripts/act-upstream.mjs && node scripts/defects.mjs generate && node scripts/controls.mjs generate",
+    "build:lab": "vite build --config vite.config.mjs && node scripts/shared-navigation.mjs --dist dist-lab && node scripts/lab-manifest.mjs && node scripts/lab-catalogue.mjs && node scripts/act-upstream.mjs && node scripts/defects.mjs generate && node scripts/controls.mjs generate",
     "build:merge": "node scripts/merge-lab.mjs",
     "build:root": "SITE_BASE=/ npm run build",
     "preview": "node scripts/serve.mjs",
@@ -37,7 +37,8 @@
     "quality:docs": "node scripts/quality/cli.mjs docs",
     "quality:test": "node --test tests/quality/*.test.mjs",
     "quality:check": "node scripts/quality/cli.mjs check",
-    "quality:check:changed": "node scripts/quality/cli.mjs check --changed"
+    "quality:check:changed": "node scripts/quality/cli.mjs check --changed",
+    "build:navigation": "node scripts/shared-navigation.mjs"
   },
   "dependencies": {
     "govuk-frontend": "3.15.0",

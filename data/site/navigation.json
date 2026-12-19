@@ -1,24 +1,84 @@
 {
   "schemaVersion": "site-navigation/1",
-  "description": "Authoritative primary navigation for the accessible shared site shell. Paths are deployment-relative and are resolved against SITE_BASE at build time. Laboratory and service pages rendered outside Nunjucks are checked against this list by tests rather than maintained as a second definition.",
+  "description": "Authoritative primary navigation for every non-isolated published page. Paths are deployment-relative and are resolved against SITE_BASE at build time. Nunjucks pages render the shared header directly; pages built by Vite are injected with the same generated header after the laboratory merge. Isolated fixtures omit the shared primary navigation as declared in page-classifications.json.",
   "primary": [
-    { "label": "Home", "path": "/" },
-    { "label": "Explore", "path": "/explore/" },
-    { "label": "User journeys", "path": "/journeys/" },
-    { "label": "Laboratory", "path": "/lab/" },
-    { "label": "Learn", "path": "/learn/" },
-    { "label": "Test results", "path": "/results/" },
-    { "label": "Reference", "path": "/reference/" }
+    {
+      "label": "Home",
+      "path": "/"
+    },
+    {
+      "label": "Explore",
+      "path": "/explore/",
+      "includes": [
+        "/kestrel/",
+        "/hedgehog/",
+        "/wombat/",
+        "/paca/"
+      ]
+    },
+    {
+      "label": "User journeys",
+      "path": "/journeys/",
+      "includes": [
+        "/steps/"
+      ]
+    },
+    {
+      "label": "Laboratory",
+      "path": "/lab/"
+    },
+    {
+      "label": "Learn",
+      "path": "/learn/",
+      "includes": [
+        "/resources/",
+        "/blind-spots/",
+        "/reading-levels/"
+      ]
+    },
+    {
+      "label": "Test results",
+      "path": "/results/"
+    },
+    {
+      "label": "Reference",
+      "path": "/reference/",
+      "includes": [
+        "/defects/",
+        "/controls/"
+      ]
+    }
   ],
   "utility": [
-    { "label": "Search", "path": "/search/" },
-    { "label": "Accessibility settings", "path": "/settings/" }
+    {
+      "label": "Search",
+      "path": "/search/"
+    },
+    {
+      "label": "Accessibility settings",
+      "path": "/settings/"
+    }
   ],
   "footer": [
-    { "label": "How this playground is tested", "path": "/reference/methodology/" },
-    { "label": "Known defects", "path": "/defects/" },
-    { "label": "Conforming controls", "path": "/controls/" },
-    { "label": "Fixture catalogue", "path": "/lab/catalogue/" },
-    { "label": "Synthetic wildlife data", "path": "/reference/dataset/" }
+    {
+      "label": "How this playground is tested",
+      "path": "/reference/methodology/"
+    },
+    {
+      "label": "Known defects",
+      "path": "/defects/"
+    },
+    {
+      "label": "Conforming controls",
+      "path": "/controls/"
+    },
+    {
+      "label": "Fixture catalogue",
+      "path": "/lab/catalogue/"
+    },
+    {
+      "label": "Synthetic wildlife data",
+      "path": "/reference/dataset/"
+    }
   ]
 }
