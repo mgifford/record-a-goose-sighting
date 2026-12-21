@@ -102,8 +102,11 @@ form, a fan club sign-in page and a goose walk booking page), plus eight "good e
 are built correctly. Together with the original issues they touch every WCAG
 2.2 success criterion, and the answer key ends with a list of all 87 criteria
 (including 4.1.1) and the barriers that fail, may fail or relate to each one.
-For 2.4.1, 2.4.3 and 3.3.2 the only barriers are disputed or related, which
-makes a good debrief question: is the
+For 2.4.1 there are two menus to compare, which makes a good debrief
+question. The goose menu on the pond, film and sign-in pages comes before the
+heading, so people who move by heading can pass it, and its mapping is
+disputed. The fan club menu on the fan club, sign-in and goose walk pages comes
+after the heading, and nothing gets past it. Is a heading enough? Is the
 [mapping review](WCAG-MAPPING-REVIEW.md) right? The worksheet has
 hunting questions, and the answer key lists every egg after the original
 issues. The full list is in [EASTER-EGGS.md](EASTER-EGGS.md).

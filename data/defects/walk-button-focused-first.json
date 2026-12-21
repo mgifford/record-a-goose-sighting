@@ -1,0 +1,107 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-21",
+  "lastVerified": "2026-12-21",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "walk-button-focused-first",
+  "title": "\"Book a place\" takes focus before everything else on the page",
+  "description": "The goose walk's \"Book a place\" button has tabindex=\"1\". A positive tabindex comes before every other element, so the first Tab on the page focuses the button: before the skip link, the site navigation, the Back link, the fan club menu and the date question it sends. After the last field, Tab moves on to the footer instead of the button.",
+  "component": "Goose walk booking page",
+  "category": "focus-management",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-walk/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#walk-submit"
+    }
+  ],
+  "expectedBehaviour": "Focus follows the order of the page: the skip link first, then the navigation, the questions and the button last.",
+  "actualBehaviour": "The first Tab focuses \"Book a place\" and the second focuses \"Skip to main content\". From the last phone box, Tab goes to the footer.",
+  "userImpact": "Keyboard, switch and screen reader users meet the button before the question it sends, and do not find it after the fields, where they expect it. People using screen magnification are moved away from the top of the page by the first key press.",
+  "affectedCapabilities": [
+    "keyboard-only",
+    "switch-control",
+    "screen-reader",
+    "screen-magnification",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.4.3",
+      "status": "candidate",
+      "note": "Failure technique F44: the tab order set by tabindex does not follow the relationships in the content. The button sends the answers above it, but comes first. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-keyboard-interaction",
+      "static-markup-analysis",
+      "dom-inspection"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-21",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "tabindex",
+        "result": "detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22a, wcag22aa and best-practice, in the default page state. The best-practice rule tabindex reported the positive value. The rule is not tagged with a WCAG success criterion."
+      }
+    ],
+    "note": "A positive tabindex is easy to find automatically. Whether the order it creates loses meaning needs a person."
+  },
+  "manualTests": [
+    "Load the goose walk page and press Tab once. What has focus?",
+    "Fill in the date and the phone boxes, then press Tab until you reach \"Book a place\"."
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The button has tabindex 1, and nothing else on the page has a positive tabindex.",
+      "The first Tab focuses the button and the second focuses the skip link.",
+      "Tab from the last phone box does not reach the button."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps Book a place first in the tab order"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.4.3: Focus Order",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+    },
+    {
+      "title": "F44: Failure of Success Criterion 2.4.3 due to using tabindex to create a tab order that does not preserve meaning and operability",
+      "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F44"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test presses Tab from the top of the page and from the last phone box."
+  }
+}

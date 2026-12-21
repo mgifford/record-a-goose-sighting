@@ -25,7 +25,7 @@
       "path": "data/defect-patterns.json",
       "kind": "pattern",
       "description": "Stable pattern identities used to compute a11y/pattern/v1 and a11y/occurrence/v1 fingerprints.",
-      "sha256": "ecc53ee8d782f0eb2ee1ba54114e56204822bd57dc240a1cc6b339c6390aff84"
+      "sha256": "78c69f840a340000f03a72d8e8b536fd36a7bc7d5ea0387e2f6971c9dfa52f4a"
     },
     {
       "path": "data/defects/busy-state-not-cleared.json",
@@ -62,6 +62,12 @@
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
       "sha256": "7b97c3f9869f9c13087e1b8d8ebb4f613f16f1f77ef7892a9816381ca9b33485"
+    },
+    {
+      "path": "data/defects/club-menu-not-bypassable.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "3d8cd0e5ab9343ea14f7dc23d53ed8c06a7bb75585c9199c236d9fd7e4a317c6"
     },
     {
       "path": "data/defects/combobox-active-descendant-stale.json",
@@ -772,6 +778,12 @@
       "sha256": "942ec9284c3a18f90031e5f285200963c97decffc7fcccb69489315b7955d627"
     },
     {
+      "path": "data/defects/walk-button-focused-first.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "7197bfcea390d86addea105738597361f10bd57dd3a428963b97750963866ecb"
+    },
+    {
       "path": "data/defects/walk-calendar-not-a-control.json",
       "kind": "defect-record",
       "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
@@ -784,6 +796,12 @@
       "sha256": "c5929b36f0ed8651b84c06a71c7fb7e22abd64206de554aee822e58a2556923c"
     },
     {
+      "path": "data/defects/walk-phone-boxes-unlabelled.json",
+      "kind": "defect-record",
+      "description": "Hand-authored defect record for a defect that is not an ACT fixture case.",
+      "sha256": "d52f25034ae27e24aee18a8c38e5409bb5a9190fd1c25d36d33d081ee74d6824"
+    },
+    {
       "path": "data/schemas/known-defects.schema.json",
       "kind": "schema",
       "description": "JSON Schema for this registry.",
@@ -791,10 +809,10 @@
     }
   ],
   "counts": {
-    "defects": 166,
+    "defects": 169,
     "byService": {
       "explore": 4,
-      "goose": 108,
+      "goose": 111,
       "hedgehog": 1,
       "kestrel": 9,
       "lab": 41,
@@ -810,10 +828,10 @@
       "content": 8,
       "data-visualisation": 4,
       "dynamic-content": 7,
-      "focus-management": 3,
+      "focus-management": 4,
       "focus-order": 1,
       "focus-visible": 4,
-      "forms": 17,
+      "forms": 18,
       "image-alternative": 11,
       "images": 2,
       "images-of-text": 2,
@@ -824,7 +842,7 @@
       "media": 5,
       "metadata": 5,
       "motion": 3,
-      "navigation": 6,
+      "navigation": 7,
       "page-title": 3,
       "pointer": 6,
       "preferences": 7,
@@ -838,7 +856,7 @@
     "byClassification": {
       "act-rule-failure": 20,
       "best-practice": 25,
-      "candidate-wcag-failure": 81,
+      "candidate-wcag-failure": 84,
       "disputed": 2,
       "exploratory": 3,
       "interoperability-issue": 4,
@@ -846,7 +864,7 @@
       "wcag-failure": 9
     },
     "byReviewLifecycle": {
-      "reproduced-automatically": 166
+      "reproduced-automatically": 169
     },
     "wcagCriteria": {
       "1.1.1": 13,
@@ -864,7 +882,7 @@
       "1.3.3": 1,
       "1.3.4": 1,
       "1.3.5": 1,
-      "1.3.6": 1,
+      "1.3.6": 2,
       "1.4.1": 6,
       "1.4.10": 2,
       "1.4.11": 1,
@@ -891,13 +909,13 @@
       "2.3.1": 1,
       "2.3.2": 1,
       "2.3.3": 2,
-      "2.4.1": 1,
+      "2.4.1": 2,
       "2.4.10": 1,
       "2.4.11": 1,
       "2.4.12": 1,
       "2.4.13": 1,
       "2.4.2": 4,
-      "2.4.3": 3,
+      "2.4.3": 4,
       "2.4.4": 5,
       "2.4.5": 1,
       "2.4.6": 1,
@@ -925,7 +943,7 @@
       "3.2.5": 2,
       "3.2.6": 1,
       "3.3.1": 5,
-      "3.3.2": 4,
+      "3.3.2": 5,
       "3.3.3": 2,
       "3.3.4": 1,
       "3.3.5": 1,
@@ -2554,6 +2572,171 @@
           "scope": "exact-resource",
           "normalization_profile": "a11y/exact-resource/v1",
           "key": "/steps/check-your-answers/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-21",
+      "lastVerified": "2026-12-21",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "club-menu-not-bypassable",
+      "title": "The fan club menu sits between the heading and the form, with no way past it",
+      "description": "The fan club, sign-in and goose walk pages repeat the same fan club menu of four links. It is a div inside the main content, after the h1 and before the form. \"Skip to main content\" lands before the h1, no heading or landmark comes after the menu, and no link goes past it. It is not a nav landmark.",
+      "component": "Fan club pages",
+      "category": "navigation",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/fan-club/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#club-menu"
+        }
+      ],
+      "expectedBehaviour": "Repeated navigation can be bypassed, for example because it comes before the h1 or sits in a nav landmark outside main, because a heading starts the form, or because a link goes past it. Its purpose as navigation is exposed.",
+      "actualBehaviour": "After \"Skip to main content\", keyboard users pass the Back link and all four menu links before the first question, on each of the three pages. Nothing on the page lets them move past the menu.",
+      "userImpact": "Keyboard and switch users tab through the menu on every fan club page before they can answer anything. Screen reader users cannot identify the menu as navigation, or move past it by heading or by landmark.",
+      "affectedCapabilities": [
+        "keyboard-only",
+        "switch-control",
+        "screen-reader"
+      ],
+      "wcag": [
+        {
+          "criterion": "2.4.1",
+          "status": "candidate",
+          "note": "The menu is repeated on three pages, and none of the sufficient techniques applies: the skip link lands before it (G1), no link goes past it (G123, G124), no landmark or heading comes after it (ARIA11, H69) and it cannot be collapsed (SCR28). After a failed submission on the fan club page, the error summary links to the fields, but only then. No independent conformance review is recorded."
+        },
+        {
+          "criterion": "1.3.6",
+          "status": "candidate",
+          "note": "The region's purpose is not programmatically determined."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "automated-keyboard-interaction",
+          "accessibility-tree-inspection",
+          "dom-inspection"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-21",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "evidence": "tests/easter-eggs.spec.js",
+            "ruleId": null,
+            "result": "not-detected",
+            "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22a, wcag22aa and best-practice, in the default page state. No rule reported the target."
+          }
+        ],
+        "note": "Checks that look for a skip link find one that works. No automated rule judges whether a repeated block can be bypassed."
+      },
+      "manualTests": [
+        "On the fan club, sign-in and goose walk pages, activate \"Skip to main content\" and count the Tab presses to the first question.",
+        "List the headings and landmarks on each page. Does one come after the menu?"
+      ],
+      "assistiveTechnologyTests": [
+        {
+          "platform": "macOS",
+          "browser": "Safari",
+          "assistiveTechnology": "VoiceOver",
+          "procedure": "On the fan club page, move by heading and by landmark from the top. Can you reach the form without passing the menu?",
+          "status": "not-run"
+        }
+      ],
+      "evidence": {
+        "assertions": [
+          "The menu is the same on the fan club, sign-in and goose walk pages, inside main, after the h1 and before the form.",
+          "It is a div, not a nav, and no heading, landmark or link comes between it and the first field.",
+          "After the skip link, the Back link and the four menu links come before the first field."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the fan club menu between the heading and the form"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 2.4.1: Bypass Blocks",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks"
+        },
+        {
+          "title": "H69: Providing heading elements at the beginning of each section of content",
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H69"
+        },
+        {
+          "title": "WCAG 2.2 Understanding 1.3.6: Identify Purpose",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-purpose"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test follows the skip link with the keyboard on all three pages."
+      },
+      "fragment": null,
+      "relatedElements": [],
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/club-menu-not-bypassable.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "3c1fe9be84cf7af0faf6c8f0696a9afe581cf666e36f80918a207094ade018d5",
+        "displayId": "A11Y-OCC-3C1FE9BE84CF",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "d6860b0cdf0a96d2a0438450608ceb15fb07d47108002385a0a22e8937383cc2",
+          "displayId": "A11Y-PAT-D6860B0CDF0A",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "bypass-block-inside-main"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#club-menu"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/fan-club/"
         },
         "test_profile": null
       }
@@ -17438,6 +17621,156 @@
       "environment": null,
       "actRules": [],
       "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-21",
+      "lastVerified": "2026-12-21",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "walk-button-focused-first",
+      "title": "\"Book a place\" takes focus before everything else on the page",
+      "description": "The goose walk's \"Book a place\" button has tabindex=\"1\". A positive tabindex comes before every other element, so the first Tab on the page focuses the button: before the skip link, the site navigation, the Back link, the fan club menu and the date question it sends. After the last field, Tab moves on to the footer instead of the button.",
+      "component": "Goose walk booking page",
+      "category": "focus-management",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/goose-walk/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#walk-submit"
+        }
+      ],
+      "expectedBehaviour": "Focus follows the order of the page: the skip link first, then the navigation, the questions and the button last.",
+      "actualBehaviour": "The first Tab focuses \"Book a place\" and the second focuses \"Skip to main content\". From the last phone box, Tab goes to the footer.",
+      "userImpact": "Keyboard, switch and screen reader users meet the button before the question it sends, and do not find it after the fields, where they expect it. People using screen magnification are moved away from the top of the page by the first key press.",
+      "affectedCapabilities": [
+        "keyboard-only",
+        "switch-control",
+        "screen-reader",
+        "screen-magnification",
+        "cognitive"
+      ],
+      "wcag": [
+        {
+          "criterion": "2.4.3",
+          "status": "candidate",
+          "note": "Failure technique F44: the tab order set by tabindex does not follow the relationships in the content. The button sends the answers above it, but comes first. No independent conformance review is recorded."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "automated-keyboard-interaction",
+          "static-markup-analysis",
+          "dom-inspection"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-21",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "evidence": "tests/easter-eggs.spec.js",
+            "ruleId": "tabindex",
+            "result": "detected",
+            "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22a, wcag22aa and best-practice, in the default page state. The best-practice rule tabindex reported the positive value. The rule is not tagged with a WCAG success criterion."
+          }
+        ],
+        "note": "A positive tabindex is easy to find automatically. Whether the order it creates loses meaning needs a person."
+      },
+      "manualTests": [
+        "Load the goose walk page and press Tab once. What has focus?",
+        "Fill in the date and the phone boxes, then press Tab until you reach \"Book a place\"."
+      ],
+      "assistiveTechnologyTests": [],
+      "evidence": {
+        "assertions": [
+          "The button has tabindex 1, and nothing else on the page has a positive tabindex.",
+          "The first Tab focuses the button and the second focuses the skip link.",
+          "Tab from the last phone box does not reach the button."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps Book a place first in the tab order"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 2.4.3: Focus Order",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+        },
+        {
+          "title": "F44: Failure of Success Criterion 2.4.3 due to using tabindex to create a tab order that does not preserve meaning and operability",
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F44"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test presses Tab from the top of the page and from the last phone box."
+      },
+      "fragment": null,
+      "relatedElements": [],
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/walk-button-focused-first.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "a7e0f50bc20415ba57f196986e78a36bdc6fef3d766d7e62fd21eddd3c4f5fd5",
+        "displayId": "A11Y-OCC-A7E0F50BC204",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "76e80f40f77b2405554242eedd04c2e2aa3e4e16675350c3288afeb642e61ca8",
+          "displayId": "A11Y-PAT-76E80F40F77B",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "tabindex-positive-order"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#walk-submit"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/goose-walk/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
       "introducedIn": "easter-eggs@2026-12-13",
       "lastVerified": "2026-12-13",
       "notApplicable": [
@@ -17754,6 +18087,154 @@
               "type": "css",
               "normalization_profile": "a11y/css-locator/v1",
               "value": "#walk-date"
+            },
+            "state_key": null
+          }
+        },
+        "location": {
+          "scope": "exact-resource",
+          "normalization_profile": "a11y/exact-resource/v1",
+          "key": "/steps/goose-walk/"
+        },
+        "test_profile": null
+      }
+    },
+    {
+      "service": "goose",
+      "fixtureId": null,
+      "aliases": [],
+      "preconditions": [],
+      "interactionSteps": [],
+      "environment": null,
+      "actRules": [],
+      "controlFixtureId": null,
+      "introducedIn": "easter-eggs@2026-12-21",
+      "lastVerified": "2026-12-21",
+      "notApplicable": [
+        "fixtureId",
+        "controlFixtureId",
+        "actRules"
+      ],
+      "id": "walk-phone-boxes-unlabelled",
+      "title": "Three boxes for a phone number have no label or instructions",
+      "description": "Under the date question, the goose walk page has three text boxes for 3, 3 and 4 digits, laid out as ( ___ ) ___ - ____. There is no visible label, legend, hint or instruction. The only text near them is the brackets and the dash, and nothing says what the number is for. Each box has an aria-label and an autocomplete token, so it has an accessible name.",
+      "component": "Goose walk booking page",
+      "category": "forms",
+      "classification": "candidate-wcag-failure",
+      "url": "steps/goose-walk/",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#walk-phone"
+        }
+      ],
+      "expectedBehaviour": "The set of boxes has a visible label, such as a legend reading \"Mobile phone number (optional)\", and a hint that says what the number is for. A single box for the whole number is simpler still.",
+      "actualBehaviour": "The boxes show only brackets and a dash. Each box has an accessible name, but nothing visible says that this is a phone number or why it is asked for.",
+      "userImpact": "People who rely on what they see, including people with cognitive disabilities and people using screen magnification, may not recognise the boxes as a phone number or know whether to fill them in. Voice control users have no visible name to say.",
+      "affectedCapabilities": [
+        "cognitive",
+        "low-vision",
+        "screen-magnification",
+        "voice-control"
+      ],
+      "wcag": [
+        {
+          "criterion": "3.3.2",
+          "status": "candidate",
+          "note": "Failure technique F82: a set of phone number fields is formatted visually, with no visible text label and no instructions. The accessible name on each box does not help people who read the screen. No independent conformance review is recorded."
+        }
+      ],
+      "detection": {
+        "expectedMethods": [
+          "assisted-visual-review",
+          "accessibility-tree-inspection",
+          "dom-inspection"
+        ],
+        "observed": [
+          {
+            "date": "2026-12-21",
+            "engine": "axe-core",
+            "engineVersion": "4.14.1",
+            "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+            "interactionState": "default page state",
+            "evidence": "tests/easter-eggs.spec.js",
+            "ruleId": "label",
+            "result": "not-detected",
+            "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22a, wcag22aa and best-practice, in the default page state. label passed: each box has an aria-label. No rule checks for a visible label."
+          }
+        ],
+        "note": "Automated label checks pass because every box has an accessible name."
+      },
+      "manualTests": [
+        "Look at the goose walk form without a screen reader. What are the three small boxes for?"
+      ],
+      "assistiveTechnologyTests": [],
+      "evidence": {
+        "assertions": [
+          "The boxes have no label element, legend, fieldset or hint.",
+          "The only visible text in the group is the brackets and the dash.",
+          "Each box has an accessible name and the matching autocomplete token."
+        ],
+        "tests": [
+          "tests/easter-eggs.spec.js: keeps the phone boxes without a visible label"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/easter-eggs.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 3.3.2: Labels or Instructions",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions"
+        },
+        {
+          "title": "F82: Failure of Success Criterion 3.3.2 by visually formatting a set of phone number fields but not including a text label",
+          "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F82"
+        }
+      ],
+      "reviewStatus": {
+        "lifecycle": "reproduced-automatically",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "The test reads the visible text in the group and the name of each box."
+      },
+      "fragment": null,
+      "relatedElements": [],
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/defects/walk-phone-boxes-unlabelled.json"
+        ],
+        "note": "Hand-authored record. Its expected behaviour is a hypothesis until an independent review records evidence."
+      },
+      "fingerprint": {
+        "profile": "a11y/occurrence/v1",
+        "algorithm": "sha-256",
+        "value": "e256ca1233dadf5dc19381e002f93970ec120da6a82be98a64eff777fef4cf95",
+        "displayId": "A11Y-OCC-E256CA1233DA",
+        "pattern": {
+          "profile": "a11y/pattern/v1",
+          "algorithm": "sha-256",
+          "value": "56f8a0324eef60ec602e015e113dcd3f3837613a82f6932422ce9ad4e9d16da5",
+          "displayId": "A11Y-PAT-56F8A0324EEF",
+          "input": {
+            "target": {
+              "scope_type": "repository",
+              "scope_id": "https://github.com/mgifford/record-a-goose-sighting"
+            },
+            "rule": {
+              "namespace": "project",
+              "id": "field-set-formatting-only-label"
+            },
+            "locator": {
+              "type": "css",
+              "normalization_profile": "a11y/css-locator/v1",
+              "value": "#walk-phone"
             },
             "state_key": null
           }
