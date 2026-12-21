@@ -17,7 +17,7 @@ import path from 'node:path'
 import { test, expect } from '@playwright/test'
 
 import { performInteractions } from '../scripts/lib/defects/verify.mjs'
-import { contrastRatio } from './support/exercise.js'
+import { contrastRatio, ROUTES } from './support/exercise.js'
 import { WCAG_AAA_TAGS, WCAG_AND_BEST_PRACTICE_TAGS } from './support/axe-tags.js'
 
 const ROOT = path.resolve(import.meta.dirname, '..')
@@ -1481,10 +1481,11 @@ test.describe('Easter eggs on the goose walk page', () => {
     await expect(opener.locator('svg')).toHaveAttribute('aria-hidden', 'true')
     await expect(page.locator('#walk-form').getByRole('button')).toHaveCount(1)
 
-    // The calendar is not in the tab order.
+    // The calendar is not in the tab order: Tab goes from the date straight
+    // to the first phone box. (The button comes first on the page.)
     await page.locator('#walk-date').focus()
     await page.keyboard.press('Tab')
-    await expect(page.locator('#walk-submit')).toBeFocused()
+    await expect(page.locator('#walk-phone-area')).toBeFocused()
 
     // A pointer opens it, and a day fills in the date in the accepted format.
     await opener.click()
@@ -1503,6 +1504,117 @@ test.describe('Easter eggs on the goose walk page', () => {
 
     await page.locator('#walk-submit').click()
     await expect(page.locator('#walk-booked')).toContainText('You have a place on the goose walk on')
+  })
+})
+
+test.describe('Sixth-batch Easter eggs on the fan club pages', () => {
+  const CLUB_PAGES = [
+    { url: FAN_CLUB, current: 'Join the fan club', field: '#club-name' },
+    { url: SIGN_IN, current: 'Sign in', field: '#sign-in-number' },
+    { url: WALK, current: 'Book a goose walk', field: '#walk-date' }
+  ]
+
+  test('keeps the fan club menu between the heading and the form', async ({ page }) => {
+    for (const { url, current, field } of CLUB_PAGES) {
+      await page.goto(url)
+      const menu = page.locator('#club-menu')
+
+      expect(await menu.locator('a').evaluateAll((links) => links.map((link) => link.textContent.trim())), url)
+        .toEqual(['Join the fan club', 'Sign in', 'Book a goose walk', 'Instructions'])
+      await expect(menu.locator('[aria-current="page"]'), url).toHaveText(current)
+
+      expect(await menu.evaluate((element, fieldSelector) => {
+        const field = document.querySelector(fieldSelector)
+        const follows = (first, second) => Boolean(first.compareDocumentPosition(second) & Node.DOCUMENT_POSITION_FOLLOWING)
+        const ways = 'h1, h2, h3, h4, h5, h6, [role="heading"], nav, aside, section, a[href], form[aria-label], form[aria-labelledby], ' +
+          '[role="navigation"], [role="region"], [role="complementary"], [role="search"], [role="form"]'
+        const between = [...document.querySelectorAll(ways)]
+          .filter((node) => !element.contains(node) && follows(element, node) && follows(node, field))
+          .filter((node) => node.getClientRects().length > 0)
+          .map((node) => node.outerHTML.slice(0, 60))
+        return {
+          inMain: Boolean(element.closest('main')),
+          afterHeading: follows(document.querySelector('main h1'), element),
+          beforeField: follows(element, field),
+          tag: element.tagName,
+          role: element.getAttribute('role'),
+          inLandmark: Boolean(element.parentElement.closest('nav, aside, section, form, [role="navigation"], [role="region"]')),
+          between
+        }
+      }, field), url).toEqual({
+        inMain: true, afterHeading: true, beforeField: true, tag: 'DIV', role: null, inLandmark: false, between: []
+      })
+
+      // After the skip link, every stop before the first question is the Back
+      // link or a menu link. Sign-in also has the goose menu before its h1.
+      await page.locator('.govuk-skip-link').focus()
+      await page.keyboard.press('Enter')
+      const stops = []
+      for (let press = 0; press < 20; press += 1) {
+        await page.keyboard.press('Tab')
+        if (await page.locator(field).evaluate((element) => element === document.activeElement)) break
+        stops.push(await page.evaluate(() => document.activeElement.textContent.trim()))
+      }
+      await expect(page.locator(field), url).toBeFocused()
+      const gooseMenu = url === SIGN_IN ? ['Instructions', 'Goose facts', 'Goose pond', 'Fan club', 'Sign in'] : []
+      expect(stops, url).toEqual(['Back', ...gooseMenu, 'Join the fan club', 'Sign in', 'Book a goose walk', 'Instructions'])
+    }
+  })
+
+  test('keeps Book a place first in the tab order', async ({ page }) => {
+    for (const route of ROUTES) {
+      await page.goto(route.path)
+      const positive = await page.locator('[tabindex]').evaluateAll((elements) =>
+        elements.filter((element) => element.tabIndex > 0).map((element) => element.id))
+      expect(positive, route.path || 'instructions').toEqual(route.path === WALK ? ['walk-submit'] : [])
+    }
+
+    await page.goto(WALK)
+    await expect(page.locator('#walk-submit')).toHaveAttribute('tabindex', '1')
+    await page.keyboard.press('Tab')
+    await expect(page.locator('#walk-submit')).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(page.locator('.govuk-skip-link')).toBeFocused()
+
+    // After the last field, Tab leaves the form without reaching the button.
+    await page.locator('#walk-phone-line').focus()
+    await page.keyboard.press('Tab')
+    expect(await page.evaluate(() => ({
+      button: document.activeElement.id === 'walk-submit',
+      inForm: Boolean(document.activeElement.closest('#walk-form'))
+    }))).toEqual({ button: false, inForm: false })
+
+    // Enter in a field still sends the form.
+    await page.locator('#walk-date').fill('18/04/2027')
+    await page.locator('#walk-date').press('Enter')
+    await expect(page.locator('#walk-booked')).toContainText('You have a place on the goose walk on')
+  })
+
+  test('keeps the phone boxes without a visible label', async ({ page }) => {
+    await page.goto(WALK)
+    const group = page.locator('#walk-phone')
+    await expect(group.locator('input')).toHaveCount(3)
+
+    // The only visible text in the group is the punctuation.
+    expect(await group.evaluate((element) => element.innerText.replace(/\s+/g, ''))).toBe('()-')
+    expect(await group.evaluate((element) => ({
+      grouped: Boolean(element.closest('fieldset')),
+      described: element.querySelectorAll('label, legend, .govuk-hint, .govuk-label').length
+    }))).toEqual({ grouped: false, described: 0 })
+    await expect(page.locator('label[for^="walk-phone"]')).toHaveCount(0)
+
+    for (const [id, name, token] of [
+      ['walk-phone-area', 'Area code', 'tel-area-code'],
+      ['walk-phone-prefix', 'First 3 digits of phone number', 'tel-local-prefix'],
+      ['walk-phone-line', 'Last 4 digits of phone number', 'tel-local-suffix']
+    ]) {
+      const box = page.locator(`#${id}`)
+      await expect(box).toHaveAccessibleName(name)
+      await expect(box).toHaveAttribute('autocomplete', token)
+      for (const attribute of ['aria-describedby', 'placeholder', 'title']) {
+        expect(await box.getAttribute(attribute), `${id} ${attribute}`).toBeNull()
+      }
+    }
   })
 })
 
@@ -1733,22 +1845,27 @@ test.describe('Easter eggs on the answer sheet', () => {
     })))
     for (const item of coverage) expect(item.links, item.id).toBeGreaterThan(0)
 
-    // The WCAG mapping review (docs/WCAG-MAPPING-REVIEW.md) left three
-    // criteria with only a disputed or related barrier.
     const withoutFailure = coverage.filter((item) => !item.failures).map((item) => item.id)
-    expect(withoutFailure).toEqual(['sc-1-2-4', 'sc-1-2-9', 'sc-2-3-1', 'sc-2-3-2', 'sc-2-4-1', 'sc-2-4-3', 'sc-3-3-2'])
-    for (const id of ['sc-1-2-4', 'sc-1-2-9', 'sc-2-3-1', 'sc-2-3-2']) {
+    expect(withoutFailure).toEqual(['sc-1-2-4', 'sc-1-2-9', 'sc-2-3-1', 'sc-2-3-2'])
+    for (const id of withoutFailure) {
       expect(coverage.find((item) => item.id === id).specimen, id).toBe(true)
     }
-    for (const id of ['sc-2-4-1', 'sc-2-4-3', 'sc-3-3-2']) {
+
+    // The WCAG mapping review (docs/WCAG-MAPPING-REVIEW.md) left these three
+    // with only disputed or related barriers. The sixth batch added a barrier
+    // that fails each one, and the disputed and related ones are still listed.
+    const added = { 'sc-2-4-1': 'club-menu-not-bypassable', 'sc-2-4-3': 'walk-button-focused-first', 'sc-3-3-2': 'walk-phone-boxes-unlabelled' }
+    for (const [id, egg] of Object.entries(added)) {
       expect(coverage.find((item) => item.id === id).disputedOrRelated, id).toBe(true)
+      await expect(page.locator(`#${id} a[data-coverage-id="${egg}"]`), id).toHaveCount(1)
     }
     await expect(page.locator('#sc-2-4-1')).toContainText('Disputed:')
+    await expect(page.locator('#sc-2-4-1 a[data-coverage-id="pond-menu-not-bypassable"]')).toHaveCount(1)
 
     await expect(page.locator('#sc-4-1-1')).toContainText('removed in WCAG 2.2')
     await expect(page.locator('#sc-4-1-1 a[data-coverage-id="pond-markup-errors"]')).toHaveCount(1)
-    await expect(page.locator('#wcag-coverage')).toContainText('80 of the 87 criteria')
-    await expect(page.locator('#wcag-coverage')).toContainText('No barrier clearly fails 2.4.1, 2.4.3 and 3.3.2')
+    await expect(page.locator('#wcag-coverage')).toContainText('83 of the 87 criteria')
+    await expect(page.locator('#wcag-coverage')).not.toContainText('No barrier clearly fails')
 
     const known = new Set(readJson('data/known-defects.json').defects.map((defect) => defect.id))
     const linked = await page.locator('#wcag-coverage a[data-coverage-id]').evaluateAll((links) =>

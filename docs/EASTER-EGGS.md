@@ -706,7 +706,9 @@ pop-ups, and the facilitator guide says how to leave the trap.
   is a claimed or candidate failure of it, except the four specimen-only
   criteria named above. A test enforces this and names the four. (The
   [mapping review](WCAG-MAPPING-REVIEW.md) later left 2.4.1, 2.4.3 and 3.3.2
-  with only disputed or related barriers. The test now names those too.)
+  with only disputed or related barriers, and the test named those too, until
+  the [sixth batch](#sixth-batch-bypass-blocks-focus-order-and-labels) added
+  barriers that fail them.)
 - Every egg has one source record, one pattern identity and a preservation
   test that performs its interaction. Both check-sync commands exit 0.
 - No request goes to YouTube until the play button is pressed. Tests never
@@ -1073,6 +1075,152 @@ day/month/year, for example 18/04/2027.
   or `div` with no role, name or exposed content, and the test expects an
   empty snapshot only then. The absence is the barrier, as it is for
   `ariaHidden` and `presentational`.
+
+## Sixth batch: bypass blocks, focus order and labels
+
+### Problem
+
+The [mapping review](WCAG-MAPPING-REVIEW.md) left three success criteria with
+only disputed or related barriers:
+
+- **2.4.1 Bypass Blocks:** the goose menu comes before the `h1`, which may
+  count as a way past it.
+- **2.4.3 Focus Order:** the start page's focus order differs from its visual
+  order, but the three links are independent.
+- **3.3.2 Labels or Instructions:** every field has a visible label.
+
+The review proposed new barriers for them. The maintainer agreed on
+2026-12-21, and asked that they be recorded like every other barrier.
+
+### Classification and approval
+
+- **The three barriers:** intentional defects on the bonus pages, approved
+  by the maintainer.
+- **The answer sheet, worksheet and documentation:** surrounding UI and
+  documentation, updated to match.
+- **Schemas and fingerprint contracts:** unchanged. Two new pattern
+  identities are added; the bypass barrier reuses `bypass-block-inside-main`.
+
+### What stays unchanged
+
+- `pond-menu-not-bypassable` stays disputed, and the goose menu stays before
+  the `h1` on the pond, film and sign-in pages. Comparing the two menus is a
+  debrief question: one may be bypassed by its heading, the other cannot.
+- The related mappings of `start-dom-visual-order`, `goose-type-placeholder`
+  and `sign-in-membership-number-unexplained`.
+- The goose walk's silent date refusal and its mouse-only calendar.
+- The shared navigation and its skip link, which still work on every page.
+- The clean date page in the journey.
+
+### Design decisions
+
+None of the three relies on a judgement about whether something else on the
+page is enough. Each one fails the check of a W3C failure technique or meets
+none of the sufficient techniques.
+
+**A fan club menu after the heading (2.4.1).** The fan club, sign-in and goose
+walk pages get the same "Fan club" menu: a `div` holding the words "Fan club"
+and a list of four links (Join the fan club, Sign in, Book a goose walk and
+Instructions), with `aria-current="page"` on the current page. It comes
+after the `h1` and before the form, inside the main content. On the sign-in
+page it also comes after the hidden "signed out" banner, so that the banner's
+heading never sits between the menu and the `h1`. The skip link lands before
+the `h1`, and nothing after the menu lets anyone move past it:
+
+- no heading comes between the menu and the form (H69 does not apply);
+- the menu is not a `nav`, and the forms have no name, so there is no
+  landmark to move to (ARIA11 does not apply);
+- no link goes to the end of the menu or to the form (G1, G123 and G124 do
+  not apply), and the menu cannot be collapsed (SCR28 does not apply).
+
+After a failed submission, the fan club error summary links straight to the
+fields. That helps only after an error, so the page still fails before one.
+
+The menu is the same on all three pages, so it is consistent (3.2.3). It has
+no help link, so 3.2.6 is unaffected. Like the goose menu, it is not marked as
+navigation, which is recorded under 1.3.6. None of its links goes to a page
+with a hazard, so no new warning is needed.
+
+**Book a place comes first (2.4.3).** The goose walk's "Book a place" button
+gets `tabindex="1"`. A positive value puts it before every other element, so
+the first Tab on the page focuses the button: before the skip link, the site
+navigation, the Back link, the fan club menu and the question it sends. After
+the last field, Tab moves on to the footer, because the button has already had
+its turn. Pressing Enter in a field still sends the form. Failure technique
+F44 applies: the tab order set by `tabindex` does not follow the relationships
+in the content.
+
+The skip link becomes the second stop on this page. It still works and the
+header is still a landmark, so this is recorded under 2.4.3, not 2.4.1.
+
+**Phone boxes with no label (3.3.2).** After the date question, the goose walk
+gets three text boxes laid out as `( ___ ) ___ - ____`, for 3, 3 and 4 digits.
+There is no visible label, legend, hint or instruction: the only text near
+them is the brackets and the dash. Nothing says what the number is for. Each
+box has an `aria-label` ("Area code", "First 3 digits of phone number" and
+"Last 4 digits of phone number") and the correct `autocomplete` token, so
+automated label checks pass. Failure technique F82 applies: the set of fields
+has no visible text label and no instructions. The boxes are optional and the
+page's script ignores them.
+
+### The sixth-batch eggs
+
+| Page | Identifier | Criteria |
+| :--- | :--- | :--- |
+| Fan club (also sign-in and goose walk) | `club-menu-not-bypassable` | 2.4.1, 1.3.6 |
+| Goose walk | `walk-button-focused-first` | 2.4.3 |
+| Goose walk | `walk-phone-boxes-unlabelled` | 3.3.2 |
+
+### Sixth-batch acceptance criteria
+
+- The fan club, sign-in and goose walk pages have the same fan club menu
+  after the `h1` and before the form, inside `main`, in a `div` that is not
+  inside a landmark of its own, with the same four links in the same order.
+- On those pages, no heading, landmark or link comes between the menu and the
+  first form field. After the skip link, a keyboard user passes the Back link
+  and all four menu links before reaching the form.
+- On the goose walk, the first Tab focuses "Book a place", the second focuses
+  the skip link, and Tab from the last phone box does not reach the button.
+  No other page has a positive `tabindex`.
+- The phone boxes have no `label` element, no `fieldset`, no hint and no
+  visible text near them apart from the brackets and dash. Each box has an
+  accessible name and the right `autocomplete` token.
+- Each egg has a source record, a pattern identity, a dated axe-core
+  observation and a cited preservation test. Both check-sync commands exit 0.
+- The answer sheet lists the eggs and counts 83 of the 87 criteria as failed.
+  The coverage test no longer names 2.4.1, 2.4.3 and 3.3.2 as uncovered.
+- The existing preservation tests pass. The calendar test still shows that the
+  calendar is not in the tab order.
+- The eggs add no automated findings apart from what their records describe,
+  and nothing overflows at 320 CSS pixels.
+
+### Sixth-batch limitations
+
+- No assistive technology was used.
+- The mappings are candidates. No independent reviewer has checked them.
+- Screen readers usually offer their own commands to move by form field or by
+  list. These are not a mechanism the page provides, and they do not help
+  keyboard users who do not use a screen reader. This was not observed.
+- WCAG implies that a block must repeat across a set of pages. The three fan
+  club pages share the menu and the site navigation, which is taken to make
+  them a set.
+
+### Sixth-batch differences found during implementation
+
+- **axe-core reports one of the three.** Its `tabindex` rule, which is tagged
+  best practice and not with a WCAG criterion, reports the positive value on
+  "Book a place". The egg's observation records it, and the goose walk entry
+  in `tests/baseline/axe.json` now lists `tabindex`. The menu and the phone
+  boxes add no findings: every box passes `label`.
+- **The calendar test needed a new next stop.** It showed that the calendar is
+  not in the tab order by checking that Tab from the date reaches the button.
+  The button now comes first on the page, so the test checks that Tab from the
+  date reaches the first phone box instead. The calendar is unchanged.
+- **Sign-in has both menus.** The goose menu comes before the `h1` and the fan
+  club menu after it, so a keyboard user passes nine menu links before the
+  membership number. The test records the whole sequence.
+- **The answer sheet named only five bonus pages.** Its introduction left out
+  the goose walk, which the fifth batch added. It now names all six.
 
 ## Related documents
 

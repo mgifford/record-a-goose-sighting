@@ -27,7 +27,9 @@
     "target-size"
   ],
   "steps-sign-in": [],
-  "steps-goose-walk": [],
+  "steps-goose-walk": [
+    "tabindex"
+  ],
   "steps-worksheet": [],
   "steps-answers": [],
   "reading-levels": []

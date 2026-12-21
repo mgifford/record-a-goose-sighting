@@ -1066,9 +1066,22 @@ reads `data/` and empties `dist/`, and the merge reads both. The lab manifest tu
 not to matter, because the generators read the source manifest, not the published one. A
 test now expands the build script and checks the order, so a later edit cannot undo it.
 
+### 89. Pick barriers that fail a named check
+
+The mapping review disputed or downgraded the earlier candidates for 2.4.1, 2.4.3 and
+3.3.2 because something else on the page might count: a heading after the menu, links
+that do not depend on their order, a visible label without the format. The replacements
+were chosen the other way round. 2.4.3 and 3.3.2 each fail the test procedure of a W3C
+failure technique (F44 and F82). 2.4.1 has no failure technique, so the fan club menu was
+placed where none of the sufficient techniques reaches it, and the record names each
+one. Two side effects: a positive `tabindex` changes focus order for the whole page, so
+the shared skip link became the second stop on the goose walk and an older test had to
+be pointed at the next stop; and only the `tabindex` egg is visible to axe-core, through a
+best-practice rule. The phone boxes pass every label rule, because each has a name.
+
 ## Next steps, in priority order
 
-1. **Independent review.** All 162 declared defects remain unreviewed. A second person
+1. **Independent review.** All 169 declared defects remain unreviewed. A second person
    reproducing five of them is worth more than twenty more fixtures. Record reviewer,
    method, observation and limitation in the record; do not flip expectations to make a
    test pass.
@@ -1116,16 +1129,13 @@ test now expands the build script and checks the order, so a later edit cannot u
 15. **Split page-only styles.** The fourth batch adds about 9.1 KB minified (1.5 KB gzipped)
     to the shared stylesheet, which every page downloads. A per-page stylesheet for the
     bonus pages would keep the journey lighter.
-16. **Restore clear failures for 2.4.1, 2.4.3 and 3.3.2.** The mapping review left these
-    with only disputed or related barriers. The review proposes eggs; they change the
-    benchmark, so they need maintainer approval. (The film now uses the official upload.)
-17. **Run the controls through Open Scans.** Match observations to control ids and record
+16. **Run the controls through Open Scans.** Match observations to control ids and record
     confirmed false positives only when the evaluator's claim is demonstrably incorrect.
     Review the twelve curated controls and the derived ACT examples first.
-18. **Decide on the GOV.UK link colour at AAA.** The link colour fails 1.4.6 Contrast
+17. **Decide on the GOV.UK link colour at AAA.** The link colour fails 1.4.6 Contrast
     (Enhanced) on every page. Changing it would change the original exercise's look, so it
     is a maintainer decision. Until then, `tests/baseline/axe-aaa.json` records it.
-19. **Test the warnings and the reading levels with people.** Check that screen reader
+18. **Test the warnings and the reading levels with people.** Check that screen reader
     users hear each warning before the hazard, and test the seven reading-level passages
     with readers. Neither has been done.
 

@@ -6,6 +6,8 @@ Set up your fan club membership - Record a goose sighting
 
 {% block content %}
 
+{% from "includes/fan-club-menu.html" import fanClubMenu %}
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds app-club-page">
 
@@ -28,6 +30,8 @@ Set up your fan club membership - Record a goose sighting
     </div>
 
     <h1 class="govuk-heading-xl">Set up your fan club membership</h1>
+
+    {{ fanClubMenu('steps/fan-club/') }}
 
     <p class="govuk-body">Tell us a little about yourself and we will send you a fan club membership card.</p>
 

@@ -182,7 +182,9 @@ related barriers:
   `sign-in-membership-number-unexplained` are related, not failed.
 
 The coverage list now shows disputed and related barriers under each
-criterion as well as failing ones. The four specimen-only criteria (1.2.4,
+criterion as well as failing ones. (The sixth batch later added a barrier
+that fails each of the three: see the outcome under
+[Proposed follow-up](#proposed-follow-up).) The four specimen-only criteria (1.2.4,
 1.2.9, 2.3.1 and 2.3.2) are unchanged.
 
 ## Open questions for an independent reviewer
@@ -221,6 +223,16 @@ These need maintainer approval because they change the benchmark:
 - Add barriers that clearly fail 2.4.3 (for example a positive `tabindex`,
   failure technique F44) and 3.3.2 (a field whose required format is stated
   nowhere).
+
+**Outcome (2026-12-21).** The maintainer approved new barriers. The
+[sixth batch](EASTER-EGGS.md#sixth-batch-bypass-blocks-focus-order-and-labels)
+added `club-menu-not-bypassable` (2.4.1), `walk-button-focused-first` (2.4.3,
+F44) and `walk-phone-boxes-unlabelled` (3.3.2, F82), so 83 of the 87 criteria
+have a failing barrier again. `pond-menu-not-bypassable` was not changed and
+stays disputed, so that the two menus can be compared. A field with an unstated
+format was not used for 3.3.2: Understanding 3.3.2 says instructions "may"
+specify the format, so that barrier would be disputable too. The new mappings are candidates. They
+were not part of this review.
 
 ## Limitations
 

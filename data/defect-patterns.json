@@ -665,6 +665,18 @@
     "visualisation-axis-misleading": {
       "namespace": "project",
       "id": "chart-axis-misleading"
+    },
+    "club-menu-not-bypassable": {
+      "namespace": "project",
+      "id": "bypass-block-inside-main"
+    },
+    "walk-button-focused-first": {
+      "namespace": "project",
+      "id": "tabindex-positive-order"
+    },
+    "walk-phone-boxes-unlabelled": {
+      "namespace": "project",
+      "id": "field-set-formatting-only-label"
     }
   }
 }

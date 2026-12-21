@@ -1,0 +1,17 @@
+{# The fan club menu, the same on the fan club, sign-in and goose walk pages.
+    See docs/EASTER-EGGS.md (sixth batch) for why it sits where it does. #}
+{% macro fanClubMenu(current) -%}
+<div class="app-club-menu" id="club-menu">
+  <p class="app-club-menu__title">Fan club</p>
+  <ul class="app-club-menu__list">
+    {%- for item in [
+      { path: 'steps/fan-club/', text: 'Join the fan club' },
+      { path: 'steps/sign-in/', text: 'Sign in' },
+      { path: 'steps/goose-walk/', text: 'Book a goose walk' },
+      { path: '', text: 'Instructions' }
+    ] %}
+    <li><a class="govuk-link" href="{{ siteUrl(item.path) }}"{% if item.path == current %} aria-current="page"{% endif %}>{{ item.text }}</a></li>
+    {%- endfor %}
+  </ul>
+</div>
+{%- endmacro %}

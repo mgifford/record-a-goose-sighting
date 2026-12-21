@@ -6,12 +6,16 @@ Book a goose walk - Record a goose sighting
 
 {% block content %}
 
+{% from "includes/fan-club-menu.html" import fanClubMenu %}
+
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds app-walk-page">
 
     <a href="{{ siteUrl('steps/end/') }}" class="govuk-back-link govuk-!-margin-top-0">Back</a>
 
     <h1 class="govuk-heading-xl">Book a place on a goose walk</h1>
+
+    {{ fanClubMenu('steps/goose-walk/') }}
 
     <p class="govuk-body">Join a park ranger for a one-hour walk around the pond to count the geese. Walks start at 9am.</p>
 
@@ -30,7 +34,14 @@ Book a goose walk - Record a goose sighting
         </div>
       </div>
 
-      <button class="govuk-button" id="walk-submit">Book a place</button>
+      <div class="govuk-form-group app-walk-phone" id="walk-phone">
+        (<input class="govuk-input app-walk-phone__box app-walk-phone__box--3" id="walk-phone-area" name="walk-phone-area" type="text" inputmode="numeric" maxlength="3" autocomplete="tel-area-code" spellcheck="false" aria-label="Area code">)
+        <input class="govuk-input app-walk-phone__box app-walk-phone__box--3" id="walk-phone-prefix" name="walk-phone-prefix" type="text" inputmode="numeric" maxlength="3" autocomplete="tel-local-prefix" spellcheck="false" aria-label="First 3 digits of phone number">
+        -
+        <input class="govuk-input app-walk-phone__box app-walk-phone__box--4" id="walk-phone-line" name="walk-phone-line" type="text" inputmode="numeric" maxlength="4" autocomplete="tel-local-suffix" spellcheck="false" aria-label="Last 4 digits of phone number">
+      </div>
+
+      <button class="govuk-button" id="walk-submit" tabindex="1">Book a place</button>
 
     </form>
 

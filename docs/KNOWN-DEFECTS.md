@@ -9,7 +9,7 @@
 This is the answer key. It is not part of a blind evaluation, and an entry here is a declared
 defect with a stated expected outcome, not proof that a person has experienced the barrier.
 
-The registry describes **166 defects** across 7 services.
+The registry describes **169 defects** across 7 services.
 
 An expected outcome is a hypothesis until the review dimensions show an independent review.
 
@@ -17,9 +17,9 @@ An expected outcome is a hypothesis until the review dimensions show an independ
 
 | Dimension | Count |
 | :--- | ---: |
-| Defects | 166 |
+| Defects | 169 |
 | Service: explore | 4 |
-| Service: goose | 108 |
+| Service: goose | 111 |
 | Service: hedgehog | 1 |
 | Service: kestrel | 9 |
 | Service: lab | 41 |
@@ -27,7 +27,7 @@ An expected outcome is a hypothesis until the review dimensions show an independ
 | Service: wombat | 1 |
 | Classification: act-rule-failure | 20 |
 | Classification: best-practice | 25 |
-| Classification: candidate-wcag-failure | 81 |
+| Classification: candidate-wcag-failure | 84 |
 | Classification: disputed | 2 |
 | Classification: exploratory | 3 |
 | Classification: interoperability-issue | 4 |
@@ -46,13 +46,14 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `docs/original-goose-issues.json` | goose-inventory | `d161c9d46e2f74fa9cc469638eeee46a785cf5b73a83b5c696128d81af54f001` |
 | `services/lab/fixtures.json` | act-fixture-manifest | `0066f64fedf2b6bf4f57af7689436256d7388099d8c7fc85ac6835c667b386a0` |
 | `data/defect-annotations.json` | annotation | `0309ad0ce3c1e5c4818d308fa7a198b779d9e51bdf50f02ef174165a10c9d398` |
-| `data/defect-patterns.json` | pattern | `ecc53ee8d782f0eb2ee1ba54114e56204822bd57dc240a1cc6b339c6390aff84` |
+| `data/defect-patterns.json` | pattern | `78c69f840a340000f03a72d8e8b536fd36a7bc7d5ea0387e2f6971c9dfa52f4a` |
 | `data/defects/busy-state-not-cleared.json` | defect-record | `7ed1ac66e4ca1a09fba72daa32cc25914da1a38137bdff69d7b145ac73b2185b` |
 | `data/defects/check-abbreviation-wrong-expansion.json` | defect-record | `940c5eb8d7a1df15c4749af26272a02bc74c0fae6867ab5a25a5beaff1bec2df` |
 | `data/defects/check-decorative-image-missing-alt.json` | defect-record | `b4206a334d41a518bdbdfd4c219bbd3dfa2be88bc9ab4fa4d5bf2e22e25a1beb` |
 | `data/defects/check-flag-png-empty-alt.json` | defect-record | `e98e4d65fa59444c306a99bf3e8125bd77e32f6936316f14ff30451314a63986` |
 | `data/defects/check-image-of-text-generic-alt.json` | defect-record | `ccace82139ad13c3f5c58dbb7fa312d34d30e1313e5b12419ff469873a0ad5b4` |
 | `data/defects/check-markdown-alternate-contradicts-page.json` | defect-record | `7b97c3f9869f9c13087e1b8d8ebb4f613f16f1f77ef7892a9816381ca9b33485` |
+| `data/defects/club-menu-not-bypassable.json` | defect-record | `3d8cd0e5ab9343ea14f7dc23d53ed8c06a7bb75585c9199c236d9fd7e4a317c6` |
 | `data/defects/combobox-active-descendant-stale.json` | defect-record | `a978ca688de651ea719b8b8d52b8a6a4ed4e2cb737d3d26c8a6aa53efc5876fa` |
 | `data/defects/dark-theme-hint-contrast-in-shadow-root.json` | defect-record | `6ea3ddc78e5a678f22ce9d33a4d486c3d60124e479b5d326e5fbdbc1d4de95eb` |
 | `data/defects/dark-theme-link-contrast-fails.json` | defect-record | `06aa98468bcc1e15daa3391f11e55c542873cf81364b6adbfcc20be2e7230064` |
@@ -171,8 +172,10 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/visualisation-chart-name-missing.json` | defect-record | `edfc7dcfa81b7b83f2b8b84078628c5d6bb20b2cbbec75702a4207fbab7bde4e` |
 | `data/defects/visualisation-colour-only-series.json` | defect-record | `06c61f3afa7a838d782fde523da0bbf8dde119b16a8364f2196337a2f820c870` |
 | `data/defects/visualisation-hover-only-values.json` | defect-record | `942ec9284c3a18f90031e5f285200963c97decffc7fcccb69489315b7955d627` |
+| `data/defects/walk-button-focused-first.json` | defect-record | `7197bfcea390d86addea105738597361f10bd57dd3a428963b97750963866ecb` |
 | `data/defects/walk-calendar-not-a-control.json` | defect-record | `7a1b5374436cb1a2d0631a844bbed49206f1c3011d1de001b7f4c79c2a0b6f6f` |
 | `data/defects/walk-date-error-silent.json` | defect-record | `c5929b36f0ed8651b84c06a71c7fb7e22abd64206de554aee822e58a2556923c` |
+| `data/defects/walk-phone-boxes-unlabelled.json` | defect-record | `d52f25034ae27e24aee18a8c38e5409bb5a9190fd1c25d36d33d081ee74d6824` |
 | `data/schemas/known-defects.schema.json` | schema | `e662cd64b3db27b0d19fb61622b213732a7128aeb120b418372b188f65d15daf` |
 
 ## Service: explore (4)
@@ -286,7 +289,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Provenance:** curated from `data/defects/visualisation-hover-only-values.json`
 - **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
 
-## Service: goose (108)
+## Service: goose (111)
 
 ### `start-two-h1` Two first-level headings
 
@@ -943,6 +946,35 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Evidence:** The page links to a Markdown alternate.; The Markdown file is served as Markdown.; It says answers can be changed for 30 days.; The page image says answers cannot be changed after sending.; tests/easter-eggs.spec.js: keeps a markdown alternate that contradicts the page
 - **Sources:** [HTML Living Standard: link type "alternate"](https://html.spec.whatwg.org/multipage/links.html#rel-alternate)
 - **Provenance:** curated from `data/defects/check-markdown-alternate-contradicts-page.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `club-menu-not-bypassable` The fan club menu sits between the heading and the form, with no way past it
+
+- **Page:** [steps/fan-club/](https://mgifford.github.io/record-a-goose-sighting/steps/fan-club/)
+- **Fingerprint:** `A11Y-OCC-3C1FE9BE84CF` (`3c1fe9be84cf7af0faf6c8f0696a9afe581cf666e36f80918a207094ade018d5`)
+- **Pattern fingerprint:** `A11Y-PAT-D6860B0CDF0A` (`d6860b0cdf0a96d2a0438450608ceb15fb07d47108002385a0a22e8937383cc2`)
+- **Component:** Fan club pages
+- **Category:** navigation
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.4.1 (candidate); 1.3.6 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#club-menu`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Repeated navigation can be bypassed, for example because it comes before the h1 or sits in a nav landmark outside main, because a heading starts the form, or because a link goes past it. Its purpose as navigation is exposed.
+- **Actual behaviour:** After "Skip to main content", keyboard users pass the Back link and all four menu links before the first question, on each of the three pages. Nothing on the page lets them move past the menu.
+- **User impact:** Keyboard and switch users tab through the menu on every fan club page before they can answer anything. Screen reader users cannot identify the menu as navigation, or move past it by heading or by landmark.
+- **Affected capabilities:** keyboard-only; switch-control; screen-reader
+- **Detection:** automated-keyboard-interaction; accessibility-tree-inspection; dom-inspection. Checks that look for a skip link find one that works. No automated rule judges whether a repeated block can be bypassed.
+- **Manual test:** On the fan club, sign-in and goose walk pages, activate "Skip to main content" and count the Tab presses to the first question.; List the headings and landmarks on each page. Does one come after the menu?
+- **Assistive technology:** macOS / Safari / VoiceOver: not-run
+- **Engine observations:** axe-core 4.14.1 not-detected on 2026-12-21
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test follows the skip link with the keyboard on all three pages.
+- **Comparison control:** none recorded
+- **Evidence:** The menu is the same on the fan club, sign-in and goose walk pages, inside main, after the h1 and before the form.; It is a div, not a nav, and no heading, landmark or link comes between it and the first field.; After the skip link, the Back link and the four menu links come before the first field.; tests/easter-eggs.spec.js: keeps the fan club menu between the heading and the form
+- **Sources:** [WCAG 2.2 Understanding 2.4.1: Bypass Blocks](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks); [H69: Providing heading elements at the beginning of each section of content](https://www.w3.org/WAI/WCAG22/Techniques/html/H69); [WCAG 2.2 Understanding 1.3.6: Identify Purpose](https://www.w3.org/WAI/WCAG22/Understanding/identify-purpose)
+- **Provenance:** curated from `data/defects/club-menu-not-bypassable.json`
 - **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
 
 ### `end-flag-svg-alt-missing` An SVG flag in an img has no alt, despite the title inside the file
@@ -3283,6 +3315,34 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Provenance:** curated from `data/defects/video-saved-message-silent.json`
 - **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
 
+### `walk-button-focused-first` "Book a place" takes focus before everything else on the page
+
+- **Page:** [steps/goose-walk/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-walk/)
+- **Fingerprint:** `A11Y-OCC-A7E0F50BC204` (`a7e0f50bc20415ba57f196986e78a36bdc6fef3d766d7e62fd21eddd3c4f5fd5`)
+- **Pattern fingerprint:** `A11Y-PAT-76E80F40F77B` (`76e80f40f77b2405554242eedd04c2e2aa3e4e16675350c3288afeb642e61ca8`)
+- **Component:** Goose walk booking page
+- **Category:** focus-management
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.4.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#walk-submit`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** Focus follows the order of the page: the skip link first, then the navigation, the questions and the button last.
+- **Actual behaviour:** The first Tab focuses "Book a place" and the second focuses "Skip to main content". From the last phone box, Tab goes to the footer.
+- **User impact:** Keyboard, switch and screen reader users meet the button before the question it sends, and do not find it after the fields, where they expect it. People using screen magnification are moved away from the top of the page by the first key press.
+- **Affected capabilities:** keyboard-only; switch-control; screen-reader; screen-magnification; cognitive
+- **Detection:** automated-keyboard-interaction; static-markup-analysis; dom-inspection. A positive tabindex is easy to find automatically. Whether the order it creates loses meaning needs a person.
+- **Manual test:** Load the goose walk page and press Tab once. What has focus?; Fill in the date and the phone boxes, then press Tab until you reach "Book a place".
+- **Engine observations:** axe-core 4.14.1 detected (tabindex) on 2026-12-21
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test presses Tab from the top of the page and from the last phone box.
+- **Comparison control:** none recorded
+- **Evidence:** The button has tabindex 1, and nothing else on the page has a positive tabindex.; The first Tab focuses the button and the second focuses the skip link.; Tab from the last phone box does not reach the button.; tests/easter-eggs.spec.js: keeps Book a place first in the tab order
+- **Sources:** [WCAG 2.2 Understanding 2.4.3: Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order); [F44: Failure of Success Criterion 2.4.3 due to using tabindex to create a tab order that does not preserve meaning and operability](https://www.w3.org/WAI/WCAG22/Techniques/failures/F44)
+- **Provenance:** curated from `data/defects/walk-button-focused-first.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
 ### `walk-calendar-not-a-control` The calendar button is a picture that only a mouse can open
 
 - **Page:** [steps/goose-walk/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-walk/)
@@ -3337,6 +3397,34 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Evidence:** A wrongly formatted date leaves the page with no new text, no aria-invalid and focus where it was.; Only the border colour changes, and the border width stays the same.; A date picked from the calendar is in the accepted format.; tests/easter-eggs.spec.js: keeps the goose walk date refusal silent
 - **Sources:** [WCAG 2.2 Understanding 3.3.1: Error Identification](https://www.w3.org/WAI/WCAG22/Understanding/error-identification); [WCAG 2.2 Understanding 3.3.3: Error Suggestion](https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion); [F81: Failure of Success Criterion 1.4.1 due to identifying required or error fields using color differences only](https://www.w3.org/WAI/WCAG22/Techniques/failures/F81)
 - **Provenance:** curated from `data/defects/walk-date-error-silent.json`
+- **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
+
+### `walk-phone-boxes-unlabelled` Three boxes for a phone number have no label or instructions
+
+- **Page:** [steps/goose-walk/](https://mgifford.github.io/record-a-goose-sighting/steps/goose-walk/)
+- **Fingerprint:** `A11Y-OCC-E256CA1233DA` (`e256ca1233dadf5dc19381e002f93970ec120da6a82be98a64eff777fef4cf95`)
+- **Pattern fingerprint:** `A11Y-PAT-56F8A0324EEF` (`56f8a0324eef60ec602e015e113dcd3f3837613a82f6932422ce9ad4e9d16da5`)
+- **Component:** Goose walk booking page
+- **Category:** forms
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 3.3.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#walk-phone`
+- **Preconditions:** none
+- **Interaction:** none
+- **Expected behaviour:** The set of boxes has a visible label, such as a legend reading "Mobile phone number (optional)", and a hint that says what the number is for. A single box for the whole number is simpler still.
+- **Actual behaviour:** The boxes show only brackets and a dash. Each box has an accessible name, but nothing visible says that this is a phone number or why it is asked for.
+- **User impact:** People who rely on what they see, including people with cognitive disabilities and people using screen magnification, may not recognise the boxes as a phone number or know whether to fill them in. Voice control users have no visible name to say.
+- **Affected capabilities:** cognitive; low-vision; screen-magnification; voice-control
+- **Detection:** assisted-visual-review; accessibility-tree-inspection; dom-inspection. Automated label checks pass because every box has an accessible name.
+- **Manual test:** Look at the goose walk form without a screen reader. What are the three small boxes for?
+- **Engine observations:** axe-core 4.14.1 not-detected (label) on 2026-12-21
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** The test reads the visible text in the group and the name of each box.
+- **Comparison control:** none recorded
+- **Evidence:** The boxes have no label element, legend, fieldset or hint.; The only visible text in the group is the brackets and the dash.; Each box has an accessible name and the matching autocomplete token.; tests/easter-eggs.spec.js: keeps the phone boxes without a visible label
+- **Sources:** [WCAG 2.2 Understanding 3.3.2: Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions); [F82: Failure of Success Criterion 3.3.2 by visually formatting a set of phone number fields but not including a text label](https://www.w3.org/WAI/WCAG22/Techniques/failures/F82)
+- **Provenance:** curated from `data/defects/walk-phone-boxes-unlabelled.json`
 - **Not applicable:** `fixtureId`, `controlFixtureId`, `actRules`
 
 ## Service: hedgehog (1)

@@ -1,0 +1,105 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-21",
+  "lastVerified": "2026-12-21",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "walk-phone-boxes-unlabelled",
+  "title": "Three boxes for a phone number have no label or instructions",
+  "description": "Under the date question, the goose walk page has three text boxes for 3, 3 and 4 digits, laid out as ( ___ ) ___ - ____. There is no visible label, legend, hint or instruction. The only text near them is the brackets and the dash, and nothing says what the number is for. Each box has an aria-label and an autocomplete token, so it has an accessible name.",
+  "component": "Goose walk booking page",
+  "category": "forms",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/goose-walk/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#walk-phone"
+    }
+  ],
+  "expectedBehaviour": "The set of boxes has a visible label, such as a legend reading \"Mobile phone number (optional)\", and a hint that says what the number is for. A single box for the whole number is simpler still.",
+  "actualBehaviour": "The boxes show only brackets and a dash. Each box has an accessible name, but nothing visible says that this is a phone number or why it is asked for.",
+  "userImpact": "People who rely on what they see, including people with cognitive disabilities and people using screen magnification, may not recognise the boxes as a phone number or know whether to fill them in. Voice control users have no visible name to say.",
+  "affectedCapabilities": [
+    "cognitive",
+    "low-vision",
+    "screen-magnification",
+    "voice-control"
+  ],
+  "wcag": [
+    {
+      "criterion": "3.3.2",
+      "status": "candidate",
+      "note": "Failure technique F82: a set of phone number fields is formatted visually, with no visible text label and no instructions. The accessible name on each box does not help people who read the screen. No independent conformance review is recorded."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "assisted-visual-review",
+      "accessibility-tree-inspection",
+      "dom-inspection"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-21",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": "label",
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22a, wcag22aa and best-practice, in the default page state. label passed: each box has an aria-label. No rule checks for a visible label."
+      }
+    ],
+    "note": "Automated label checks pass because every box has an accessible name."
+  },
+  "manualTests": [
+    "Look at the goose walk form without a screen reader. What are the three small boxes for?"
+  ],
+  "assistiveTechnologyTests": [],
+  "evidence": {
+    "assertions": [
+      "The boxes have no label element, legend, fieldset or hint.",
+      "The only visible text in the group is the brackets and the dash.",
+      "Each box has an accessible name and the matching autocomplete token."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the phone boxes without a visible label"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 3.3.2: Labels or Instructions",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions"
+    },
+    {
+      "title": "F82: Failure of Success Criterion 3.3.2 by visually formatting a set of phone number fields but not including a text label",
+      "url": "https://www.w3.org/WAI/WCAG22/Techniques/failures/F82"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test reads the visible text in the group and the name of each box."
+  }
+}

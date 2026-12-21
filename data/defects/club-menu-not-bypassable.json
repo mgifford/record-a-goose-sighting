@@ -1,0 +1,122 @@
+{
+  "service": "goose",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "easter-eggs@2026-12-21",
+  "lastVerified": "2026-12-21",
+  "notApplicable": [
+    "fixtureId",
+    "controlFixtureId",
+    "actRules"
+  ],
+  "id": "club-menu-not-bypassable",
+  "title": "The fan club menu sits between the heading and the form, with no way past it",
+  "description": "The fan club, sign-in and goose walk pages repeat the same fan club menu of four links. It is a div inside the main content, after the h1 and before the form. \"Skip to main content\" lands before the h1, no heading or landmark comes after the menu, and no link goes past it. It is not a nav landmark.",
+  "component": "Fan club pages",
+  "category": "navigation",
+  "classification": "candidate-wcag-failure",
+  "url": "steps/fan-club/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#club-menu"
+    }
+  ],
+  "expectedBehaviour": "Repeated navigation can be bypassed, for example because it comes before the h1 or sits in a nav landmark outside main, because a heading starts the form, or because a link goes past it. Its purpose as navigation is exposed.",
+  "actualBehaviour": "After \"Skip to main content\", keyboard users pass the Back link and all four menu links before the first question, on each of the three pages. Nothing on the page lets them move past the menu.",
+  "userImpact": "Keyboard and switch users tab through the menu on every fan club page before they can answer anything. Screen reader users cannot identify the menu as navigation, or move past it by heading or by landmark.",
+  "affectedCapabilities": [
+    "keyboard-only",
+    "switch-control",
+    "screen-reader"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.4.1",
+      "status": "candidate",
+      "note": "The menu is repeated on three pages, and none of the sufficient techniques applies: the skip link lands before it (G1), no link goes past it (G123, G124), no landmark or heading comes after it (ARIA11, H69) and it cannot be collapsed (SCR28). After a failed submission on the fan club page, the error summary links to the fields, but only then. No independent conformance review is recorded."
+    },
+    {
+      "criterion": "1.3.6",
+      "status": "candidate",
+      "note": "The region's purpose is not programmatically determined."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-keyboard-interaction",
+      "accessibility-tree-inspection",
+      "dom-inspection"
+    ],
+    "observed": [
+      {
+        "date": "2026-12-21",
+        "engine": "axe-core",
+        "engineVersion": "4.14.1",
+        "browser": "Chromium 158.0.8127.88 via Playwright 1.65.1",
+        "interactionState": "default page state",
+        "evidence": "tests/easter-eggs.spec.js",
+        "ruleId": null,
+        "result": "not-detected",
+        "note": "axe run scoped to the target, with tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22a, wcag22aa and best-practice, in the default page state. No rule reported the target."
+      }
+    ],
+    "note": "Checks that look for a skip link find one that works. No automated rule judges whether a repeated block can be bypassed."
+  },
+  "manualTests": [
+    "On the fan club, sign-in and goose walk pages, activate \"Skip to main content\" and count the Tab presses to the first question.",
+    "List the headings and landmarks on each page. Does one come after the menu?"
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "macOS",
+      "browser": "Safari",
+      "assistiveTechnology": "VoiceOver",
+      "procedure": "On the fan club page, move by heading and by landmark from the top. Can you reach the form without passing the menu?",
+      "status": "not-run"
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "The menu is the same on the fan club, sign-in and goose walk pages, inside main, after the h1 and before the form.",
+      "It is a div, not a nav, and no heading, landmark or link comes between it and the first field.",
+      "After the skip link, the Back link and the four menu links come before the first field."
+    ],
+    "tests": [
+      "tests/easter-eggs.spec.js: keeps the fan club menu between the heading and the form"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/easter-eggs.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.4.1: Bypass Blocks",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks"
+    },
+    {
+      "title": "H69: Providing heading elements at the beginning of each section of content",
+      "url": "https://www.w3.org/WAI/WCAG22/Techniques/html/H69"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 1.3.6: Identify Purpose",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-purpose"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "The test follows the skip link with the keyboard on all three pages."
+  }
+}
