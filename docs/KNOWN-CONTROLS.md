@@ -4,11 +4,55 @@
 
 This is a companion to the [known defect catalogue](KNOWN-DEFECTS.md). It records patterns that are expected to conform, context-dependent candidates and false-positive candidates. **A conforming control is not a defect, and an empty observation list is not a pass.**
 
-- Curated controls: **19**
+- Curated controls: **21**
 - Derived ACT conforming examples: **16**
-- Comparison controls derived from defect records: **48**
+- Comparison controls derived from defect records: **49**
 
 ## Curated controls
+
+### Overcast observation notes: focus stays while typing and moves after removal
+
+- ID: `attribution-observation-list-overcast`
+- Kind: conforming-control
+- Service: lab
+- Page: `lab/attribution/observation-notes/overcast/`
+- Component: Observation notes: Overcast count Corrected observation list
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+The corrected React ObservationList keeps each row keyed by its item identifier, so typing updates the value without replacing the focused field. Removing a row moves focus to the next logical Remove control, or to the heading when no items remain.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 2.4.3 | A | passed | Typing keeps focus in the same note field, and removing the focused row moves focus to the next logical Remove control rather than to the document body. |
+
+Locators: `css: #note-heron`, `css: #remove-mallard`
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/attribution-fixtures.spec.js: the corrected observation list keeps focus while typing and after removing`
+
+### Quarry field notes: each repeated field has its own label and description
+
+- ID: `attribution-record-field-quarry`
+- Kind: conforming-control
+- Service: lab
+- Page: `lab/attribution/field-notes/quarry/`
+- Component: Field notes: Quarry survey Corrected record field instances
+- Review: implemented (automated: verified; manual: not-run; AT: not-run; independent: not-run)
+
+Two instances of the corrected React RecordField revision call useId and give each field its own label and hint identifiers. Each computed name and description matches its visible label and hint.
+
+| Requirement | Level | Expected outcome | Rationale |
+| :--- | :--- | :--- | :--- |
+| WCAG 2.2 1.3.1 | A | passed | Each visible label and hint is programmatically associated with the field it describes, including across two repeated instances. |
+| WCAG 2.2 3.3.2 | A | passed | Both fields have visible labels and hints, and each label and hint is associated with its own field. |
+| WCAG 2.2 4.1.2 | A | passed | The computed accessible names are "Species" and "Location", with distinct descriptions from their own hints. |
+
+Locators: `css: input[name="species"]`, `css: input[name="location"]`
+
+Observations: none recorded. This is not an explicit pass and not a confirmed false positive.
+
+Evidence: `tests/attribution-fixtures.spec.js: the corrected record field names and describes every instance`
 
 ### Error summary that takes focus and links to each field
 
@@ -489,6 +533,7 @@ These entries are derived from `controlFixtureId` and `relatedElements` in the d
 | `control-journey-conditional-question-unannounced-1` | `journey-conditional-question-unannounced` | The beta path adds a role=status message and moves focus to the new field. |
 | `control-journey-progress-hidden-from-assistive-technology-1` | `journey-progress-hidden-from-assistive-technology` | The beta path exposes the same visible indicator without aria-hidden. |
 | `control-journey-state-lost-on-back-1` | `journey-state-lost-on-back` | The beta path restores the selected session after Back. |
+| `control-local-note-label-missing-pond-dipping-1` | `local-note-label-missing-pond-dipping` | #app input[type="search"] |
 | `control-name-contradicts-visible-label-1` | `name-contradicts-visible-label` | #delete-b |
 | `control-paca-invalid-open-fixture` | `paca-invalid-open` | Separate comparison fixture: paca-valid-open |
 | `control-passage-language-not-identified-1` | `passage-language-not-identified` | #notice-b |

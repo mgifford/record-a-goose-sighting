@@ -1,0 +1,34 @@
+/* Presentation for the technology-attribution fixture suite.
+   All layout and surrounding controls remain usable; only declared targets
+   carry a known barrier. */
+.record-field {
+  margin-bottom: 1.25rem;
+}
+
+.record-hint {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.record-label {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.observation-row {
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0;
+}
+
+.observation-row input {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+iframe {
+  display: block;
+  max-width: 100%;
+  border: 2px solid var(--ink);
+}

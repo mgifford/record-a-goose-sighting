@@ -1,0 +1,69 @@
+{
+  "id": "attribution-observation-list-overcast",
+  "title": "Overcast observation notes: focus stays while typing and moves after removal",
+  "kind": "conforming-control",
+  "service": "lab",
+  "url": "lab/attribution/observation-notes/overcast/",
+  "component": "Observation notes: Overcast count Corrected observation list",
+  "description": "The corrected React ObservationList keeps each row keyed by its item identifier, so typing updates the value without replacing the focused field. Removing a row moves focus to the next logical Remove control, or to the heading when no items remain.",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#note-heron"
+    },
+    {
+      "type": "css",
+      "value": "#remove-mallard"
+    }
+  ],
+  "expectations": [
+    {
+      "standard": "WCAG 2.2",
+      "criterion": "2.4.3",
+      "level": "A",
+      "outcome": "passed",
+      "rationale": "Typing keeps focus in the same note field, and removing the focused row moves focus to the next logical Remove control rather than to the document body."
+    }
+  ],
+  "actRules": [],
+  "reviewStatus": {
+    "lifecycle": "implemented",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright test checks focus while typing and after removal. That is automated keyboard evidence, not a screen-reader observation."
+  },
+  "observations": [],
+  "evidence": {
+    "assertions": [
+      "After typing one character in #note-heron, focus remains on #note-heron.",
+      "After removing Mallard, focus is on #remove-coot and two rows remain.",
+      "Removing the last remaining row moves focus to #observation-heading."
+    ],
+    "tests": [
+      "tests/attribution-fixtures.spec.js: the corrected observation list keeps focus while typing and after removing"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/attribution-fixtures.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "WCAG 2.2 Understanding 2.4.3: Focus Order",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+    },
+    {
+      "title": "React: Preserving and resetting state",
+      "url": "https://react.dev/learn/preserving-and-resetting-state"
+    }
+  ],
+  "introducedIn": "technology-attribution@2026-12-24",
+  "lastVerified": "2026-12-24",
+  "notApplicable": [],
+  "interactionSteps": [],
+  "environment": null
+}

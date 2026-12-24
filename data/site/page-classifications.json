@@ -152,6 +152,16 @@
       "note": "Preference experiments with declared barriers."
     },
     {
+      "pattern": "lab/attribution/",
+      "classification": "mixed-environment",
+      "note": "Technology-attribution fixtures inside the laboratory shell. The shared header is accessible; only declared targets contain barriers."
+    },
+    {
+      "pattern": "lab/attribution/field-notes/visitor-centre/frame.html",
+      "classification": "isolated-fixture",
+      "note": "The embedded survey form is a document boundary within the frame experiment, so the shared header is omitted."
+    },
+    {
       "pattern": "lab/",
       "classification": "infrastructure",
       "note": "The laboratory index and catalogue are accessible infrastructure."

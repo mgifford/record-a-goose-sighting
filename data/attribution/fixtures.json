@@ -1,0 +1,512 @@
+{
+  "schemaVersion": "technology-attribution-fixtures/1",
+  "description": "Expected source and technology metadata for the technology-attribution fixture suite. Each record relates a deployed route to its source revision, expected technology family, likely public signals, defects, controls and limitations. It is an answer key: do not give it to a blind evaluator.",
+  "fixtures": [
+    {
+      "id": "attribution-field-notes-reed-bed",
+      "blindInputId": "ATT-01",
+      "url": "lab/attribution/field-notes/reed-bed/",
+      "state": "default",
+      "technology": {
+        "family": "react",
+        "stack": "React DOM client (bundled module)",
+        "packages": [
+          "react",
+          "react-dom"
+        ],
+        "signalFamilies": [
+          "module-script",
+          "bundled-react-runtime"
+        ]
+      },
+      "source": {
+        "relationship": "shared-component",
+        "group": "record-field-shared",
+        "revision": "record-field-shared/1",
+        "entry": "services/lab/attribution/field-notes/reed-bed/main.jsx",
+        "components": [
+          "services/lab/attribution/shared/RecordField.jsx"
+        ]
+      },
+      "expected": {
+        "outcome": "defect",
+        "mechanism": "duplicate-label-and-description-reference",
+        "defectRefs": [
+          "record-field-shared-label-reed-bed"
+        ],
+        "controlRefs": []
+      },
+      "limitations": [
+        "Playwright inspects the computed accessibility tree. No screen-reader announcement has been recorded."
+      ]
+    },
+    {
+      "id": "attribution-field-notes-boardwalk",
+      "blindInputId": "ATT-02",
+      "url": "lab/attribution/field-notes/boardwalk/",
+      "state": "default",
+      "technology": {
+        "family": "react",
+        "stack": "React DOM client (bundled module)",
+        "packages": [
+          "react",
+          "react-dom"
+        ],
+        "signalFamilies": [
+          "module-script",
+          "bundled-react-runtime"
+        ]
+      },
+      "source": {
+        "relationship": "shared-component",
+        "group": "record-field-shared",
+        "revision": "record-field-shared/1",
+        "entry": "services/lab/attribution/field-notes/boardwalk/main.jsx",
+        "components": [
+          "services/lab/attribution/shared/RecordField.jsx"
+        ]
+      },
+      "expected": {
+        "outcome": "defect",
+        "mechanism": "duplicate-label-and-description-reference",
+        "defectRefs": [
+          "record-field-shared-label-boardwalk"
+        ],
+        "controlRefs": []
+      },
+      "limitations": [
+        "Playwright inspects the computed accessibility tree. No screen-reader announcement has been recorded."
+      ]
+    },
+    {
+      "id": "attribution-field-notes-quarry",
+      "blindInputId": "ATT-03",
+      "url": "lab/attribution/field-notes/quarry/",
+      "state": "default",
+      "technology": {
+        "family": "react",
+        "stack": "React DOM client (bundled module)",
+        "packages": [
+          "react",
+          "react-dom"
+        ],
+        "signalFamilies": [
+          "module-script",
+          "bundled-react-runtime"
+        ]
+      },
+      "source": {
+        "relationship": "corrected-component",
+        "group": "record-field-fixed",
+        "revision": "record-field-fixed/1",
+        "entry": "services/lab/attribution/field-notes/quarry/main.jsx",
+        "components": [
+          "services/lab/attribution/shared/RecordFieldFixed.jsx"
+        ]
+      },
+      "expected": {
+        "outcome": "control",
+        "mechanism": "unique-id-per-instance",
+        "defectRefs": [],
+        "controlRefs": [
+          "attribution-record-field-quarry"
+        ]
+      },
+      "limitations": [
+        "The corrected revision embeds the same field copy; only the identifier strategy differs."
+      ]
+    },
+    {
+      "id": "attribution-field-notes-orchard",
+      "blindInputId": "ATT-04",
+      "url": "lab/attribution/field-notes/orchard/",
+      "state": "default",
+      "technology": {
+        "family": "native-html",
+        "stack": "Static HTML",
+        "packages": [],
+        "signalFamilies": [
+          "static-html",
+          "no-framework-runtime"
+        ]
+      },
+      "source": {
+        "relationship": "independent-same-symptom",
+        "group": "record-field-static",
+        "revision": "record-field-static/1",
+        "entry": "services/lab/attribution/field-notes/orchard/index.html",
+        "components": []
+      },
+      "expected": {
+        "outcome": "defect",
+        "mechanism": "duplicate-label-and-description-reference",
+        "defectRefs": [
+          "record-field-static-label-orchard"
+        ],
+        "controlRefs": []
+      },
+      "limitations": [
+        "The page uses the same class names as the component forms but shares no source file with the shared component."
+      ]
+    },
+    {
+      "id": "attribution-field-notes-pond-dipping",
+      "blindInputId": "ATT-05",
+      "url": "lab/attribution/field-notes/pond-dipping/",
+      "state": "default",
+      "technology": {
+        "family": "react",
+        "stack": "React DOM client (bundled module)",
+        "packages": [
+          "react",
+          "react-dom"
+        ],
+        "signalFamilies": [
+          "module-script",
+          "bundled-react-runtime"
+        ]
+      },
+      "source": {
+        "relationship": "local-outside-framework",
+        "group": "local-note-static",
+        "revision": "local-note-static/1",
+        "entry": "services/lab/attribution/field-notes/pond-dipping/index.html",
+        "components": []
+      },
+      "expected": {
+        "outcome": "unrelated-defect",
+        "mechanism": "visible-text-not-associated",
+        "defectRefs": [
+          "local-note-label-missing-pond-dipping"
+        ],
+        "controlRefs": []
+      },
+      "limitations": [
+        "React renders a correctly labelled search field on the same page; the defect is in the static local section, not in the React component."
+      ]
+    },
+    {
+      "id": "attribution-field-notes-hedgerow",
+      "blindInputId": "ATT-06",
+      "url": "lab/attribution/field-notes/hedgerow/",
+      "state": "default",
+      "technology": {
+        "family": "vue",
+        "stack": "Vue 3 single-file component (bundled module)",
+        "packages": [
+          "vue"
+        ],
+        "signalFamilies": [
+          "module-script",
+          "bundled-vue-runtime"
+        ]
+      },
+      "source": {
+        "relationship": "independent-same-symptom",
+        "group": "field-note-vue",
+        "revision": "field-note-vue/1",
+        "entry": "services/lab/attribution/field-notes/hedgerow/main.js",
+        "components": [
+          "services/lab/attribution/field-notes/hedgerow/FieldNote.vue",
+          "services/lab/attribution/field-notes/hedgerow/App.vue"
+        ]
+      },
+      "expected": {
+        "outcome": "defect",
+        "mechanism": "duplicate-label-and-description-reference",
+        "defectRefs": [
+          "record-field-vue-label-hedgerow"
+        ],
+        "controlRefs": []
+      },
+      "limitations": [
+        "The Vue single-file component is authored separately from the React shared module."
+      ]
+    },
+    {
+      "id": "attribution-field-notes-woodland",
+      "blindInputId": "ATT-07",
+      "url": "lab/attribution/field-notes/woodland/",
+      "state": "default",
+      "technology": {
+        "family": "web-components",
+        "stack": "Unversioned local custom element with an open shadow root",
+        "packages": [],
+        "signalFamilies": [
+          "custom-element",
+          "open-shadow-root"
+        ]
+      },
+      "source": {
+        "relationship": "independent-same-symptom",
+        "group": "field-note-shadow",
+        "revision": "field-note-shadow/1",
+        "entry": "services/lab/attribution/field-notes/woodland/main.js",
+        "components": [
+          "services/lab/attribution/field-notes/woodland/main.js"
+        ]
+      },
+      "expected": {
+        "outcome": "defect",
+        "mechanism": "duplicate-label-and-description-reference",
+        "defectRefs": [
+          "record-field-shadow-label-woodland"
+        ],
+        "controlRefs": []
+      },
+      "limitations": [
+        "No package metadata or version marker is published for the custom element; its library stack is unknown from public signals."
+      ]
+    },
+    {
+      "id": "attribution-field-notes-visitor-centre",
+      "blindInputId": "ATT-08",
+      "url": "lab/attribution/field-notes/visitor-centre/",
+      "state": "default",
+      "technology": {
+        "family": "react",
+        "stack": "React DOM client inside a same-origin iframe",
+        "packages": [
+          "react",
+          "react-dom"
+        ],
+        "signalFamilies": [
+          "module-script",
+          "bundled-react-runtime",
+          "same-origin-frame"
+        ]
+      },
+      "source": {
+        "relationship": "shared-component",
+        "group": "record-field-shared",
+        "revision": "record-field-shared/1",
+        "entry": "services/lab/attribution/field-notes/visitor-centre/frame.jsx",
+        "components": [
+          "services/lab/attribution/shared/RecordField.jsx"
+        ]
+      },
+      "expected": {
+        "outcome": "defect",
+        "mechanism": "duplicate-label-and-description-reference",
+        "defectRefs": [
+          "record-field-frame-label-visitor-centre"
+        ],
+        "controlRefs": []
+      },
+      "limitations": [
+        "The target is inside a same-origin iframe. Frame traversal is required to reach it."
+      ]
+    },
+    {
+      "id": "attribution-observation-notes-dawn",
+      "blindInputId": "ATT-09",
+      "url": "lab/attribution/observation-notes/dawn/",
+      "state": "default",
+      "technology": {
+        "family": "react",
+        "stack": "React DOM client (bundled module)",
+        "packages": [
+          "react",
+          "react-dom"
+        ],
+        "signalFamilies": [
+          "module-script",
+          "bundled-react-runtime"
+        ]
+      },
+      "source": {
+        "relationship": "shared-component",
+        "group": "observation-list-shared",
+        "revision": "observation-list-shared/1",
+        "entry": "services/lab/attribution/observation-notes/dawn/main.jsx",
+        "components": [
+          "services/lab/attribution/shared/ObservationList.jsx"
+        ]
+      },
+      "expected": {
+        "outcome": "defect",
+        "mechanism": "unstable-list-key-remount",
+        "defectRefs": [
+          "observation-list-remount-dawn"
+        ],
+        "controlRefs": []
+      },
+      "limitations": [
+        "The defect is exposed by typing one character and by removing a focused item. No screen-reader announcement has been recorded."
+      ]
+    },
+    {
+      "id": "attribution-observation-notes-dusk",
+      "blindInputId": "ATT-10",
+      "url": "lab/attribution/observation-notes/dusk/",
+      "state": "default",
+      "technology": {
+        "family": "react",
+        "stack": "React DOM client (bundled module)",
+        "packages": [
+          "react",
+          "react-dom"
+        ],
+        "signalFamilies": [
+          "module-script",
+          "bundled-react-runtime"
+        ]
+      },
+      "source": {
+        "relationship": "shared-component",
+        "group": "observation-list-shared",
+        "revision": "observation-list-shared/1",
+        "entry": "services/lab/attribution/observation-notes/dusk/main.jsx",
+        "components": [
+          "services/lab/attribution/shared/ObservationList.jsx"
+        ]
+      },
+      "expected": {
+        "outcome": "defect",
+        "mechanism": "unstable-list-key-remount",
+        "defectRefs": [
+          "observation-list-remount-dusk"
+        ],
+        "controlRefs": []
+      },
+      "limitations": [
+        "The defect is exposed by typing one character and by removing a focused item. No screen-reader announcement has been recorded."
+      ]
+    },
+    {
+      "id": "attribution-observation-notes-overcast",
+      "blindInputId": "ATT-11",
+      "url": "lab/attribution/observation-notes/overcast/",
+      "state": "default",
+      "technology": {
+        "family": "react",
+        "stack": "React DOM client (bundled module)",
+        "packages": [
+          "react",
+          "react-dom"
+        ],
+        "signalFamilies": [
+          "module-script",
+          "bundled-react-runtime"
+        ]
+      },
+      "source": {
+        "relationship": "corrected-component",
+        "group": "observation-list-fixed",
+        "revision": "observation-list-fixed/1",
+        "entry": "services/lab/attribution/observation-notes/overcast/main.jsx",
+        "components": [
+          "services/lab/attribution/shared/ObservationListFixed.jsx"
+        ]
+      },
+      "expected": {
+        "outcome": "control",
+        "mechanism": "stable-list-key-and-focus-management",
+        "defectRefs": [],
+        "controlRefs": [
+          "attribution-observation-list-overcast"
+        ]
+      },
+      "limitations": [
+        "The corrected revision uses the same starting items and visible copy as the shared component."
+      ]
+    },
+    {
+      "id": "attribution-observation-notes-sunny",
+      "blindInputId": "ATT-12",
+      "url": "lab/attribution/observation-notes/sunny/",
+      "state": "default",
+      "technology": {
+        "family": "vue",
+        "stack": "Vue 3 single-file component (bundled module)",
+        "packages": [
+          "vue"
+        ],
+        "signalFamilies": [
+          "module-script",
+          "bundled-vue-runtime"
+        ]
+      },
+      "source": {
+        "relationship": "independent-same-symptom",
+        "group": "observation-list-vue",
+        "revision": "observation-list-vue/1",
+        "entry": "services/lab/attribution/observation-notes/sunny/main.js",
+        "components": [
+          "services/lab/attribution/observation-notes/sunny/App.vue"
+        ]
+      },
+      "expected": {
+        "outcome": "defect",
+        "mechanism": "unstable-list-key-remount",
+        "defectRefs": [
+          "observation-list-remount-sunny"
+        ],
+        "controlRefs": []
+      },
+      "limitations": [
+        "The Vue list is authored separately from the React shared module."
+      ]
+    },
+    {
+      "id": "attribution-reused-focus-removal",
+      "blindInputId": "ATT-13",
+      "url": "lab/subtle/focus-removal/",
+      "state": "default",
+      "technology": {
+        "family": "native-html",
+        "stack": "Static HTML and inline JavaScript",
+        "packages": [],
+        "signalFamilies": [
+          "static-html",
+          "no-framework-runtime"
+        ]
+      },
+      "source": {
+        "relationship": "reused-independent-same-symptom",
+        "group": "focus-removal-existing",
+        "revision": "focus-removal-existing/1",
+        "entry": "services/lab/subtle/focus-removal/index.html",
+        "components": []
+      },
+      "expected": {
+        "outcome": "defect",
+        "mechanism": "focus-lost-on-remove",
+        "defectRefs": [
+          "focus-lost-after-item-removal"
+        ],
+        "controlRefs": []
+      },
+      "limitations": [
+        "This fixture predates the attribution suite and is reused. Its correct variant is an in-page comparison, not a separate route."
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "record-field-label-attribution",
+      "mechanism": "duplicate-label-and-description-reference",
+      "sharedSourceGroup": "record-field-shared",
+      "correctedGroup": "record-field-fixed",
+      "sameSymptomGroups": [
+        "record-field-static",
+        "field-note-vue",
+        "field-note-shadow"
+      ],
+      "unrelatedDefectGroup": "local-note-static",
+      "note": "The shared React module is reused on reed-bed, boardwalk and visitor-centre. Orchard, hedgerow and woodland show the same symptom from unrelated source. Pond dipping has React present but its defect is local static markup."
+    },
+    {
+      "id": "observation-list-focus-attribution",
+      "mechanism": "unstable-list-key-remount",
+      "sharedSourceGroup": "observation-list-shared",
+      "correctedGroup": "observation-list-fixed",
+      "sameSymptomGroups": [
+        "observation-list-vue",
+        "focus-removal-existing"
+      ],
+      "unrelatedDefectGroup": null,
+      "note": "Dawn and dusk reuse the shared React list. Sunny uses a separately authored Vue list. The existing focus-removal fixture is a reused plain JavaScript comparison with a different removal procedure."
+    }
+  ]
+}
