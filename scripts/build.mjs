@@ -327,8 +327,8 @@ function easterEggContext (registry, controlRegistry, criteria) {
     }))
 
   return {
-    easterEggCount: eggs.length,
-    easterEggNotWcagCount: eggs.filter((egg) => !egg.claimsWcagFailure).length,
+    easterEggCount: new Set(eggs.map((egg) => egg.id)).size,
+    easterEggNotWcagCount: new Set(eggs.filter((egg) => !egg.claimsWcagFailure).map((egg) => egg.id)).size,
     easterEggJourneyPageCount: groups.filter((group) => !BONUS_PAGES.has(group.url)).length,
     easterEggBonusPageCount: groups.filter((group) => BONUS_PAGES.has(group.url)).length,
     easterEggGroups: groups,
@@ -1399,12 +1399,20 @@ function buildPages (env, sources, siteContent) {
   const fingerprints = Object.fromEntries(
     registry.defects.map((defect) => [defect.id, defect.fingerprint])
   )
+  const originalIssueCount = new Set(inventory.issues.map((issue) => issue.id)).size
+
+  if (inventory.counts.documentedTotal !== originalIssueCount) {
+    throw new Error(
+      `Original issue count is ${inventory.counts.documentedTotal}, but the inventory has ${originalIssueCount} distinct ids`
+    )
+  }
 
   const baseContext = {
     serviceName: 'Record a goose sighting',
     issues: inventory.issues,
     fingerprints,
-    documentedTotal: inventory.counts.documentedTotal,
+    originalIssueCount,
+    documentedTotal: originalIssueCount,
     automatedIssueCount: inventory.issues.filter((issue) => issue.detection?.automated?.detected).length,
     baseUrl,
     asset_path: siteUrl('public/'),
@@ -1571,6 +1579,51 @@ function validateExerciseMarkup () {
   }
 }
 
+function validateAnswerSheetCounts () {
+  const answers = fs.readFileSync(path.join(DIST, 'steps/answers/index.html'), 'utf8')
+  const inventory = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/original-goose-issues.json'), 'utf8'))
+  const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/known-defects.json'), 'utf8'))
+
+  const start = answers.indexOf('id="original-issues"')
+  const split = answers.indexOf('id="easter-eggs"')
+  const end = answers.indexOf('id="wcag-coverage"')
+  if (start < 0 || split < 0 || end < 0 || start >= split || split >= end) {
+    throw new Error('Answer sheet sections could not be located for count validation')
+  }
+
+  const expected = [
+    ['original', new Set(inventory.issues.map((issue) => issue.id)), answers.slice(start, split)],
+    [
+      'easter-egg',
+      new Set(registry.defects
+        .filter((defect) => String(defect.introducedIn || '').startsWith(EASTER_EGG_TRANCHE))
+        .map((defect) => defect.id)),
+      answers.slice(split, end)
+    ]
+  ]
+
+  for (const [scope, sourceIds, section] of expected) {
+    const renderedIds = new Set([...section.matchAll(/data-defect-id="([^"]+)"/g)].map((match) => match[1]))
+
+    if (renderedIds.size !== sourceIds.size || [...renderedIds].some((id) => !sourceIds.has(id))) {
+      throw new Error(`Answer sheet ${scope} section does not match its ${sourceIds.size} source ids`)
+    }
+
+    const counts = [...answers.matchAll(new RegExp(`data-answer-count="${scope}"[^>]*>([^<]+)<`, 'g'))]
+    if (counts.length === 0) {
+      throw new Error(`Answer sheet has no displayed ${scope} count`)
+    }
+
+    for (const [, text] of counts) {
+      if (Number(text.trim()) !== sourceIds.size) {
+        throw new Error(
+          `Answer sheet ${scope} count "${text.trim()}" does not match ${sourceIds.size} distinct ids`
+        )
+      }
+    }
+  }
+}
+
 function writeSupportFiles () {
   fs.writeFileSync(path.join(DIST, '.nojekyll'), '')
   fs.writeFileSync(path.join(DIST, 'robots.txt'), 'User-agent: *\nDisallow: /\n')
@@ -1682,6 +1735,7 @@ function main () {
   const { rendered, searchablePages } = buildPages(env, sources, siteContent)
 
   validateExerciseMarkup()
+  validateAnswerSheetCounts()
   writeSupportFiles()
   const searchIndex = writeSiteData(sources, { ...siteContent, searchablePages })
   validateOutput()

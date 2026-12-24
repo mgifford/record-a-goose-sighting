@@ -13,18 +13,18 @@ Answers - Record a goose sighting
     <h1 class="govuk-heading-xl">Accessibility issues in 'Record a goose sighting'</h1>
 
 
-    <p>Here is the answer sheet for the 'Record a goose sighting' accessibility testing exercise. There are 19 issues in total.</p>
+    <p>Here is the answer sheet for the 'Record a goose sighting' accessibility testing exercise. It covers the <span data-answer-count="original">{{ originalIssueCount }}</span> issues in the original journey. The Easter eggs added later by this fork are listed separately, in the <a class="govuk-link" href="#easter-eggs-heading">Easter eggs</a> section.</p>
 
     <p>Some of these issues would not be WCAG (Web Content Accessibility Guidelines) 2.1 failures. But, they could present issues to users with access needs, and WCAG compliance doesn't neccessarily mean that something is accessible.</p>
 
     <p>Many of these problems are missed by automated tools and by a quick keyboard check. <a class="govuk-link" href="{{ siteUrl('blind-spots/') }}">See which issues need manual testing and why</a>.</p>
 
     <div class="govuk-inset-text">
-      <p>All 19 issues below have a permanent identifier. Use it when you report, compare or test a finding.</p>
+      <p>Each of the <span data-answer-count="original">{{ originalIssueCount }}</span> original issues below has a permanent identifier. Use it when you report, compare or test a finding.</p>
       <p>The identifiers are recorded in the <a class="govuk-link" href="{{ siteUrl('defects/') }}">known defect catalogue</a>, which covers every declared defect in the exercise and the laboratory. You can download the <a class="govuk-link" href="{{ siteUrl('defects/known-defects.json') }}" download>JSON registry</a> or the <a class="govuk-link" href="{{ siteUrl('defects/known-defects.csv') }}" download>CSV spreadsheet</a>. The CSV has a header row and one row per defect.</p>
     </div>
 
-    <p>Found all 19? This version of the exercise also hides {{ easterEggCount }} Easter eggs: extra barriers scattered through the journey and six bonus pages. They are listed after the original issues, in the <a class="govuk-link" href="#easter-eggs-heading">Easter eggs</a> section. Together with the original issues, they touch every WCAG 2.2 success criterion: see <a class="govuk-link" href="#wcag-coverage-heading">every WCAG 2.2 success criterion</a>.</p>
+    <p>Found all <span data-answer-count="original">{{ originalIssueCount }}</span> original issues? This version of the exercise also hides <span data-answer-count="easter-egg">{{ easterEggCount }}</span> Easter eggs: extra barriers scattered through the journey and six bonus pages. They are listed after the original issues, in the <a class="govuk-link" href="#easter-eggs-heading">Easter eggs</a> section. Together with the original issues, they touch every WCAG 2.2 success criterion: see <a class="govuk-link" href="#wcag-coverage-heading">every WCAG 2.2 success criterion</a>.</p>
 
     <div id="original-issues">
     <h2 class="govuk-heading-m">Pages</h2>
@@ -121,11 +121,11 @@ Answers - Record a goose sighting
   <section id="easter-eggs" aria-labelledby="easter-eggs-heading">
     <h2 class="govuk-heading-m" id="easter-eggs-heading">Easter eggs</h2>
 
-    <p>These {{ easterEggCount }} barriers were added after the original exercise. They are hidden on {{ easterEggJourneyPageCount }} of the 6 pages in the journey, and on {{ easterEggBonusPageCount }} bonus pages: a page of Canada goose facts, a goose pond, a fan club membership form and a goose walk booking page, all reached from the end page, a Hinterland film page linked from the facts page, and a fan club sign-in page linked from the form. The date page is still free of issues. The eggs stay in the same place on every visit, so that different testers and tools can compare what they found.</p>
+    <p>These <span data-answer-count="easter-egg">{{ easterEggCount }}</span> barriers were added after the original exercise. They are hidden on {{ easterEggJourneyPageCount }} of the 6 pages in the journey, and on {{ easterEggBonusPageCount }} bonus pages: a page of Canada goose facts, a goose pond, a fan club membership form and a goose walk booking page, all reached from the end page, a Hinterland film page linked from the facts page, and a fan club sign-in page linked from the form. The date page is still free of issues. The eggs stay in the same place on every visit, so that different testers and tools can compare what they found.</p>
 
     <p>Most of them are missed by automated checks. Each entry shows how it is classified, who it affects, which WCAG 2.2 success criteria apply, if any, and what axe-core reported in Chromium. Accessibility Insights uses axe-core for its automated checks, although its version may differ.</p>
 
-    <p id="eggs-beyond-wcag">{{ easterEggNotWcagCount }} of the {{ easterEggCount }} eggs are not claimed as WCAG failures. WCAG does not cover every barrier, and passing it does not mean a service works for everyone. These eggs still make the service harder to use for the people listed, so report them too, and say that they are outside WCAG.</p>
+    <p id="eggs-beyond-wcag">{{ easterEggNotWcagCount }} of the <span data-answer-count="easter-egg">{{ easterEggCount }}</span> eggs are not claimed as WCAG failures. WCAG does not cover every barrier, and passing it does not mean a service works for everyone. These eggs still make the service harder to use for the people listed, so report them too, and say that they are outside WCAG.</p>
 
     {% for group in easterEggGroups %}
     <h3 class="govuk-heading-s">{{ group.label }}</h3>

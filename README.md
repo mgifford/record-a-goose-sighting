@@ -26,6 +26,8 @@ Everything can be explored directly in your browser, without installing anything
 
 The original exercise takes approximately 20 minutes. Learners who find all 19 original issues can hunt for the Easter eggs: extra barriers hidden across the journey and six bonus pages that, together with the original issues, cover every WCAG 2.2 success criterion, listed after the original issues in the answer key and described in [EASTER-EGGS.md](docs/EASTER-EGGS.md). The laboratory supports more detailed experimentation and research.
 
+The original Ministry of Justice answer key said “19 issues in total” while describing 18, and an interim version of this fork said “19 issues in total (likely 18)”. Those statements record a historical discrepancy, not the current site. The current [answer sheet](https://mgifford.github.io/record-a-goose-sighting/steps/answers/) labels the original journey issues and the added Easter eggs as separate sections, and derives each count from the data for that section. Conforming controls (“good eggs”) and the other animal services are not included in either Goose count.
+
 ## Research structure
 
 The site is organised around seven primary sections: Home, Explore, User journeys, Laboratory, Learn, Test results and Reference. Search and accessibility settings are consistently positioned site tools. The structure, shared shell and page classifications are described in [INFORMATION-ARCHITECTURE.md](docs/INFORMATION-ARCHITECTURE.md).
