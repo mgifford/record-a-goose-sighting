@@ -4,6 +4,18 @@
   "generatedBy": "npm run controls:generate",
   "sources": [
     {
+      "path": "data/controls/attribution-observation-list-overcast.json",
+      "kind": "control-record",
+      "description": "Hand-authored conforming control or false-positive candidate.",
+      "sha256": "eafc626fdecee7695ec2d87ac3c23824d3269ce52fa7a94125594ef4184c9cc5"
+    },
+    {
+      "path": "data/controls/attribution-record-field-quarry.json",
+      "kind": "control-record",
+      "description": "Hand-authored conforming control or false-positive candidate.",
+      "sha256": "46a10ed284f7ddac8a14a24be1bd2c811f15d575f54e8a95e278d0e020742df8"
+    },
+    {
       "path": "data/controls/fan-club-error-summary-moves-focus.json",
       "kind": "control-record",
       "description": "Hand-authored conforming control or false-positive candidate.",
@@ -133,7 +145,7 @@
       "path": "data/known-defects.json",
       "kind": "defect-registry",
       "description": "Generated defect registry; comparison-control relationships are derived from it, not re-entered.",
-      "sha256": "ebe933d3d2df9dd340f6192d24c393d0e6280ca39dd6239c66ad5927974b37c1"
+      "sha256": "3b81d366d3701525b66ec1ea6190202c34b2e51341fc6325d790efda8feefaa8"
     },
     {
       "path": "data/schemas/known-controls.schema.json",
@@ -143,11 +155,11 @@
     }
   ],
   "counts": {
-    "curated": 19,
+    "curated": 21,
     "actExamples": 16,
-    "comparisonControls": 48,
+    "comparisonControls": 49,
     "byKind": {
-      "conforming-control": 17,
+      "conforming-control": 19,
       "context-dependent": 2
     },
     "byService": {
@@ -155,17 +167,191 @@
       "goose": 13,
       "hedgehog": 1,
       "kestrel": 1,
-      "lab": 13,
+      "lab": 15,
       "paca": 1,
       "wombat": 1
     },
     "byOutcome": {
       "context-dependent": 1,
       "inapplicable": 3,
-      "passed": 39
+      "passed": 43
     }
   },
   "controls": [
+    {
+      "id": "attribution-observation-list-overcast",
+      "title": "Overcast observation notes: focus stays while typing and moves after removal",
+      "kind": "conforming-control",
+      "service": "lab",
+      "url": "lab/attribution/observation-notes/overcast/",
+      "component": "Observation notes: Overcast count Corrected observation list",
+      "description": "The corrected React ObservationList keeps each row keyed by its item identifier, so typing updates the value without replacing the focused field. Removing a row moves focus to the next logical Remove control, or to the heading when no items remain.",
+      "locators": [
+        {
+          "type": "css",
+          "value": "#note-heron"
+        },
+        {
+          "type": "css",
+          "value": "#remove-mallard"
+        }
+      ],
+      "expectations": [
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "2.4.3",
+          "level": "A",
+          "outcome": "passed",
+          "rationale": "Typing keeps focus in the same note field, and removing the focused row moves focus to the next logical Remove control rather than to the document body."
+        }
+      ],
+      "actRules": [],
+      "reviewStatus": {
+        "lifecycle": "implemented",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright test checks focus while typing and after removal. That is automated keyboard evidence, not a screen-reader observation."
+      },
+      "observations": [],
+      "evidence": {
+        "assertions": [
+          "After typing one character in #note-heron, focus remains on #note-heron.",
+          "After removing Mallard, focus is on #remove-coot and two rows remain.",
+          "Removing the last remaining row moves focus to #observation-heading."
+        ],
+        "tests": [
+          "tests/attribution-fixtures.spec.js: the corrected observation list keeps focus while typing and after removing"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/attribution-fixtures.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 2.4.3: Focus Order",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+        },
+        {
+          "title": "React: Preserving and resetting state",
+          "url": "https://react.dev/learn/preserving-and-resetting-state"
+        }
+      ],
+      "introducedIn": "technology-attribution@2026-12-24",
+      "lastVerified": "2026-12-24",
+      "notApplicable": [],
+      "interactionSteps": [],
+      "environment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/controls/attribution-observation-list-overcast.json"
+        ],
+        "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
+      }
+    },
+    {
+      "id": "attribution-record-field-quarry",
+      "title": "Quarry field notes: each repeated field has its own label and description",
+      "kind": "conforming-control",
+      "service": "lab",
+      "url": "lab/attribution/field-notes/quarry/",
+      "component": "Field notes: Quarry survey Corrected record field instances",
+      "description": "Two instances of the corrected React RecordField revision call useId and give each field its own label and hint identifiers. Each computed name and description matches its visible label and hint.",
+      "locators": [
+        {
+          "type": "css",
+          "value": "input[name=\"species\"]"
+        },
+        {
+          "type": "css",
+          "value": "input[name=\"location\"]"
+        }
+      ],
+      "expectations": [
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "1.3.1",
+          "level": "A",
+          "outcome": "passed",
+          "rationale": "Each visible label and hint is programmatically associated with the field it describes, including across two repeated instances."
+        },
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "3.3.2",
+          "level": "A",
+          "outcome": "passed",
+          "rationale": "Both fields have visible labels and hints, and each label and hint is associated with its own field."
+        },
+        {
+          "standard": "WCAG 2.2",
+          "criterion": "4.1.2",
+          "level": "A",
+          "outcome": "passed",
+          "rationale": "The computed accessible names are \"Species\" and \"Location\", with distinct descriptions from their own hints."
+        }
+      ],
+      "actRules": [],
+      "reviewStatus": {
+        "lifecycle": "implemented",
+        "dimensions": {
+          "automatedReproduction": "verified",
+          "manualReproduction": "not-run",
+          "assistiveTechnology": "not-run",
+          "independentReview": "not-run"
+        },
+        "note": "A Playwright test checks both computed names and descriptions. No screen-reader observation has been recorded."
+      },
+      "observations": [],
+      "evidence": {
+        "assertions": [
+          "The Species field has the accessible name \"Species\" and its own hint as the description.",
+          "The Location field has the accessible name \"Location\" and its own hint as the description.",
+          "The two fields have different description probes."
+        ],
+        "tests": [
+          "tests/attribution-fixtures.spec.js: the corrected record field names and describes every instance"
+        ],
+        "artifacts": [],
+        "commands": [
+          "npx playwright test tests/attribution-fixtures.spec.js"
+        ]
+      },
+      "sources": [
+        {
+          "title": "WCAG 2.2 Understanding 1.3.1: Info and Relationships",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+        },
+        {
+          "title": "WCAG 2.2 Understanding 3.3.2: Labels or Instructions",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions"
+        },
+        {
+          "title": "WCAG 2.2 Understanding 4.1.2: Name, Role, Value",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+        },
+        {
+          "title": "React useId",
+          "url": "https://react.dev/reference/react/useId"
+        }
+      ],
+      "introducedIn": "technology-attribution@2026-12-24",
+      "lastVerified": "2026-12-24",
+      "notApplicable": [],
+      "interactionSteps": [],
+      "environment": null,
+      "provenance": {
+        "origin": "curated",
+        "derivedFrom": [
+          "data/controls/attribution-record-field-quarry.json"
+        ],
+        "note": "Hand-authored control record. Its expectations are hypotheses until independently reviewed."
+      }
+    },
     {
       "id": "fan-club-error-summary-moves-focus",
       "title": "Error summary that takes focus and links to each field",
@@ -2031,6 +2217,15 @@
       "selector": null,
       "note": "The beta path restores the selected session after Back.",
       "url": "defects/#defect-journey-state-lost-on-back"
+    },
+    {
+      "id": "control-local-note-label-missing-pond-dipping-1",
+      "defectId": "local-note-label-missing-pond-dipping",
+      "defectTitle": "Pond dipping: the visible note label is not associated with its text box",
+      "purpose": "comparison-control",
+      "selector": "#app input[type=\"search\"]",
+      "note": "A React-rendered search field with its own label, hint and unique id.",
+      "url": "defects/#defect-local-note-label-missing-pond-dipping"
     },
     {
       "id": "control-name-contradicts-visible-label-1",

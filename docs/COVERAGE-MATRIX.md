@@ -14,6 +14,8 @@ lists external projects with intentional errors.
 
 Generated counts are in `/lab/coverage.json`; the human-readable catalogue is
 `/lab/catalogue/`. The source of truth remains `services/lab/fixtures.json`.
+The non-ACT technology-attribution fixtures are not part of these counts; see
+[TECHNOLOGY-ATTRIBUTION.md](TECHNOLOGY-ATTRIBUTION.md).
 
 ## Current fixture coverage
 

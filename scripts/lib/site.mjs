@@ -9,6 +9,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { ATTRIBUTION_BLIND_PATH, ATTRIBUTION_PATH } from './attribution.mjs'
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 
 export const NAVIGATION_PATH = 'data/site/navigation.json'
@@ -33,6 +35,8 @@ export function loadSiteSources (root = ROOT) {
     defects: readJson(root, 'data/known-defects.json'),
     controls: readJson(root, 'data/known-controls.json'),
     fixtures: readJson(root, 'services/lab/fixtures.json'),
+    attribution: readJson(root, ATTRIBUTION_PATH),
+    attributionBlind: readJson(root, ATTRIBUTION_BLIND_PATH),
     dataset: readJson(root, 'data/wildlife/dataset.json')
   }
 }

@@ -78,6 +78,7 @@ document to contribute.
 | [COVERAGE-MATRIX.md](COVERAGE-MATRIX.md) | Current rule, outcome, technology, and context coverage |
 | [FIXTURE-CONTRACT.md](FIXTURE-CONTRACT.md) | Fixture identity, correlation experiments, provenance, reviews, and the Open Scans boundary |
 | [FRAMEWORK-PARITY.md](FRAMEWORK-PARITY.md) | The process contract the React, Vue, and Web Components journeys follow |
+| [TECHNOLOGY-ATTRIBUTION.md](TECHNOLOGY-ATTRIBUTION.md) | Controlled source and technology comparisons, the blind input boundary, and the attribution fixture evidence |
 | [OPEN-SCANS-INTEGRATION.md](OPEN-SCANS-INTEGRATION.md) | Published manifest contract, versioning, blind evaluation, and the Open Scans boundary |
 | [PREFERENCE-DEFECTS.md](PREFERENCE-DEFECTS.md) | Preference and theme defects, triggers, detection results, and AT procedures |
 | [templates/defect-record.json](templates/defect-record.json) | Registry record template |

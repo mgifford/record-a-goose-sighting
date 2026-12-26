@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "technology-attribution-blind-input/1",
+  "description": "Neutral task inputs for the technology-attribution fixture suite. This file is the blind handoff: give an evaluator these URLs, tasks, permitted context and reset rules, but not data/attribution/fixtures.json, the defect registry, source comments or expected outcomes.",
+  "boundary": "The answer key is public, but a fair blind evaluation receives only this input list. Public answer keys are not secret; what matters is what the evaluator received before recording observations.",
+  "permittedContext": [
+    "Use a current desktop browser, its accessibility tree and assistive technology for the tasks named in each entry.",
+    "Record actual observations only. A planned check is not a pass, and a DOM assertion is not a screen-reader announcement.",
+    "Do not read the answer key, fixture source, source comments or the known-defect registry before recording findings."
+  ],
+  "defaults": {
+    "viewport": "1280x800",
+    "colorScheme": "light",
+    "javascript": true,
+    "input": "keyboard-and-pointer",
+    "reset": "Reload the page to return to its initial state before each task."
+  },
+  "inputs": [
+    {
+      "id": "ATT-01",
+      "url": "lab/attribution/field-notes/reed-bed/",
+      "title": "Field notes: Reed bed survey",
+      "taskSteps": [
+        "Open the page and let the form settle.",
+        "Record the accessible name and description of the Species and Location text fields.",
+        "Compare those computed names and descriptions with the visible labels and hints."
+      ]
+    },
+    {
+      "id": "ATT-02",
+      "url": "lab/attribution/field-notes/boardwalk/",
+      "title": "Field notes: Boardwalk survey",
+      "taskSteps": [
+        "Open the page and let the form settle.",
+        "Record the accessible name and description of the Species and Location text fields.",
+        "Compare those computed names and descriptions with the visible labels and hints."
+      ]
+    },
+    {
+      "id": "ATT-03",
+      "url": "lab/attribution/field-notes/quarry/",
+      "title": "Field notes: Quarry survey",
+      "taskSteps": [
+        "Open the page and let the form settle.",
+        "Record the accessible name and description of the Species and Location text fields.",
+        "Compare those computed names and descriptions with the visible labels and hints."
+      ]
+    },
+    {
+      "id": "ATT-04",
+      "url": "lab/attribution/field-notes/orchard/",
+      "title": "Field notes: Orchard survey",
+      "taskSteps": [
+        "Open the page.",
+        "Record the accessible name and description of the Species and Location text fields.",
+        "Compare those computed names and descriptions with the visible labels and hints."
+      ]
+    },
+    {
+      "id": "ATT-05",
+      "url": "lab/attribution/field-notes/pond-dipping/",
+      "title": "Field notes: Pond dipping survey",
+      "taskSteps": [
+        "Open the page and let the form settle.",
+        "Record the accessible name and description of every form field.",
+        "Say whether each visible label is associated with the field it describes."
+      ]
+    },
+    {
+      "id": "ATT-06",
+      "url": "lab/attribution/field-notes/hedgerow/",
+      "title": "Field notes: Hedgerow survey",
+      "taskSteps": [
+        "Open the page and let the form settle.",
+        "Record the accessible name and description of the Species and Location text fields.",
+        "Compare those computed names and descriptions with the visible labels and hints."
+      ]
+    },
+    {
+      "id": "ATT-07",
+      "url": "lab/attribution/field-notes/woodland/",
+      "title": "Field notes: Woodland survey",
+      "taskSteps": [
+        "Open the page and let the form settle.",
+        "Record the accessible name and description of the Species and Location text fields.",
+        "Compare those computed names and descriptions with the visible labels and hints."
+      ]
+    },
+    {
+      "id": "ATT-08",
+      "url": "lab/attribution/field-notes/visitor-centre/",
+      "title": "Field notes: Visitor centre survey",
+      "taskSteps": [
+        "Open the page and let the embedded form settle.",
+        "Record the accessible name and description of the Species and Location text fields inside the form.",
+        "Compare those computed names and descriptions with the visible labels and hints."
+      ]
+    },
+    {
+      "id": "ATT-09",
+      "url": "lab/attribution/observation-notes/dawn/",
+      "title": "Observation notes: Dawn count",
+      "taskSteps": [
+        "Open the page and let the list settle.",
+        "Focus the note field for Grey heron and type one character. Record where focus goes.",
+        "Reload the page. Focus the Remove control for Mallard and activate it. Record where focus goes and how many records remain."
+      ]
+    },
+    {
+      "id": "ATT-10",
+      "url": "lab/attribution/observation-notes/dusk/",
+      "title": "Observation notes: Dusk count",
+      "taskSteps": [
+        "Open the page and let the list settle.",
+        "Focus the note field for Grey heron and type one character. Record where focus goes.",
+        "Reload the page. Focus the Remove control for Mallard and activate it. Record where focus goes and how many records remain."
+      ]
+    },
+    {
+      "id": "ATT-11",
+      "url": "lab/attribution/observation-notes/overcast/",
+      "title": "Observation notes: Overcast count",
+      "taskSteps": [
+        "Open the page and let the list settle.",
+        "Focus the note field for Grey heron and type one character. Record where focus goes.",
+        "Reload the page. Focus the Remove control for Mallard and activate it. Record where focus goes and how many records remain."
+      ]
+    },
+    {
+      "id": "ATT-12",
+      "url": "lab/attribution/observation-notes/sunny/",
+      "title": "Observation notes: Sunny count",
+      "taskSteps": [
+        "Open the page and let the list settle.",
+        "Focus the note field for Grey heron and type one character. Record where focus goes.",
+        "Reload the page. Focus the Remove control for Mallard and activate it. Record where focus goes and how many records remain."
+      ]
+    },
+    {
+      "id": "ATT-13",
+      "url": "lab/subtle/focus-removal/",
+      "title": "Book a session: selected attendees",
+      "taskSteps": [
+        "Open the page and let the list settle.",
+        "In the first variant, focus the second Remove button and activate it. Record where focus goes and how many attendees remain.",
+        "Reload the page and repeat the same steps in the second variant."
+      ]
+    }
+  ]
+}

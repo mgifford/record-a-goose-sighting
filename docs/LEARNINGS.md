@@ -44,6 +44,35 @@ Lessons:
    routes returned 200 on the published site, the `lychee.toml` exclusions
    were removed and the link check covers them again.
 
+## After the technology-attribution tranche (2026-12-24)
+
+The laboratory now has a controlled source-attribution suite: two shared React
+component revisions, corrected revisions, independently authored look-alike pages,
+a framework-present local defect and an unversioned custom element. The
+answer key and the blind input list are separate published manifests.
+
+Lessons:
+
+1. A repeated symptom is not proof of a shared source. Two routes that import
+   the same revision, a Vue look-alike and an unrelated static form can all
+   produce the same empty accessible name. The comparison has to test the
+   computed name and description, not just count duplicate ids.
+2. Source identity needs its own data. A source path, revision label, file
+   digest and source-group comparison made the shared, corrected and unrelated
+   variants distinguishable without changing the existing defect schema or
+   fingerprints.
+3. Focus loss can come from unstable identity as well as from removing the
+   focused control. The existing focus-removal fixture is a useful same-symptom
+   comparison, but its plain JavaScript removal path does not cover a React or
+   Vue key-change remount, so the new lists were needed.
+4. Keep expected ground truth apart from observed results. The attribution
+   manifest records source and technology expectations; the blinded input
+   contains only URLs, neutral steps, context and reset rules. Neither contains
+   a claim that a scanner attributed a source correctly.
+5. A shadow-root target may be accessible to Playwright and still not be
+   evaluated by an engine that does not enter the shadow root. "Unknown stack"
+   is a deliberate expected condition, not a missing observation.
+
 ## After the answer-sheet count fix (2026-12-24)
 
 The answer sheet now labels the original journey issues and the added Easter eggs

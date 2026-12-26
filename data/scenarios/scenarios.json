@@ -517,6 +517,61 @@
       ],
       "reviewStatus": "pending",
       "note": "This is a data-integrity and interpretation concern, not automatically a WCAG failure."
+    },
+    {
+      "id": "SCN-ATTRIBUTION-SOURCE-GROUPS-001",
+      "title": "Technology attribution fixtures with shared, corrected and unrelated sources",
+      "purpose": "Compare computed names, descriptions and focus after interaction across shared component instances, corrected revisions, independent same-symptom sources and a framework-present local defect.",
+      "baseline": false,
+      "rotation": false,
+      "journeyRefs": [],
+      "targets": [
+        "lab/attribution/field-notes/reed-bed/",
+        "lab/attribution/field-notes/boardwalk/",
+        "lab/attribution/field-notes/quarry/",
+        "lab/attribution/field-notes/orchard/",
+        "lab/attribution/field-notes/pond-dipping/",
+        "lab/attribution/field-notes/hedgerow/",
+        "lab/attribution/field-notes/woodland/",
+        "lab/attribution/field-notes/visitor-centre/",
+        "lab/attribution/observation-notes/dawn/",
+        "lab/attribution/observation-notes/dusk/",
+        "lab/attribution/observation-notes/overcast/",
+        "lab/attribution/observation-notes/sunny/",
+        "lab/subtle/focus-removal/"
+      ],
+      "conditions": {
+        "browser": "chromium",
+        "colorScheme": "light",
+        "forcedColors": "none",
+        "reducedMotion": "no-preference",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "orientation": "landscape",
+        "javascript": true,
+        "input": "keyboard-and-pointer"
+      },
+      "expectedDefectRefs": [
+        "record-field-shared-label-reed-bed",
+        "record-field-shared-label-boardwalk",
+        "record-field-static-label-orchard",
+        "local-note-label-missing-pond-dipping",
+        "record-field-vue-label-hedgerow",
+        "record-field-shadow-label-woodland",
+        "record-field-frame-label-visitor-centre",
+        "observation-list-remount-dawn",
+        "observation-list-remount-dusk",
+        "observation-list-remount-sunny",
+        "focus-lost-after-item-removal"
+      ],
+      "expectedControlRefs": [
+        "attribution-record-field-quarry",
+        "attribution-observation-list-overcast"
+      ],
+      "reviewStatus": "pending",
+      "note": "Reference expectations only. Actual engine observations and source-attribution scores belong to an independent evaluation. The source and technology answer key is /manifests/attribution.json; the blind input is /manifests/attribution-blind.json."
     }
   ]
 }

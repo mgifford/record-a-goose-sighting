@@ -1,0 +1,131 @@
+{
+  "service": "lab",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [
+    "The page has loaded and its script has run.",
+    "The list contains the three starting records."
+  ],
+  "interactionSteps": [
+    {
+      "action": "focus",
+      "selector": "#note-heron"
+    },
+    {
+      "action": "type",
+      "selector": "#note-heron",
+      "value": "!",
+      "note": "Type one character into the focused note field."
+    },
+    {
+      "action": "assert",
+      "selector": "#note-heron",
+      "note": "Focus has moved to the document body and the edited value is shown in a new element."
+    }
+  ],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "technology-attribution@2026-12-24",
+  "lastVerified": "2026-12-24",
+  "notApplicable": [
+    "fixtureId",
+    "actRules",
+    "controlFixtureId"
+  ],
+  "id": "observation-list-remount-dawn",
+  "title": "Dawn: typing in the observation list drops focus",
+  "description": "The shared React ObservationList builds each row key from the note value. Typing one character remounts the focused note field and focus falls to the document body.",
+  "component": "Observation notes: Dawn count list (shared ObservationList revision)",
+  "category": "focus-management",
+  "classification": "candidate-wcag-failure",
+  "url": "lab/attribution/observation-notes/dawn/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "#note-heron"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "component-source",
+      "note": "services/lab/attribution/shared/ObservationList.jsx"
+    },
+    {
+      "purpose": "remove-control",
+      "css": "#remove-mallard",
+      "note": "Removing the focused row also leaves document.activeElement as body."
+    }
+  ],
+  "expectedBehaviour": "Typing in a note keeps focus on that note control. Removing a focused record moves focus to the next logical Remove control, or to the heading when no records remain.",
+  "actualBehaviour": "After one character is typed, the row key changes, the input is replaced and document.activeElement is the body. Removing the focused Remove control also leaves focus on the body.",
+  "userImpact": "A keyboard or screen-reader user loses their place after editing a note or removing a record and must navigate back from the top of the list.",
+  "affectedCapabilities": [
+    "keyboard-only",
+    "switch-control",
+    "screen-reader"
+  ],
+  "wcag": [
+    {
+      "criterion": "2.4.3",
+      "status": "candidate",
+      "note": "The focused control is removed and recreated during the update, so focus order is lost after the first keystroke."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "automated-keyboard-interaction",
+      "dom-inspection",
+      "accessibility-tree-inspection"
+    ],
+    "observed": [],
+    "note": "The difference is visible only after an interaction: a keyboard test records document.activeElement after typing and after removing a record."
+  },
+  "manualTests": [
+    "Use the keyboard to focus the Grey heron note field, type one character and check where focus goes. Reload, focus Remove for Mallard, activate it and check where focus goes."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Chrome",
+      "assistiveTechnology": "NVDA",
+      "procedure": "Use the keyboard to focus the Grey heron note field, type one character and check where focus goes. Reload, focus Remove for Mallard, activate it and check where focus goes.",
+      "status": "not-run",
+      "evidence": null,
+      "note": "No screen-reader observation has been recorded."
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "After typing one character in #note-heron, the note contains the new character and document.activeElement is the body.",
+      "After removing Mallard, two rows remain and document.activeElement is the body."
+    ],
+    "tests": [
+      "tests/attribution-fixtures.spec.js: the shared observation list drops focus when a note changes"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/attribution-fixtures.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "React: Preserving and resetting state",
+      "url": "https://react.dev/learn/preserving-and-resetting-state"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 2.4.3: Focus Order",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-order"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright regression test preserves the defect and checks the computed accessible names and descriptions in Chromium. That is automated reproduction, not a manual or assistive-technology observation."
+  }
+}

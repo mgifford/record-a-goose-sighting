@@ -76,7 +76,7 @@ test.describe('journey catalogue and published manifests', () => {
     ])
 
     expect(scenarios.schemaVersion).toBe('scenarios-published/1')
-    expect(scenarios.counts.scenarios).toBe(15)
+    expect(scenarios.counts.scenarios).toBe(16)
     expect(scenarios.counts.baseline).toBe(1)
 
     const defectIds = new Set(defects.defects.map((defect) => defect.id))
