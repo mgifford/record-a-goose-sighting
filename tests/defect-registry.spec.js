@@ -335,19 +335,19 @@ test.describe('published outputs', () => {
     // tests/easter-eggs.spec.js.
     const original = page.locator('#original-issues')
     const links = original.locator('a[data-defect-id]')
-    await expect(links).toHaveCount(19)
+    const expected = committed.defects
+      .filter((defect) => defect.aliases.some((alias) => alias.startsWith('answer-key:')))
+      .map((defect) => defect.id)
+    await expect(links).toHaveCount(expected.length)
 
     const ids = await links.evaluateAll((elements) =>
       elements.map((element) => element.dataset.defectId)
     )
-    const expected = committed.defects
-      .filter((defect) => defect.aliases.some((alias) => alias.startsWith('answer-key:')))
-      .map((defect) => defect.id)
 
     expect([...ids].sort()).toEqual([...expected].sort())
 
     const answerText = await original.innerText()
-    expect((answerText.match(/A11Y-OCC-[0-9A-F]{12}/g) || [])).toHaveLength(19)
+    expect((answerText.match(/A11Y-OCC-[0-9A-F]{12}/g) || [])).toHaveLength(expected.length)
 
     const catalogue = await page.request.get('defects/')
     expect(catalogue.status()).toBe(200)

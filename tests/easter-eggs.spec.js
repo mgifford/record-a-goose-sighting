@@ -1821,12 +1821,15 @@ test.describe('Easter eggs on the answer sheet', () => {
   })
 
   test('keeps the original 19 issues separate from the Easter eggs', async ({ page }) => {
-    await expect(page.locator('#original-issues dt')).toHaveCount(19)
-    await expect(page.locator('#original-issues a[data-defect-id]')).toHaveCount(19)
+    const inventory = readJson('docs/original-goose-issues.json')
+    await expect(page.locator('#original-issues dt')).toHaveCount(inventory.issues.length)
+    await expect(page.locator('#original-issues a[data-defect-id]')).toHaveCount(inventory.issues.length)
 
     const originalIds = await page.locator('#original-issues a[data-defect-id]').evaluateAll((links) =>
       links.map((link) => link.dataset.defectId)
     )
+    expect(new Set(originalIds).size).toBe(originalIds.length)
+    expect([...originalIds].sort()).toEqual(inventory.issues.map((issue) => issue.id).sort())
     expect(originalIds.filter((id) => EGGS.some((egg) => egg.id === id))).toEqual([])
   })
 

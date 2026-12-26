@@ -331,15 +331,41 @@ test.describe('confirmation page defects', () => {
 })
 
 test.describe('answer sheet integrity', () => {
-  test('lists all 19 issues on the answer page', async ({ page }) => {
+  test('labels the original issues and Easter eggs separately with matching counts', async ({ page }) => {
     await page.goto(PAGES['steps-answers'])
 
-    // The published count and the number of described issues are recorded as
-    // they were found. Correcting either is a separate content decision.
-    await expect(page.locator('main p').first()).toContainText('There are 19 issues in total')
-    // The Easter eggs are listed in their own section; see
-    // tests/easter-eggs.spec.js.
-    await expect(page.locator('#original-issues dt')).toHaveCount(19)
+    const inventory = JSON.parse(
+      fs.readFileSync(path.join(ROOT, 'docs/original-goose-issues.json'), 'utf8')
+    )
+    const registry = JSON.parse(
+      fs.readFileSync(path.join(ROOT, 'data/known-defects.json'), 'utf8')
+    )
+    const eggs = registry.defects.filter(
+      (defect) => String(defect.introducedIn || '').startsWith('easter-eggs@')
+    )
+
+    const originalIds = await page.locator('#original-issues a[data-defect-id]').evaluateAll(
+      (links) => links.map((link) => link.dataset.defectId)
+    )
+    const eggIds = await page.locator('#easter-eggs a[data-defect-id]').evaluateAll(
+      (links) => links.map((link) => link.dataset.defectId)
+    )
+
+    expect(new Set(originalIds).size, 'original issue ids are not distinct').toBe(originalIds.length)
+    expect(new Set(eggIds).size, 'Easter egg ids are not distinct').toBe(eggIds.length)
+    expect([...originalIds].sort()).toEqual(inventory.issues.map((issue) => issue.id).sort())
+    expect([...eggIds].sort()).toEqual(eggs.map((egg) => egg.id).sort())
+
+    const originalCounts = await page.locator('[data-answer-count="original"]').allTextContents()
+    const eggCounts = await page.locator('[data-answer-count="easter-egg"]').allTextContents()
+    expect(originalCounts.length).toBeGreaterThan(0)
+    expect(eggCounts.length).toBeGreaterThan(0)
+    for (const count of originalCounts) expect(Number(count.trim())).toBe(new Set(originalIds).size)
+    for (const count of eggCounts) expect(Number(count.trim())).toBe(new Set(eggIds).size)
+
+    // The original section and the Easter eggs are separate populations, so
+    // "in total" must not describe the original count.
+    await expect(page.locator('main')).not.toContainText('issues in total')
   })
 
   test('keeps the worksheet available', async ({ page }) => {

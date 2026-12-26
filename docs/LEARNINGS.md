@@ -44,6 +44,22 @@ Lessons:
    routes returned 200 on the published site, the `lychee.toml` exclusions
    were removed and the link check covers them again.
 
+## After the answer-sheet count fix (2026-12-24)
+
+The answer sheet now labels the original journey issues and the added Easter eggs
+as separate populations. Each count is derived from the data for its section, and
+the build fails if a displayed count does not match the distinct ids in that
+section.
+
+Lessons:
+
+1. A count written into a sentence is not a contract. Deriving the number from the
+   ids, and asserting it, catches drift that a prose edit would miss.
+2. The historical “19 issues in total” discrepancy belongs to the past. The
+   current sheet needs scope labels, not another revised total.
+3. Counts are scoped claims: conforming controls, the other animal services and
+   the Easter eggs are not part of the original Goose answer-key count.
+
 ## After the research-playground tranche (2026-12-13)
 
 The playground now has a shared accessible shell, a journey catalogue, a scenario
