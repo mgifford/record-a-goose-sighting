@@ -4,9 +4,42 @@ A record of what this build taught us, written at the end of the first three tra
 (2026-11-26), extended after the preference tranche (2026-12-09), after the defect-data
 and fingerprint tranche (2026-12-09), after the documentation-practice tranche
 (2026-12-11), after the Easter-egg batches and the WCAG mapping review (2026-12-13),
-and after the navigation consistency review (2026-12-19). It complements
+after the navigation consistency review (2026-12-19), and after the answer-sheet count
+and technology-attribution wrap-up (2026-12-26). It complements
 [BACKLOG.md](BACKLOG.md), which lists the remaining defect families, and
 [BASELINE-AUDIT.md](BASELINE-AUDIT.md), which records the starting point.
+
+## After the answer-count and attribution wrap-up (2026-12-26)
+
+The answer-sheet count fix and the technology-attribution suite are on `master`.
+The final registry has 179 declared defects, 21 curated controls and 16 scenarios.
+The work also exposed a merge-order mistake: the attribution pull request (#41)
+was merged into its stacked base branch after the answer-sheet pull request (#40)
+had already been squash-merged into `master`. GitHub showed #41 as merged, but
+`master` did not contain the attribution tree. A clean branch based on `master`
+carried the same reviewed tree in follow-up pull request #42, which was merged
+and closed #39.
+
+Lessons:
+
+1. **“Merged” does not mean “on the default branch”.** Check the PR's base at
+   the time of merge, then check the actual tree on `origin/master`. A stacked
+   PR's base branch can outlive the base PR by seconds.
+2. **Stacked pull requests need an explicit base change.** Putting the base-change
+   step in the PR body is not enough: check the base branch on the merge screen and
+   point the child at `master` before merging the parent. If the base branch is deleted
+   after a squash merge, the child does not follow it to `master`.
+3. **Squash merges break simple ancestry checks.** After a squash merge, a local
+   branch often cannot be removed with `git branch -d` even though its PR is
+   merged. Verify the GitHub merge state, compare the final tree, then delete
+   the confirmed merged branch explicitly rather than relying on ancestry.
+4. **Recover by preserving the reviewed tree.** Create a clean branch from
+   `master`, cherry-pick the merged change with its first parent, confirm the
+   tree matches, and open a small follow-up PR. Do not force-push shared history
+   or silently drop the review that already happened.
+5. **Branch cleanup is part of the record.** The five merged branches used by
+   PRs #36, #38, #40, #41 and #42 were removed locally and from `origin`.
+   The older unmerged `main` and `link-text-update` refs were left untouched.
 
 ## After the navigation consistency review (2026-12-19)
 
