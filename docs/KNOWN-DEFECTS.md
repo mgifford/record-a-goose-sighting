@@ -9,7 +9,7 @@
 This is the answer key. It is not part of a blind evaluation, and an entry here is a declared
 defect with a stated expected outcome, not proof that a person has experienced the barrier.
 
-The registry describes **169 defects** across 7 services.
+The registry describes **179 defects** across 7 services.
 
 An expected outcome is a hypothesis until the review dimensions show an independent review.
 
@@ -17,17 +17,17 @@ An expected outcome is a hypothesis until the review dimensions show an independ
 
 | Dimension | Count |
 | :--- | ---: |
-| Defects | 169 |
+| Defects | 179 |
 | Service: explore | 4 |
 | Service: goose | 111 |
 | Service: hedgehog | 1 |
 | Service: kestrel | 9 |
-| Service: lab | 41 |
+| Service: lab | 51 |
 | Service: paca | 2 |
 | Service: wombat | 1 |
 | Classification: act-rule-failure | 20 |
 | Classification: best-practice | 25 |
-| Classification: candidate-wcag-failure | 84 |
+| Classification: candidate-wcag-failure | 94 |
 | Classification: disputed | 2 |
 | Classification: exploratory | 3 |
 | Classification: interoperability-issue | 4 |
@@ -46,7 +46,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `docs/original-goose-issues.json` | goose-inventory | `d161c9d46e2f74fa9cc469638eeee46a785cf5b73a83b5c696128d81af54f001` |
 | `services/lab/fixtures.json` | act-fixture-manifest | `0066f64fedf2b6bf4f57af7689436256d7388099d8c7fc85ac6835c667b386a0` |
 | `data/defect-annotations.json` | annotation | `0309ad0ce3c1e5c4818d308fa7a198b779d9e51bdf50f02ef174165a10c9d398` |
-| `data/defect-patterns.json` | pattern | `78c69f840a340000f03a72d8e8b536fd36a7bc7d5ea0387e2f6971c9dfa52f4a` |
+| `data/defect-patterns.json` | pattern | `41fcdf2929c504835cb7086bdb3a4e9e5f0f6dfa37b6c6eaeb2ee3711065d416` |
 | `data/defects/busy-state-not-cleared.json` | defect-record | `7ed1ac66e4ca1a09fba72daa32cc25914da1a38137bdff69d7b145ac73b2185b` |
 | `data/defects/check-abbreviation-wrong-expansion.json` | defect-record | `940c5eb8d7a1df15c4749af26272a02bc74c0fae6867ab5a25a5beaff1bec2df` |
 | `data/defects/check-decorative-image-missing-alt.json` | defect-record | `b4206a334d41a518bdbdfd4c219bbd3dfa2be88bc9ab4fa4d5bf2e22e25a1beb` |
@@ -104,7 +104,11 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/journey-progress-hidden-from-assistive-technology.json` | defect-record | `94b425792838f33bbecc109a894b3539c700d7b1352a70d4eb3b1c28853281df` |
 | `data/defects/journey-state-lost-on-back.json` | defect-record | `4024446b9f7f14061f5c8dad60d8ee11176f7d707dc7e8d45cc4acfb8f4797c2` |
 | `data/defects/kestrel-session-availability-colour-only.json` | defect-record | `a504e1b2956573eb6aded4412aee665db91f6704e396c093a7eb59202489c01b` |
+| `data/defects/local-note-label-missing-pond-dipping.json` | defect-record | `b5ea67a669ca632b1f180d7c1f1deb50cba787bbe5e5808f684b68d05ddf81cd` |
 | `data/defects/name-contradicts-visible-label.json` | defect-record | `53d584b052da845e149dd00d9921df9827257cbb047b61371aac0d7e8f6a8422` |
+| `data/defects/observation-list-remount-dawn.json` | defect-record | `814fba277c10af7d9f0353bd9ad36b138f82769d7231a5c476ebccdd02b662af` |
+| `data/defects/observation-list-remount-dusk.json` | defect-record | `f7671cc9da5e6f95e5ddd6e07258894a8168a90b2d827c8285c9cfd3264949f8` |
+| `data/defects/observation-list-remount-sunny.json` | defect-record | `191c11882851193b05d857f85a08962924a9fc170fc8b45e8676eb1466567354` |
 | `data/defects/passage-language-not-identified.json` | defect-record | `0b61681e46c79efd95dfc0950a82242712f331c00ed65b1b8712eed5a8ac6855` |
 | `data/defects/pond-banner-hides-focus.json` | defect-record | `ac90ccdbc8a24ba650eba8ffdd65cb87ad51b7a345c718a474548e517b9eaae9` |
 | `data/defects/pond-call-label-mismatch.json` | defect-record | `3dff2a5f3f3c069c81bb43a5076176b5badb0e11ef3a2c2457c1a76a02108d40` |
@@ -131,6 +135,12 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 | `data/defects/pond-tooltip-not-hoverable.json` | defect-record | `0f16e94cb8c8306e70851f469e92b8c755a56590766d8699e9840aa001eb3649` |
 | `data/defects/pond-zoom-targets-tiny.json` | defect-record | `84e4d69866abd6408d558669958c8c4f28e31ca9e98b97f1057b8cf897a3a3ee` |
 | `data/defects/preference-control-name-contradicts-label.json` | defect-record | `65fdf342265bcca75e5d4dafd60db41497fff3ab704e02563bee51524e58b85d` |
+| `data/defects/record-field-frame-label-visitor-centre.json` | defect-record | `edb525bb26439657ff0d00f522055c8c373ab278d96754b81566e97dac9c503b` |
+| `data/defects/record-field-shadow-label-woodland.json` | defect-record | `bb029dc7d2144eba99b0f0a3f735d43d7c3472cff5b37681867c839944b2c28d` |
+| `data/defects/record-field-shared-label-boardwalk.json` | defect-record | `2c8e66bdeb9150fa7e32bda56b2c03c03506da6232f52b9c19dd20601beb18d6` |
+| `data/defects/record-field-shared-label-reed-bed.json` | defect-record | `0504ccc5bbfbeed3eea83c919ae5c4f18947ceede9e1ba07141055923e1f3636` |
+| `data/defects/record-field-static-label-orchard.json` | defect-record | `9020d4cd6aab0889545a20314a95e43c1c2f85da15081dcfa7837891218ec686` |
+| `data/defects/record-field-vue-label-hedgerow.json` | defect-record | `a08476655d50e60e5a96728ed0f0f3bdd2b5a4da5d53e0141a65622ae2db6c7b` |
 | `data/defects/reduced-motion-carousel-keeps-advancing.json` | defect-record | `b5e18b25d9af6dae8ee7f810a15e5d7a684e7b10f846bc8153985e2802afde4b` |
 | `data/defects/required-field-not-identified.json` | defect-record | `6cd8f4dbb980747c6c3ec7abbe02b212d136d2b0f9bc36d3c402a235aaed1002` |
 | `data/defects/resources-ambiguous-more-link.json` | defect-record | `0ac11fa122911dbe1393db134b5e91b2a40543ce07942ee907aa847dbac415e6` |
@@ -3719,7 +3729,7 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Provenance:** curated from `data/defects/tabs-arrow-navigation-missing.json`
 - **Not applicable:** `fixtureId`, `actRules`
 
-## Service: lab (41)
+## Service: lab (51)
 
 ### `busy-state-not-cleared` Busy state is set and never cleared
 
@@ -4469,6 +4479,34 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Sources:** [Link has non-empty accessible name (ACT rule c487ae)](https://www.w3.org/WAI/standards-guidelines/act/rules/c487ae/)
 - **Provenance:** derived from `services/lab/fixtures.json`, `data/defect-annotations.json`
 
+### `local-note-label-missing-pond-dipping` Pond dipping: the visible note label is not associated with its text box
+
+- **Page:** [lab/attribution/field-notes/pond-dipping/](https://mgifford.github.io/record-a-goose-sighting/lab/attribution/field-notes/pond-dipping/)
+- **Fingerprint:** `A11Y-OCC-5255F5C048F2` (`5255f5c048f2f16b460829267f238d54160882866a68e6002c577666975c5055`)
+- **Pattern fingerprint:** `A11Y-PAT-E27076F83A9E` (`e27076f83a9ecebfbe55ef281e663306675147060ad34f1ceb09700a218f7241`)
+- **Component:** Field notes: Pond dipping survey local Session notes section
+- **Category:** form-labelling
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.3.1 (candidate); 3.3.2 (candidate); 4.1.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#local-note`
+- **Preconditions:** The page has loaded and its script has run.; The default state is shown.
+- **Interaction:** none
+- **Expected behaviour:** Each field is named by its own visible label and described by its own hint. The Species field has the accessible name "Species" and the Location field has the accessible name "Location", each with its own description.
+- **Actual behaviour:** The visible "Add a note" text and the optional hint are paragraphs with no label association. The textarea's computed accessible name is empty.
+- **User impact:** A screen-reader or voice-control user is not told what the text box is for when they reach it, even though the visible text names it.
+- **Affected capabilities:** screen-reader; voice-control; cognitive
+- **Detection:** accessibility-tree-inspection; dom-inspection. An accessibility-tree inspection is required: the visible labels are present and a duplicate-id check alone would not establish the task impact.
+- **Manual test:** Use a screen reader or the browser accessibility tree to read the accessible name of every field on the page. Compare the local text area with the search field.
+- **Assistive technology:** Windows / Chrome / NVDA: not-run
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** A Playwright regression test preserves the defect and checks the computed accessible names and descriptions in Chromium. That is automated reproduction, not a manual or assistive-technology observation.
+- **Comparison control:** `#app input[type="search"]` (A React-rendered search field with its own label, hint and unique id.)
+- **Evidence:** The local text area has no accessible name.; The React search field on the same page has the accessible name "Search existing notes".; tests/attribution-fixtures.spec.js: the visible note label is not associated on pond dipping
+- **Sources:** [MDN: The label element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label); [WCAG 2.2 Understanding 1.3.1: Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships); [WCAG 2.2 Understanding 3.3.2: Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions); [WCAG 2.2 Understanding 4.1.2: Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value)
+- **Provenance:** curated from `data/defects/local-note-label-missing-pond-dipping.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
 ### `name-contradicts-visible-label` Accessible name contradicts the visible button label
 
 - **Page:** [lab/subtle/names/](https://mgifford.github.io/record-a-goose-sighting/lab/subtle/names/)
@@ -4497,6 +4535,90 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Sources:** [WCAG 2.2 Understanding 2.5.3: Label in Name](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name)
 - **Provenance:** curated from `data/defects/name-contradicts-visible-label.json`
 - **Not applicable:** `fixtureId`, `actRules`
+
+### `observation-list-remount-dawn` Dawn: typing in the observation list drops focus
+
+- **Page:** [lab/attribution/observation-notes/dawn/](https://mgifford.github.io/record-a-goose-sighting/lab/attribution/observation-notes/dawn/)
+- **Fingerprint:** `A11Y-OCC-A16CCE63DAD9` (`a16cce63dad91983bf402caca1c341988bd548a2d84f2d4858f5e3939c51fb9b`)
+- **Pattern fingerprint:** `A11Y-PAT-CB90B563EC01` (`cb90b563ec01adb0abb907e431907724eaf332670013f34b10dc56373ca11011`)
+- **Component:** Observation notes: Dawn count list (shared ObservationList revision)
+- **Category:** focus-management
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.4.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#note-heron`
+- **Preconditions:** The page has loaded and its script has run.; The list contains the three starting records.
+- **Interaction:** focus `#note-heron`; type `#note-heron`; assert `#note-heron`
+- **Expected behaviour:** Typing in a note keeps focus on that note control. Removing a focused record moves focus to the next logical Remove control, or to the heading when no records remain.
+- **Actual behaviour:** After one character is typed, the row key changes, the input is replaced and document.activeElement is the body. Removing the focused Remove control also leaves focus on the body.
+- **User impact:** A keyboard or screen-reader user loses their place after editing a note or removing a record and must navigate back from the top of the list.
+- **Affected capabilities:** keyboard-only; switch-control; screen-reader
+- **Detection:** automated-keyboard-interaction; dom-inspection; accessibility-tree-inspection. The difference is visible only after an interaction: a keyboard test records document.activeElement after typing and after removing a record.
+- **Manual test:** Use the keyboard to focus the Grey heron note field, type one character and check where focus goes. Reload, focus Remove for Mallard, activate it and check where focus goes.
+- **Assistive technology:** Windows / Chrome / NVDA: not-run
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** A Playwright regression test preserves the defect and checks the computed accessible names and descriptions in Chromium. That is automated reproduction, not a manual or assistive-technology observation.
+- **Comparison control:** none recorded
+- **Evidence:** After typing one character in #note-heron, the note contains the new character and document.activeElement is the body.; After removing Mallard, two rows remain and document.activeElement is the body.; tests/attribution-fixtures.spec.js: the shared observation list drops focus when a note changes
+- **Sources:** [React: Preserving and resetting state](https://react.dev/learn/preserving-and-resetting-state); [WCAG 2.2 Understanding 2.4.3: Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order)
+- **Provenance:** curated from `data/defects/observation-list-remount-dawn.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
+### `observation-list-remount-dusk` Dusk: typing in the observation list drops focus
+
+- **Page:** [lab/attribution/observation-notes/dusk/](https://mgifford.github.io/record-a-goose-sighting/lab/attribution/observation-notes/dusk/)
+- **Fingerprint:** `A11Y-OCC-58F4CD1B1878` (`58f4cd1b1878547c4e024dc0baa2a18f0cdd42f2c343f89262e9d77f05c8c468`)
+- **Pattern fingerprint:** `A11Y-PAT-CB90B563EC01` (`cb90b563ec01adb0abb907e431907724eaf332670013f34b10dc56373ca11011`)
+- **Component:** Observation notes: Dusk count list (shared ObservationList revision)
+- **Category:** focus-management
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.4.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#note-heron`
+- **Preconditions:** The page has loaded and its script has run.; The list contains the three starting records.
+- **Interaction:** focus `#note-heron`; type `#note-heron`; assert `#note-heron`
+- **Expected behaviour:** Typing in a note keeps focus on that note control. Removing a focused record moves focus to the next logical Remove control, or to the heading when no records remain.
+- **Actual behaviour:** After one character is typed, the row key changes, the input is replaced and document.activeElement is the body. Removing the focused Remove control also leaves focus on the body.
+- **User impact:** A keyboard or screen-reader user loses their place after editing a note or removing a record and must navigate back from the top of the list.
+- **Affected capabilities:** keyboard-only; switch-control; screen-reader
+- **Detection:** automated-keyboard-interaction; dom-inspection; accessibility-tree-inspection. The difference is visible only after an interaction: a keyboard test records document.activeElement after typing and after removing a record.
+- **Manual test:** Use the keyboard to focus the Grey heron note field, type one character and check where focus goes. Reload, focus Remove for Mallard, activate it and check where focus goes.
+- **Assistive technology:** Windows / Chrome / NVDA: not-run
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** A Playwright regression test preserves the defect and checks the computed accessible names and descriptions in Chromium. That is automated reproduction, not a manual or assistive-technology observation.
+- **Comparison control:** none recorded
+- **Evidence:** After typing one character in #note-heron, the note contains the new character and document.activeElement is the body.; After removing Mallard, two rows remain and document.activeElement is the body.; tests/attribution-fixtures.spec.js: the shared observation list drops focus when a note changes
+- **Sources:** [React: Preserving and resetting state](https://react.dev/learn/preserving-and-resetting-state); [WCAG 2.2 Understanding 2.4.3: Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order)
+- **Provenance:** curated from `data/defects/observation-list-remount-dusk.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
+### `observation-list-remount-sunny` Sunny: typing in the Vue observation list drops focus
+
+- **Page:** [lab/attribution/observation-notes/sunny/](https://mgifford.github.io/record-a-goose-sighting/lab/attribution/observation-notes/sunny/)
+- **Fingerprint:** `A11Y-OCC-EEDEAA2B0C0B` (`eedeaa2b0c0b5932f33e9b2df6ffcbba049ad48558006217e410c41b8ca4205f`)
+- **Pattern fingerprint:** `A11Y-PAT-CB90B563EC01` (`cb90b563ec01adb0abb907e431907724eaf332670013f34b10dc56373ca11011`)
+- **Component:** Observation notes: Sunny count list (Vue single-file component)
+- **Category:** focus-management
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 2.4.3 (candidate)
+- **ACT rules:** none
+- **Locators:** css `#note-heron`
+- **Preconditions:** The page has loaded and its script has run.; The list contains the three starting records.
+- **Interaction:** focus `#note-heron`; type `#note-heron`; assert `#note-heron`
+- **Expected behaviour:** Typing in a note keeps focus on that note control. Removing a focused record moves focus to the next logical Remove control, or to the heading when no records remain.
+- **Actual behaviour:** After one character is typed, the Vue key changes, the input is replaced and document.activeElement is the body. Removing the focused Remove control also leaves focus on the body.
+- **User impact:** A keyboard or screen-reader user loses their place after editing a note or removing a record and must navigate back from the top of the list.
+- **Affected capabilities:** keyboard-only; switch-control; screen-reader
+- **Detection:** automated-keyboard-interaction; dom-inspection; accessibility-tree-inspection. The difference is visible only after an interaction: a keyboard test records document.activeElement after typing and after removing a record.
+- **Manual test:** Use the keyboard to focus the Grey heron note field, type one character and check where focus goes. Reload, focus Remove for Mallard, activate it and check where focus goes.
+- **Assistive technology:** Windows / Chrome / NVDA: not-run
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** A Playwright regression test preserves the defect and checks the computed accessible names and descriptions in Chromium. That is automated reproduction, not a manual or assistive-technology observation.
+- **Comparison control:** none recorded
+- **Evidence:** After typing one character in #note-heron, the note contains the new character and document.activeElement is the body.; After removing Mallard, two rows remain and document.activeElement is the body.; tests/attribution-fixtures.spec.js: the Vue observation list drops focus when a note changes
+- **Sources:** [Vue: Maintaining state with key](https://vuejs.org/guide/essentials/list.html#maintaining-state-with-key); [WCAG 2.2 Understanding 2.4.3: Focus Order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order)
+- **Provenance:** curated from `data/defects/observation-list-remount-sunny.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
 
 ### `passage-language-not-identified` French passage has no language identification
 
@@ -4554,6 +4676,174 @@ The registry is generated from these files. Each digest is the SHA-256 of the co
 - **Evidence:** The shadow button's visible text is 'Reset display preferences' while its aria-label is 'Accessibility settings'; the role query for 'Reset display preferences' matches no button and the role query for 'Accessibility settings' matches one.; tests/preference-defects.spec.js: exposes a preference control whose accessible name does not contain its visible text
 - **Sources:** [WCAG 2.2 Understanding 2.5.3: Label in Name](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html); [User Personalization and Accessibility Best Practices](https://mgifford.github.io/ACCESSIBILITY.md/examples/USER_PERSONALIZATION_ACCESSIBILITY_BEST_PRACTICES.html)
 - **Provenance:** curated from `data/defects/preference-control-name-contradicts-label.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
+### `record-field-frame-label-visitor-centre` Visitor centre frame: repeated field instances share one label reference
+
+- **Page:** [lab/attribution/field-notes/visitor-centre/frame.html](https://mgifford.github.io/record-a-goose-sighting/lab/attribution/field-notes/visitor-centre/frame.html)
+- **Fingerprint:** `A11Y-OCC-41125326173A` (`41125326173accef7dd9ac2eddfbe88d57abb5c391352266852587349a738836`)
+- **Pattern fingerprint:** `A11Y-PAT-140D643D70D6` (`140d643d70d6dec4c228cc3d8817e67edb512a8dade739a7b14876a8abd359d0`)
+- **Component:** Visitor centre embedded field notes form (shared RecordField revision)
+- **Category:** form-labelling
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.3.1 (candidate); 3.3.2 (candidate); 4.1.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `input[name="location"]`
+- **Preconditions:** The page has loaded and its script has run.; The default state is shown.
+- **Interaction:** none
+- **Expected behaviour:** Each field is named by its own visible label and described by its own hint. The Species field has the accessible name "Species" and the Location field has the accessible name "Location", each with its own description.
+- **Actual behaviour:** Inside the frame, both labels reference the same id. The Species field is named "Species Location" and the Location field has no accessible name. Both fields take the first hint as their description.
+- **User impact:** Screen-reader and voice-control users cannot identify the Location field in the embedded form.
+- **Affected capabilities:** screen-reader; voice-control; cognitive
+- **Detection:** accessibility-tree-inspection; dom-inspection. An accessibility-tree inspection is required: the visible labels are present and a duplicate-id check alone would not establish the task impact.
+- **Manual test:** Use a screen reader or the browser accessibility tree to read the accessible name and description of both text fields, then compare them with the visible labels and hints.
+- **Assistive technology:** Windows / Chrome / NVDA: not-run
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** A Playwright regression test preserves the defect and checks the computed accessible names and descriptions in Chromium. That is automated reproduction, not a manual or assistive-technology observation.
+- **Comparison control:** none recorded
+- **Evidence:** Inside the frame, the first text field has the computed accessible name "Species Location".; The second text field has no accessible name.; The frame is reached through the documented frame path.; tests/attribution-fixtures.spec.js: the shared record-field component names only the first instance
+- **Sources:** [React useId](https://react.dev/reference/react/useId); [WCAG 2.2 Understanding 1.3.1: Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships); [WCAG 2.2 Understanding 3.3.2: Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions); [WCAG 2.2 Understanding 4.1.2: Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value)
+- **Provenance:** curated from `data/defects/record-field-frame-label-visitor-centre.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
+### `record-field-shadow-label-woodland` Woodland: repeated shadow-root fields share one label reference
+
+- **Page:** [lab/attribution/field-notes/woodland/](https://mgifford.github.io/record-a-goose-sighting/lab/attribution/field-notes/woodland/)
+- **Fingerprint:** `A11Y-OCC-6E3686298CE8` (`6e3686298ce8b1b3209ec41e574f661c6846646f9083a40ce68f1f740b66e130`)
+- **Pattern fingerprint:** `A11Y-PAT-B743E01E611B` (`b743e01e611bd37cd0fd870cbeeb8e84ff2ae800bb76fd0f991b40d9a916888c`)
+- **Component:** Field notes: Woodland survey custom element shadow root
+- **Category:** form-labelling
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.3.1 (candidate); 3.3.2 (candidate); 4.1.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `field-notes-form input[name="location"]`
+- **Preconditions:** The page has loaded and its script has run.; The default state is shown.
+- **Interaction:** none
+- **Expected behaviour:** Each field is named by its own visible label and described by its own hint. The Species field has the accessible name "Species" and the Location field has the accessible name "Location", each with its own description.
+- **Actual behaviour:** Inside the shadow root the component hard-codes one id pair. The Species field is named "Species Location", the Location field has no accessible name, and both take the first hint as their description.
+- **User impact:** Screen-reader and voice-control users cannot identify the Location field, and an engine that does not enter the shadow root has not evaluated the target.
+- **Affected capabilities:** screen-reader; voice-control; cognitive
+- **Detection:** accessibility-tree-inspection; dom-inspection. An accessibility-tree inspection is required: the visible labels are present and a duplicate-id check alone would not establish the task impact.
+- **Manual test:** Use a screen reader or the browser accessibility tree to read the accessible name and description of both text fields, then compare them with the visible labels and hints.
+- **Assistive technology:** Windows / Chrome / NVDA: not-run
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** A Playwright regression test preserves the defect and checks the computed accessible names and descriptions in Chromium. That is automated reproduction, not a manual or assistive-technology observation.
+- **Comparison control:** none recorded
+- **Evidence:** Inside the open shadow root, the first text field has the computed accessible name "Species Location".; The second text field has no accessible name.; tests/attribution-fixtures.spec.js: the shadow-root record field names only the first instance
+- **Sources:** [MDN: The label element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label); [MDN: Using shadow DOM](https://developer.mozilla.org/en-US/docs/Web/API/Web_Components/Using_shadow_DOM); [WCAG 2.2 Understanding 1.3.1: Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships); [WCAG 2.2 Understanding 3.3.2: Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions); [WCAG 2.2 Understanding 4.1.2: Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value)
+- **Provenance:** curated from `data/defects/record-field-shadow-label-woodland.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
+### `record-field-shared-label-boardwalk` Boardwalk: repeated field instances share one label reference
+
+- **Page:** [lab/attribution/field-notes/boardwalk/](https://mgifford.github.io/record-a-goose-sighting/lab/attribution/field-notes/boardwalk/)
+- **Fingerprint:** `A11Y-OCC-E1A5086982AB` (`e1a5086982aba2eccf90ebb918ac403e6bd79e63f1a32353df81b57a46b9d727`)
+- **Pattern fingerprint:** `A11Y-PAT-140D643D70D6` (`140d643d70d6dec4c228cc3d8817e67edb512a8dade739a7b14876a8abd359d0`)
+- **Component:** Field notes: Boardwalk survey form (shared RecordField revision)
+- **Category:** form-labelling
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.3.1 (candidate); 3.3.2 (candidate); 4.1.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `input[name="location"]`
+- **Preconditions:** The page has loaded and its script has run.; The default state is shown.
+- **Interaction:** none
+- **Expected behaviour:** Each field is named by its own visible label and described by its own hint. The Species field has the accessible name "Species" and the Location field has the accessible name "Location", each with its own description.
+- **Actual behaviour:** Both labels reference the same id. The computed accessible name of the Species field is "Species Location" and the Location field has no accessible name. Both fields are described by the first hint; the Location hint is not exposed.
+- **User impact:** Screen-reader and voice-control users cannot identify the Location field, so they may enter the wrong detail or not know which field to use.
+- **Affected capabilities:** screen-reader; voice-control; cognitive
+- **Detection:** accessibility-tree-inspection; dom-inspection. An accessibility-tree inspection is required: the visible labels are present and a duplicate-id check alone would not establish the task impact.
+- **Manual test:** Use a screen reader or the browser accessibility tree to read the accessible name and description of both text fields, then compare them with the visible labels and hints.
+- **Assistive technology:** Windows / Chrome / NVDA: not-run
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** A Playwright regression test preserves the defect and checks the computed accessible names and descriptions in Chromium. That is automated reproduction, not a manual or assistive-technology observation.
+- **Comparison control:** none recorded
+- **Evidence:** The first text field has the computed accessible name "Species Location".; The second text field has no accessible name.; Both fields have the first hint as their accessible description.; tests/attribution-fixtures.spec.js: the shared record-field component names only the first instance
+- **Sources:** [React useId](https://react.dev/reference/react/useId); [WCAG 2.2 Understanding 1.3.1: Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships); [WCAG 2.2 Understanding 3.3.2: Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions); [WCAG 2.2 Understanding 4.1.2: Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value)
+- **Provenance:** curated from `data/defects/record-field-shared-label-boardwalk.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
+### `record-field-shared-label-reed-bed` Reed bed: repeated field instances share one label reference
+
+- **Page:** [lab/attribution/field-notes/reed-bed/](https://mgifford.github.io/record-a-goose-sighting/lab/attribution/field-notes/reed-bed/)
+- **Fingerprint:** `A11Y-OCC-7822F4AE5407` (`7822f4ae54079ce67c7d95da44bfdfa6f90ccaf2e2128a14bcc6f22a85c54b92`)
+- **Pattern fingerprint:** `A11Y-PAT-140D643D70D6` (`140d643d70d6dec4c228cc3d8817e67edb512a8dade739a7b14876a8abd359d0`)
+- **Component:** Field notes: Reed bed survey form (shared RecordField revision)
+- **Category:** form-labelling
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.3.1 (candidate); 3.3.2 (candidate); 4.1.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `input[name="location"]`
+- **Preconditions:** The page has loaded and its script has run.; The default state is shown.
+- **Interaction:** none
+- **Expected behaviour:** Each field is named by its own visible label and described by its own hint. The Species field has the accessible name "Species" and the Location field has the accessible name "Location", each with its own description.
+- **Actual behaviour:** Both labels reference the same id. The computed accessible name of the Species field is "Species Location" and the Location field has no accessible name. Both fields are described by the first hint; the Location hint is not exposed.
+- **User impact:** Screen-reader and voice-control users cannot identify the Location field, so they may enter the wrong detail or not know which field to use.
+- **Affected capabilities:** screen-reader; voice-control; cognitive
+- **Detection:** accessibility-tree-inspection; dom-inspection. An accessibility-tree inspection is required: the visible labels are present and a duplicate-id check alone would not establish the task impact.
+- **Manual test:** Use a screen reader or the browser accessibility tree to read the accessible name and description of both text fields, then compare them with the visible labels and hints.
+- **Assistive technology:** Windows / Chrome / NVDA: not-run
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** A Playwright regression test preserves the defect and checks the computed accessible names and descriptions in Chromium. That is automated reproduction, not a manual or assistive-technology observation.
+- **Comparison control:** none recorded
+- **Evidence:** The first text field has the computed accessible name "Species Location".; The second text field has no accessible name.; Both fields have the first hint as their accessible description.; tests/attribution-fixtures.spec.js: the shared record-field component names only the first instance
+- **Sources:** [React useId](https://react.dev/reference/react/useId); [WCAG 2.2 Understanding 1.3.1: Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships); [WCAG 2.2 Understanding 3.3.2: Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions); [WCAG 2.2 Understanding 4.1.2: Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value)
+- **Provenance:** curated from `data/defects/record-field-shared-label-reed-bed.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
+### `record-field-static-label-orchard` Orchard: duplicated HTML labels reference the first field
+
+- **Page:** [lab/attribution/field-notes/orchard/](https://mgifford.github.io/record-a-goose-sighting/lab/attribution/field-notes/orchard/)
+- **Fingerprint:** `A11Y-OCC-54693D7119AC` (`54693d7119ac3fa61cda8bffd85444cf1abe8bd7ed22ed34044c857be9bffe7b`)
+- **Pattern fingerprint:** `A11Y-PAT-140D643D70D6` (`140d643d70d6dec4c228cc3d8817e67edb512a8dade739a7b14876a8abd359d0`)
+- **Component:** Field notes: Orchard survey static HTML form
+- **Category:** form-labelling
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.3.1 (candidate); 3.3.2 (candidate); 4.1.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `input[name="location"]`
+- **Preconditions:** The page has loaded and its script has run.; The default state is shown.
+- **Interaction:** none
+- **Expected behaviour:** Each field is named by its own visible label and described by its own hint. The Species field has the accessible name "Species" and the Location field has the accessible name "Location", each with its own description.
+- **Actual behaviour:** The static HTML repeats id="record-field" and id="record-hint". The computed name of the first field is "Species Location", the second field has no accessible name, and both fields take the first hint as their description.
+- **User impact:** Screen-reader and voice-control users cannot identify the Location field, so they may enter the wrong detail or not know which field to use.
+- **Affected capabilities:** screen-reader; voice-control; cognitive
+- **Detection:** accessibility-tree-inspection; dom-inspection. An accessibility-tree inspection is required: the visible labels are present and a duplicate-id check alone would not establish the task impact.
+- **Manual test:** Use a screen reader or the browser accessibility tree to read the accessible name and description of both text fields, then compare them with the visible labels and hints.
+- **Assistive technology:** Windows / Chrome / NVDA: not-run
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** A Playwright regression test preserves the defect and checks the computed accessible names and descriptions in Chromium. That is automated reproduction, not a manual or assistive-technology observation.
+- **Comparison control:** none recorded
+- **Evidence:** The first text field has the computed accessible name "Species Location".; The second text field has no accessible name.; Both fields have the first hint as their accessible description.; tests/attribution-fixtures.spec.js: the static record-field look-alike names only the first instance
+- **Sources:** [MDN: The label element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label); [WCAG 2.2 Understanding 1.3.1: Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships); [WCAG 2.2 Understanding 3.3.2: Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions); [WCAG 2.2 Understanding 4.1.2: Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value)
+- **Provenance:** curated from `data/defects/record-field-static-label-orchard.json`
+- **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
+
+### `record-field-vue-label-hedgerow` Hedgerow: repeated Vue fields share one label reference
+
+- **Page:** [lab/attribution/field-notes/hedgerow/](https://mgifford.github.io/record-a-goose-sighting/lab/attribution/field-notes/hedgerow/)
+- **Fingerprint:** `A11Y-OCC-49351828262D` (`49351828262d0665478dd1d6b245f810d6d6b5ab0567ed4aaaca11e1287a5958`)
+- **Pattern fingerprint:** `A11Y-PAT-140D643D70D6` (`140d643d70d6dec4c228cc3d8817e67edb512a8dade739a7b14876a8abd359d0`)
+- **Component:** Field notes: Hedgerow survey Vue form
+- **Category:** form-labelling
+- **Classification:** candidate-wcag-failure
+- **WCAG:** 1.3.1 (candidate); 3.3.2 (candidate); 4.1.2 (candidate)
+- **ACT rules:** none
+- **Locators:** css `input[name="location"]`
+- **Preconditions:** The page has loaded and its script has run.; The default state is shown.
+- **Interaction:** none
+- **Expected behaviour:** Each field is named by its own visible label and described by its own hint. The Species field has the accessible name "Species" and the Location field has the accessible name "Location", each with its own description.
+- **Actual behaviour:** The Vue component hard-codes the same ids in both instances. The Species field is named "Species Location", the Location field has no accessible name, and both take the first hint as their description.
+- **User impact:** Screen-reader and voice-control users cannot identify the Location field, so they may enter the wrong detail or not know which field to use.
+- **Affected capabilities:** screen-reader; voice-control; cognitive
+- **Detection:** accessibility-tree-inspection; dom-inspection. An accessibility-tree inspection is required: the visible labels are present and a duplicate-id check alone would not establish the task impact.
+- **Manual test:** Use a screen reader or the browser accessibility tree to read the accessible name and description of both text fields, then compare them with the visible labels and hints.
+- **Assistive technology:** Windows / Chrome / NVDA: not-run
+- **Review:** reproduced-automatically (automatedReproduction: verified, manualReproduction: not-run, assistiveTechnology: not-run, independentReview: not-run)
+- **Review note:** A Playwright regression test preserves the defect and checks the computed accessible names and descriptions in Chromium. That is automated reproduction, not a manual or assistive-technology observation.
+- **Comparison control:** none recorded
+- **Evidence:** The first text field has the computed accessible name "Species Location".; The second text field has no accessible name.; Both fields have the first hint as their accessible description.; tests/attribution-fixtures.spec.js: the Vue record-field component names only the first instance
+- **Sources:** [MDN: The label element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label); [Vue useId](https://vuejs.org/api/composition-api-helpers.html#useid); [WCAG 2.2 Understanding 1.3.1: Info and Relationships](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships); [WCAG 2.2 Understanding 3.3.2: Labels or Instructions](https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions); [WCAG 2.2 Understanding 4.1.2: Name, Role, Value](https://www.w3.org/WAI/WCAG22/Understanding/name-role-value)
+- **Provenance:** curated from `data/defects/record-field-vue-label-hedgerow.json`
 - **Not applicable:** `fixtureId`, `actRules`, `controlFixtureId`
 
 ### `reduced-motion-carousel-keeps-advancing` Reduce motion setting leaves the auto-advancing carousel running

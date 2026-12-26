@@ -28,6 +28,11 @@ import { loadResources } from './lib/resources.mjs'
 import { compileSharedNavigationStyles } from './lib/shared-navigation-styles.mjs'
 import { measure } from './lib/readability.mjs'
 import {
+  buildAttributionBlindManifest,
+  buildAttributionManifest,
+  validateAttribution
+} from './lib/attribution.mjs'
+import {
   buildEvaluationManifest,
   buildJourneyManifest,
   buildNavigation,
@@ -1635,7 +1640,18 @@ function writeSupportFiles () {
 }
 
 function writeSiteData (sources, siteContent) {
-  const { dataset, journeys, scenarios, defects, controls, fixtures, capability, aiTasks } = sources
+  const { dataset, journeys, scenarios, defects, controls, fixtures, capability, aiTasks, attribution, attributionBlind } = sources
+
+  const attributionErrors = validateAttribution({
+    source: attribution,
+    blind: attributionBlind,
+    defects,
+    controls,
+    root: ROOT
+  })
+  if (attributionErrors.length > 0) {
+    throw new Error(`Invalid technology-attribution metadata:\n- ${attributionErrors.join('\n- ')}`)
+  }
 
   fs.mkdirSync(path.join(DIST, 'explore/data'), { recursive: true })
   writeJson(path.join(DIST, 'explore/data/observations.json'), dataset)
@@ -1647,6 +1663,16 @@ function writeSiteData (sources, siteContent) {
   writeJson(path.join(DIST, 'manifests/open-scans-capability.json'), capability)
   writeJson(path.join(DIST, 'manifests/ai-tasks.json'), aiTasks)
   writeJson(path.join(DIST, 'manifests/page-classifications.json'), sources.pageClassifications)
+  writeJson(path.join(DIST, 'manifests/attribution.json'), buildAttributionManifest({
+    source: attribution,
+    blind: attributionBlind,
+    root: ROOT,
+    base: baseUrl
+  }))
+  writeJson(path.join(DIST, 'manifests/attribution-blind.json'), buildAttributionBlindManifest({
+    blind: attributionBlind,
+    base: baseUrl
+  }))
 
   const searchIndex = buildSearchIndex({
     pages: siteContent.searchablePages,

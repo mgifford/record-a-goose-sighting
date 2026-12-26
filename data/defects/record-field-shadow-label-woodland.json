@@ -1,0 +1,136 @@
+{
+  "service": "lab",
+  "fixtureId": null,
+  "aliases": [],
+  "preconditions": [
+    "The page has loaded and its script has run.",
+    "The default state is shown."
+  ],
+  "interactionSteps": [],
+  "environment": null,
+  "actRules": [],
+  "controlFixtureId": null,
+  "introducedIn": "technology-attribution@2026-12-24",
+  "lastVerified": "2026-12-24",
+  "notApplicable": [
+    "fixtureId",
+    "actRules",
+    "controlFixtureId"
+  ],
+  "id": "record-field-shadow-label-woodland",
+  "title": "Woodland: repeated shadow-root fields share one label reference",
+  "description": "A local custom element renders two field instances in an open shadow root. The first field is named \"Species Location\" and the second text field has no accessible name.",
+  "component": "Field notes: Woodland survey custom element shadow root",
+  "category": "form-labelling",
+  "classification": "candidate-wcag-failure",
+  "url": "lab/attribution/field-notes/woodland/",
+  "locators": [
+    {
+      "type": "css",
+      "value": "field-notes-form input[name=\"location\"]"
+    }
+  ],
+  "relatedElements": [
+    {
+      "purpose": "affected-instance",
+      "css": "field-notes-form input[name=\"species\"]",
+      "note": "Its computed accessible name is \"Species Location\"."
+    },
+    {
+      "purpose": "boundary",
+      "note": "The target is inside an open shadow root."
+    }
+  ],
+  "expectedBehaviour": "Each field is named by its own visible label and described by its own hint. The Species field has the accessible name \"Species\" and the Location field has the accessible name \"Location\", each with its own description.",
+  "actualBehaviour": "Inside the shadow root the component hard-codes one id pair. The Species field is named \"Species Location\", the Location field has no accessible name, and both take the first hint as their description.",
+  "userImpact": "Screen-reader and voice-control users cannot identify the Location field, and an engine that does not enter the shadow root has not evaluated the target.",
+  "affectedCapabilities": [
+    "screen-reader",
+    "voice-control",
+    "cognitive"
+  ],
+  "wcag": [
+    {
+      "criterion": "1.3.1",
+      "status": "candidate",
+      "note": "The visible label and hint references associate the wrong instance with the second field. Duplicate ids alone are not the claim; the computed name and description are wrong."
+    },
+    {
+      "criterion": "3.3.2",
+      "status": "candidate",
+      "note": "The visible label for the second field is not programmatically associated with its field."
+    },
+    {
+      "criterion": "4.1.2",
+      "status": "candidate",
+      "note": "The second text field has an empty computed accessible name and inherits the first field hint as its description."
+    }
+  ],
+  "detection": {
+    "expectedMethods": [
+      "accessibility-tree-inspection",
+      "dom-inspection"
+    ],
+    "observed": [],
+    "note": "An accessibility-tree inspection is required: the visible labels are present and a duplicate-id check alone would not establish the task impact."
+  },
+  "manualTests": [
+    "Use a screen reader or the browser accessibility tree to read the accessible name and description of both text fields, then compare them with the visible labels and hints."
+  ],
+  "assistiveTechnologyTests": [
+    {
+      "platform": "Windows",
+      "browser": "Chrome",
+      "assistiveTechnology": "NVDA",
+      "procedure": "Use a screen reader or the browser accessibility tree to read the accessible name and description of both text fields, then compare them with the visible labels and hints.",
+      "status": "not-run",
+      "evidence": null,
+      "note": "No screen-reader observation has been recorded."
+    }
+  ],
+  "evidence": {
+    "assertions": [
+      "Inside the open shadow root, the first text field has the computed accessible name \"Species Location\".",
+      "The second text field has no accessible name."
+    ],
+    "tests": [
+      "tests/attribution-fixtures.spec.js: the shadow-root record field names only the first instance"
+    ],
+    "artifacts": [],
+    "commands": [
+      "npx playwright test tests/attribution-fixtures.spec.js"
+    ]
+  },
+  "sources": [
+    {
+      "title": "MDN: The label element",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label"
+    },
+    {
+      "title": "MDN: Using shadow DOM",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Components/Using_shadow_DOM"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 1.3.1: Info and Relationships",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 3.3.2: Labels or Instructions",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions"
+    },
+    {
+      "title": "WCAG 2.2 Understanding 4.1.2: Name, Role, Value",
+      "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value"
+    }
+  ],
+  "reviewStatus": {
+    "lifecycle": "reproduced-automatically",
+    "dimensions": {
+      "automatedReproduction": "verified",
+      "manualReproduction": "not-run",
+      "assistiveTechnology": "not-run",
+      "independentReview": "not-run"
+    },
+    "note": "A Playwright regression test preserves the defect and checks the computed accessible names and descriptions in Chromium. That is automated reproduction, not a manual or assistive-technology observation."
+  }
+}

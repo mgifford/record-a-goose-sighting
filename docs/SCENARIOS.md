@@ -14,12 +14,14 @@ Scenarios are not a Cartesian product of every possible condition. The catalogue
 
 ## Current composition
 
-The catalogue contains 15 scenarios:
+The catalogue contains 16 scenarios:
 
 - 1 stable Chromium baseline at 1280 × 800 in light appearance;
 - rotating appearance, forced-colours, reduced-motion, text-spacing, narrow, landscape, print and JavaScript-disabled scenarios;
 - journey-specific keyboard and interrupted-session scenarios;
 - 4 visualisation scenarios that compare a defective variant with a control.
+- 1 targeted technology-attribution scenario covering the shared, corrected and
+  unrelated source groups.
 
 The baseline is pinned to a browser family and viewport, not a browser release. The evaluator must record the actual version when available. Do not print a placeholder when a version is unavailable.
 

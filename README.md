@@ -13,7 +13,7 @@ This project is a fork of the original [Record a Goose Sighting](https://github.
 Everything can be explored directly in your browser, without installing anything.
 
 - **[Record a Goose Sighting](https://mgifford.github.io/record-a-goose-sighting/)**: Find accessibility barriers in a fictional government service.
-- **[Accessibility testing laboratory](https://mgifford.github.io/record-a-goose-sighting/lab/)**: Explore controlled test cases involving HTML, React, Vue, Web Components, ARIA, dynamic content, and different DOM contexts.
+- **[Accessibility testing laboratory](https://mgifford.github.io/record-a-goose-sighting/lab/)**: Explore controlled test cases involving HTML, React, Vue, Web Components, ARIA, dynamic content, different DOM contexts, and source-attribution comparisons.
 - **[Automated testing blind spots](https://mgifford.github.io/record-a-goose-sighting/blind-spots/)**: Investigate problems automated tools miss and those requiring human judgment.
 - **[Accessibility learning resources](https://mgifford.github.io/record-a-goose-sighting/resources/)**: Explore other educational projects, tool audits and formal accessibility rules.
 - **[Explore wildlife data](https://mgifford.github.io/record-a-goose-sighting/explore/)**: Species information, synthetic statistics, charts, tables and a schematic map with a textual alternative.
